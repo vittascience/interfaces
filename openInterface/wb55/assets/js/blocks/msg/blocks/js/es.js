@@ -666,3 +666,7 @@ Blockly.Msg['ROBOTS_ALPHABOT_NEOPIXEL_SETPALETTECOLOR_KEYWORDS'] = 'franja, dire
 Blockly.Msg['ROBOTS_ALPHABOT_NEOPIXEL_SETRAINBOW_KEYWORDS'] = 'arcoíris, direccionable';
 Blockly.Msg['ROBOTS_ALPHABOT_BUZZER_CONTROLSTATE_KEYWORDS'] = 'zumbador, sonido, activar';
 Blockly.Msg['ROBOTS_ALPHABOT_JOYSTICK_ONCOMMANDRECEIVED_KEYWORDS'] = 'controlador, comando';
+
+// Robots - option "all the LEDs" of the Alphabot (4) and Donutbot (8) RGB LEDs
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "los 4 LED";
+Blockly.Msg["ROBOTS_ALL_8_LEDS"] = "los 8 LED";

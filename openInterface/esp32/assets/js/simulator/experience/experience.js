@@ -1286,7 +1286,8 @@ export default class Simulator3d {
 			this.rgbTextureValue[i] = { r: avgR, g: avgG, b: avgB };
 
 			const sliderEl = document.getElementById(sliderIds[i] + '_slider_v');
-			if (!sliderEl) continue;
+			// slider of the module not created yet (module being added to the mosaic)
+			if (!sliderEl || !$(sliderEl).data('ui-slider')) continue;
 			const meanColor = (avgR + avgG + avgB) / 3;
 			const isOnLine = meanColor < this.lineThresholdValue ? 1 : 0;
 			$(sliderEl).slider('value', isOnLine);

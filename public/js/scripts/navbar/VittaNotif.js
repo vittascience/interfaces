@@ -110,8 +110,8 @@ class VittaNotif {
 	_executeNotification() {
 		const currentNotificationElt = document.createElement('div');
 		currentNotificationElt.classList.add('vitta-notif', this.getType());
+		// alert alone (assertive): inserted with its text, a polite live region would not be read reliably
 		currentNotificationElt.setAttribute('role', 'alert');
-		currentNotificationElt.setAttribute('aria-live', 'polite');
 		currentNotificationElt.innerHTML = `
 		${this.getMessage()}
 		<button type="button" class="btn vitta-notif-close" onclick="VittaNotif.instance.closeNotification(event)" aria-label="Close notification"><i class="fa fa-times" aria-hidden="true"></i></button>

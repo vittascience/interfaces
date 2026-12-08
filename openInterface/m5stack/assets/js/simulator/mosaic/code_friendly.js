@@ -18,7 +18,7 @@ Simulator.CodeFriendly.remove_unusedCode = function (code) {
 	// removing library imports
 	code = code.replace(IMPORT_ESP32_PCF85063TP, '');
 	//code = code.replace(IMPORT_ESP32_SHT31, '');
-	code = code.replace(IMPORT_ESP32_TH02, '');
+	// TH02 simulated (esp32_th02 module): import kept
 	code = code.replace(IMPORT_OS, '');
 	// removing object inits
 	code = code.replace(/(.*)UART\((.*)/g, '#$1UART($2');

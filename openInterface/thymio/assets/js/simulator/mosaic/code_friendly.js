@@ -56,9 +56,10 @@ Simulator.CodeFriendly.thymio = function (code) {
 	code = code.replace(/prox_horizontal\[([0-9]+)\]\s*(>|=|<)+\s*([0-9]+)/g, 'prox.horizontal($1, "$2", $3)');
 	code = code.replace(/prox_horizontal\[([0-9]+)\]/g, 'prox.horizontal($1, "", 0)');
 	code = code.replace(/prox_ground_delta\[([0-9]+)\]\s*(>|=|<)+\s*([0-9]+)/g, 'prox.ground_delta($1, "$2", $3)');
+	code = code.replace(/prox_ground_delta\[([0-9]+)\]/g, 'prox.ground_delta($1, "", 0)');
 	code = code.replace(/timer_period\[([0-9]+)\]\s*[>|=|<]+\s*([0-9]+)/g, 'timer_period($1, $2)');
 	code = code.replace(/acc\[(.*)\]/g, 'acc_sensor($1)');
-	code = code.replace(/rc5_(command|adress)/g, 'rc5_$1()');
+	code = code.replace(/rc5_(command|address)/g, 'rc5_$1()');
 	code = code.replace(/mic_threshold\s*=\s*(.*)/g, 'mic_threshold($1)');
 	code = code.replace(/mic_intensity/g, 'mic_intensity(20)');
 	code = code.replace(/nf_math_(sub|mul|cos|sin|rand|sqrt|div|add|min|max|copy)\((\w+)(,[^\)]+)?\)/g, '$2 = nf_math.$1($2$3)');

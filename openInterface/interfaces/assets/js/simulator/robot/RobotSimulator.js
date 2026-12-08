@@ -345,73 +345,36 @@ const RobotSimulator = {
                     <img src="${CDN_PATH}/openInterface/interfaces/assets/media/simulator/robot/buttons/icon-write.svg" alt="Pen icon">
                 </button>
                 <button id="control-dropdown" class="btn oi-btn-simulator control_dropdown_button oi-btn-simulator-narrow" data-i18n="[title]code.simulator.buttons.robot.controls;[aria-label]code.simulator.buttons.robot.controls"
-                        data-toggle="tooltip" data-placement="top" title="Controls" aria-label="Controls" onclick="RobotSimulator.toggleControlsDropdown()">
-                    <i class="fa-solid fa-caret-up"></i>
+                        data-toggle="tooltip" data-placement="top" title="Controls" aria-label="Controls" aria-expanded="false" aria-controls="control-dropdown-window" onclick="RobotSimulator.toggleControlsDropdown()">
+                    <i class="fa-solid fa-caret-up" aria-hidden="true"></i>
                 </button>
             </div>
             <div id="control-dropdown-container">
+              <div id="control-dropdown-window" class="simulator-control-window">
+                <button id="pen-control-erase-content" type="button" onclick="RobotSimulator.erasePenContent()">
+                  <i class="fa-solid fa-eraser" aria-hidden="true"></i><span data-i18n="code.simulator.buttons.robot.erase-pencil">Effacer le tracé</span>
+                </button>
+                <button id="pen-control-line-color" type="button" aria-expanded="false" aria-controls="control-dropdown-colors-window" onclick="RobotSimulator.toggleColorDropdown()">
+                  <i class="fa-solid fa-palette" aria-hidden="true"></i><span data-i18n="code.simulator.buttons.robot.color-pencil">Couleur du tracé</span>
+                </button>
+                <button id="robot-control-initial-angle" type="button" aria-expanded="false" aria-controls="control-dropdown-robot-angle-window" onclick="RobotSimulator.toggleAnglePanel()">
+                  <i class="fa-solid fa-caret-right" aria-hidden="true"></i><span data-i18n="code.simulator.buttons.robot.initial-angle">Angle du robot</span>
+                </button>
+              </div>
               <div id="control-dropdown-colors-window" class="simulator-control-window">
-                <ul>
-                  <li onclick='RobotSimulator.changePenColor("ffffff")'>
-                    <div style="background-color:#fff;"></div>
-                    <div>Blanc</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#000000")'>
-                    <div style="background-color:#000;"></div>
-                    <div>Noir</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#ff0000")'>
-                    <div style="background-color:#f00;"></div>
-                    <div>Rouge</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#00ff00")'>
-                    <div style="background-color:#0f0;"></div>
-                    <div>Vert</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#0000ff")'>
-                    <div style="background-color:#00f;"></div>
-                    <div>Bleu</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#FFFF00")'>
-                    <div style="background-color:#ff0;"></div>
-                    <div>Jaune</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#7f00ff")'>
-                    <div style="background-color:#7f00ff;"></div>
-                    <div>Violet</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#ffa500")'>
-                    <div style="background-color:#ffa500;"></div>
-                    <div>Orange</div>
-                  </li>
-                  <li onclick='RobotSimulator.changePenColor("#808080")'>
-                    <div style="background-color:#808080;"></div>
-                    <div>Gris</div>
-                  </li>
-                </ul>
+                <ul>${[['white', '#ffffff', 'Blanc'], ['black', '#000000', 'Noir'], ['red', '#ff0000', 'Rouge'], ['green', '#00ff00', 'Vert'], ['blue', '#0000ff', 'Bleu'], ['yellow', '#ffff00', 'Jaune'], ['purple', '#7f00ff', 'Violet'], ['orange', '#ffa500', 'Orange'], ['grey', '#808080', 'Gris']].map(([name, color, label]) => `<li><button type="button" aria-pressed="false" data-color="${color}" onclick='RobotSimulator.changePenColor("${color}")'><span class="pen-swatch" style="background-color:${color};" aria-hidden="true"></span><span data-i18n="code.simulator.buttons.robot.colors.${name}">${label}</span></button></li>`).join('')}</ul>
               </div>
               <div id="control-dropdown-robot-angle-window" class="simulator-control-window">
                   <div class="robot-angle-slider-center">
                     <div class="robot-angle-slider">
                       <div class="angle-slider-knob">
-                        <div class="angle-slider-rotator"><div class="angle-slider-text">0 °</div></div>
+                        <div class="angle-slider-rotator"><div class="angle-slider-text" role="spinbutton" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" data-i18n="[aria-label]code.simulator.buttons.robot.initial-angle" aria-label="Angle du robot">0 °</div></div>
                         <div class="angle-slider-pointer">
                           <i class="fas fa-circle angle-slider-bullet"></i>
                         </div>
                       </div>
                     </div>
                   </div>
-              </div>
-              <div id="control-dropdown-window" class="simulator-control-window">
-                <button id="pen-control-erase-content" onclick="RobotSimulator.erasePenContent()">
-                  <i class="fa-solid fa-eraser"></i><span data-i18n="code.simulator.buttons.robot.erase-pencil">Effacer le tracé</span>
-                </button>
-                <button id="pen-control-line-color" onclick="RobotSimulator.toggleColorDropdown()">
-                  <i class="fa-solid fa-palette"></i><span data-i18n="code.simulator.buttons.robot.color-pencil">Couleur du tracé</span>
-                </button>
-                <button id="robot-control-initial-angle" onclick="RobotSimulator.toggleAnglePanel()">
-                  <i class="fa-solid fa-caret-right"></i><span data-i18n="code.simulator.buttons.robot.initial-angle">Angle du robot</span>
-                </button>
               </div>
             </div>
             <div class="ms-3 btn-group oi-btn-group-simulator oi-option-activated">
@@ -428,6 +391,14 @@ const RobotSimulator = {
     </div>`;
     document.querySelector("#simulator #variables-panel").insertAdjacentHTML('afterend', robotSimulatorHTML);
     this.initAngleTextInput();
+    // Escape closes the menu and its panels, the focus goes back to its button
+    document.getElementById('control-dropdown-container').addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      this.toggleColorDropdown(true);
+      this.toggleAnglePanel(true);
+      if ($('#control-dropdown-window').hasClass('activated')) this._toggleDropdown();
+      document.getElementById('control-dropdown').focus();
+    });
   },
 
   initAngleTextInput: function () {
@@ -474,6 +445,11 @@ const RobotSimulator = {
         const currentAngle = (this.robot && typeof this.robot.angle === 'number') ? this.robot.angle : 0;
         this.setInitialRobotAngle(currentAngle);
         angleText.blur();
+      } else if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(e.key)) {
+        e.preventDefault();
+        const currentAngle = (this.robot && typeof this.robot.angle === 'number') ? this.robot.angle : 0;
+        const step = (e.key.startsWith('Page') ? 15 : 1) * (e.key.endsWith('Up') ? 1 : -1);
+        this.setInitialRobotAngle(((Math.round(currentAngle) + step) % 360 + 360) % 360);
       }
     });
 
@@ -787,6 +763,7 @@ const RobotSimulator = {
     this.Pen.color = color;
     this.toggleColorDropdown();
     this._toggleDropdown();
+    document.getElementById('control-dropdown').focus();
   },
 
   /**
@@ -799,7 +776,13 @@ const RobotSimulator = {
       $('#control-dropdown-colors-window').removeClass('activated');
     } else {
       $('#control-dropdown-colors-window').toggleClass('activated');
+      const buttons = document.querySelectorAll('#control-dropdown-colors-window [data-color]');
+      buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.color === String(this.Pen.color).toLowerCase()));
+      if ($('#control-dropdown-colors-window').hasClass('activated')) {
+        (document.querySelector('#control-dropdown-colors-window [aria-pressed="true"]') || buttons[0]).focus();
+      }
     }
+    this._syncExpanded();
   },
 
   /**
@@ -842,7 +825,11 @@ const RobotSimulator = {
         document.addEventListener("pointercancel", stopRotating);
         this.angleSliderInitialized = true;
       }
+      if ($('#control-dropdown-robot-angle-window').hasClass('activated')) {
+        document.querySelector('#control-dropdown-robot-angle-window .angle-slider-text').focus();
+      }
     }
+    this._syncExpanded();
   },
 
   /**
@@ -851,7 +838,7 @@ const RobotSimulator = {
    */
   setInitialRobotAngle: function (angle) {
     $('.angle-slider-pointer').css('transform', `rotate(${angle - 180}deg)`);
-    $(".angle-slider-text").html(`${Math.round(angle)} °`);
+    $(".angle-slider-text").html(`${Math.round(angle)} °`).attr('aria-valuenow', Math.round(angle));
     if (this.robot) {
       this.robot.angle = angle;
     }
@@ -890,18 +877,25 @@ const RobotSimulator = {
     this.toggleColorDropdown(true);
     this.toggleAnglePanel(true);
     this._toggleDropdown();
-    const erasePenButton = document.getElementById('pen-control-erase-content');
-    erasePenButton.disabled = !this.Pen.isActive;
-    erasePenButton.style.color = this.Pen.isActive ? 'var(--text-3)' : 'var(--text-1)';
   },
 
   _toggleDropdown: function () {
     $('#control-dropdown-window').toggleClass('activated');
     $('.control_dropdown_button').toggleClass('activated');
     if ($('.control_dropdown_button').hasClass('activated')) {
-      $('.control_dropdown_button').html('<i class="fa-solid fa-caret-down"></i>');
+      $('.control_dropdown_button').html('<i class="fa-solid fa-caret-down" aria-hidden="true"></i>');
     } else {
-      $('.control_dropdown_button').html('<i class="fa-solid fa-caret-up"></i>');
+      $('.control_dropdown_button').html('<i class="fa-solid fa-caret-up" aria-hidden="true"></i>');
+    }
+    this._syncExpanded();
+  },
+
+  /**
+   * aria-expanded of the buttons opening the menu and its panels.
+   */
+  _syncExpanded: function () {
+    for (const [button, panel] of [['control-dropdown', 'control-dropdown-window'], ['pen-control-line-color', 'control-dropdown-colors-window'], ['robot-control-initial-angle', 'control-dropdown-robot-angle-window']]) {
+      document.getElementById(button)?.setAttribute('aria-expanded', !!document.getElementById(panel)?.classList.contains('activated'));
     }
   },
 
@@ -1095,6 +1089,21 @@ const RobotSimulator = {
       r: Math.sqrt(Math.pow(newPos.x, 2) + Math.pow(newPos.y, 2)),
       theta: radToDeg(Math.atan2(newPos.y, newPos.x))
     };
+  },
+  /**
+   * End of a straight movement of distance_cm from origin: places the robot exactly at the target (removes the drift
+   * of the animation), unless the robot is far from it (blocked by a wall or an obstacle): it then stays where it is.
+   * @param {{x: number, y: number}} origin position at the start of the movement
+   * @param {number} distance_cm signed distance of the movement
+   */
+  snapToDistance: function (origin, distance_cm) {
+    const target = this.getPositionByDistance(origin, distance_cm);
+    const current = this.robot.rotationCenter;
+    const remaining = Math.hypot(target.x - current.x, target.y - current.y);
+    const total = Math.hypot(target.x - origin.x, target.y - origin.y);
+    if (remaining <= total * 0.2) {
+      this.robot.rotationCenter = target;
+    }
   },
   getPositionByDistance: function (origin, distance_cm) {
     return {

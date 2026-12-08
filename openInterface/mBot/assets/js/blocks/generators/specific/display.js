@@ -88,7 +88,8 @@ Blockly.Arduino.robots_makeBlock_defineNeopixel = function (block) {
     const led = block.getFieldValue("N");
     const objName = "neopixel_" + portNum + "_" + slot;
     Blockly.Arduino.addDeclaration(objName + '-simu', "// Neopixel on " + port + " SLOT_" + slot);
-    Blockly.Arduino.addDeclaration('init_makeBlock_npx_' + portNum + slot, "MeRGBLed " + objName + "(" + port + ", " + slot + ", " + led + ");");
+    // same key as the control blocks (they declare 30 LEDs): the LED count of the definition wins, declared once
+    Blockly.Arduino.declarations_[objName] = "MeRGBLed " + objName + "(" + port + ", " + slot + ", " + led + ");";
     return "";
 };
 
@@ -139,7 +140,8 @@ Blockly.Arduino.robots_makeBlock_neopixel_controlAllLedRGB = function (block) {
 // MAKEBLOCK - NEOPIXEL - ALL PALETTE
 Blockly.Arduino.robots_makeBlock_neopixel_controlAllLedPalette = function (block) {
     const colour = Blockly.Arduino.valueToCode(block, "COLOR", Blockly.Arduino.ORDER_NONE) || "(0,0,0)";
-    const colourList = colour.match(/([0-9]{1,3})/g);
+    // fixed colour "(r, g, b)" only: a variable has no components here (it crashed the generator), black instead
+    const colourList = colour.match(/^\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/)?.slice(1, 4) || ["0", "0", "0"];
     const slot = block.getFieldValue("SLOT");
     const port = block.getFieldValue("PORT");
     const portNum = port.substr(port.length-1);

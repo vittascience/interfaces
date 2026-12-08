@@ -90,5 +90,5 @@ Blockly.Python.actuators_moveBuddyWithDistance  = function (block) {
     const lock = block.getFieldValue("LOCK");
     const speed  = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_NONE);
     const distance  = Blockly.Python.valueToCode(block, "DISTANCE", Blockly.Python.ORDER_NONE) || "";
-    return 'buddy.moveBuddy(' + speed + ',RspCallback,' + lock + ',' + distance/100 + ')' + NEWLINE;
+    return 'buddy.moveBuddy(' + speed + ',RspCallback,' + lock + ',' + Blockly.Python.buddyPercent(distance) + ')' + NEWLINE;
 };

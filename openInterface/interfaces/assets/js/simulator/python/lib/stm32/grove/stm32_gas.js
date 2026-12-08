@@ -40,7 +40,7 @@ var $builtinmodule = function () {
             return new Sk.builtin.int_(parseInt($('#multichannel_slider_' + GAS[gas.v]).slider('option', 'value')));
         });
 
-    });
+    }, 'GAS', []);
 
     return stm32_gas;
 };

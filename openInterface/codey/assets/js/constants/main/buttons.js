@@ -19,6 +19,18 @@ const cardCommunicationButtons = {
 };
 
 const downloadOptions = {
+    'python': {
+        id: "download-python-opt",
+        classes: 'ide-btn-check ide-btn-left-dropdown',
+        fontAwesome: 'fab fa-python',
+        title: 'code.topbar.tooltips.downloadPython',
+        tooltipPlacement: "left",
+        onclick: 'downloadScript(true)',
+        show: true,
+        label: {
+            value: "code.topbar.label.downloadPython"
+        }
+    },
     'disconnect': {
         id: "disconnect-opt",
         classes: 'ide-btn-check ide-btn-left-dropdown',

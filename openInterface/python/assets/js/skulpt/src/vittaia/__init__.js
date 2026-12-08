@@ -599,10 +599,14 @@ const listen = function (self) {
         listenPromise(self)
             .then((response) => {
                 if (Sk.ffi.remapToJs(response).success !== true) {
-                    Sk.ffi.remapToPy(response.errorMessage);
-                    return;
+                    throw new Sk.builtin.RuntimeError(Sk.ffi.remapToJs(response).errorMessage);
                 }
                 return Sk.ffi.remapToPy(Sk.ffi.remapToJs(response).prediction);
+            })
+            // the rejections are objects ({ success, errorMessage }): their message, not [object Object]
+            .catch((error) => {
+                if (error instanceof Sk.builtin.BaseException) throw error;
+                throw new Sk.builtin.RuntimeError(error?.errorMessage || String(error?.message || error));
             })
     );
 };

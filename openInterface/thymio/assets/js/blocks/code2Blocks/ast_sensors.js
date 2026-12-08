@@ -30,6 +30,18 @@ utils.prototypeBlocks["prox_horizontal"] = function (left, right, operator) {
 }
 
 utils.prototypeBlocks["prox_ground_delta"] = function (left, right, operator){
+    // subscript alone: ground sensor value (proximity block, DIRECTION 7/8)
+    if (left.type === 'identifier') {
+        if (right?.type !== 'integer' || Number(right.text) > 1) return null;
+        return {
+            type: 'sensors_get_proximity',
+            fields: { DIRECTION: String(Number(right.text) + 7) },
+            values: null,
+            mutations: null,
+            statementsNode: null,
+            statements: null,
+        };
+    }
     let sensor;
     let value = null;
 

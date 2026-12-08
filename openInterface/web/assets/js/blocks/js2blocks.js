@@ -1595,10 +1595,10 @@ function parseCode(code, workspaceElement){
     // console.log(err)
     // window._BIDE.b2c_error = true
     
-    let tb = workspace.getTopBlocks(false)
-    let id = tb[tb.length-1].id
-    console.log('Error line number: '+ block_loc[id].start.line)
-    console.log(err)
+    const tb = workspace.getTopBlocks(false);
+    const loc = tb.length && block_loc[tb[tb.length - 1].id];
+    if (loc) console.log('Error line number: ' + loc.start.line);
+    console.error('[js2blocks]', err);
   }
 }
 
@@ -1688,6 +1688,8 @@ window.Js2Block = class Js2Block {
   **/
   addJsBlocks(code){
     const xml = parseCode(code, this.workspace);
+    // conversion failed: keep the current blocks of the script, else the script (and the code) would be emptied
+    if (!xml) return;
     this.reorganizeBlocks(xml);
   };
 

@@ -572,7 +572,7 @@ class CodeToBlocks {
 						// If there's three, just repeat the `right` on the `left`
 						if (tags.length === 3) tags.push(tags[1]);
 						// If there's two, repeat `top` on `bottom` and `right` on `left`
-						if (tags.length === 2) tags = tags.map((e) => [e, e]).flat();
+						if (tags.length === 2) tags = [tags[0], tags[1], tags[0], tags[1]];
 						// If there's only one, repeat it four times
 						if (tags.length === 1) tags = tags.map((e) => [e, e, e, e]).flat();
 
@@ -763,30 +763,10 @@ class CodeToBlocks {
 
 						let directionField = document.createElement('field');
 						directionField.setAttribute('name', 'direction');
-						directionField.innerText = (propPair[0] + '-x').split('-')[1];
+						// overflow: one block for both directions, overflow-x / overflow-y: one block for the direction
+						directionField.innerText = propPair[0] === 'overflow' ? 'all' : propPair[0].split('-')[1];
 
 						styleBlock.appendChild(directionField);
-
-						if (propPair[0] === 'overflow') {
-							let overflowYBlock = document.createElement('block');
-							overflowYBlock.setAttribute('id', getBlockId());
-							overflowYBlock.setAttribute('type', 'overflow');
-
-							let overflowYField = document.createElement('field');
-							overflowYField.innerText = propPair[1].trim().replace(/^#/g, '');
-							overflowYField.setAttribute('name', 'content');
-
-							let directionYField = document.createElement('field');
-							directionYField.setAttribute('name', 'direction');
-							directionYField.innerText = 'y';
-
-							overflowYBlock.appendChild(overflowYField);
-							overflowYBlock.appendChild(directionYField);
-
-							let next = document.createElement('next');
-							next.appendChild(overflowYBlock);
-							styleBlock.appendChild(next);
-						}
 						break;
 					case 'float':
 						valueField.setAttribute('name', 'content');
@@ -894,10 +874,16 @@ class CodeToBlocks {
 						// Go through each transition property
 						allSections.forEach((transitionElem, c) => {
 							// Get the sections for each transition property
-							let property = transitionElem.split(/ +/g)[0];
-							let duration = transitionElem.split(/ +/g)[1].replace(/([s ])*/g, '');
-							let delay = transitionElem.split(/ +/g)[2].replace(/([s ])*/g, '') || '0';
-							let timing = transitionElem.split(/ +/g).slice(3).join('') || 'linear';
+							// "property duration [timing-function] [delay]": the times are the durations (seconds or ms), in
+							// this order, the other words the timing function (a short form without delay is valid)
+							const words = transitionElem.split(/ +(?![^(]*\))/g);
+							const isTime = (word) => /^-?[\d.]+m?s$/.test(word);
+							const toSeconds = (word) => word ? String(/ms$/.test(word) ? parseFloat(word) / 1000 : parseFloat(word)) : '0';
+							const times = words.slice(1).filter(isTime);
+							let property = words[0];
+							let duration = toSeconds(times[0]);
+							let delay = toSeconds(times[1]);
+							let timing = words.slice(1).filter((word) => !isTime(word)).join('') || 'linear';
 
 							// Create a field to store their values in the Blockly block
 							let transitionPropertyField = document.createElement('field');

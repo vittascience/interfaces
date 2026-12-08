@@ -46,7 +46,7 @@ const $builtinmodule = function () {
 			if (direction == 'forward') direction = 'backward';
 			else direction = 'forward';
 		}
-		$('#mBot2-motor' + motor + '_value').html(roundFloat(rpm, 1) + " tr/min")
+		$('#mBot2-motor' + motor + '_value').html(roundFloat(rpm, 1) + ' ' + i18next.t('code.simulator.modules.rpm', { defaultValue: 'rpm' }))
 		if (rpm != 0) {
 			$('.mBot2-motor' + motor).css('animation', 'rotation-' + direction + ' ' + (60 / Math.abs(rpm)) + 's infinite linear');
 		} else {
@@ -107,7 +107,7 @@ const $builtinmodule = function () {
 		}
 		const startPosition = Object.assign({}, RobotSimulator.robot.rotationCenter);
 		return RobotSimulator.delayOnMovement(Math.abs(movementDuration * 1000), () => {
-			RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distance.v);
+			RobotSimulator.snapToDistance(startPosition, distance.v);
 		});
 	};
 	straight.co_varnames = ['distance', 'speed'];
@@ -136,13 +136,20 @@ const $builtinmodule = function () {
 
 	mbot2.turn = new Sk.builtin.func(turn);
 
-	mbot2.turn_right = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.turn_right</b> is not yet implemented");
-	});
-
-	mbot2.turn_left = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.turn_left</b> is not yet implemented");
-	});
+	// turn_left(speed, t) and turn_right(speed, t): both wheels turn in the same direction
+	const turnOnSpot = function (sign) {
+		const method = function (speed, duration) {
+			const rpm = sign * Sk.ffi.remapToJs(speed);
+			setMotors(rpm, rpm);
+			if (Sk.builtin.checkNone(duration)) return Sk.builtin.none();
+			return RobotSimulator.delayOnMovement(Sk.ffi.remapToJs(duration) * 1000);
+		};
+		method.co_varnames = ['speed', 'duration'];
+		method.$defaults = [new Sk.builtin.float_(50), Sk.builtin.none()];
+		return new Sk.builtin.func(method);
+	};
+	mbot2.turn_right = turnOnSpot(1);
+	mbot2.turn_left = turnOnSpot(-1);
 
 	const EM_turn = function (angle, speed, motor) {
 		Sk.builtin.pyCheckArgsLen("EM_turn", arguments.length, 0, 3);
@@ -206,8 +213,9 @@ const $builtinmodule = function () {
 
 	mbot2.EM_get_speed = new Sk.builtin.func(EM_get_speed);
 
-	mbot2.drive_speed = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.drive_speed</b> is not yet implemented");
+	mbot2.drive_speed = new Sk.builtin.func(function (em1, em2) {
+		setMotors(Sk.ffi.remapToJs(em1), Sk.ffi.remapToJs(em2));
+		return Sk.builtin.none();
 	});
 
 	const EM_set_power = function (power, motor) {
@@ -246,8 +254,12 @@ const $builtinmodule = function () {
 	EM_get_power.co_varnames = ['motor'];
 	EM_get_power.$defaults = [new Sk.builtin.str("EM1")];
 
-	mbot2.drive_power = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.drive_power</b> is not yet implemented");
+	mbot2.EM_get_power = new Sk.builtin.func(EM_get_power);
+
+	mbot2.drive_power = new Sk.builtin.func(function (em1, em2) {
+		const rpm = (power) => Sk.ffi.remapToJs(power) / 100 * mbot2.__MAX_SPEED.v;
+		setMotors(rpm(em1), rpm(em2));
+		return Sk.builtin.none();
 	});
 
 	const EM_reset_angle = function (motor) {
@@ -379,61 +391,87 @@ const $builtinmodule = function () {
 		return new Sk.builtin.int_(servoAngle(port.v));
 	});
 
-	mbot2.servo_drive = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.servo_drive</b> is not yet implemented");
+	mbot2.servo_drive = new Sk.builtin.func(function (...angles) {
+		angles.forEach((angle, i) => servo_set(angle, new Sk.builtin.str('S' + (i + 1))));
+		return Sk.builtin.none();
 	});
 
-	mbot2.servo_release = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.servo_release</b> is not yet implemented");
+	// Nothing holds the servo in the simulator
+	mbot2.servo_release = new Sk.builtin.func(() => Sk.builtin.none());
+
+	// --- LED strips on S1 and S2 (shown by the mbot2-ledstrip module of the mosaic) ---
+
+	const STRIP_LENGTH = 12;
+	const COLORS = {
+		r: [255, 0, 0], red: [255, 0, 0], o: [255, 128, 0], orange: [255, 128, 0], y: [255, 255, 0], yellow: [255, 255, 0],
+		g: [0, 255, 0], green: [0, 255, 0], c: [0, 255, 255], cyan: [0, 255, 255], b: [0, 0, 255], blue: [0, 0, 255],
+		p: [128, 0, 255], purple: [128, 0, 255], w: [255, 255, 255], white: [255, 255, 255], k: [0, 0, 0], black: [0, 0, 0]
+	};
+	const strips = {};
+	const stripPorts = (port) => {
+		const name = String(port).toUpperCase().replace(/^([12])$/, 'S$1');
+		return name == 'ALL' ? ['S1', 'S2'] : [name];
+	};
+	const strip = (port) => strips[port] = strips[port] || { leds: Array.from({ length: STRIP_LENGTH }, () => [0, 0, 0]), brightness: 100 };
+	const showStrips = function () {
+		const html = Object.entries(strips).sort().map(([port, { leds, brightness }]) => '<div class="mbot2-ledstrip-row">' + port + ' ' + leds.map((c) =>
+			`<span class="mbot2-ledstrip-led" style="display:inline-block;width:10px;height:10px;margin:1px;border-radius:50%;border:1px solid #888;background-color:rgb(${c.join(',')});opacity:${c.some((v) => v > 0) ? Math.max(0.15, brightness / 100) : 1}"></span>`).join('') + '</div>').join('');
+		$('#mbot2-ledstrip_value').html(html);
+	};
+	// The functions receive the Python arguments: port is the last one
+	const stripFunction = function (names, defaults, fn) {
+		const method = function (...args) {
+			const values = args.map((a) => Sk.ffi.remapToJs(a));
+			const port = values.pop();
+			let result;
+			for (const p of stripPorts(port)) result = fn(strip(p), ...values);
+			showStrips();
+			return result === undefined ? Sk.builtin.none() : Sk.ffi.remapToPy(result);
+		};
+		method.co_varnames = names;
+		method.$defaults = defaults.map((d) => Sk.ffi.remapToPy(d));
+		return new Sk.builtin.func(method);
+	};
+	const ledIds = (id) => id == 'all' ? Array.from({ length: STRIP_LENGTH }, (_, i) => i) : [id - 1];
+	const toColor = (r, g, b) => typeof r == 'string' ? (COLORS[r.toLowerCase()] || [0, 0, 0]) : [r, g, b];
+
+	mbot2.led_on = stripFunction(['r', 'g', 'b', 'id', 'port'], [0, 0, 'all', 'all'], (s, r, g, b, id) => {
+		for (const i of ledIds(id)) if (i >= 0 && i < STRIP_LENGTH) s.leds[i] = toColor(r, g, b);
 	});
-
-	// LED
-
-	mbot2.led_on = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_on</b> is not yet implemented");
+	mbot2.led_show = stripFunction(['color', 'port'], ['all'], (s, colors) => {
+		String(colors).trim().split(/\s+/).slice(0, STRIP_LENGTH).forEach((c, i) => s.leds[i] = COLORS[c.toLowerCase()] || [0, 0, 0]);
 	});
-
-	mbot2.led_off = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_off</b> is not yet implemented");
+	mbot2.led_move = stripFunction(['step', 'cycle', 'port'], [1, STRIP_LENGTH, 'all'], (s, step, cycle) => {
+		const n = Math.max(1, Math.min(STRIP_LENGTH, cycle));
+		const part = s.leds.slice(0, n);
+		s.leds.splice(0, n, ...part.map((_, i) => part[((i - step) % n + n) % n]));
 	});
-
-	mbot2.led_set_bri = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_set_bri</b> is not yet implemented");
+	mbot2.led_off = stripFunction(['id', 'port'], ['all', 'all'], (s, id) => {
+		for (const i of ledIds(id)) if (i >= 0 && i < STRIP_LENGTH) s.leds[i] = [0, 0, 0];
 	});
+	mbot2.led_set_bri = stripFunction(['brightness', 'port'], ['all'], (s, brightness) => { s.brightness = Math.max(0, Math.min(100, brightness)); });
+	mbot2.led_add_bri = stripFunction(['brightness', 'port'], ['all'], (s, brightness) => { s.brightness = Math.max(0, Math.min(100, s.brightness + brightness)); });
+	mbot2.led_get_bri = stripFunction(['port'], ['S1'], (s) => s.brightness);
 
-	mbot2.led_add_bri = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_add_bri</b> is not yet implemented");
-	});
+	// --- Pins of S1 and S2: inputs on the mbot2-pins module sliders, outputs on the mbot2-pinsOut module ---
 
-	mbot2.led_get_bri = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_get_bri</b> is not yet implemented");
-	});
-
-	mbot2.led_move = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_move</b> is not yet implemented");
-	});
-
-	mbot2.led_show = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.led_show</b> is not yet implemented");
-	});
-
-	// pins
-
-	mbot2.write_digital = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.write_digital</b> is not yet implemented");
-	});
-
-	mbot2.read_digital = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.read_digital</b> is not yet implemented");
-	});
-
-	mbot2.set_pwm = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.set_pwm</b> is not yet implemented");
-	});
-
-	mbot2.read_analog = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("<b>mbot2.read_analog</b> is not yet implemented");
-	});
+	const outputs = {};
+	const showOutputs = () => $('#mbot2-pinsOut_value').html(Object.entries(outputs).sort().map(([port, value]) => port + ' : ' + value).join('<br>'));
+	const pinFunction = function (names, fn) {
+		const method = function (...args) {
+			const values = args.map((a) => Sk.ffi.remapToJs(a));
+			const port = values.pop();
+			let result;
+			for (const p of stripPorts(port)) result = fn(p, ...values);
+			return result === undefined ? Sk.builtin.none() : Sk.ffi.remapToPy(result);
+		};
+		method.co_varnames = names;
+		return new Sk.builtin.func(method);
+	};
+	mbot2.write_digital = pinFunction(['val', 'port'], (port, value) => { outputs[port] = value ? 'HIGH' : 'LOW'; showOutputs(); });
+	mbot2.set_pwm = pinFunction(['duty', 'frequency', 'port'], (port, duty, frequency) => { outputs[port] = 'PWM ' + duty + ' % ' + frequency + ' Hz'; showOutputs(); });
+	mbot2.read_digital = pinFunction(['port'], (port) => Simulator.getSliderValue('mbot2-pins', '_d' + port) ? 1 : 0);
+	mbot2.read_analog = pinFunction(['port'], (port) => roundFloat(Number(Simulator.getSliderValue('mbot2-pins', '_a' + port)) || 0, 2));
 
 	// sub-modules
 

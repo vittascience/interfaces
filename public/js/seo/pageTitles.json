@@ -1,4 +1,24 @@
 {
+  "affiliate": {
+    "fr": {
+      "title": "Programme d'affiliation Vittascience — recommandez Premium",
+      "desc": "Professionnels de l'éducation : recommandez Vittascience Premium et touchez une commission sur chaque abonnement souscrit via votre lien, renouvellements compris."
+    },
+    "en": {
+      "title": "Vittascience affiliate programme — recommend Premium",
+      "desc": "Education professionals: recommend Vittascience Premium and earn a commission on every subscription taken out through your link, renewals included."
+    }
+  },
+  "affiliateDashboard": {
+    "fr": {
+      "title": "Mon espace affilié — Vittascience",
+      "desc": "Votre lien d'affiliation, vos statistiques, votre cagnotte et vos demandes de virement."
+    },
+    "en": {
+      "title": "My affiliate area — Vittascience",
+      "desc": "Your affiliate link, statistics, balance and transfer requests."
+    }
+  },
   "webinars": {
     "fr": {
       "title": "Webinaires Vittascience — IA, programmation, robotique",

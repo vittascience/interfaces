@@ -22,5 +22,11 @@ var $builtinmodule = function () {
         return Sk.builtin.none();
     });
 
+    // files written by the program during the simulation (storage of open() in Skulpt)
+    os.listdir = new Sk.builtin.func(function (path) {
+        const files = typeof Sk.vittaFileStorage === 'function' ? Object.keys(Sk.vittaFileStorage() || {}) : [];
+        return new Sk.builtin.list(files.map((name) => new Sk.builtin.str(name)));
+    });
+
     return os;
 };

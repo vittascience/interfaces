@@ -60,10 +60,10 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "network_wifi_define_host_name": this.Set.text('NAME', "Eliobot"),
             "network_wifi_define_antenna_power": this.Set.number("POWER", 8.5),
             // network - html
-            "network_html_create_page": this.Set.text('TEXT', "Titre de la page"),
+            "network_html_create_page": this.Set.text('TEXT', "{webPage_title}"),
             "network_html_create_button": this.Set.text('TEXT', "nom_du_bouton") + this.Set.colour_picker('#ff0000'),
-            "network_html_create_title_tag": this.Set.text('TITLE', "titre"),
-            "network_html_create_paragraph": this.Set.text('TEXT', "texte"),
+            "network_html_create_title_tag": this.Set.text('TITLE', "{webPage_title}"),
+            "network_html_create_paragraph": this.Set.text('TEXT', "{htmlAddText}"),
             "network_html_display_value":  this.Set.number("VALUE", 0) + this.Set.text('NAME', "nom"),
 
             /** Python default blocks */

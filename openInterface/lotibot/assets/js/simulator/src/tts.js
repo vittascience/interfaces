@@ -41,7 +41,7 @@ const $builtinmodule = function () {
             speed = distance > 0 ? speed : -speed;
             setMotors(speed, speed);
             return RobotSimulator.delayOnMovement(movementDuration * 1000, () => {
-                RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distance);
+                RobotSimulator.snapToDistance(startPosition, distance);
             }, true, 1000);
         };
 
@@ -140,7 +140,8 @@ const $builtinmodule = function () {
             if (LotibotWebBLEAPI.isConnected) {
                 LotibotWebBLEAPI.playSound(_index);
             } else {
-                throw new Sk.builtin.NotImplementedError("tts.lotibot.playSound is not yet implemented");
+                // no sound in the simulator: the program goes on
+                return Sk.builtin.none.none$;
             }
         });
 
@@ -163,8 +164,8 @@ const $builtinmodule = function () {
             if (LotibotWebBLEAPI.isConnected) {
                 LotibotWebBLEAPI.setHeadlightValue(pwm_left.v, pwm_right.v);
             } else {
-                setLED('led-left', pwm_left.v / 255);
-                setLED('led-right', pwm_right.v / 255);
+                setLED('headlight-left', pwm_left.v / 255);
+                setLED('headlight-right', pwm_right.v / 255);
             }
         });
 
@@ -197,7 +198,8 @@ const $builtinmodule = function () {
             if (LotibotWebBLEAPI.isConnected) {
                 return new Sk.builtin.bool(LotibotWebBLEAPI.isSpeakerWorking);
             } else {
-                throw new Sk.builtin.NotImplementedError("isSpeakerWorking function is not yet implemented");
+                // simulated robot: always working
+                return new Sk.builtin.bool(true);
             }
         });
 
@@ -206,7 +208,7 @@ const $builtinmodule = function () {
             if (LotibotWebBLEAPI.isConnected) {
                 return new Sk.builtin.bool(LotibotWebBLEAPI.isHeadlightsWorking);
             } else {
-                throw new Sk.builtin.NotImplementedError("isHeadlightsWorking function is not yet implemented");
+                return new Sk.builtin.bool(true);
             }
         });
 
@@ -218,7 +220,8 @@ const $builtinmodule = function () {
                     resolve(new Sk.builtin.int_(LotibotWebBLEAPI.compassHeading));
                 }));
             } else {
-                throw new Sk.builtin.NotImplementedError("getHeading function is not yet implemented");
+                // no compass in the simulator
+                return new Sk.builtin.int_(0);
             }
         });
 
@@ -255,7 +258,7 @@ const $builtinmodule = function () {
                     resolve(new Sk.builtin.int_(LotibotWebBLEAPI.soundLevel));
                 }));
             } else {
-                return new Sk.builtin.int_(Simulator.getSliderValue('lotibot-light'));
+                return new Sk.builtin.int_(Simulator.getSliderValue('lotibot-sound-level'));
             }
         });
 
@@ -267,7 +270,7 @@ const $builtinmodule = function () {
                     resolve(new Sk.builtin.float_(LotibotWebBLEAPI.temperature));
                 }));
             } else {
-                return new Sk.builtin.float_(Simulator.getSliderValue('lotibot-temperature'));
+                return new Sk.builtin.float_(Simulator.getSliderValue('lotibot-thermometer'));
             }
         });
 
@@ -280,10 +283,11 @@ const $builtinmodule = function () {
                     resolve(new Sk.builtin.int_(LotibotWebBLEAPI.batteryLevel));
                 }));
             } else {
-                throw new Sk.builtin.NotImplementedError("getBatteryLevel function is not yet implemented");
+                // simulated robot: full battery
+                return new Sk.builtin.int_(100);
             }
         });
-    });
+    }, 'lotibot', []);
 
     return tts;
 };

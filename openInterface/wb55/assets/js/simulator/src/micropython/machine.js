@@ -319,7 +319,7 @@ var $builtinmodule = function () {
 			throw new Sk.builtin.NotImplementedError("attribute 'mapper' of 'Pin' object is not yet implemented");
 		});
 
-	});
+	}, 'Pin', []);
 
 	machine.RTC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -403,7 +403,7 @@ var $builtinmodule = function () {
 			return new Sk.builtin.int_(805306368);
 		});
 
-	});
+	}, 'RTC', []);
 
 	machine.ADC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -434,7 +434,8 @@ var $builtinmodule = function () {
 
 		$loc.read_u16 = new Sk.builtin.func(function (self) {
 			// read 16 bit value (from 0 to 65535)
-			const mod = Simulator.getModuleByKey(self.id.split('_')[0]);
+			const mod = self.id ? Simulator.getModuleByKey(self.id.split('_')[0]) : undefined;
+			if (!mod) return new Sk.builtin.int_(0); // floating pin, no simulated module
 			if (mod && mod.id.includes('joystick')) {
 				const value = Simulator.Components.Joystick.read(self.id, self.pin);
 				return new Sk.builtin.int_(value);
@@ -445,7 +446,7 @@ var $builtinmodule = function () {
 			}
 		});
 
-	});
+	}, 'ADC', []);
 
 	machine.I2C = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -464,7 +465,7 @@ var $builtinmodule = function () {
 
 		$loc.__init__ = new Sk.builtin.func(I2C__init__);
 
-	});
+	}, 'I2C', []);
 
 	machine.SPI = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -552,7 +553,7 @@ var $builtinmodule = function () {
 			Sk.builtin.pyCheckArgsLen("write", arguments.length, 3, 3);
 		});
 
-	});
+	}, 'SPI', []);
 
 	return machine;
 };

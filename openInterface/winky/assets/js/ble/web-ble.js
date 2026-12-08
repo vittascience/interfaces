@@ -61,6 +61,10 @@ const WEB_BLE = {
         });
     },
     pair: async function () {
+        if (!navigator.bluetooth) {
+            InterfaceMonitor.writeConsole(jsonPath('code.WebBluetoothAPI.noWebBluetoothAPI'), 'interrupt');
+            return;
+        }
         if (this.currentDevice === null) {
             console.log("Requesting Bluetooth Device... 📲");
 

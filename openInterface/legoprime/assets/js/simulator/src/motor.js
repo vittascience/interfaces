@@ -9,6 +9,16 @@ const $builtinmodule = function () {
     const offsets = {}; // port: position that reset_relative_position has set as origin
     const running = {}; // port: {velocity, since} of a motor started by run()
     const js = Sk.ffi.remapToJs;
+    // checked arguments, like the hub: a port of hub.port and numbers
+    const jsPort = function (port) {
+        const value = js(port);
+        if (!"ABCDEF".split('').includes(value)) throw new Sk.builtin.ValueError("invalid port: use hub.port.A to hub.port.F");
+        return value;
+    };
+    const jsNumber = function (value, name) {
+        if (!Sk.builtin.checkNumber(value)) throw new Sk.builtin.TypeError(`${name} must be a number`);
+        return js(value);
+    };
 
     // add to the position what a running motor has turned so far
     const settle = function (port) {
@@ -44,7 +54,7 @@ const $builtinmodule = function () {
     const none = () => Sk.builtin.none();
 
     const run = function (port, velocity) {
-        const _port = js(port), _velocity = js(velocity);
+        const _port = jsPort(port), _velocity = jsNumber(velocity, 'velocity');
         settle(_port);
         running[_port] = { velocity: _velocity, since: Date.now() };
         setMotor(_port, Math.abs(_velocity), _velocity >= 0 ? "forward" : "backward");
@@ -54,13 +64,13 @@ const $builtinmodule = function () {
     motor.run = new Sk.builtin.func(run);
 
     const run_for_time = function (port, duration, velocity) {
-        const _port = js(port), _velocity = js(velocity);
+        const _port = jsPort(port), _velocity = jsNumber(velocity, 'velocity');
         settle(_port);
         delete running[_port];
         return Simulator.runAsync(async function (resolve) {
             setMotor(_port, Math.abs(_velocity), _velocity >= 0 ? "forward" : "backward");
-            await sleep_ms(js(duration));
-            positions[_port] = (positions[_port] || 0) + Math.round(_velocity * js(duration) / 1000);
+            await sleep_ms(jsNumber(duration, 'duration'));
+            positions[_port] = (positions[_port] || 0) + Math.round(_velocity * jsNumber(duration, 'duration') / 1000);
             setMotor(_port);
             resolve(none());
         });
@@ -69,37 +79,37 @@ const $builtinmodule = function () {
     motor.run_for_time = new Sk.builtin.func(run_for_time);
 
     const run_for_degrees = function (port, degrees, velocity) {
-        const _velocity = js(velocity);
-        return turn(js(port), _velocity >= 0 ? js(degrees) : -js(degrees), _velocity);
+        const _velocity = jsNumber(velocity, 'velocity');
+        return turn(jsPort(port), _velocity >= 0 ? jsNumber(degrees, 'degrees') : -jsNumber(degrees, 'degrees'), _velocity);
     };
     run_for_degrees.co_varnames = ['port', 'degrees', 'velocity'];
     motor.run_for_degrees = new Sk.builtin.func(run_for_degrees);
 
     // shortest path, as on the hub
     const run_to_absolute_position = function (port, position, velocity) {
-        const _port = js(port);
+        const _port = jsPort(port);
         settle(_port);
-        const delta = (((js(position) - (positions[_port] || 0) + 180) % 360) + 360) % 360 - 180;
-        return turn(_port, delta, js(velocity));
+        const delta = (((jsNumber(position, 'position') - (positions[_port] || 0) + 180) % 360) + 360) % 360 - 180;
+        return turn(_port, delta, jsNumber(velocity, 'velocity'));
     };
     run_to_absolute_position.co_varnames = ['port', 'position', 'velocity'];
     motor.run_to_absolute_position = new Sk.builtin.func(run_to_absolute_position);
 
     motor.relative_position = new Sk.builtin.func(function (port) {
-        settle(js(port));
-        return new Sk.builtin.int_((positions[js(port)] || 0) - (offsets[js(port)] || 0));
+        settle(jsPort(port));
+        return new Sk.builtin.int_((positions[jsPort(port)] || 0) - (offsets[jsPort(port)] || 0));
     });
 
     motor.reset_relative_position = new Sk.builtin.func(function (port, position) {
-        settle(js(port));
-        offsets[js(port)] = (positions[js(port)] || 0) - js(position);
+        settle(jsPort(port));
+        offsets[jsPort(port)] = (positions[jsPort(port)] || 0) - jsNumber(position, 'position');
         return none();
     });
 
     motor.stop = new Sk.builtin.func(function (port) {
-        settle(js(port));
-        delete running[js(port)];
-        setMotor(js(port));
+        settle(jsPort(port));
+        delete running[jsPort(port)];
+        setMotor(jsPort(port));
         return none();
     });
 

@@ -26,23 +26,20 @@ utils.prototypeBlocks['moveBackward'] = function (type, fields, values, mutation
 	};
 };
 
+/**
+ * Angle of turnLeft / turnRight: '45', 90 or "135" (the simulator and the robot accept strings and integers), null otherwise.
+ */
+const turnAngle = function (statementsNode) {
+	const node = statementsNode[0];
+	if (!node) return null;
+	const angle = node.type === 'string' ? utils.extractString(node).text : node.type === 'integer' ? node.text : null;
+	return ['45', '90', '135'].includes(angle) ? angle : null;
+};
+
 utils.prototypeBlocks['turnLeft'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
-	let angle = '45';
-	const authorizedAngles = ['45', '90', '135'];
-    console.log(authorizedAngles.includes(utils.extractString(statementsNode[0]).text));
-	if (statementsNode.lenght === 0 || statementsNode[0].type !== 'string' || !authorizedAngles.includes(utils.extractString(statementsNode[0]).text)) {
-		return {
-			type: 'actuators_turnLeft',
-			fields: {ANGLE: '45'},
-			values: null,
-			mutations: null,
-			statementsNode: null,
-			statement: null,
-		};
-	}
-
-	angle = utils.extractString(statementsNode[0]).text;
-
+	const angle = turnAngle(statementsNode);
+	// other angle (variable, 60...): no block, the code is kept as it is
+	if (angle === null) return null;
 	return {
 		type: 'actuators_turnLeft',
 		fields: {ANGLE: angle},
@@ -50,31 +47,19 @@ utils.prototypeBlocks['turnLeft'] = function (type, fields, values, mutations, s
 		mutations: null,
 		statementsNode: null,
 		statement: null,
-	}
+	};
 };
 
 utils.prototypeBlocks['turnRight'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
-    let angle = '45';
-    const authorizedAngles = ['45', '90', '135'];
-    if (statementsNode.lenght === 0 || statementsNode[0].type !== 'string' || !authorizedAngles.includes(utils.extractString(statementsNode[0]).text)) {
-        return {
-			type: 'actuators_turnRight',
-			fields: {ANGLE: '45'},
-			values: null,
-			mutations: null,
-			statementsNode: null,
-			statement: null,
-		};
-    }
-
-    angle = utils.extractString(statementsNode[0]).text;
-
-    return {
+	const angle = turnAngle(statementsNode);
+	// other angle (variable, 60...): no block, the code is kept as it is
+	if (angle === null) return null;
+	return {
 		type: 'actuators_turnRight',
 		fields: {ANGLE: angle},
 		values: null,
 		mutations: null,
 		statementsNode: null,
 		statement: null,
-	}
+	};
 };

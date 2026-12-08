@@ -93,8 +93,11 @@ Simulator.Mosaic.externalLibraries = {
 
 Simulator.Mosaic.addSpecificInitializations = async function () {
     await Simulator.waitBoardViewer();
-    const board = document.getElementById("board-viewer").contentDocument;
+    const boardViewer = document.getElementById("board-viewer");
+    const board = boardViewer.contentDocument;
     if (!board) return;
+    // Not an image here (role of the other boards): an image hides its buttons (A, B, logo, pins) from the screen readers
+    boardViewer.removeAttribute("role");
 
     const playButtonAnimation = (id, animation) => {
         const svgButtons = {
@@ -117,13 +120,15 @@ Simulator.Mosaic.addSpecificInitializations = async function () {
         }
     };
 
-    function makeElementAccessible(element, onPress, onRelease, customTabIndex = 0) {
+    function makeElementAccessible(element, onPress, onRelease, customTabIndex, label) {
         if (!element) return;
 
         const id = element.getAttribute("id") || "";
         if (!id.startsWith("_")) {
+            // Positive: the order of the board (logo, A, B, pins), scoped to the document of the <object>
             element.setAttribute("tabindex", customTabIndex);
             element.setAttribute("role", "button");
+            element.setAttribute("aria-label", label);
             element.setAttribute("aria-pressed", "false");
             element.style.cursor = "pointer";
         }
@@ -186,7 +191,8 @@ Simulator.Mosaic.addSpecificInitializations = async function () {
                 playButtonAnimation(buttonId, up);
                 Simulator.setSliderValue('mb-button-' + letter, 0);
             },
-            index + 2
+            index + 2,
+            jsonPath('code.simulator.buttons.base.boardButton') + ' ' + letter.toUpperCase()
         );
     });
 
@@ -204,7 +210,8 @@ Simulator.Mosaic.addSpecificInitializations = async function () {
                 logo.classList.remove('logo_anim');
                 Simulator.setSliderValue('mb-pin-logo', 0);
             },
-            1
+            1,
+            jsonPath('code.simulator.buttons.base.boardLogo')
         );
     }
 
@@ -227,14 +234,18 @@ Simulator.Mosaic.addSpecificInitializations = async function () {
                 playPinAnimation(pin.id, false);
                 Simulator.setSliderValue('mb-pin-' + pinIndex, 0);
             },
-            index + 4
+            index + 4,
+            jsonPath('code.simulator.buttons.base.boardPin') + ' ' + pinIndex
         );
     });
 
     // === Keyboard Shortcuts (A/B) ===
 
-    $("body").on("keydown keyup", function (e) {
+    // namespaced and replaced: these initializations run again at each start of the simulator
+    $("body").off(".mbButtons").on("keydown.mbButtons keyup.mbButtons", function (e) {
         if (!Simulator.isOpen) return;
+        // Not while typing (code editor, serial input, block search...): the letters would press the board buttons
+        if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
 
         const isDown = e.type === 'keydown';
         const isUp = e.type === 'keyup';
@@ -759,6 +770,7 @@ Simulator.Mosaic.specific = {
     },
 
     createSliders: function () {
+        $('#mb-yahboom-color_slider_r, #mb-yahboom-color_slider_g, #mb-yahboom-color_slider_b').slider({ min: 0, max: 255, value: 0 });
         const a4 = this.a4;
         a4.addControls('a4-keypad', a4.keys('a4-keypad', '123456789*0#', 3));
         a4.addControls('a4-keypad4x4', a4.keys('a4-keypad4x4', '123A456B789C*0#D', 4));
@@ -2680,7 +2692,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /CutebotPro\.controlServo\(1/gi,
+            regex: /CutebotPro\.control(Continuous)?Servo\(1/gi,
             id: "mb-cutebotpro-servo1",
             get title() { return i18next.t('code.simulator.modules.servoNumber', { n: 1 }) },
             pin: 'Cutebot Pro (0x10)',
@@ -2695,7 +2707,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /CutebotPro\.controlServo\(2/gi,
+            regex: /CutebotPro\.control(Continuous)?Servo\(2/gi,
             id: "mb-cutebotpro-servo2",
             get title() { return i18next.t('code.simulator.modules.servoNumber', { n: 2 }) },
             pin: 'Cutebot Pro (0x10)',
@@ -2710,7 +2722,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /CutebotPro\.controlServo\(3/gi,
+            regex: /CutebotPro\.control(Continuous)?Servo\(3/gi,
             id: "mb-cutebotpro-servo3",
             get title() { return i18next.t('code.simulator.modules.servoNumber', { n: 3 }) },
             pin: 'Cutebot Pro (0x10)',
@@ -2725,7 +2737,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /CutebotPro\.controlServo\(4/gi,
+            regex: /CutebotPro\.control(Continuous)?Servo\(4/gi,
             id: "mb-cutebotpro-servo4",
             get title() { return i18next.t('code.simulator.modules.servoNumber', { n: 4 }) },
             pin: 'Cutebot Pro (0x10)',
@@ -2738,6 +2750,16 @@ Simulator.Mosaic.specific = {
                 $(Animator.valueId).html(Math.round(Animator.value) + " °");
                 $(Animator.animId).css("transform", "rotate(" + Animator.value + "deg)");
             }
+        },
+        {
+            regex: /CutebotPro\.(control|stop)ExtendedMotor\(/gi,
+            id: "mb-cutebotpro-extendedMotor",
+            get title() { return i18next.t('code.simulator.modules.motor') },
+            pin: 'Cutebot Pro (0x10)',
+            type: 'output',
+            value: "0 %",
+            picture: "Motor.png",
+            pictureAnimation: "Motor-animation.png"
         },
         // Robots - MaqueenPlus
         {
@@ -4636,6 +4658,16 @@ Simulator.Mosaic.specific = {
             class: "joystick",
             picture: "joystick.svg",
             pictureInteraction: "buttonPush"
+        },
+        {
+            regex: /(WOM_Sensor_Kit\.|)WOM_color\(/gi,
+            id: "mb-yahboom-color",
+            get title() { return 'Yahboom - ' + i18next.t('code.simulator.modules.colorSensor') },
+            pin: 'I2C',
+            type: 'input',
+            listeners: [['_r', 'R'], ['_g', 'G'], ['_b', 'B']].map(([suffix, title]) => ({ suffix, title, default: 0, unit: '', color: "#f9d142" })),
+            pictureAnimation: "Transparent.png",
+            animate: Animator => $(Animator.valueId).html(Animator.value)
         },
 
     ]

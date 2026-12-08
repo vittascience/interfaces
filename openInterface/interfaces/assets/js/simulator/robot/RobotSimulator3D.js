@@ -222,7 +222,11 @@ export default class RobotSimulator3D {
 			colorDropdown.classList.remove('activated');
 		} else {
 			colorDropdown.classList.toggle('activated');
+			const buttons = colorDropdown.querySelectorAll('[data-color]');
+			buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.color === String(this.pen.color).toLowerCase()));
+			if (colorDropdown.classList.contains('activated')) (colorDropdown.querySelector('[aria-pressed="true"]') || buttons[0]).focus();
 		}
+		this._syncExpanded();
 	}
 
 	toggleControlsDropdown() {
@@ -230,9 +234,6 @@ export default class RobotSimulator3D {
 		this.toggleAnglePanel(true);
 		this._toggleDropdown();
 
-		const erasePenButton = document.getElementById('pen-control-erase-content-3D');
-		erasePenButton.disabled = !this.pen.isActive;
-		erasePenButton.style.color = this.pen.isActive ? 'var(--text-3)' : 'var(--text-1)';
 	}
 
 	_toggleDropdown() {
@@ -241,8 +242,16 @@ export default class RobotSimulator3D {
 		const dropdownButtons = document.querySelectorAll('.control_dropdown_button');
 		dropdownButtons.forEach((button) => {
 			button.classList.toggle('activated');
-			button.innerHTML = button.classList.contains('activated') ? '<i class="fa-solid fa-caret-down"></i>' : '<i class="fa-solid fa-caret-up"></i>';
+			button.innerHTML = button.classList.contains('activated') ? '<i class="fa-solid fa-caret-down" aria-hidden="true"></i>' : '<i class="fa-solid fa-caret-up" aria-hidden="true"></i>';
 		});
+		this._syncExpanded();
+	}
+
+	/** aria-expanded of the buttons opening the menu and its panels. */
+	_syncExpanded() {
+		for (const [button, panel] of [['control-dropdown-3D', 'control-dropdown-window-3D'], ['pen-control-line-color-3D', 'control-dropdown-colors-window-3D'], ['robot-control-initial-angle-3D', 'control-dropdown-robot-angle-window-3D']]) {
+			document.getElementById(button)?.setAttribute('aria-expanded', !!document.getElementById(panel)?.classList.contains('activated'));
+		}
 	}
 
 	toggleAnglePanel(close = false) {
@@ -292,12 +301,14 @@ export default class RobotSimulator3D {
 
 				this.angleSliderInitialized = true;
 			}
+			if (angleDropdown.classList.contains('activated')) angleDropdown.querySelector('.angle-slider-text').focus();
 		}
+		this._syncExpanded();
 	}
 
 	setInitialRobotAngle(angle) {
 		$('.angle-slider-pointer').css('transform', `rotate(${angle - 180}deg)`);
-		$('.angle-slider-text').html(`${Math.round(angle)} °`);
+		$('.angle-slider-text').html(`${Math.round(angle)} °`).attr('aria-valuenow', Math.round(angle));
 		this.angle = angle.toFixed(0);
 		if (angle !== this.angle) {
 			this.simulator3D.rotateModelY(angle);
@@ -311,6 +322,7 @@ export default class RobotSimulator3D {
 		this.simulator3D.changePenColor(color);
 		this.toggleColorDropdown();
 		this._toggleDropdown();
+		document.getElementById('control-dropdown-3D').focus();
 	}
 
 	async getScreenshot() {
@@ -370,74 +382,37 @@ export default class RobotSimulator3D {
                     data-toggle="tooltip" data-placement="top" title="Pen control" onclick="RobotSimulator3D.togglePenWriting()">
                 <img src="${CDN_PATH}/openInterface/interfaces/assets/media/simulator/robot/buttons/icon-write.svg" alt="Pen icon">
             </button>
-            <button id="control-dropdown-3D" class="btn oi-btn-simulator control_dropdown_button oi-btn-simulator-narrow" data-i18n="[title]code.simulator.buttons.robot.controls" 
-                    data-toggle="tooltip" data-placement="top" title="Controls" onclick="RobotSimulator3D.toggleControlsDropdown()">
-                <i class="fa-solid fa-caret-up"></i>
+            <button id="control-dropdown-3D" class="btn oi-btn-simulator control_dropdown_button oi-btn-simulator-narrow" data-i18n="[title]code.simulator.buttons.robot.controls;[aria-label]code.simulator.buttons.robot.controls" 
+                    data-toggle="tooltip" data-placement="top" title="Controls" aria-label="Controls" aria-expanded="false" aria-controls="control-dropdown-window-3D" onclick="RobotSimulator3D.toggleControlsDropdown()">
+                <i class="fa-solid fa-caret-up" aria-hidden="true"></i>
             </button>
         </div>
         <div id="control-dropdown-container-3D">
+            <div id="control-dropdown-window-3D" class="simulator-control-window">
+            <button id="pen-control-erase-content-3D" type="button" onclick="RobotSimulator3D.erasePenContent()">
+                <i class="fa-solid fa-eraser" aria-hidden="true"></i><span data-i18n="code.simulator.buttons.robot.erase-pencil">Effacer le tracé</span>
+            </button>
+            <button id="pen-control-line-color-3D" type="button" aria-expanded="false" aria-controls="control-dropdown-colors-window-3D" onclick="RobotSimulator3D.toggleColorDropdown()">
+                <i class="fa-solid fa-palette" aria-hidden="true"></i><span data-i18n="code.simulator.buttons.robot.color-pencil">Couleur du tracé</span>
+            </button>
+            <button id="robot-control-initial-angle-3D" type="button" aria-expanded="false" aria-controls="control-dropdown-robot-angle-window-3D" onclick="RobotSimulator3D.toggleAnglePanel()">
+                <i class="fa-solid fa-caret-right" aria-hidden="true"></i><span data-i18n="code.simulator.buttons.robot.initial-angle">Angle du robot</span>
+            </button>
+            </div>
             <div id="control-dropdown-colors-window-3D" class="simulator-control-window">
-            <ul>
-                <li onclick='RobotSimulator3D.changePenColor("ffffff")'>
-                <div style="background-color:#fff;"></div>
-                <div>Blanc</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#000000")'>
-                <div style="background-color:#000;"></div>
-                <div>Noir</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#ff0000")'>
-                <div style="background-color:#f00;"></div>
-                <div>Rouge</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#00ff00")'>
-                <div style="background-color:#0f0;"></div>
-                <div>Vert</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#0000ff")'>
-                <div style="background-color:#00f;"></div>
-                <div>Bleu</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#FFFF00")'>
-                <div style="background-color:#ff0;"></div>
-                <div>Jaune</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#7f00ff")'>
-                <div style="background-color:#7f00ff;"></div>
-                <div>Violet</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#ffa500")'>
-                <div style="background-color:#ffa500;"></div>
-                <div>Orange</div>
-                </li>
-                <li onclick='RobotSimulator3D.changePenColor("#808080")'>
-                <div style="background-color:#808080;"></div>
-                <div>Gris</div>
-                </li>
-            </ul>
+            <ul>${[['white', '#ffffff', 'Blanc'], ['black', '#000000', 'Noir'], ['red', '#ff0000', 'Rouge'], ['green', '#00ff00', 'Vert'], ['blue', '#0000ff', 'Bleu'], ['yellow', '#ffff00', 'Jaune'], ['purple', '#7f00ff', 'Violet'], ['orange', '#ffa500', 'Orange'], ['grey', '#808080', 'Gris']].map(([name, color, label]) => `<li><button type="button" aria-pressed="false" data-color="${color}" onclick='RobotSimulator3D.changePenColor("${color}")'><span class="pen-swatch" style="background-color:${color};" aria-hidden="true"></span><span data-i18n="code.simulator.buttons.robot.colors.${name}">${label}</span></button></li>`).join('')}</ul>
             </div>
             <div id="control-dropdown-robot-angle-window-3D" class="simulator-control-window">
                 <div class="robot-angle-slider-center">
                 <div class="robot-angle-slider">
                     <div class="angle-slider-knob-3D">
-                    <div class="angle-slider-rotator"><div class="angle-slider-text">0 °</div></div>
+                    <div class="angle-slider-rotator"><div class="angle-slider-text" role="spinbutton" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" data-i18n="[aria-label]code.simulator.buttons.robot.initial-angle" aria-label="Angle du robot">0 °</div></div>
                     <div class="angle-slider-pointer">
                         <i class="fas fa-circle angle-slider-bullet"></i>
                     </div>
                     </div>
                 </div>
                 </div>
-            </div>
-            <div id="control-dropdown-window-3D" class="simulator-control-window">
-            <button id="pen-control-erase-content-3D" onclick="RobotSimulator3D.erasePenContent()">
-                <i class="fa-solid fa-eraser"></i><span data-i18n="code.simulator.buttons.robot.erase-pencil">Effacer le tracé</span>
-            </button>
-            <button id="pen-control-line-color-3D" onclick="RobotSimulator3D.toggleColorDropdown()">
-                <i class="fa-solid fa-palette"></i><span data-i18n="code.simulator.buttons.robot.color-pencil">Couleur du tracé</span>
-            </button>
-            <button id="robot-control-initial-angle-3D" onclick="RobotSimulator3D.toggleAnglePanel()">
-                <i class="fa-solid fa-caret-right"></i><span data-i18n="code.simulator.buttons.robot.initial-angle">Angle du robot</span>
-            </button>
             </div>
         </div>
         <div class="ms-3 btn-group oi-btn-group-simulator oi-option-activated">
@@ -454,6 +429,14 @@ export default class RobotSimulator3D {
 		const experienceContainer = document.getElementById('experience-3d-container');
 		experienceContainer.insertAdjacentHTML('beforeend', robotSimulatorHTML);
 		this.initAngleTextInput();
+		// Escape closes the menu and its panels, the focus goes back to its button
+		document.getElementById('control-dropdown-container-3D').addEventListener('keydown', (e) => {
+			if (e.key !== 'Escape') return;
+			this.toggleColorDropdown(true);
+			this.toggleAnglePanel(true);
+			if (document.getElementById('control-dropdown-window-3D').classList.contains('activated')) this._toggleDropdown();
+			document.getElementById('control-dropdown-3D').focus();
+		});
 	}
 
 	initAngleTextInput() {
@@ -499,6 +482,10 @@ export default class RobotSimulator3D {
 				e.preventDefault();
 				this.setInitialRobotAngle(Number(this.angle) || 0);
 				angleText.blur();
+			} else if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(e.key)) {
+				e.preventDefault();
+				const step = (e.key.startsWith('Page') ? 15 : 1) * (e.key.endsWith('Up') ? 1 : -1);
+				this.setInitialRobotAngle(((Math.round(Number(this.angle) || 0) + step) % 360 + 360) % 360);
 			}
 		});
 

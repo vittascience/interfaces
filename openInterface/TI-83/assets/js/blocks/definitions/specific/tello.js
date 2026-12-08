@@ -96,7 +96,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "previousStatement": null,
         "nextStatement": null,
         "style": "tello_blocks",
-        "tooltip": "%{BKY_TELLO_FLY_IN_HEIGHT_TITLE}",
+        "tooltip": "%{BKY_TELLO_FLY_IN_HEIGHT_TOOLTIP}",
         "extensions": [
             "block_init_helpurl"
         ]

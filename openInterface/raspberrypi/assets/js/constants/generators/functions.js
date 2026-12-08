@@ -313,10 +313,10 @@ DEF_SCD30_MEASURE:
   now = time.monotonic()
 
   if now - _scd30_last_time >= 2.0 or _scd30_last_values["co2"] is None:
-    if scd.data_available:
-      _scd30_last_values["co2"] = scd.CO2
-      _scd30_last_values["temp"] = scd.temperature
-      _scd30_last_values["hum"] = scd.relative_humidity
+    if scd30.data_available:
+      _scd30_last_values["co2"] = scd30.CO2
+      _scd30_last_values["temp"] = scd30.temperature
+      _scd30_last_values["hum"] = scd30.relative_humidity
       _scd30_last_time = now
 
   return _scd30_last_values[data_type]`,

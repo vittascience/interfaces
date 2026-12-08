@@ -384,7 +384,11 @@ const Main = (function () {
             return true;
         }
         if (block.parentBlock_ === null) {
-            return false;
+            // function or class kept as code by the reverse translation: placed at the top level on purpose (generated
+            // with the user functions)
+            // C++: any global code (declarations, #define, functions), placed in the head by its generator
+            if (block.type === 'untranslatable_block' && typeof Main !== 'undefined' && Main.hasCpp2Blocks()) return true;
+            return block.type === 'untranslatable_block' && /^(?:@[^\n]*\n)*(?:async\s+)?(?:def|class)\s/.test(block.getFieldValue('CODE') || '');
         }
         return Code.isParentTopBlock(block.parentBlock_);
     };
@@ -475,7 +479,8 @@ const Main = (function () {
     // CyberPi: the "forever" loops (vittascience and scratch toolboxes) are disabled with the event blocks
     function disableLoopsOnEvents() {
         if (Code.getInterface() !== 'cyberpi') return;
-        Blockly.Constants.Utils.DISABLE_BLOCKS_ON_EVENT(['forever', 'scratch_forever'], ['io_event_start', 'io_event_is_press', 'io_event_receive'], Blockly.Msg['FOREVER_DISABLED_BY_EVENTS']);
+        const events = ['io_event_start', 'io_event_is_press', 'io_event_receive'];
+        Blockly.Constants.Utils.DISABLE_BLOCKS_ON_EVENT(['forever', 'scratch_forever'], events.concat(events.map((type) => 'scratch_' + type)), Blockly.Msg['FOREVER_DISABLED_BY_EVENTS']);
     }
 
     function getHTMLInnerStatement(block) {
@@ -896,6 +901,7 @@ const Main = (function () {
                 }
             } catch (e) { }
 
+            if (typeof BlockMultiSelect !== 'undefined') BlockMultiSelect.init(Code.workspace);
             setBlocklyControlsA11y();
 
             // init workspace
@@ -1061,6 +1067,20 @@ const Main = (function () {
                     super.open();
                     if (this.svgImg_ && typeof bootstrap !== 'undefined') bootstrap.Tooltip.getInstance(this.svgImg_)?.hide();
                 }
+                // Not bumped out of the workspace, nor over the trash (short workspace): next column (vittascience_patches.js)
+                position(metrics, savedPositions) {
+                    super.position(metrics, savedPositions);
+                    if (!this.initialized_) return;
+                    const ui = Blockly.uiPosition;
+                    const isBottom = metrics.toolboxMetrics.position === Blockly.TOOLBOX_AT_BOTTOM;
+                    const top = isBottom ? metrics.absoluteMetrics.top + metrics.viewMetrics.height - this.HEIGHT_ - this.MARGIN_VERTICAL_
+                        : metrics.absoluteMetrics.top + this.MARGIN_VERTICAL_;
+                    const start = new Blockly.utils.Rect(top, top + this.HEIGHT_, this.left_, this.left_ + this.WIDTH_);
+                    const rect = Blockly.vittaPlaceControl(this.workspace_, metrics, savedPositions, start, isBottom ? ui.bumpDirection.UP : ui.bumpDirection.DOWN);
+                    this.top_ = rect.top;
+                    this.left_ = rect.left;
+                    this.svgGroup_?.setAttribute('transform', `translate(${this.left_},${this.top_})`);
+                }
                 updateHoverStying(isHovered) {
                     super.updateHoverStying(isHovered);
                     if (!this.svgImg_ || isHovered === !!this.isIconOpen) return;
@@ -1154,7 +1174,7 @@ const Main = (function () {
                 Blockly.Events.disable();
                 try {
                     Code.workspace.clear();
-                    Blockly.Xml.domToWorkspace(state.xml, Code.workspace);
+                    codeManager._xmlToWorkspace(Blockly.Xml.domToText(state.xml));
                 } finally {
                     Blockly.Events.enable();
                 }

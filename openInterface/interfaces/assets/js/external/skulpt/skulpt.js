@@ -14328,8 +14328,8 @@ Compiler.prototype.craise = function (s) {
 
         out("if (", exc, " instanceof Sk.builtin.BaseException) {throw ",exc,";} else {throw new Sk.builtin.TypeError('exceptions must derive from BaseException');};");
     } else {
-        // re-raise
-        out("throw $err;");
+        // re-raise (Vittascience: message of Python when no exception is being handled, instead of throwing undefined)
+        out("throw $err || new Sk.builtin.RuntimeError('No active exception to reraise');");
     }
 };
 

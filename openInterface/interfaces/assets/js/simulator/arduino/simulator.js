@@ -173,9 +173,19 @@ var Simulator = {
 				const line = error.cause.error.line - this.initLength[INTERFACE_NAME];
 				const lineMessage = `<b>Line ${line}:</b> `;
 				showError = lineMessage + 'Syntaxe incorrecte ou inconnue';
-				const loc = error.cause.error.location;
-				const lines = (loc.prolog + loc.token + loc.epilog).replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-				showError += '</br><b>' + lines.replaceAll('\\n', '</br>') + '</b>';
+				// whole lines of the user's code: the line of the error and the previous one (a missing ";" at the end of
+				// a line is found on the next one), instead of an extract cut in the middle of the words
+				const userLines = String(Simulator.getProjectCode ? Simulator.getProjectCode() : '').split('\n');
+				const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+				const shown = [line - 1, line].filter((n) => n >= 1 && n <= userLines.length && userLines[n - 1].trim() !== '');
+				if (shown.length) {
+					showError += '</br>' + shown.map((n) => `<b>${n}:</b> <code>${escape(userLines[n - 1])}</code>`).join('</br>');
+					if (shown.length > 1) showError += '</br>Vérifiez aussi la fin de la ligne précédente (« ; » manquant ?).';
+				} else {
+					const loc = error.cause.error.location;
+					const lines = escape(loc.prolog + loc.token + loc.epilog);
+					showError += '</br><b>' + lines.replaceAll('\\n', '</br>') + '</b>';
+				}
 				return showError;
 			}
 		} else if (this.rt && this.rt.interp) {
@@ -186,6 +196,11 @@ var Simulator = {
 		if (node) {
 			name = node.Expression ? node.Expression.Identifier : node.name;
 			lineMessage = `<b>Line ${node.sLine - this.initLength[INTERFACE_NAME]} : ${node.sColumn}</b>: `;
+		}
+		// class of a module not simulated (ex: MeIR of MeMCore.h): "not yet implemented" message instead of the raw error
+		const unknownType = String(error.message || '').match(/type (\w+) is not defined/);
+		if (unknownType) {
+			return lineMessage + jsonPath('code.simulator.messages.module') + ' ' + boldName(unknownType[1]) + ' ' + jsonPath('code.simulator.messages.importError');
 		}
 		if (error.cause) {
 			if (error.cause.name) name = error.cause.name;

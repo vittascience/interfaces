@@ -35,7 +35,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "skykick_led_rgb": this.Set.number("R", 255) + this.Set.number("G", 255) + this.Set.number("B", 255) + this.Set.number("INTERVAL", 250),
             "skykick_led_color": this.Set.number("INTERVAL", 250),
             // sound
-            "skykick_play_note": this.Set.number("DELAY", 1),
+            "skykick_play_note": this.Set.field("OCTAVE", "4") + this.Set.field("NOTE", "C") + this.Set.number("DELAY", 1),
             "skykick_play_hz": this.Set.number("HERTZ", 1000) + this.Set.number("DELAY", 1),
 
             /** Python default blocks */

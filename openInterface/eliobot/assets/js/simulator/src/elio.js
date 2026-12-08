@@ -177,7 +177,7 @@ const $builtinmodule = function () {
             const movementDuration = (dist_ * 1e-2) / RobotSimulator.convertRPMtoSpeedMS(rpm);
             const startPosition = Object.assign({}, RobotSimulator.robot.rotationCenter);
             return RobotSimulator.delayOnMovement(Math.abs(2.5 * movementDuration * 1000), () => {
-                RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, dist_);
+                RobotSimulator.snapToDistance(startPosition, dir_ === 'backward' ? -dist_ : dist_);
             });
         };
         moveOneStep.co_varnames = ['self', 'direction', 'distance'];
@@ -491,7 +491,7 @@ const $builtinmodule = function () {
         $loc.OBSTACLE_DETECTION = 50; // mm
 
         // get_obstacle mirrors get_obstacle(obstacle_pos) → bool (value < 10000)
-        $loc.get_obstacle = new Sk.builtin.func(function (obstacle_pos) {
+        $loc.get_obstacle = new Sk.builtin.func(function (self, obstacle_pos) {
             const pos = Sk.ffi.remapToJs(obstacle_pos);
             const irMap = { 0: 'Left', 1: 'Front', 2: 'Right', 3: 'Back' };
             const key = 'eliobot-ir' + (irMap[pos] || irMap[1]);

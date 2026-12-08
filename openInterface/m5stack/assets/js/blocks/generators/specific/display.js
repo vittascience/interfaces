@@ -138,7 +138,8 @@ Blockly.Python.DISPLAY_NEOPIXEL_INIT_GENERATOR = function (block, pin, ledCount)
     Blockly.Python.addInit('neopixel_' + pin, "# Neopixel on " + pin.replace('p', ''));
     Blockly.Python.addInit(pin, pin + " = Pin(" + pin.replace('p', '') + ", Pin.OUT)");
     Blockly.Python.addImport('neopixel', IMPORT_NEOPIXEL);
-    // Blockly.Python.addConstant('led_count_' + numPin, NEOPIXEL_LED_COUNT + numPin + " = " + ledCount);
+    // LED count used by the blocks of all the LEDs (rainbow, all LEDs...): defined even without the definition block
+    Blockly.Python.addConstant('led_count_' + numPin, NEOPIXEL_LED_COUNT + numPin + " = " + ledCount);
     Blockly.Python.addInit('neopixel_' + numPin, "np_" + numPin + " = " + "neopixel." + "NeoPixel(" + pin + ", " + ledCount + ")");
     block.workspace.getVariableMap().createVariable(NEOPIXEL_LED_COUNT + numPin);
 };
@@ -203,12 +204,14 @@ Blockly.Python.display_neopixel_controlAllLedRGB = function (block) {
 Blockly.Python.display_neopixel_controlAllLedPalette = function (block) {
     let pin = block.getFieldValue("PIN");
     let colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
-    let colourList = colour.match(/([0-9]{1,3})/g);
+    // fixed colour "(r, g, b)": its components; a variable (tuple): unpacked at run time (it crashed the generator)
+    const colourList = colour.match(/^\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/);
+    const components = colourList ? colourList.slice(1, 4).join(", ") : "*" + colour;
     if (!Blockly.Python.neopixel_checkDefinedBlock(block, pin)) {
         Blockly.Python.DISPLAY_NEOPIXEL_INIT_GENERATOR(block, pin, "30");
     }
     Blockly.Python.addFunction('neopixel_showAllLed', FUNCTIONS_M5STACK.DEF_NEOPIXEL_SHOW_ALL_LED);
-    return "neopixel_showAllLed(np_" + pin.substr(1) + ", " + NEOPIXEL_LED_COUNT + pin.substr(1) + ", " + colourList[0] + ", " + colourList[1] + ", " + colourList[2] + ")" + NEWLINE;
+    return "neopixel_showAllLed(np_" + pin.substr(1) + ", " + NEOPIXEL_LED_COUNT + pin.substr(1) + ", " + components + ")" + NEWLINE;
 };
 
 Blockly.Python.display_rainbowNeopixel = function (block) {
@@ -251,8 +254,8 @@ Blockly.Python.display_setClockGrove4Digit = function (block) {
     Blockly.Python.addConstant('chronometer', "t0 = utime.ticks_ms()");
     block.workspace.getVariableMap().createVariable('t0');
     Blockly.Python.addConstant('time_read',
-        "#Warning, the clock is recovered by browser when ESP32 is flashed." + NEWLINE +
-        "#If ESP32 is powered off, time will not flow." + NEWLINE +
+        "#Warning, the clock is recovered by browser when the board is flashed." + NEWLINE +
+        "#If the board is powered off, time will not flow." + NEWLINE +
         "MIN_START = " + date.getMinutes() + NEWLINE +
         "HOUR_START = " + date.getHours());
     Blockly.Python.addFunction('getCurrentTime', FUNCTIONS_M5STACK.DEF_GET_CURRENT_TIME);

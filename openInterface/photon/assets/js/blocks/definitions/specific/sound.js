@@ -56,7 +56,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["%{BKY_SOUND_LAUGHING_MAD}", "laughing_mad"],
                 ["%{BKY_SOUND_NICE}", "nice"],
                 ["%{BKY_SOUND_OOO}", "ooo"],
-                ["%{BKY_SOUND_ANGER}", "anger"],
+                ["%{BKY_SOUND_ANGER}", "angry"],
                 ["%{BKY_SOUND_FEAR}", "fear"],
                 ["%{BKY_SOUND_SAD}", "sad"],
                 ["%{BKY_SOUND_SIGH}", "sigh"],

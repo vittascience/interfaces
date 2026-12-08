@@ -1,3 +1,10 @@
+// distance of the block (cm) in mm: computed here for a number, in the Python code for a variable or a calculation
+// (it gave NaN)
+function buddyTimesTen(code) {
+    code = String(code || "0").trim();
+    return /^-?[0-9.]+$/.test(code) ? String(Number(code) * 10) : "(" + code + ")*10";
+}
+
 /**
  * @fileoverview Sensors generators for Buddy.
  */
@@ -12,7 +19,7 @@
     const distance = Blockly.Python.valueToCode(block, "DISTANCE", Blockly.Python.ORDER_NONE);
     const branchCode = Blockly.Python.statementToCode(block, "DO") || Blockly.Python.PASS;
     Blockly.Python.addFunction('onUSdetectObstacle', FUNCTIONS_BUDDY.ON_US_DETECT_OBSTACLE);
-    Blockly.Python.forEver_ += `if on_us_detect_obstacle(${state === "is" ? "True": "False"}, ${distance*10}, "${direction}"):${NEWLINE}${branchCode}`
+    Blockly.Python.forEver_ += `if on_us_detect_obstacle(${state === "is" ? "True": "False"}, ${buddyTimesTen(distance)}, "${direction}"):${NEWLINE}${branchCode}`
     return "";
 };
 
@@ -41,7 +48,7 @@ Blockly.Python.sensors_USdetectObstacle_simple = function (block) {
     Blockly.Python.addFunction('onUSdetectObstacle', FUNCTIONS_BUDDY.ON_US_DETECT_OBSTACLE);
 
     // Blockly.Python.forEver_ += 'if' + (state === "is" ? ' ' : ' not ') + 'buddy.USSensors().'+ direction +'US().getDistance() <= ' + distance*10 + ':' + NEWLINE + branchCode;
-    return `if on_us_detect_obstacle(${state === "is" ? "True": "False"}, ${distance*10}, "${direction}"):${NEWLINE}${branchCode}`;
+    return `if on_us_detect_obstacle(${state === "is" ? "True": "False"}, ${buddyTimesTen(distance)}, "${direction}"):${NEWLINE}${branchCode}`;
 };
 
 Blockly.Python.sensors_getDistance = function (block) {
@@ -64,7 +71,7 @@ Blockly.Python.sensors_ToFdetectObstacle = function (block) {
     const distance = Blockly.Python.valueToCode(block, "DISTANCE", Blockly.Python.ORDER_NONE);
     const branchCode = Blockly.Python.statementToCode(block, "DO") || Blockly.Python.PASS;
     Blockly.Python.addFunction('onTFdetectObstacle', FUNCTIONS_BUDDY.ON_TF_DETECT_OBSTACLE);
-    Blockly.Python.forEver_ += `if on_tf_detect_obstacle(${state === "is" ? "True": "False"}, ${distance*10}, "${direction}"):${NEWLINE}${branchCode}`
+    Blockly.Python.forEver_ += `if on_tf_detect_obstacle(${state === "is" ? "True": "False"}, ${buddyTimesTen(distance)}, "${direction}"):${NEWLINE}${branchCode}`
     return '';
 };
 
@@ -79,7 +86,7 @@ Blockly.Python.sensors_ToFdetectObstacle_simple = function (block) {
     const branchCode = Blockly.Python.statementToCode(block, "DO") || Blockly.Python.PASS;
     Blockly.Python.addFunction('onUSdetectObstacle', FUNCTIONS_BUDDY.ON_TF_DETECT_OBSTACLE);
     // Blockly.Python.forEver_ += 'if' + (state === "is" ? ' ' : ' not ') + 'buddy.TofSensors().'+ direction +'().getDistance() <= ' + distance*10 + ':' + NEWLINE + branchCode;
-    return `if on_tf_detect_obstacle(${state === "is" ? "True": "False"}, ${distance*10}, "${direction}"):${NEWLINE}${branchCode}`;
+    return `if on_tf_detect_obstacle(${state === "is" ? "True": "False"}, ${buddyTimesTen(distance)}, "${direction}"):${NEWLINE}${branchCode}`;
 };
 
 Blockly.Python.sensors_getLight = function (block) {

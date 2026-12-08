@@ -3,17 +3,23 @@ import '/openInterface/interfaces/assets/js/code2blocks/python/utils/chronometer
 
 utils.prototypeBlocks['sleep'] = function (type, identifier, values, mutations, statementsNode, statement) {
 	const checkImport = utils.checkImport(identifier);
-	let sleep_count = window.Python2Blocks.interface_specific.time_sleep_count;
+	const python2Blocks = window.Python2Blocks;
 
-	if (sleep_count === 0) {
-		window.Python2Blocks.interface_specific.time_sleep_count++;
-		return 'first sleep';
+	// the "on start" block generates utime.sleep(1) at the top level after the imports: only this sleep is skipped
+	// (generated again by the block), not the first pause of the program
+	if (python2Blocks.interface_specific.time_sleep_count === 0 && identifier === 'utime' && statementsNode?.[0]?.text === '1') {
+		const firstSleep = (python2Blocks.code || '').split('\n').find((line) => /\bsleep(_ms|_us)?\(/.test(line));
+		if (firstSleep === 'utime.sleep(1)') {
+			python2Blocks.interface_specific.time_sleep_count++;
+			return 'first sleep';
+		}
 	}
 
-	if (checkImport && identifier === 'utime') {
+	// time.sleep (Makeblock documentation) is the same pause as utime.sleep
+	if (checkImport && (identifier === 'utime' || identifier === 'time')) {
 		return {
 			type: 'io_pause',
-			fields: { UNIT: 'SECOND' },
+			fields: { UNIT: 'SEC' },
 			values: {
 				TIME: null,
 			},
@@ -260,6 +266,31 @@ utils.prototypeBlocks['@event.receive_on_receive'] = function (decorator, functi
 			DO: functionBlock,
 		},
 	};
+};
+
+// Events of postures and motions - @event.is_shake + def on_shake():
+for (const motion of ['tiltforward', 'tiltback', 'tiltleft', 'tiltright', 'faceup', 'facedown', 'shake', 'waveup', 'wavedown', 'waveleft', 'waveright', 'freefall', 'clockwise', 'anticlockwise']) {
+	utils.prototypeBlocks[`@event.is_${motion}_on_${motion}`] = function (decorator, functionDef, functionBlock) {
+		return { type: 'io_event_motion', fields: { MOTION: motion }, values: {}, mutations: null, statementsNode: {}, statements: { DO: functionBlock } };
+	};
+}
+
+// Events of thresholds - @event.greater_than(50, 'microphone') + def on_greater_than():
+for (const comparison of ['greater_than', 'smaller_than']) {
+	utils.prototypeBlocks[`@event.${comparison}_on_${comparison}`] = function (decorator, functionDef, functionBlock) {
+		const match = decorator.text.match(/\(\s*([0-9.]+)\s*,\s*['"](microphone|light_sensor|shake_val|timer)['"]\s*\)/);
+		return {
+			type: 'io_event_threshold',
+			fields: { SOURCE: match ? match[2] : 'microphone', COMPARISON: comparison, THRESHOLD: match ? match[1] : '50' },
+			values: {}, mutations: null, statementsNode: {}, statements: { DO: functionBlock }
+		};
+	};
+}
+
+// Event of LAN broadcast - @event.wifi_broadcast('message') + def on_wifi_broadcast():
+utils.prototypeBlocks['@event.wifi_broadcast_on_wifi_broadcast'] = function (decorator, functionDef, functionBlock) {
+	const match = decorator.text.match(/@event\.wifi_broadcast\(['"]([^'"]*)['"]\)/);
+	return { type: 'io_event_wifi_broadcast', fields: { MESSAGE: match ? match[1] : 'message' }, values: {}, mutations: null, statementsNode: {}, statements: { DO: functionBlock } };
 };
 
 // ========== BROADCAST BLOCK (simple function call) ==========

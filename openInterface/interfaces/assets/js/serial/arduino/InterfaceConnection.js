@@ -170,7 +170,7 @@ const InterfaceConnection = {
 	connectCallbackError: function (error) {
 		const err = String(error);
 		const errorNotif = new VittaNotif(5);
-		if (err.match(/No port selected by the user/)) {
+		if (err.match(/No port selected|NotFoundError/)) { // port chooser closed by the user (any wording)
 			errorNotif.displayNotification(null, jsonPath('code.serialAPI.noPortSelected'), 'bg-danger');
 		} else if (err.match(/Failed to open serial port/)) {
 			errorNotif.displayNotification(null, jsonPath('code.serialAPI.serialPortOpeningFail'), 'bg-danger');

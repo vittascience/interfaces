@@ -54,32 +54,32 @@ const $builtinmodule = function () {
 		setMotors(_left_speed, _right_speed);
 		return Sk.builtin.none();
 	});
-	rocky_turn_right_by_degree = new Sk.builtin.func(function (degree) {
-		throw new Sk.builtin.AttributeError('rocky.turn_right_by_degree() is not implemented yet');
+	rocky.turn_right_by_degree = new Sk.builtin.func(function (degree) {
+		throw new Sk.builtin.NotImplementedError('rocky.turn_right_by_degree() is not implemented yet');
 	});
-	rocky_turn_left_by_degree = new Sk.builtin.func(function (degree) {
-		throw new Sk.builtin.AttributeError('rocky.turn_left_by_degree() is not implemented yet');
+	rocky.turn_left_by_degree = new Sk.builtin.func(function (degree) {
+		throw new Sk.builtin.NotImplementedError('rocky.turn_left_by_degree() is not implemented yet');
 	});
 
 	const color_ir_sensor = new Sk.misceval.buildClass(rocky, function ($gbl, $loc) {
 		const get_red = function () {
-			throw new Sk.builtin.AttributeError('color_ir_sensor.get_red() is not implemented yet');
+			throw new Sk.builtin.NotImplementedError('color_ir_sensor.get_red() is not implemented yet');
 		};
 		$loc.get_red = new Sk.builtin.func(get_red);
 		const get_green = function () {
-			throw new Sk.builtin.AttributeError('color_ir_sensor.get_green() is not implemented yet');
+			throw new Sk.builtin.NotImplementedError('color_ir_sensor.get_green() is not implemented yet');
 		};
 		$loc.get_green = new Sk.builtin.func(get_green);
 		const get_blue = function () {
-			throw new Sk.builtin.AttributeError('color_ir_sensor.get_blue() is not implemented yet');
+			throw new Sk.builtin.NotImplementedError('color_ir_sensor.get_blue() is not implemented yet');
 		};
 		$loc.get_blue = new Sk.builtin.func(get_blue);
 		const is_color = function (color) {
-			throw new Sk.builtin.AttributeError('color_ir_sensor.is_color() is not implemented yet');
+			throw new Sk.builtin.NotImplementedError('color_ir_sensor.is_color() is not implemented yet');
 		};
 		$loc.is_color = new Sk.builtin.func(is_color);
 		const set_led_color = function (color) {
-			throw new Sk.builtin.AttributeError('color_ir_sensor.set_led_color() is not implemented yet');
+			throw new Sk.builtin.NotImplementedError('color_ir_sensor.set_led_color() is not implemented yet');
 		};
 		$loc.set_led_color = new Sk.builtin.func(set_led_color);
 	}, "color_ir_sensor", []);

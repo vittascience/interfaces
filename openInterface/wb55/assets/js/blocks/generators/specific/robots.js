@@ -155,9 +155,9 @@ Blockly.Python.robots_alphabot_controlMotor = function (block) {
     const motor = block.getFieldValue("MOTOR")
     switch (motor) {
         case "RIGHT":
-            return "alphabot.setMotorRight(" + dir + speed + ")" + NEWLINE;
+            return "alphabot.setMotorRight(" + dir + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")") + ")" + NEWLINE;
         case "LEFT":
-            return "alphabot.setMotorLeft(" + dir + speed + ")" + NEWLINE;
+            return "alphabot.setMotorLeft(" + dir + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")") + ")" + NEWLINE;
     }
 };
 
@@ -329,6 +329,7 @@ Blockly.Python.robots_alphabot_neopixel_setPaletteColor = function (block) {
 Blockly.Python.robots_alphabot_neopixel_setRainbow = function () {
     const pinName = Blockly.Python.Generators.digital_write("'D7'", 'Neopixel');
     Blockly.Python.addImport('neopixel', IMPORT_NEOPIXEL);
+    Blockly.Python.addImport('utime', IMPORT_UTIME);
     Blockly.Python.addImport('stm32_alphabot_v2', IMPORT_STM32_ALPHABOT_V2);
     Blockly.Python.addInit('alphabot', 'alphabot = AlphaBot_v2()');
     Blockly.Python.addInit('alphabot_neopixel', "npAlphabot = neopixel.NeoPixel(" + pinName + ", 4)");

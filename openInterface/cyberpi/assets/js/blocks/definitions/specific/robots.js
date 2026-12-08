@@ -15,7 +15,9 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
       "name": "DIR",
       "options": [
         ["%{BKY_ROBOTS_MBOT2_MOVE_FORWARD}", "forward"],
-        ["%{BKY_ROBOTS_MBOT2_MOVE_REVERSE}", "backward"]
+        ["%{BKY_ROBOTS_MBOT2_MOVE_REVERSE}", "backward"],
+        ["%{BKY_ROBOTS_MBOT2_MOVE_TURN_LEFT}", "turn_left"],
+        ["%{BKY_ROBOTS_MBOT2_MOVE_TURN_RIGHT}", "turn_right"]
       ]
     }, {
       "type": "input_value",
@@ -33,6 +35,36 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
       "robots_mbot2_move_init"
     ],
     "mutator": "robots_mbot2_move_mutator"
+  },
+
+  // BLOCK MBOT2 - POWER OR SPEED OF EACH ENCODER MOTOR
+  {
+    "type": "robots_mbot2_drive",
+    "message0": "%{BKY_ROBOTS_MBOT2_DRIVE_TITLE}",
+    "args0": [{
+      "type": "field_dropdown",
+      "name": "UNIT",
+      "options": [
+        ["%{BKY_ROBOTS_MBOT2_DRIVE_POWER}", "drive_power"],
+        ["%{BKY_ROBOTS_MBOT2_DRIVE_SPEED}", "drive_speed"]
+      ]
+    }, {
+      "type": "input_value",
+      "name": "EM1",
+      "check": "Number"
+    }, {
+      "type": "input_value",
+      "name": "EM2",
+      "check": "Number"
+    }],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ROBOTS_MBOT2_DRIVE_TOOLTIP}",
+    "extensions": [
+      "block_init_color",
+      "block_init_helpurl"
+    ]
   },
 
   // BLOCK MBOT2 - MOVE BY
@@ -539,7 +571,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         ["L1", "L1"],
         ["R1", "R1"],
         ["L2", "L2"],
-        ["R2", "R2"]
+        ["R2", "R2"],
+        ["%{BKY_MBUILD_SENSORS_QUAD_RGB_PROBE_ANY}", "any"]
       ]
     }, {
       "type": "field_grid_dropdown",

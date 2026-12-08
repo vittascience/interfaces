@@ -83,6 +83,15 @@ var $builtinmodule = function () {
             return new Sk.builtin.list([arrows]);
         });
 
+        // same data as command_request_blocks / arrows, for the learned id (nothing detected in the simulator)
+        $loc.command_request_blocks_by_id = new Sk.builtin.func(function (self, idVal) {
+            return Sk.misceval.callsimArray($loc.command_request_blocks, [self]);
+        });
+
+        $loc.command_request_arrows_by_id = new Sk.builtin.func(function (self, idVal) {
+            return Sk.misceval.callsimArray($loc.command_request_arrows, [self]);
+        });
+
         $loc.command_request_custom_text = new Sk.builtin.func(function (self) { });
 
         $loc.command_request_clear_text = new Sk.builtin.func(function (self) { });

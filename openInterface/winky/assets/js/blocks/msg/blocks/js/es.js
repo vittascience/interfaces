@@ -10,7 +10,7 @@ Blockly.Msg['NETWORK_CONNECT_TOOLTIP'] = 'Permite conectar al robot Winky especi
 // Display
 Blockly.Msg['DISPLAY_PATTERN_TITLE'] = '[Winky] mostrar en %1';
 Blockly.Msg['DISPLAY_PATTERN_TOOLTIP'] = 'Permite personalizar la visualización de la matriz LED en el ojo izquierdo del robot Winky.';
-Blockly.Msg['DISPLAY_PRESET_EACH_EYE_TITLE'] = '[Winky] ojo izquierdo %1 ojo derecho %2';
+Blockly.Msg['DISPLAY_PRESET_EACH_EYE_TITLE'] = '[Winky] ojo izquierdo %2 ojo derecho %1';
 Blockly.Msg['DISPLAY_PRESET_TITLE'] = '[Winky] mirada %1 en %2';
 Blockly.Msg['DISPLAY_PRESET_TOOLTIP'] = 'Permite mostrar un patrón en las matrices LED del robot Winky.';
 Blockly.Msg['DISPLAY_PRESET_AMUSED'] = 'divertido';

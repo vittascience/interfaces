@@ -237,6 +237,21 @@ div#modal-openproject #search-project-input:focus {
     border-color: var(--vitta-green);
 }
 
+/* Mobile app offline (openProjectBtn): the message, "My projects" and the import tab only */
+div#modal-openproject .openproject-offline-message {
+    display: none;
+}
+div#modal-openproject.openproject-offline .openproject-offline-message {
+    display: block;
+    margin: 2em 1em;
+    text-align: center;
+    font-size: 1.1em;
+}
+div#modal-openproject.openproject-offline .openproject-tab-btn:not(#my-openproject-subtitle, #local-projects-list),
+div#modal-openproject.openproject-offline .openproject-tab-panel:not(#my-projects-list, #local-projects-panel) {
+    display: none !important;
+}
+
 /* Tabs bar */
 
 div#modal-openproject .openproject-tabs {
@@ -362,6 +377,12 @@ div#modal-openproject .project-tag {
     border-radius: 999px;
     padding: 0.1em 0.6em;
     white-space: nowrap;
+}
+
+/* Mobile app: not synced yet. Dark text on light orange: small bold text needs 4.5:1 */
+div#modal-openproject .project-badge-pending {
+    color: #7a3e00;
+    background-color: #ffe3c2;
 }
 
 div#modal-openproject .project-date,

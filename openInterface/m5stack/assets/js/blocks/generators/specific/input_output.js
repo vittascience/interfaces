@@ -110,7 +110,7 @@ Blockly.Python.io_m5stack_isChargeFull = function () {
 
 Blockly.Python.io_m5stack_setCharge = function (block) {
     const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
-    return "power.io_m5stack_setCharge(" + state + ")";
+    return "power.setCharge(" + state + ")" + NEWLINE;
 };
 
 Blockly.Python.io_m5stack_getBatteryLevel = function () {

@@ -130,6 +130,8 @@ export default class RosConnection {
 				inverseRequest,
 				(response) => {
 					// console.log('Résultat de la cinématique inverse :', response);
+					// unreachable pose: no joints (or success false)
+					if (response.success === false || !response.joints?.length) return reject(new Error('pose out of range'));
 					resolve(response.joints);
 				},
 				function (error) {

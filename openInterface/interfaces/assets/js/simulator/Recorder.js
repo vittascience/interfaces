@@ -28,11 +28,9 @@ class Recorder {
         this.canvas = canvas;
         this.button = button;
         this.fileName = fileName;
-        this.mediaSource = new MediaSource();
+        // no MediaSource: missing in Safari on iPhone, where it made the robot simulator fail
         this.mediaRecorder = null;
         this.recordedBlobs = [];
-        this.sourceBuffer = null;
-        if (!Simulator._has3DRobotSimulator()) this.mediaSource.addEventListener("sourceopen", this.handleSourceOpen, false);
         this.stream = this.canvas.captureStream();
         Recorder.instance = this;
         return this;
@@ -116,14 +114,6 @@ class Recorder {
         this.mediaRecorder.ondataavailable = this.handleDataAvailable;
         this.mediaRecorder.start(100);
     
-    };
-
-    /**
-     * Handle source recorded.
-     * @param {Object} e
-     */
-    handleSourceOpen(e) {
-        this.sourceBuffer = this.mediaSource.addSourceBuffer('video/mp4; codecs="vp8"');
     };
 
     /**

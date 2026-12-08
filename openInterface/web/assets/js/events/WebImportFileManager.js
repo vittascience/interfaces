@@ -13,7 +13,8 @@ class WebImportFileManager {
         this._setupInitialEventListeners();
         this._inputId = 'importproject-fileinput';
         this._dragZoneId = 'file-drag-area';
-        this._allowedFiles = ['application/x-zip-compressed', 'text/html', 'text/css', 'text/javascript'];
+        // zip: application/zip on Linux and macOS, application/x-zip-compressed on Windows
+        this._allowedFiles = ['application/zip', 'application/x-zip-compressed', 'text/html', 'text/css', 'text/javascript'];
         this._files = [];
         this._projectDataRegex = /<!--([\s\S]*?)-->/;
         this._htmlMetadata = {name: 'Nom du projet: ', description: 'Description: ', code: 'Code: '};
@@ -203,7 +204,7 @@ class WebImportFileManager {
      */
     async _handleZipFile() {
         const zipFiles = this._files.filter((file) => {
-            return file.type === 'application/x-zip-compressed';
+            return ['application/zip', 'application/x-zip-compressed'].includes(file.type);
         });
         if (!zipFiles.length) {
             this._processedFiles = this._files;

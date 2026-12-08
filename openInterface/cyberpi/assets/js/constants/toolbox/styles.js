@@ -23,6 +23,10 @@ const THEME_VITTASCIENCE = {
     "sensors_blocks": {
         "colourPrimary": "#9966ff"
     },
+    // camera (same colour as the ESP32-CAM category)
+    "camera_blocks": {
+        "colourPrimary": "#5c5c5c"
+    },
     "actuators_blocks": {
         "colourPrimary": "#ff4d6a"
     },
@@ -84,6 +88,10 @@ const THEME_SCRATCH = {
     "sensors_blocks": {
         "colourPrimary": "#5cb1d6"
     },
+    // camera (same colour as the ESP32-CAM category)
+    "camera_blocks": {
+        "colourPrimary": "#5c5c5c"
+    },
     "actuators_blocks": {
         "colourPrimary": "#ff4d6a"
     },
@@ -140,6 +148,12 @@ const THEME_VITTASCIENCE_HIGH_CONTRAST = {
     },
     "sensors_blocks": {
         "colourPrimary": "#5cb1d6"
+    },
+    // camera (same colour as the ESP32-CAM category)
+    "camera_blocks": {
+        "colourPrimary": "#5c5c5c",
+        "colourSecondary": "#868686",
+        "colourTertiary": "#bcbcbc"
     },
     "actuators_blocks": {
         "colourPrimary": "#ff4d6a"

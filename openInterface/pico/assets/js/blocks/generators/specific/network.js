@@ -85,6 +85,8 @@ Blockly.Python.network_isStationConnected = function () {
 Blockly.Python.network_scanNetworkProfiles = function () {
     Blockly.Python.addImport('network', IMPORT_NETWORK);
     Blockly.Python.addInit('station', 'station = network.WLAN(network.STA_IF)');
+    // the interface must be active to scan ("STA must be active")
+    Blockly.Python.addInit('station_active', 'station.active(True)');
     return ["station.scan()", Blockly.Python.ORDER_ATOMIC];
 };
 

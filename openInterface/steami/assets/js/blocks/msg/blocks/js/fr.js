@@ -4,23 +4,27 @@
 'use strict';
 
 // Display - STeaMi OLED (128x128)
-Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TITLE'] = '[Ecran] afficher le texte %1 à la position x %2 y %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TOOLTIP'] = 'Permet d\'écrire du texte sur un l\'écran OLED de la carte STeaMi de taille 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TITLE'] = '[Ecran] contrôler le pixel x %1 y %2 état %3';
+Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TITLE'] = '[Écran] afficher le texte %1 à la position x %2 y %3';
+Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TOOLTIP'] = 'Permet d\'écrire du texte sur l\'écran OLED de la carte STeaMi de taille 128x128.';
+Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TITLE'] = '[Écran] contrôler le pixel x %1 y %2 état %3';
 Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TOOLTIP'] = 'Permet de contrôler chaque pixel de l\'écran OLED de la carte STeaMi de taille 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TITLE'] = '[Ecran] dessiner une ligne de (%1, %2) à (%3, %4)';
+Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TITLE'] = '[Écran] dessiner une ligne de (%1, %2) à (%3, %4)';
 Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TOOLTIP'] = 'Permet de dessiner une ligne entre deux points de l\'écran OLED de la carte STeaMi de taille 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TITLE'] = '[Ecran] définir le fond en %1';
+Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TITLE'] = '[Écran] définir le fond en %1';
 Blockly.Msg['DISPLAY_STEAMI_OLED_WHITE'] = 'blanc';
 Blockly.Msg['DISPLAY_STEAMI_OLED_BLACK'] = 'noir';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TOOLTIP'] = 'Permet d\'inverser le rétroélcairage de l\'écran.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TITLE'] = '[Ecran] effacer l\'écran';
+Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TOOLTIP'] = 'Permet d\'inverser le rétroéclairage de l\'écran.';
+Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TITLE'] = '[Écran] effacer l\'écran';
 Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TOOLTIP'] = 'Permet d\'effacer le contenu de l\'écran OLED.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TITLE'] = '[Ecran] afficher l\'icône %1 position x %2 y %3';
+Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TITLE'] = '[Écran] afficher l\'icône %1 position x %2 y %3';
 Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TOOLTIP'] = 'Permet d\'afficher une icône de la librairie Image de STM32, à la position (x,y) sur l\'écran grove OLED. Brancher l\'afficheur sur un port I2C.';
 // Input/Output - STeaMi Buttons
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TITLE'] = 'si le bouton %1 %2 alors';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TOOLTIP'] = 'Permet d\'exécuter des instructions selon l\'état des boutons intégrés à la carte STeaMi (A, B, Menu, Up, Down, Left, Right).';
+Blockly.Msg['IO_STEAMI_BUTTON_UP'] = 'Haut';
+Blockly.Msg['IO_STEAMI_BUTTON_DOWN'] = 'Bas';
+Blockly.Msg['IO_STEAMI_BUTTON_LEFT'] = 'Gauche';
+Blockly.Msg['IO_STEAMI_BUTTON_RIGHT'] = 'Droite';
 // Communication - Log
 Blockly.Msg['COMMUNICATION_LOG_SETLABEL_TITLE'] = '[Log] définir le ou les label(s)';
 Blockly.Msg['COMMUNICATION_LOG_SETLABEL_TOOLTIP'] = 'Permet d\'ajouter un label à la colonne des données du log. Le label peut être un texte ou un nombre.';

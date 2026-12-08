@@ -27,7 +27,21 @@ def readSteamiButton(button):
 DEF_LOG_ERASE: `
 def log_erase():
   flash.clear_flash()
-  sleep_ms(500)
-  print("Flash erased.")`
+  utime.sleep_ms(500)
+  print("Flash erased.")`,
+
+/****** ROBOTS CATEGORY ******/
+
+DEF_DONUTBOT_LINE_FOLLOWING:
+`def donutbot_line_following():
+  D = donutbot_get_line('right')
+  C = donutbot_get_line('center')
+  G = donutbot_get_line('left')
+  if C and not D and not G:
+    donutbot_move_forward(1050)
+  if G:
+    donutbot_rot_trigo(700)
+  if D:
+    donutbot_rot_clock(700)`
 
 };

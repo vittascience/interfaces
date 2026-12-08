@@ -66,6 +66,19 @@ function setBlocklyControlsA11y() {
             fo.appendChild(btn);
             group.appendChild(fo);
 
+            // Blockly makes the group a button too (named, disabled while the trash is empty, updated when it fills):
+            // a button in a button is read twice. Its name and state go to our button, the group keeps no role.
+            const moveGroupSemantics = () => {
+                group.removeAttribute('role');
+                for (const attr of ['aria-label', 'aria-disabled']) {
+                    if (!group.hasAttribute(attr)) continue;
+                    btn.setAttribute(attr, group.getAttribute(attr));
+                    group.removeAttribute(attr);
+                }
+            };
+            moveGroupSemantics();
+            new MutationObserver(moveGroupSemantics).observe(group, { attributes: true, attributeFilter: ['role', 'aria-label', 'aria-disabled'] });
+
             btn.addEventListener('focus', () => focusRing.setAttribute('stroke', '#4d90fe'));
             btn.addEventListener('blur',  () => focusRing.setAttribute('stroke', 'transparent'));
             // A mouse click (detail >= 1) already reaches Blockly through the native pointerdown bubbling to the group:
@@ -98,8 +111,8 @@ function setBlocklyControlsA11y() {
             zoomMap[key] = group;
             const cfg = ZOOM_CFG[key];
             const btn = addFocusTarget(group, cfg.w, cfg.h, cfg.label);
-            // same name for the group Blockly makes focusable ("Réinitialiser le zoom" for the centring)
-            if (group.hasAttribute('aria-label')) group.setAttribute('aria-label', cfg.label);
+            // our name, not the one Blockly gave the group ("Réinitialiser le zoom" for the centring)
+            btn.setAttribute('aria-label', cfg.label);
             // Tooltip on the button: the box of the group includes the whole sprite picture (only clipped)
             if (typeof $ !== 'undefined' && $.fn.tooltip) $(btn).tooltip({ title: cfg.label, placement: 'left', trigger: 'hover' });
         });
@@ -126,6 +139,8 @@ function setBlocklyControlsA11y() {
             backpack.querySelector('foreignObject button')?.setAttribute('tabindex', '-1');
             // nor catch the pointer: the tooltip and the hover style are on the image under it
             backpack.querySelector('foreignObject')?.setAttribute('pointer-events', 'none');
+            // and not a second "Sac à dos" button in the browse mode of the screen readers
+            backpack.querySelector('foreignObject')?.setAttribute('aria-hidden', 'true');
         }
 
         // ── 3. Trash ───────────────────────────────────────────────────────

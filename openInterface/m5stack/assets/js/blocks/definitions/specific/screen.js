@@ -822,9 +822,9 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
             "type": "field_dropdown",
             "name": "TYPE",
             "options": [
-                ["Trait plein", "PLINE"],
-                ["Trait pointillé", "HLINE"],
-                ["Trait v?", "VLINE"],
+                ["%{BKY_SCREEN_LINE_TYPE_PLINE}", "PLINE"],
+                ["%{BKY_SCREEN_LINE_TYPE_HLINE}", "HLINE"],
+                ["%{BKY_SCREEN_LINE_TYPE_VLINE}", "VLINE"],
             ]
         }],
         "inputsInline": true,

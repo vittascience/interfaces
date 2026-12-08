@@ -1,4 +1,277 @@
 {
+  "affiliate": {
+    "dashboard": {
+      "title": "Espace affilié",
+      "lead": "Bonjour {{firstname}}",
+      "suspended": {
+        "title": "Compte affilié suspendu",
+        "text": "Votre lien ne génère plus de commissions. Les commissions déjà acquises restent dues et vos historiques restent consultables. Une question ? <a href=\"/about?contact=1\">Contactez-nous</a>."
+      },
+      "bubble": {
+        "money": "Votre solde de commissions grandit, bravo !",
+        "start": "Partagez votre lien pour percevoir vos premières commissions !"
+      },
+      "link": {
+        "title": "Votre lien d'affiliation",
+        "text": "Toute personne qui crée son compte grâce à ce lien vous est rattachée, à vie.",
+        "copy": "Copier",
+        "copied": "Copié !",
+        "copyFailed": "Copie impossible",
+        "share": "Partager",
+        "shareTitle": "Vittascience",
+        "shareText": "Découvrez Vittascience, les outils numériques pour enseigner les sciences et le code :"
+      },
+      "wallet": {
+        "title": "Solde de commissions",
+        "available": "Prochain relevé",
+        "next": "Relevé le {{date}}",
+        "pending": "En attente du paiement client",
+        "awaiting": "En attente de votre facture",
+        "paid": "Déjà perçu",
+        "info": "Chaque trimestre, vous recevrez un e-mail récapitulant vos commissions et vous invitant à transmettre votre facture à Vittascience. Aucun seuil minimum de paiement n'est requis."
+      },
+      "stats": {
+        "clicks": "Clics sur votre lien",
+        "referrals": "Inscriptions via votre lien",
+        "orders": "Achats",
+        "revenue": "Chiffre d'affaires généré (HT)"
+      },
+      "commissions": {
+        "title": "Historique des commissions",
+        "empty": "Aucune commission pour l'instant. Elles apparaissent ici dès qu'un utilisateur recommandé effectue un achat.",
+        "date": "Date",
+        "referral": "Utilisateur",
+        "label": "Détail",
+        "base": "Montant HT",
+        "amount": "Commission",
+        "status": "Statut",
+        "referralNumber": "Utilisateur n° {{n}}",
+        "category": {
+          "subscription": "Abonnement",
+          "kit": "Kits Vittascience",
+          "other": "Autres produits"
+        },
+        "renewal": "renouvellement",
+        "clawback": "Remboursement d'un achat déjà relevé",
+        "manual": "Ajustement",
+        "state": {
+          "pending": "En attente du paiement client",
+          "available": "Disponible",
+          "frozen": "Relevé en cours",
+          "paid": "Payée",
+          "cancelled": "Annulée"
+        }
+      },
+      "payouts": {
+        "title": "Vos paiements",
+        "empty": "Aucun relevé pour l'instant. Le premier vous sera envoyé au début du prochain trimestre.",
+        "period": "Trimestre",
+        "reference": "Référence",
+        "amount": "Montant HT",
+        "status": "Statut",
+        "state": {
+          "awaiting_invoice": "En attente de votre facture",
+          "paid": "Payé le {{date}}",
+          "cancelled": "Annulé"
+        }
+      },
+      "company": {
+        "title": "Votre structure",
+        "name": "Raison sociale",
+        "siret": "SIRET",
+        "companyId": "N° d'immatriculation",
+        "vat": "N° de TVA",
+        "address": "Adresse",
+        "contact": "Contact",
+        "edit": "Une information a changé ? <a href=\"/about?contact=1\">Contactez-nous</a> pour la mettre à jour."
+      },
+      "rules": {
+        "lead": "Pour que le programme reste juste pour tous, merci de respecter ces règles.",
+        "terms": "Relire les conditions du programme"
+      },
+      "rates": {
+        "title": "Vos taux de commission",
+        "subscription": "Abonnements",
+        "kit": "Kits Vittascience",
+        "other": "Autres produits"
+      }
+    },
+    "hero": {
+      "title": "Devenez partenaire <span>de Vittascience</span>",
+      "lead": "Vous formez, conseillez ou créez du contenu pour les enseignants ? Rejoignez notre programme d'affiliation, faites découvrir Vittascience à votre communauté et bénéficiez de commissions allant jusqu'à {{maxRate}} % sur les achats réalisés grâce à votre lien.",
+      "bubble": "Faites découvrir Vittascience à votre communauté !"
+    },
+    "cta": {
+      "join": "Rejoindre le programme",
+      "reapply": "Envoyer une nouvelle candidature",
+      "dashboard": "Accéder à mon espace affilié",
+      "loginHint": "Programme réservé aux professionnels disposant d'un numéro SIRET (ou équivalent). Connectez-vous ou créez un compte pour candidater."
+    },
+    "status": {
+      "pending": {
+        "title": "Candidature en cours d'étude",
+        "text": "Nous avons bien reçu votre candidature. Vous recevrez notre réponse par e-mail."
+      },
+      "rejected": {
+        "title": "Votre candidature n'a pas été retenue",
+        "reason": "Motif :",
+        "text": "Vous pouvez envoyer une nouvelle candidature en complétant ou corrigeant vos informations."
+      },
+      "suspended": {
+        "title": "Votre compte affilié est suspendu",
+        "text": "Votre lien ne génère plus de commissions. Contactez-nous pour en savoir plus."
+      },
+      "closed": {
+        "title": "Candidatures fermées",
+        "text": "Le programme n'accepte pas de nouvelles candidatures pour le moment. Revenez bientôt !"
+      }
+    },
+    "how": {
+      "title": "Comment ça marche ?",
+      "step1": {
+        "title": "Candidatez",
+        "text": "Remplissez le formulaire de candidature. Notre équipe étudie votre demande et vous répond par e-mail."
+      },
+      "step2": {
+        "title": "Partagez votre lien",
+        "text": "Une fois votre candidature acceptée, partagez votre lien d'affiliation personnel auprès de votre communauté."
+      },
+      "step3": {
+        "title": "Percevez vos commissions",
+        "text": "Bénéficiez de commissions sur les achats réalisés grâce à votre lien d'affiliation. Chaque trimestre, vous recevrez un e-mail vous invitant à transmettre votre facture à Vittascience."
+      }
+    },
+    "who": {
+      "title": "À qui s'adresse le programme ?",
+      "text": "Le programme d'affiliation est réservé aux professionnels et aux structures disposant d'un numéro SIRET (ou équivalent) et intervenant dans les domaines de l'éducation, des sciences ou du numérique.",
+      "item1": "Formateurs et consultants en pédagogie numérique",
+      "item2": "Créateurs de contenu et auteurs de ressources pédagogiques",
+      "item3": "Médias éducatifs",
+      "item4": "Revendeurs et intégrateurs EdTech",
+      "item5": "Associations et organismes de médiation scientifique"
+    },
+    "scope": {
+      "title": "Les avantages du programme",
+      "item1": {
+        "title": "{{rateSubscription}} % sur les abonnements",
+        "text": "Sur tous les abonnements et leurs renouvellements, pendant toute la durée de l'abonnement."
+      },
+      "item2": {
+        "title": "{{rateKit}} % sur les kits Vittascience",
+        "text": "Sur chaque kit Vittascience acheté grâce à votre lien."
+      },
+      "item3": {
+        "title": "{{rateOther}} % sur les autres produits",
+        "text": "Sur tous les autres produits de la boutique."
+      },
+      "item4": {
+        "title": "Un paiement chaque trimestre",
+        "text": "Vos commissions vous sont payées chaque trimestre, sans seuil minimum."
+      }
+    },
+    "rules": {
+      "title": "Règles déontologiques",
+      "lead": "Une communication transparente, honnête et respectueuse de notre communauté éducative.",
+      "item1": "Présentez Vittascience de manière fidèle, sans promesse trompeuse.",
+      "item2": "Indiquez clairement la nature commerciale de votre partenariat.",
+      "item3": "N'envoyez pas de messages non sollicités.",
+      "item4": "Ne vous présentez pas comme un représentant de Vittascience et n'utilisez pas notre marque dans des publicités payantes.",
+      "item5": "Ne démarchez pas les élèves ni les établissements scolaires dans le cadre du programme.",
+      "item6": "Évitez toute situation de conflit d'intérêts et respectez vos obligations professionnelles.",
+      "item7": "N'utilisez pas votre propre lien pour générer des commissions et ne créez pas de faux comptes."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": "Qui peut devenir affilié ?",
+      "a1": "Les professionnels et les structures disposant d'un numéro SIRET (ou équivalent) et d'un compte Vittascience, qui interviennent dans les domaines de l'éducation, des sciences ou du numérique. Chaque candidature est étudiée par notre équipe.",
+      "q2": "Comment sont calculées mes commissions ?",
+      "a2": "Chaque commission est un pourcentage du montant hors taxes de l'achat, remises déduites et hors frais de port : {{rateSubscription}} % sur les abonnements, renouvellements compris, {{rateKit}} % sur les kits Vittascience et {{rateOther}} % sur les autres produits. Une commission devient disponible dès que l'achat est payé ; elle est réduite ou annulée en cas de remboursement.",
+      "q3": "Quels achats donnent droit à une commission ?",
+      "a3": "Tous les achats effectués sur la boutique par les personnes que vous avez recommandées : abonnements, kits et autres produits. Les frais de port, les cartes cadeaux, les commandes passées par un revendeur et vos propres achats n'en génèrent pas.",
+      "q4": "Comment fonctionne mon lien d'affiliation ?",
+      "a4": "Lorsqu'une personne clique sur votre lien, puis crée son compte ou passe sa première commande dans les {{days}} jours, elle vous est rattachée, à condition de n'avoir jamais acheté auparavant. Elle le reste ensuite : tous ses achats suivants vous rapportent des commissions.",
+      "q5": "Quand et comment mes commissions sont-elles versées ?",
+      "a5": "Au début de chaque trimestre, vous recevrez un e-mail vous indiquant le montant de vos commissions et les informations nécessaires à l'établissement de votre facture. Le paiement sera effectué par virement bancaire après réception de votre facture. Aucun montant minimum n'est requis.",
+      "q6": "Existe-t-il un montant minimum de paiement ?",
+      "a6": "Non. Vos commissions vous sont payées chaque trimestre, quel que soit leur montant."
+    },
+    "terms": {
+      "title": "Conditions du programme d'affiliation",
+      "item1": "Le programme est réservé aux professionnels et aux structures disposant d'un numéro SIRET (ou équivalent) et d'un compte Vittascience. Vittascience étudie chaque candidature et peut l'accepter ou la refuser.",
+      "item2": "Les commissions s'élèvent à {{rateSubscription}} % du montant hors taxes des abonnements, renouvellements compris et pendant toute la durée de l'abonnement, à {{rateKit}} % de celui des kits Vittascience et à {{rateOther}} % de celui des autres produits de la boutique, remises déduites et hors frais de port. Les cartes cadeaux, les commandes passées par un revendeur et vos propres achats n'ouvrent droit à aucune commission.",
+      "item3": "Un client vous est rattaché s'il crée son compte ou passe sa première commande dans les {{days}} jours suivant un clic sur votre lien, sans avoir jamais acheté auparavant. Si plusieurs liens ont été cliqués, le dernier l'emporte. Le rattachement est ensuite définitif.",
+      "item4": "Une commission est « en attente » tant que l'achat correspondant n'est pas payé, puis « disponible » dès son paiement. Elle est réduite ou annulée en cas de remboursement ou d'annulation, y compris après son paiement : le montant concerné est alors déduit de vos commissions suivantes.",
+      "item5": "Au début de chaque trimestre civil, Vittascience vous adresse par e-mail le relevé de vos commissions disponibles, sans montant minimum. Vous établissez alors une facture à l'ordre de Vittascience comportant vos coordonnées bancaires. Le paiement est effectué par virement dans un délai de 30 jours à réception d'une facture conforme.",
+      "item6": "Les commissions constituent des revenus de votre structure : vous êtes responsable de leurs obligations fiscales et sociales, notamment de la TVA applicable à votre facture.",
+      "item7": "Le non-respect des règles déontologiques entraîne la suspension de votre compte affilié et l'annulation des commissions non payées.",
+      "item8": "Vittascience peut modifier les taux de commission ou les présentes conditions, ou mettre fin au programme. Les commissions déjà acquises ne sont pas modifiées.",
+      "version": "Version des conditions :"
+    },
+    "final": {
+      "title": "Prêt à faire découvrir Vittascience ?"
+    },
+    "form": {
+      "title": "Candidature au programme d'affiliation",
+      "close": "Fermer",
+      "intro": "Renseignez les informations ci-dessous pour rejoindre notre programme d'affiliation. Notre équipe étudiera votre candidature et vous répondra par e-mail. Les champs marqués d'un * sont obligatoires.",
+      "you": "Vos coordonnées",
+      "firstname": "Prénom",
+      "lastname": "Nom",
+      "job": "Fonction",
+      "jobPlaceholder": "Ex. : formateur, gérant, responsable marketing",
+      "phone": "Téléphone",
+      "email": "E-mail de contact",
+      "emailHelp": "Nous vous écrirons à cette adresse au sujet du programme.",
+      "company": "Votre structure professionnelle",
+      "country": "Pays",
+      "siret": "SIRET (ou équivalent)",
+      "siretHelp": "14 chiffres. Nous complétons automatiquement les informations de votre structure.",
+      "siretHelpOther": "Numéro d'immatriculation officiel de votre structure dans votre pays.",
+      "vat": "N° de TVA intracommunautaire",
+      "companyName": "Raison sociale",
+      "street": "Adresse",
+      "complement": "Complément d'adresse",
+      "zipcode": "Code postal",
+      "city": "Ville",
+      "activity": "Votre activité",
+      "website": "Site web ou réseau social",
+      "audience": "Audience estimée",
+      "audienceNone": "Je ne sais pas",
+      "audience_lt1k": "Moins de 1 000 personnes",
+      "audience_1k10k": "De 1 000 à 10 000 personnes",
+      "audience_gt10k": "Plus de 10 000 personnes",
+      "promotion": "Comment souhaitez-vous faire connaître Vittascience ?",
+      "promotionPlaceholder": "Formations, chaîne vidéo, newsletter, blog, accompagnement d'enseignants…",
+      "terms": "J'accepte les <a href=\"/affiliate#aff-terms\" target=\"_blank\" rel=\"noopener\">conditions du programme</a> et je m'engage à respecter ses règles déontologiques.",
+      "cancel": "Annuler",
+      "submit": "Envoyer ma candidature",
+      "sending": "Envoi en cours…",
+      "doneTitle": "Votre candidature a bien été envoyée !",
+      "doneText": "Notre équipe va étudier votre demande. Vous recevrez une réponse par e-mail.",
+      "doneClose": "Fermer"
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "invalid": "Cette valeur n'est pas valide.",
+      "too_long": "Cette valeur est trop longue.",
+      "siret_invalid": "Ce numéro SIRET n'est pas valide (14 chiffres, clé de contrôle).",
+      "invalid_id": "Ce numéro d'immatriculation n'est pas valide (4 à 30 lettres ou chiffres).",
+      "terms": "Vous devez accepter les conditions du programme.",
+      "closed": "Le programme n'accepte pas de nouvelles candidatures pour le moment.",
+      "already_applied": "Vous avez déjà envoyé une candidature. Rechargez la page pour voir son état.",
+      "session": "Votre session a expiré. Rechargez la page puis réessayez.",
+      "login": "Vous devez être connecté pour candidater.",
+      "server": "Une erreur est survenue. Réessayez dans quelques instants.",
+      "fields": "Certains champs sont à corriger."
+    },
+    "siret": {
+      "searching": "Recherche de l'entreprise…",
+      "found": "Entreprise trouvée : {{name}}",
+      "closed": "Attention : cet établissement est indiqué comme fermé.",
+      "notFound": "Entreprise introuvable dans l'annuaire : vérifiez le numéro ou complétez les informations à la main.",
+      "unavailable": "Recherche indisponible : complétez les informations à la main."
+    }
+  },
   "webinars": {
     "hero": {
       "title": "Webinaires <span>Vittascience</span>",
@@ -798,6 +1071,8 @@
       },
       "premiumRemovedFromCart": "L'abonnement Premium a été retiré de votre panier : votre compte est déjà abonné.",
       "premiumAlreadySubscribedCart": "Votre compte est déjà abonné Premium : cet abonnement ne peut pas être ajouté au panier.",
+      "renewalPrefilled": "Votre renouvellement est prêt : l'abonnement de votre commande n° {{number}} est dans votre panier et vos coordonnées sont reprises. Vérifiez le récapitulatif, puis validez.",
+      "renewalCartKept": "Les articles qui étaient déjà dans votre panier y sont toujours : retirez-les si vous ne souhaitez pas les commander.",
       "premiumModal": {
         "title": "Souscription Premium depuis votre profil",
         "message": "Par carte bancaire, une commande ne peut contenir qu'un seul abonnement Premium 1 utilisateur. Les abonnements multi-utilisateurs se souscrivent depuis votre espace profil, via notre paiement récurrent sécurisé, ou par devis.",
@@ -985,6 +1260,21 @@
         "already_reviewed": "Vous avez déjà laissé un avis sur ce produit.",
         "generic": "Votre avis n'a pas pu être enregistré. Veuillez réessayer."
       }
+    },
+    "shopRenew": {
+      "loginTitle": "Renouvelez votre abonnement Premium",
+      "loginText": "Connectez-vous à votre compte Vittascience : votre abonnement vous attendra dans votre panier, avec vos coordonnées.",
+      "loginButton": "Se connecter",
+      "subscribedTitle": "Votre compte est déjà abonné",
+      "subscribedText": "Votre compte a déjà un abonnement Premium renouvelé automatiquement : vous n'avez rien à faire. Pour toute question, contactez-nous.",
+      "unavailableTitle": "Formule indisponible en ligne",
+      "unavailableText": "Cette formule n'est plus proposée dans la boutique. Contactez-nous : nous vous préparons une offre équivalente.",
+      "notfoundTitle": "Lien de renouvellement invalide",
+      "notfoundText": "Ce lien a expiré ou n'est plus valable. Vous pouvez choisir votre abonnement dans la boutique ou nous contacter.",
+      "errorTitle": "Une erreur est survenue",
+      "errorText": "Votre renouvellement n'a pas pu être préparé. Réessayez dans quelques instants ou contactez-nous.",
+      "shopButton": "Voir la boutique",
+      "contact": "Nous contacter"
     },
     "shopPayLink": {
       "thanksTitle": "Merci, votre paiement est enregistré",
@@ -1348,6 +1638,16 @@
       "console": "Console",
       "simulator": "Simulateur"
     },
+    "multiSelect": {
+      "start": "Sélection multiple",
+      "title": "Blocs sélectionnés",
+      "selected": "{{count}} bloc(s) sélectionné(s)",
+      "copied": "{{count}} bloc(s) copié(s)",
+      "duplicated": "{{count}} bloc(s) dupliqué(s)",
+      "deleted": "{{count}} bloc(s) supprimé(s)",
+      "delete": "Supprimer",
+      "close": "Annuler la sélection"
+    },
     "blockExtensions": {
       "category": "Extensions",
       "title": "Extensions de blocs",
@@ -1420,6 +1720,11 @@
     "noCodeToBlocksWarning": "Le code écrit à la main ne peut pas être converti en blocs : en repassant en mode blocs, il sera remplacé par le code des blocs au prochain changement. Continuer ?",
     "placeholderError": "Veuillez compléter tous les champs ___ avant d'exécuter le programme",
     "nameError": "Veuillez vérifier que le nom de la fonction est correct",
+    "pythonSyntaxError": "Erreur de syntaxe Python : vérifiez sur cette ligne (ou la précédente) les « : » en fin de if/for/while/def, l'indentation, les parenthèses et les guillemets.",
+    "webPreview": {
+        "showConsole": "Afficher la console",
+        "hideConsole": "Cacher la console"
+    },
     "rewriteSpecialChar": "Veuillez renommer la variable sans caractères spéciaux à la ligne ",
     "serialAPI": {
       "allowSerial": "Autoriser #enable-experimental-web-platform-features dans les 'chrome://flags/' pour ouvrir un port série.",
@@ -1428,8 +1733,13 @@
       "boardConnected": "Connexion au port série réussie !",
       "serialPortClosed": "Fermeture du port série réussie !",
       "boardDisconnected": "La carte a été déconnectée.",
+      "raspberrypiInvalidHostname": "[Raspberry Pi] Le nom d'hôte est invalide. Renseignez le nom d'hôte ou l'adresse IP de la Raspberry Pi dans le bloc « [Serveur Raspberry Pi] nom d'hôte ».",
+      "raspberrypiConnecting": "[Raspberry Pi] Connexion à l'hôte {{host}}…",
+      "raspberrypiConnected": "[Raspberry Pi] Connexion établie avec l'hôte : {{host}}",
+      "raspberrypiConnectionFailed": "[Raspberry Pi] La connexion avec l'hôte « {{host}} » n'a pas abouti.",
       "raspberrypiDisconnected": "Le Raspberry Pi a été déconnecté.",
       "boardMustBeConnectedForDownload": "La carte doit être connectée au port série pour téléverser le programme.",
+      "boardMustBeConnectedForFiles": "La carte doit être connectée au port série pour afficher ses fichiers.",
       "boardMustBeConnectedForREPL": "La carte doit être connectée au port série pour ouvrir le REPL Micropython.",
       "boardMustBeConnectedVariables": "La carte doit être connectée au port série pour afficher le tableau des variables.",
       "boardMustBeConnectedForArduino": "La carte doit être connectée au port série pour envoyer une commande.",
@@ -1447,6 +1757,7 @@
       "checkBoardSettings": "Sélectionner la bonne carte dans les Paramètres, puis options de la carte.",
       "flashFailed": "Le transfert du code n'a pas abouti.",
       "boardNotResponding": "La carte ne répond pas : vérifiez que le robot est bien allumé.",
+      "cyberpiOldFirmware": "Le firmware de la CyberPi est trop ancien pour les blocs LAN : mettez-le à jour avec mBlock, puis téléversez à nouveau le programme.",
       "baudrateError": "Une erreur est survenue lors de la lecture des données sur le port série. Essayer de changer le baudrate dans les paramètres de la console.",
       "firmwareWarning": "Attention, pour bénéficier de toutes les fonctionnalités de cette interface avec la carte STM32, veuillez passer sur la version 1.17 du firmware MicroPython en suivant ce tutoriel: <a href=\"https://fr.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Update the firmware</a>",
       "compiling": "Compilation en cours. Ceci peut prendre jusqu'à quelques secondes...",
@@ -1547,7 +1858,7 @@
       "m5stack": "Bienvenue sur l'interface Vittascience pour M5Stack !</br> Pour programmer la carte M5Stack sur cette interface, vous devez d'abord flasher le firmware MicroPython dans la carte en suivant le tutoriel suivant : <b><a href=\"https://fr.vittascience.com/learn/tutorial.php?id=458/flasher-le-firmware-micropython-dans-la-m5stack\" style=\"color:var(--vitta-blue-dark);\" target=\"_blank\" rel=\"noopener noreferrer\">Flashing MicroPython firmware</a></b>",
       "cyberpi": "Bienvenue sur l'interface Vittascience pour CyberPi et mBot2 !",
       "eliobot": "Bienvenue sur l'interface Vittascience pour Eliobot !",
-      "thymio": "Bienvenue sur l'interface Vittascience pour le robot Thymio ! N'hésitez pas à consulter le tutoriel disponible ici : <a href=\"https://fr.vittascience.com/learn/tutorial.php?id=812\" style=\"color:var(--vitta-blue-dark);\" target=\"_blank\" rel=\"noopener noreferrer\">Prise en main de l'interface Vittascience pour le robot Thymio</a></br> Pour programmer le robot Thymio sur cette interface, vous devez d'abort lancer le programme TDMLauncher disponible en téléchargement <span class='thymio-download-tdm' onclick='asebaTranspiler.downloadTDM()'>ici</span>",
+      "thymio": "Bienvenue sur l'interface Vittascience pour le robot Thymio ! N'hésitez pas à consulter le tutoriel disponible ici : <a href=\"https://fr.vittascience.com/learn/tutorial.php?id=812\" style=\"color:var(--vitta-blue-dark);\" target=\"_blank\" rel=\"noopener noreferrer\">Prise en main de l'interface Vittascience pour le robot Thymio</a></br> Pour programmer le robot Thymio sur cette interface, vous devez d'abord lancer le programme TDMLauncher disponible en téléchargement <span class='thymio-download-tdm' onclick='asebaTranspiler.downloadTDM()'>ici</span>",
       "letsstartcoding": "Bienvenue sur l'interface Vittascience pour les cartes Let's start coding !",
       "pico": "Bienvenue sur l'interface Vittascience pour Raspberry Pi Pico !</br>Pour programmer la carte Raspberry Pi Pico sur cette interface, vous devez d'abord flasher le firmware MicroPython dans la carte en suivant le tutoriel suivant : <b><a href=\"https://fr.vittascience.com/learn/tutorial.php?id=910/flasher-le-firmware-micropython-dans-la-carte-raspberry-pi-pico\" style=\"color:var(--vitta-blue-dark);\" target=\"_blank\" rel=\"noopener noreferrer\">Flashing MicroPython firmware</a></b>",
       "winky": "Bienvenue sur l'interface Vittascience pour le robot Winky !",
@@ -1754,6 +2065,7 @@
         "importAdacraft": "Importer un projet de votre ordinateur",
         "synchronizeArduino": "Synchroniser le code C++ avec les blocks",
         "synchronizePython": "Synchroniser le code Python avec les blocs",
+        "synchronizeWeb": "Synchroniser le code HTML, CSS et JavaScript avec les blocs",
         "disableSynchronize": "Il n'y a pas de différence de code",
         "alreadySynchronize": "Le code est déja synchronisé",
         "disableConnectBoard": "Votre navigateur n'est pas compatible avec cette fonctionnalité",
@@ -1922,7 +2234,7 @@
       "controls": {
         "text": {
           "menu": {
-            "allData": "Toute les données",
+            "allData": "Toutes les données",
             "clearData": "Effacer les données"
           },
           "send": "Message à envoyer à la carte via le port série",
@@ -1981,10 +2293,11 @@
         }
       },
       "graph": {
-        "noData": "Aucune données reçues",
+        "noData": "Aucune donnée reçue",
         "axeY": "<i class=\"fas fa-ruler-combined\"></i> Échelle des ordonnées axe Y",
         "axeYShort": "Axe Y",
         "buttons": {
+          "settings": "Paramètres de la console",
           "datasToShow": "<span class=\"fa fa-chart-line\"></span> Donnée à afficher: ",
           "datasToShowShort": "<span class=\"fa fa-chart-line\"></span> Données: ",
           "valuesToShow": "<span class=\"fa fa-filter\"></span> Nombre de valeurs: ",
@@ -2053,6 +2366,9 @@
           "selectBoard": "Choisir la carte",
           "boardView": "Vue de la carte simulée",
           "describeBoard": "Décrire l'état de la carte",
+          "boardButton": "Bouton",
+          "boardLogo": "Logo tactile",
+          "boardPin": "Broche",
           "stateEmpty": "Aucune sortie n'a encore changé : lancez le programme.",
           "stateOn": "état haut",
           "stateOff": "état bas",
@@ -2071,6 +2387,17 @@
           "erase-pencil": "Effacer le tracé",
           "color-pencil": "Couleur du tracé",
           "initial-angle": "Angle initial du robot",
+          "colors": {
+            "white": "Blanc",
+            "black": "Noir",
+            "red": "Rouge",
+            "green": "Vert",
+            "blue": "Bleu",
+            "yellow": "Jaune",
+            "purple": "Violet",
+            "orange": "Orange",
+            "grey": "Gris"
+          },
           "record": "Vidéo",
           "screenshot": "Capture"
         },
@@ -2103,11 +2430,16 @@
         }
       },
       "messages": {
+        "senseHatRequired": "Choisissez la carte « Sense HAT » dans le sélecteur de cartes du simulateur pour utiliser ces blocs.",
+        "notSimulated": "{{name}} n'est pas disponible dans le simulateur. Vous pouvez quand même transférer ce code sur votre carte.",
+        "noVoice": "Aucune voix pour la langue « {{lang}} » dans ce navigateur",
         "start": "Lancement de la simulation",
         "stop": "Arrêt de la simulation",
         "module": "Le module",
         "importError": "n'a pas encore été implémenté dans le simulateur.</br>Vous pouvez quand même transférer ce code sur votre matériel pour visualiser le fonctionnement réel.",
         "sentData": "Donnée envoyée:",
+        "niryoPoseOutOfRange": "Position inatteignable par le robot Niryo.",
+        "photonFollowLineRobotOnly": "Le suivi de ligne n'est pas disponible dans le simulateur : envoyez le programme au robot Photon.",
         "crash": "Mode de prévention des plantages activé : cela se produit lorsque votre code inclut une boucle infinie sans appel de fonction sleep(). Corrigez votre code avant de réessayer.",
         "variables-panel-msg": "Ce programme ne contient pas de variables",
         "replaySimulator": "Redémarrer le simulateur pour envoyer des données",
@@ -2119,6 +2451,7 @@
         "bluebot-buttons": "Vous pouvez utiliser les boutons du robot Blue-bot pour le programmer !"
       },
       "modules": {
+        "matatacon": "MatataCon",
         "lcdGrove": "Ecran LCD Grove",
         "oled": "Ecran OLED",
         "neopixel": "Neopixel",
@@ -2227,6 +2560,8 @@
         "bodyAccelerometer": "Corps - Accéléromètre",
         "bodyAngularSpeed": "Corps - Vitesse angulaire",
         "bodyTouchSensor": "Capteur tactile corps",
+        "rpm": "tr/min",
+        "proximity": "Proximité",
         "brightness": "Luminosité",
         "builtinBuzzer": "Buzzer intégré",
         "builtinLed": "LED intégrée",
@@ -2640,6 +2975,7 @@
         },
         "searchPlaceholder": "Rechercher un projet",
         "categories": {
+          "pendingSync": "En attente de synchronisation",
           "public": "&nbsp;Public",
           "private": "&nbsp;Privée",
           "userTitle": "Mes projets",
@@ -2766,6 +3102,7 @@
       },
       "microbitBLE": {
         "title": "Comment associer votre Micro:bit V2 ?",
+        "dontShowAgain": "Ne plus afficher",
         "content": "Pour mettre la carte Micro:bit V2 en mode <strong>appairage</strong>, il faut appuyer <strong>simultanément</strong> sur les boutons <strong>A</strong> et <strong>B</strong> de la carte. Tout en maintenant les boutons A et B enfoncés, appuyer puis relâcher le bouton <strong>reset</strong> qui se trouve au <strong>dos de la carte</strong> jusqu'à allumer toutes les LED de l'écran. Plusieurs LEDs de la matrice s'allument. Le logo Bluetooth est momentanément affiché, puis les LEDs forment un motif. La carte Micro:bit est maintenant en mode <strong>appairage</strong>."
       }
     },
@@ -3673,6 +4010,7 @@
         "rgpdInfoClose": "Fermer les informations RGPD"
       },
       "edgeDevice": {
+        "paramTitle": "Paramètres",
         "title": "Microcontrôleur",
         "deviceConnection": "Connecter une carte",
         "deviceDisconnection": "Déconnecter la carte",
@@ -3963,6 +4301,7 @@
       }
     },
     "aiTextInterface": {
+      "temperatureGauge": "Jauge de température",
       "quickPrompts": {
         "length": 91,
         "text": [
@@ -4192,6 +4531,7 @@
         "clear": "Nettoyer",
         "regenerate": "Régénérer",
         "send": "Envoyer",
+        "stop": "Arrêter la génération",
         "tuto": "Tutoriel",
         "report": "Signaler",
         "moderation": "Modération",
@@ -4227,7 +4567,7 @@
         "generation": "Génération"
       },
       "rightBar": {
-        "button": "Réduire le panneu de parametres"
+        "button": "Réduire le panneau de paramètres"
       },
       "stepsBySteps": {
         "changeTemperature": "Changer l’aléatoire En fonction de l’aléatoire le modèle calcule, et prédis différents tokens suivant."
@@ -4360,7 +4700,7 @@
         },
         "ai-reporting": {
           "titleReport": "Signale un problème",
-          "subtitle": "Vous avez rencontrez un problème durant votre utilisation? Signalez-le!",
+          "subtitle": "Vous avez rencontré un problème durant votre utilisation ? Signalez-le !",
           "yourMessage": "<i class='fas fa-edit'></i> Votre message",
           "placeholderMessage": "Expliquez nous le problème rencontré",
           "email": "Votre adresse mail",
@@ -4395,7 +4735,7 @@
           "contextLength": "32k Tokens",
           "availableState": "Bientôt disponible !"
         },
-        "mistral-small-3.2-24b-instruct-2506": {
+        "mistral-small-3-2-24b-instruct-2506": {
           "description": "Modèle compact et rapide pour les tâches courantes."
         },
         "mistral-medium-3-5": {
@@ -4614,6 +4954,7 @@
       }
     },
     "imageGenerate": {
+      "collapsePanel": "Réduire le panneau",
       "editor": {
         "imagePrompt": "Décrivez ce que vous voulez sur l’image",
         "negativePrompt": "Décrivez ce que vous ne voulez pas sur l’image",
@@ -5101,7 +5442,7 @@
       },
       "button": {
         "download": "Télécharger",
-        "modify": "Régénerer",
+        "modify": "Régénérer",
         "creatorImages": "Plus d'images de ce créateur",
         "delete": "Supprimer",
         "moderation": "La modération sur l'interface",
@@ -6734,6 +7075,7 @@
           }
         },
         "warning-message": "Chargement des projets ...",
+        "offline": "Pas de connexion internet. Seuls les projets enregistrés sur cet appareil peuvent être ouverts.",
         "no-project": "Aucun projet trouvé.",
         "toggle-all": "Ouvrir/fermer toutes les sous-catégories",
         "localSelection": {
@@ -6773,6 +7115,7 @@
           },
           "messages": {
             "saveConnect": "Pour enregistrer votre projet, veuillez vous connecter.",
+            "offline": "Pas de connexion internet : l'enregistrement dans le compte sera possible une fois la connexion rétablie. Le script reste téléchargeable.",
             "success": {
               "new": "Nouveau projet créé avec succès !",
               "already": "Projet déjà sauvegardé",
@@ -7329,7 +7672,13 @@
           "toggleComment": "Commenter / décommenter",
           "find": "Rechercher",
           "replace": "Rechercher et remplacer",
-          "navigateBlocks": "Naviguer entre les blocs"
+          "navigateBlocks": "Naviguer entre les blocs",
+          "selectBlock": "Ajouter le bloc à la sélection, ou l'en retirer",
+          "selectBox": "Sélectionner les blocs dans un cadre"
+        },
+        "gestures": {
+          "click": "Clic",
+          "drag": "Glisser"
         }
       },
       "codeOnly": {
@@ -7506,7 +7855,7 @@
       "sync": {
         "content": {
           "warn": {
-            "question": "Êtes vous sûr de vouloir synchroniser le mode python avec le blocks ?",
+            "question": "Êtes-vous sûr de vouloir synchroniser le code avec les blocs ?",
             "hint": "Vous allez perdre votre avancement fait manuellement."
           }
         },
@@ -7636,13 +7985,13 @@
           "to-transfer": "Pour transférer le code Python créé sur l'interface Vittascience :",
           "to-transfer-MaClasseTI": "Pour transférer le code Python créé sur MaClasseTI.fr :",
           "step-1": "Cliquer sur le bouton : \"Télécharger...\"",
-          "step-2": "Connecter votre calculatrice TI-83 Premium CE Edition Python à l'ordinateur à l'aide du cable USB.",
+          "step-2": "Connectez votre calculatrice TI-83 Premium CE Edition Python à l'ordinateur à l'aide du câble USB.",
           "step-3": "Ouvrir <a href=\"https://education.ti.com/fr/software/details/fr/CA9C74CAD02440A69FDC7189D7E1B6C2/swticonnectcesoftware\" target=\"_blank\">le logiciel TI Connect CE</a>.",
           "step-4": "Glisser sur la calculatrice (dans le logiciel TI Connect CE) le programme téléchargé (.py) pour le copier.",
           "step-5": "Attendre la fin du téléchargement.",
           "step-6": "Débrancher votre calculatrice et connecter votre carte Micro:bit.",
           "step-7": "Ouvrir l'application Python (touche prgm) et lancer votre programme.",
-          "know-more": "Pour en savoir plus, découvrez nos séléctions de ressources pour TI-83 Premium CE Edition Python."
+          "know-more": "Pour en savoir plus, découvrez nos sélections de ressources pour TI-83 Premium CE Edition Python."
         }
       },
       "ti-warning-boards": {
@@ -7919,6 +8268,32 @@
         "vittascience-datasets": "Utiliser des jeux de données disponibles sur Vittascience",
         "understood": "J'ai compris"
       },
+      "pii-detected": {
+        "title": "Données personnelles détectées",
+        "intro": "Votre texte semble contenir des <b>données personnelles</b>. Elles seraient envoyées à un service d'intelligence artificielle.",
+        "list-label": "Éléments détectés :",
+        "item-separator": " : ",
+        "excerpt-label": "Passages repérés dans votre texte :",
+        "advice": "Pour vous protéger, vous et les autres, remplacez-les par des informations inventées.",
+        "edit": "Modifier mon texte",
+        "send-anyway": "Envoyer quand même",
+        "types": {
+          "name": "Nom de personne",
+          "email": "Adresse e-mail",
+          "phone": "Numéro de téléphone",
+          "address": "Adresse ou lieu",
+          "birth-date": "Date de naissance",
+          "date": "Date",
+          "bank": "Coordonnées bancaires",
+          "card": "Numéro de carte bancaire",
+          "id-number": "Numéro d'identité ou administratif",
+          "ip": "Adresse IP",
+          "url": "Adresse web",
+          "credentials": "Identifiant ou mot de passe",
+          "organization": "Organisation ou établissement",
+          "other": "Donnée personnelle"
+        }
+      },
       "camera-blocked": {
         "title": "Erreur lors du chargement de la caméra",
         "text": "<p class='camera-blocked-intro'>Une erreur est survenue lors de l'initialisation de la caméra. La cause la plus probable est que l'accès aux caméras est bloqué sur votre navigateur. Vous pouvez débloquer les caméras en suivant les étapes ci-dessous. Si le problème persiste et que votre système d'exploitation est Windows, il est aussi possible que le blocage soit dû au fait qu'un autre programme utilise déjà la caméra.</p><ul class='camera-blocked-list'><li><p>Sur Google Chrome</p><ol class='camera-blocked-ordered-list'><li><p>Cliquez sur le cadenas qui se trouve sur la gauche de la barre d'url.</p> <img src='/ia/assets/images/camera-blocked-chrome-1.png' alt=''></li><li>Cliquez ensuite sur le bouton de la ligne <q>Caméra</q> pour l'activer.</li><li>Cliquez ensuite sur le bouton <q>Actualiser</q> qui est apparu sous la barre d'url.</li></ol></li><li><p>Sur Mozilla Firefox</p><ol class='camera-blocked-ordered-list'><li><p>Cliquez sur la caméra barrée qui se trouve sur la gauche de la barre d'url.</p> <img src='/ia/assets/images/camera-blocked-firefox-1.png' alt=''></li><li>Cliquez ensuite sur le bouton <q>Bloqué temporairement X</q> de la ligne de la caméra pour l'activer.</li><li>Sélectionnez <q>Autoriser</q> lors de la prochaine tentative d'accès à la caméra.</li></ol></li></ul>"
@@ -7963,7 +8338,7 @@
       },
       "microcontroller-export-modal": {
         "title": "Exporter le modèle Vittascience sur un microcontrôleur",
-        "explanations": "Cette option vous permet de générer un fichier compilé compatible avec la carte que vous aurez séléctionné.</br>Une fois le fichier téléchargé, vous devrez le téléverser sur votre carte depuis votre navigateur.",
+        "explanations": "Cette option vous permet de générer un fichier compilé compatible avec la carte que vous aurez sélectionnée.</br>Une fois le fichier téléchargé, vous devrez le téléverser sur votre carte depuis votre navigateur.",
         "note": "<strong>Note :</strong> Lorsque vous allez lancer le téléchargement, une série d'étapes d'optimisation du modèle pour votre microcontrôleur va commencer.</br>Ce processus complexe peut prendre plusieurs minutes (~2 minutes), merci de bien vouloir patienter.",
         "boardsTitle": "Cartes compatibles",
         "generate": "Générer",
@@ -8034,7 +8409,7 @@
       "functions": "fonctions",
       "variables": "variables",
       "bodyP1": "La fonction var permet de récupérer la liste des",
-      "bodyP2": "Sélectionez une fonction ou une variable, et appuyez sur entrer pour l'éxécuter."
+      "bodyP2": "Sélectionnez une fonction ou une variable, et appuyez sur entrer pour l'exécuter."
     },
     "insecureConnection": {
       "title": "Action Requise",
@@ -8472,7 +8847,7 @@
     "favoriteNotAdded": "Impossible d'ajouter cette ressource aux favoris",
     "favoriteRemoved": "Ressource retirée des favoris",
     "favoriteNotRemoved": "Impossible de retirer cette ressource des favoris",
-    "needToTrainModelForPrediction": "Vous devez entraîner le modèle avant de faire des predictions !",
+    "needToTrainModelForPrediction": "Vous devez entraîner le modèle avant de faire des prédictions !",
     "needAtLeastTwoCategoryForEdge": "Il faut au moins deux catégories pour entraîner un modèle !",
     "edgeUnbalancedClasses": "Les classes n'ont pas le même nombre d'enregistrements : le modèle risque de favoriser les plus grandes. Essaie d'en avoir à peu près autant dans chaque classe.",
     "noDataToTrainModel": "Il n'y a pas de données pour entraîner le modèle !",
@@ -8535,6 +8910,7 @@
     "isActiveToken": "Le jeton que vous avez sélectionné est actuellement utilisé, veuillez en sélectionner un autre !",
     "modelNotFound": "Il y a un problème temporaire avec le modèle. Veuillez essayer un autre modèle.",
     "temporaryError": "Cette intelligence artificielle rencontre un problème actuellement, veuillez essayer un autre modèle.",
+    "messageTooLong": "Ce message est trop long pour ce modèle. Raccourcissez-le ou choisissez un modèle avec une plus grande fenêtre de contexte.",
     "backendNotificationFailed": "L'image a été générée mais la sauvegarde en base a échoué.",
     "noResource": "Pas de ressource disponible pour votre demande",
     "noCompatible": "La fonctionnalité n'est pas compatible avec la « réflexion »",
@@ -9475,6 +9851,14 @@
     "tts": {
       "title": "Synthèse vocale",
       "desc": "Transformer du texte en voix humaine"
+    },
+    "assistant": {
+      "badge": "Nouveau",
+      "title": "Assistant Vitta",
+      "desc": "Déléguez à une IA souveraine vos tâches du quotidien.",
+      "aria_labels": {
+        "title": "Assistant Vitta - Déléguez à une IA souveraine vos tâches du quotidien (nouvel onglet)"
+      }
     },
     "useExistingModel": {
       "title": "Utiliser un modèle déjà entraîné",

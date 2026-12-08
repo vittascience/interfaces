@@ -668,7 +668,15 @@ export const JSCPP_INTERPRETER = {
             };
             ensureUnsigned = function (type, value) {
                 value = this.booleanToNumber(value);
-                if (!this.isUnsignedType(type)) return value;
+                if (!this.isUnsignedType(type)) {
+                    // VITTA: signed integers wrap around like on the board (int 32767 + 1 = -32768 on AVR), bool excluded
+                    const signedLimits = this.isIntegerType(type) && type.name !== 'bool' && this.config.limits[type.name];
+                    if (signedLimits && typeof value === 'number' && Number.isInteger(value) && (value > signedLimits.max || value < signedLimits.min)) {
+                        const signedPeriod = signedLimits.max - signedLimits.min + 1;
+                        return ((value - signedLimits.min) % signedPeriod + signedPeriod) % signedPeriod + signedLimits.min;
+                    }
+                    return value;
+                }
 
                 const lim = this.config.limits[type.name];
                 const min = lim.min, max = lim.max;

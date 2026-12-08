@@ -191,7 +191,7 @@ utils.prototypeBlocks['sleep'] = function (type, identifier, values, mutations, 
 	if (checkImport && identifier === 'utime') {
 		return {
 			type: 'io_pause',
-			fields: { UNIT: 'SECOND' },
+			fields: { UNIT: 'SEC' },
 			values: {
 				TIME: null,
 			},

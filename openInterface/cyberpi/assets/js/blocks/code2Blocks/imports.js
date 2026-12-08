@@ -5,6 +5,7 @@ import './ast_sensors.js'; // sensors blocks
 import './ast_robot.js'; // robot blocks
 import './ast_network.js'; // network blocks
 import './ast_communication.js'; // communication blocks
+import './ast_sprites.js'; // sprites methods
 
 
 // Interceptors
@@ -13,6 +14,7 @@ import './interceptors/binaryInterceptors.js'; // binary interceptors
 const LIB_IMPORT = {
     // Micropython libraries
     IMPORT_UTIME: "import utime",
+    IMPORT_TIME: "import time",
     IMPORT_MATH: "import math",
     IMPORT_RANDOM: "import random",
     IMPORT_UJSON: "import ujson",
@@ -47,7 +49,9 @@ const LIB_IMPORT = {
 };
 
 
-const EXCLUDED_COMMENTS = ["Servo on all", "Servo on S",'Neopixel on p', 'Buzzer on p', 'LED Module on p', 'Builtin LED on', "Ultrasonic on p", "Servo on p", "Temperature Sensor on p"]
+const EXCLUDED_COMMENTS = ["Servo on all", "Servo on S",'Neopixel on p', 'Buzzer on p', 'LED Module on p', 'Builtin LED on', "Ultrasonic on p", "Servo on p", "Temperature Sensor on p",
+    // mBuild modules of the robots (ex: "# Ultrasonic on PORT_1"), generated again by their blocks
+    "Ultrasonic on PORT", "Line Finder on PORT"]
 
 const SPECIFIC_INIT = {
     time_sleep_count: 0,

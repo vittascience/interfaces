@@ -62,7 +62,7 @@ var $builtinmodule = function () {
             return new Sk.builtin.tuple([new Sk.builtin.bytes([0, 0, 0, 0, 0, 0, 0, 0]), new Sk.builtin.int_(0)]);
 		});
 
-	});
+	}, 'OneWire', []);
 
 	return onewire;
 };

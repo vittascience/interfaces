@@ -79,14 +79,15 @@ Blockly.Python.numpy_getElement_matrix = function (block) {
     Blockly.Python.addImport('numpy', IMPORT_NUMPY);
     let i = Blockly.Python.valueToCode(block, "I", Blockly.Python.ORDER_NONE) || "0";
     let j = Blockly.Python.valueToCode(block, "J", Blockly.Python.ORDER_NONE) || "0";
-    let t = Blockly.Python.valueToCode(block, "LIST", Blockly.Python.ORDER_NONE) || "np.array([])";
+    // empty input: a 1x1 matrix, so that the default element [0,0] exists
+    let t = Blockly.Python.valueToCode(block, "LIST", Blockly.Python.ORDER_NONE) || "np.array([[0]])";
     return [t + "[" + i + "," + j + "]", Blockly.Python.ORDER_ATOMIC]
 };
 
 Blockly.Python.numpy_getElement_list = function (block) {
     Blockly.Python.addImport('numpy', IMPORT_NUMPY);
     let i = Blockly.Python.valueToCode(block, "I", Blockly.Python.ORDER_NONE) || "0";
-    let t = Blockly.Python.valueToCode(block, "LIST", Blockly.Python.ORDER_NONE) || "np.array([])";
+    let t = Blockly.Python.valueToCode(block, "LIST", Blockly.Python.ORDER_NONE) || "np.array([0])";
     return [t + "[" + i + "]", Blockly.Python.ORDER_ATOMIC]
 };
 

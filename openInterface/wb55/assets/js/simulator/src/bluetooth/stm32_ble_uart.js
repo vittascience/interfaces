@@ -205,7 +205,7 @@ var $builtinmodule = function () {
             }
         });
 
-	});
+	}, 'UART_BLE', []);
 
 	return stm32_ble_uart;
 };

@@ -16,6 +16,7 @@ Blockly.Python.sensors_rpi_camera_takePicture = function (block) {
 };
 
 Blockly.Python.sensors_rpi_camera_takeVideo = function (block) {
+    Blockly.Python.addImport('pathlib', IMPORT_PATHLIB); // used by the video function
     const duration = Blockly.Python.valueToCode(block, "DURATION", Blockly.Python.ORDER_NONE) || "0";
     const filename = Blockly.Python.valueToCode(block, "FILENAME", Blockly.Python.ORDER_NONE) || "'video.mp4'";
     Blockly.Python.addImport('picamera2', IMPORT_PICAMERA2);
@@ -49,6 +50,7 @@ Blockly.Python.sensors_usb_camera_takePicture = function (block) {
 };
 
 Blockly.Python.sensors_usb_camera_takeVideo = function (block) {
+    Blockly.Python.addImport('pathlib', IMPORT_PATHLIB); // used by the video function
     const duration = Blockly.Python.valueToCode(block, "DURATION", Blockly.Python.ORDER_NONE) || "0";
     const filename = Blockly.Python.valueToCode(block, "FILENAME", Blockly.Python.ORDER_NONE) || "'video.mp4'";
     Blockly.Python.addImport('cv2', IMPORT_CV2);

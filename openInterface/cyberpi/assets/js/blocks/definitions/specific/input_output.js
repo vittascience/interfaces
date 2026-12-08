@@ -301,6 +301,85 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "tooltip": "%{BKY_IO_EVENT_RECEIVE_TOOLTIP}",
     },
 
+    // EVENTS - Scratch toolbox: same events shaped as hats, like the start block
+    {
+        "type": "scratch_io_event_start",
+        "message0": "%{BKY_IO_EVENT_START_TITLE}",
+        "nextStatement": null,
+        "style": { "hat": "cap" },
+        "tooltip": "%{BKY_IO_EVENT_START_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color",
+            "disable_duplicates"
+        ]
+    },
+    {
+        "type": "scratch_io_event_is_press",
+        "message0": "%{BKY_IO_EVENT_IS_PRESS_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "BUTTON",
+            "options": [
+                ["A", "a"],
+                ["B", "b"],
+                ["Joystick UP", "up"],
+                ["Joystick DOWN", "down"],
+                ["Joystick LEFT", "left"],
+                ["Joystick RIGHT", "right"],
+                ["Joystick MID", "middle"],
+                ["any Joystick", "any_direction"],
+                ["any A or B", "any_button"],
+                ["any", "any"]
+            ]
+        }],
+        "nextStatement": null,
+        "style": { "hat": "cap" },
+        "tooltip": "%{BKY_IO_EVENT_IS_PRESS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color",
+            "disable_duplicates"
+        ]
+    },
+    {
+        "type": "scratch_io_event_receive",
+        "message0": "%{BKY_IO_EVENT_RECEIVE_TITLE}",
+        "args0": [{
+            "type": "field_input",
+            "name": "MESSAGE"
+        }],
+        "nextStatement": null,
+        "style": { "hat": "cap" },
+        "tooltip": "%{BKY_IO_EVENT_RECEIVE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color"
+        ]
+    },
+
+    // EVENTS - STOP SCRIPTS
+    {
+        "type": "io_cyberpi_stop",
+        "message0": "%{BKY_IO_CYBERPI_STOP_TITLE}",
+        "args0": [{
+            "type": "field_dropdown",
+            "name": "SCRIPT",
+            "options": [
+                ["%{BKY_IO_CYBERPI_STOP_ALL}", "stop_all"],
+                ["%{BKY_IO_CYBERPI_STOP_THIS}", "stop_this"],
+                ["%{BKY_IO_CYBERPI_STOP_OTHER}", "stop_other"]
+            ]
+        }],
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_IO_CYBERPI_STOP_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color"
+        ]
+    },
+
     /*Begin control pins blocks*/
 
     // BLOCK ON/OFF BOOLEAN
@@ -495,3 +574,86 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     },
 
 ]); // END JSON EXTRACT (Do not delete this comment.)
+/**
+ * Event blocks of the CyberPi: a C-shaped block for the Vittascience toolbox and
+ * a hat block (scratch_ prefix) for the Scratch toolbox, like the start blocks.
+ */
+Blockly.defineBlocksWithJsonArray([
+    {
+        "type": "io_event_motion",
+        "message0": "%{BKY_IO_EVENT_MOTION_TITLE}",
+        "args0": [{
+            "type": "field_dropdown",
+            "name": "MOTION",
+            "options": [
+            ["%{BKY_CYBERPI_MOTION_TILTFORWARD}", "tiltforward"],
+            ["%{BKY_CYBERPI_MOTION_TILTBACK}", "tiltback"],
+            ["%{BKY_CYBERPI_MOTION_TILTLEFT}", "tiltleft"],
+            ["%{BKY_CYBERPI_MOTION_TILTRIGHT}", "tiltright"],
+            ["%{BKY_CYBERPI_MOTION_FACEUP}", "faceup"],
+            ["%{BKY_CYBERPI_MOTION_FACEDOWN}", "facedown"],
+            ["%{BKY_CYBERPI_MOTION_SHAKE}", "shake"],
+            ["%{BKY_CYBERPI_MOTION_WAVEUP}", "waveup"],
+            ["%{BKY_CYBERPI_MOTION_WAVEDOWN}", "wavedown"],
+            ["%{BKY_CYBERPI_MOTION_WAVELEFT}", "waveleft"],
+            ["%{BKY_CYBERPI_MOTION_WAVERIGHT}", "waveright"],
+            ["%{BKY_CYBERPI_MOTION_FREEFALL}", "freefall"],
+            ["%{BKY_CYBERPI_MOTION_CLOCKWISE}", "clockwise"],
+            ["%{BKY_CYBERPI_MOTION_ANTICLOCKWISE}", "anticlockwise"]
+            ]
+        }],
+        "tooltip": "%{BKY_IO_EVENT_MOTION_TOOLTIP}"
+    },
+    {
+        "type": "io_event_threshold",
+        "message0": "%{BKY_IO_EVENT_THRESHOLD_TITLE}",
+        "args0": [{
+            "type": "field_dropdown",
+            "name": "SOURCE",
+            "options": [
+                ["%{BKY_IO_EVENT_THRESHOLD_MICROPHONE}", "microphone"],
+                ["%{BKY_IO_EVENT_THRESHOLD_LIGHT}", "light_sensor"],
+                ["%{BKY_IO_EVENT_THRESHOLD_SHAKE}", "shake_val"],
+                ["%{BKY_IO_EVENT_THRESHOLD_TIMER}", "timer"]
+            ]
+        }, {
+            "type": "field_dropdown",
+            "name": "COMPARISON",
+            "options": [
+                [">", "greater_than"],
+                ["<", "smaller_than"]
+            ]
+        }, {
+            "type": "field_number",
+            "name": "THRESHOLD",
+            "value": 50,
+            "min": 0,
+            "max": 100
+        }],
+        "tooltip": "%{BKY_IO_EVENT_THRESHOLD_TOOLTIP}"
+    },
+    {
+        "type": "io_event_wifi_broadcast",
+        "message0": "%{BKY_IO_EVENT_WIFI_BROADCAST_TITLE}",
+        "args0": [{
+            "type": "field_input",
+            "name": "MESSAGE",
+            "text": "message"
+        }],
+        "tooltip": "%{BKY_IO_EVENT_WIFI_BROADCAST_TOOLTIP}"
+    }
+].flatMap((event) => [{
+    ...event,
+    "message1": "%1",
+    "args1": [{
+        "type": "input_statement",
+        "name": "DO"
+    }],
+    "extensions": ["block_init_helpurl", "block_init_color"]
+}, {
+    ...event,
+    "type": "scratch_" + event.type,
+    "nextStatement": null,
+    "style": { "hat": "cap" },
+    "extensions": ["block_init_helpurl", "block_init_color"]
+}]));

@@ -140,7 +140,7 @@ Blockly.Python.network_html_create_button = function (block) {
         `<button style="background-color: ${hex}; color: white;padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;" ` +
         `onclick="fetch('/${text}', {method:'POST', ` +
         `body:JSON.stringify({action:true}), ` +
-        `headers:{'Content-Type':'application/json'}})">""" + str(${text}) + """</button>` + NEWLINE;
+        `headers:{'Content-Type':'application/json'}})">${text}</button>` + NEWLINE;
 
     return htmlButton;
 };
@@ -154,7 +154,7 @@ Blockly.Python.network_html_display_value = function (block) {
     const endpoint =
         `@server.route("/${name}", methods=['GET'])` + NEWLINE +
         `def ${name}_handler(request: Request):` + NEWLINE +
-        TAB + `return JSONResponse(request, {"name": str(${name}), "value": ${value}})` + NEWLINE;
+        TAB + `return JSONResponse(request, {"name": "${name}", "value": ${value}})` + NEWLINE;
 
     Blockly.Python.addInit('value_route_' + name, endpoint);
 

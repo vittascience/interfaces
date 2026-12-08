@@ -219,7 +219,7 @@ utils.prototypeBlocks['sleep'] = function (type, identifier, values, mutations, 
 	if (checkImport && identifier === 'utime') {
 		return {
 			type: 'io_pause',
-			fields: { UNIT: 'SECOND' },
+			fields: { UNIT: 'SEC' },
 			values: {
 				TIME: null,
 			},
@@ -294,3 +294,15 @@ utils.prototypeBlocks['utime.ticks_diff'] = function (type, identifier, values, 
         statement: null
     };
 }
+
+// LoRa initialization: the keys are constants of the program (ex: appEui  = '01 01 ...'), the block takes them back
+utils.prototypeBlocks['learned_communication_loraInit'] = function (block) {
+	for (const [input, name] of [['DEVADDR', 'devAddr'], ['APPEUI', 'appEui'], ['APPKEY', 'appKey']]) {
+		const value = utils._variables[name]?.variable;
+		if (value?.type === 'string') {
+			block.values = { ...block.values, [input]: null };
+			block.statementsNode = { ...block.statementsNode, [input]: value };
+		}
+	}
+	return block;
+};

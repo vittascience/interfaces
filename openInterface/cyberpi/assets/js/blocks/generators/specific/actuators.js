@@ -92,35 +92,35 @@ Blockly.Python.actuators_audio_stop = function() {
 // mBot2 - Motors
 
 Blockly.Python.mbot2_motors_set_power = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const motor = block.getFieldValue("MOTOR");
     const power = Blockly.Python.valueToCode(block, "POWER", Blockly.Python.ORDER_NONE) || "0";
-    return "mbot2.motor_set(" + power + ", \'" + motor + "\')" + NEWLINE;
+    return shield + "motor_set(" + power + ", \'" + motor + "\')" + NEWLINE;
 };
 
 Blockly.Python.mbot2_motors_add_power = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const motor = block.getFieldValue("MOTOR");
     const power = Blockly.Python.valueToCode(block, "POWER", Blockly.Python.ORDER_NONE) || "0";
-    return "mbot2.motor_add(" + power + ", \'" + motor + "\')" + NEWLINE;
+    return shield + "motor_add(" + power + ", \'" + motor + "\')" + NEWLINE;
 };
 
 Blockly.Python.mbot2_motors_get_power = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const motor = block.getFieldValue("MOTOR");
-    return ["mbot2.motor_get(\'" + motor + "\')", Blockly.Python.ORDER_ATOMIC];
+    return [shield + "motor_get(\'" + motor + "\')", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.mbot2_motors_stop = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const motor = block.getFieldValue("MOTOR");
-    return "mbot2.motor_stop(\'" + motor + "\')" + NEWLINE;
+    return shield + "motor_stop(\'" + motor + "\')" + NEWLINE;
 };
 
 // mBot2 - servos
 
 Blockly.Python.mbot2_servos_set_angle = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const port = block.getFieldValue("PORT");
     const angle = Blockly.Python.valueToCode(block, "ANGLE", Blockly.Python.ORDER_NONE) || "0";
     if (port == 'all') {
@@ -130,27 +130,112 @@ Blockly.Python.mbot2_servos_set_angle = function(block) {
     } else {
         Blockly.Python.addInit('port-' + port, "# Servo on " + port);
     }
-    return "mbot2.servo_set(" + angle + ", \'" + port + "\')" + NEWLINE;
+    return shield + "servo_set(" + angle + ", \'" + port + "\')" + NEWLINE;
 };
 
 Blockly.Python.mbot2_servos_add_angle = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const port = block.getFieldValue("PORT");
     const angle = Blockly.Python.valueToCode(block, "ANGLE", Blockly.Python.ORDER_NONE) || "0";
     Blockly.Python.addInit('port-' + port, "# Servo on " + port);
-    return "mbot2.servo_add(" + angle + ", \'" + port + "\')" + NEWLINE;
+    return shield + "servo_add(" + angle + ", \'" + port + "\')" + NEWLINE;
 };
 
 Blockly.Python.mbot2_servos_get_angle = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const port = block.getFieldValue("PORT");
     Blockly.Python.addInit('port-' + port, "# Servo on " + port);
-    return ["mbot2.servo_get(\'" + port + "\')", Blockly.Python.ORDER_ATOMIC];
+    return [shield + "servo_get(\'" + port + "\')", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.mbot2_servos_reset = function(block) {
-    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const shield = Blockly.Python.Generators.shield(block);
     const port = block.getFieldValue("PORT");
     Blockly.Python.addInit('port-' + port, "# Servo on " + port);
-    return "mbot2.servo_set(0, \'" + port + "\')" + NEWLINE;
+    return shield + "servo_set(0, \'" + port + "\')" + NEWLINE;
+};
+Blockly.Python.mbot2_servos_release = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const port = block.getFieldValue("PORT");
+    Blockly.Python.addInit('port-' + port, "# Servo on " + port);
+    return shield + "servo_release(\'" + port + "\')" + NEWLINE;
+};
+
+// LED strips on S1 / S2
+
+Blockly.Python.mbot2_ledstrip_on = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const id = Blockly.Python.valueToCode(block, "ID", Blockly.Python.ORDER_NONE) || "1";
+    const colour = Blockly.Python.cyberpiColourArgs(Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)");
+    return shield + "led_on(" + colour + ", " + id + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_ledstrip_show = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const colours = Blockly.Python.valueToCode(block, "COLORS", Blockly.Python.ORDER_NONE) || "''";
+    return shield + "led_show(" + colours + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_ledstrip_move = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const step = Blockly.Python.valueToCode(block, "STEP", Blockly.Python.ORDER_NONE) || "1";
+    const cycle = Blockly.Python.valueToCode(block, "CYCLE", Blockly.Python.ORDER_NONE) || "12";
+    return shield + "led_move(" + step + ", " + cycle + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_ledstrip_off = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    return shield + "led_off(\'all\', \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_ledstrip_set_brightness = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const brightness = Blockly.Python.valueToCode(block, "BRIGHTNESS", Blockly.Python.ORDER_NONE) || "100";
+    return shield + "led_set_bri(" + brightness + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_ledstrip_add_brightness = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const brightness = Blockly.Python.valueToCode(block, "BRIGHTNESS", Blockly.Python.ORDER_NONE) || "10";
+    return shield + "led_add_bri(" + brightness + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_ledstrip_get_brightness = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    return [shield + "led_get_bri(\'" + block.getFieldValue("PORT") + "\')", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+// Pins of S1 / S2
+
+Blockly.Python.mbot2_pin_write_digital = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
+    return shield + "write_digital(" + state + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_pin_read_digital = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    return [shield + "read_digital(\'" + block.getFieldValue("PORT") + "\')", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+Blockly.Python.mbot2_pin_set_pwm = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    const duty = Blockly.Python.valueToCode(block, "DUTY", Blockly.Python.ORDER_NONE) || "50";
+    const frequency = Blockly.Python.valueToCode(block, "FREQUENCY", Blockly.Python.ORDER_NONE) || "1000";
+    return shield + "set_pwm(" + duty + ", " + frequency + ", \'" + block.getFieldValue("PORT") + "\')" + NEWLINE;
+};
+
+Blockly.Python.mbot2_pin_read_analog = function (block) {
+    const shield = Blockly.Python.Generators.shield(block);
+    return [shield + "read_analog(\'" + block.getFieldValue("PORT") + "\')", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+Blockly.Python.actuators_audio_play_until = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi.audio.play_until(\'" + block.getFieldValue("SOUND") + "\')" + NEWLINE;
+};
+
+Blockly.Python.actuators_audio_play_recording_until = function () {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi.audio.play_record_until()" + NEWLINE;
 };

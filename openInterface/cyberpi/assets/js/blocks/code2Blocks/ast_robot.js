@@ -531,7 +531,7 @@ for (const s of sensorModes) {
     utils.prototypeBlocks[`mbuild.quad_rgb_sensor.is_${s}`] = function (type, identifier, values, mutations, statementsNode, statement) {
         let probe = "L1";
         let sensor = "1";
-        const sensorField = ["R1", "R2", "L1", "L2"];
+        const sensorField = ["R1", "R2", "L1", "L2", "any"];
         const validSensors = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
         if (!statementsNode || statementsNode.length < 2) {
@@ -549,7 +549,7 @@ for (const s of sensorModes) {
 
         return {
             type: 'sensors_mbuild_quad_RGB_is_color_detected',
-            fields: { SENSOR: sensor, PROBE: probe, MODE: s === 'background' ? 'ground' : s },
+            fields: { SENSOR: sensor, PROBE: probe, MODE: s },
             values: {},
             mutations: null,
             statementsNode: {},
@@ -563,7 +563,7 @@ utils.prototypeBlocks['mbuild.quad_rgb_sensor.is_color'] = function (type, ident
     let probe = 'L1';
     let sensor = '1';
     const validModes = ['white', 'red', 'yellow', 'green', 'cyan', 'blue', 'purple', 'black', 'custom'];
-    const sensorField = ["R1", "R2", "L1", "L2"];
+    const sensorField = ["R1", "R2", "L1", "L2", "any"];
     const validSensors = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
     if (statementsNode && statementsNode.length >= 3) {

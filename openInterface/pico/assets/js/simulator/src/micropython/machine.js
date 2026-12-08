@@ -203,7 +203,7 @@ var $builtinmodule = function (name) {
 			return Sk.builtin.none();
 		});
 
-	});
+	}, 'Pin', []);
 
 	machine.ADC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -220,7 +220,8 @@ var $builtinmodule = function (name) {
 
 		ADC__init__ = function (self, Pin) {
 			Sk.builtin.pyCheckArgsLen("__init__", arguments.length, 1, 2);
-			self.pin = Pin.pin;
+			// ADC(Pin(26)) or ADC(channel), channel 4 = internal temperature sensor
+			self.pin = Pin instanceof Sk.builtin.int_ ? Pin.v : Pin.pin;
 			const component = Simulator.pinList.find((component) => component.pin == self.pin);
 			if (component !== undefined) {
 				self.id = component.id;
@@ -249,8 +250,12 @@ var $builtinmodule = function (name) {
 		});
 
 		$loc.read_u16 = new Sk.builtin.func(function (self) {
-			const mod = Simulator.getModuleByKey(self.id.split('_')[0]);
-			if (mod && mod.id.includes('joystick')) {
+			const mod = self.id ? Simulator.getModuleByKey(self.id.split('_')[0]) : undefined;
+			if (!mod) {
+				// no simulated module on this pin: internal temperature sensor (~27 °C) or floating pin
+				return new Sk.builtin.int_(self.pin === 4 ? 14022 : 0);
+			}
+			if (mod.id.includes('joystick')) {
 				const value = Simulator.Components.Joystick.read(self.id, self.pin);
 				return new Sk.builtin.int_(value);
 			} else {
@@ -259,7 +264,7 @@ var $builtinmodule = function (name) {
 				return new Sk.builtin.int_(value);
 			}
 		});
-	});
+	}, 'ADC', []);
 
 	machine.PWM = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -359,7 +364,7 @@ var $builtinmodule = function (name) {
 			}
 		});
 
-	});
+	}, 'PWM', []);
 
 	machine.I2C = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -383,7 +388,7 @@ var $builtinmodule = function (name) {
 
 		$loc.__init__ = new Sk.builtin.func(I2C__init__);
 
-	});
+	}, 'I2C', []);
 
 	machine.SoftI2C = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -406,7 +411,7 @@ var $builtinmodule = function (name) {
 
 		$loc.__init__ = new Sk.builtin.func(SoftI2C__init__);
 
-	});
+	}, 'SoftI2C', []);
 
 	machine.UART = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -549,7 +554,7 @@ var $builtinmodule = function (name) {
 		$loc.irq = new Sk.builtin.func(function (self) {
 		});
 
-	});
+	}, 'UART', []);
 
 	return machine;
 };

@@ -119,9 +119,10 @@ class WebBLE {
     /**
      * Start Web BLE tool.
      * @public
+     * @param {Array<Object>} [filters] [OPTIONAL] Web Bluetooth filters, all the devices without it
      * @return {void}
      */
-    async requestDevice() {
+    async requestDevice(filters) {
         if (!this._bluetoothAPIDetected) {
             // on start, check if bluetooth is available
             if (navigator.bluetooth) {
@@ -138,7 +139,7 @@ class WebBLE {
             this.log("Requesting Bluetooth Device... 📲", 'neutral');
             const requestContents = {
                 optionalServices: this._requestedServices,
-                acceptAllDevices: true
+                ...(filters ? { filters } : { acceptAllDevices: true })
             };
             this._bleDevice = await navigator.bluetooth.requestDevice(requestContents);
             if (this._bleDevice) {

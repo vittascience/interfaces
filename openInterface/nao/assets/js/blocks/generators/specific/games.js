@@ -17,12 +17,14 @@ Blockly.Python.game_capital_play = function(block) {
     Blockly.Python.addImport('game_countries', IMPORT_GAME_COUNTRIES);
     Blockly.Python.addImport('asr', IMPORT_ASR_SERVICE);
     Blockly.Python.addImport('tts', IMPORT_TTS);
+    Blockly.Python.addImport('time', IMPORT_TIME);
     const country = Blockly.Python.nameDB_.getName(block.getFieldValue('VAR'), Blockly.VARIABLE_CATEGORY_NAME);
     Blockly.Python.addFunction('game_play', FUNCTIONS_NAO.GAME_COUNTRY_PLAY);
     return `game_play(${country})` + NEWLINE;
 };
 
 Blockly.Python.game_capital_get_element_from_country = function(block) {
+    Blockly.Python.addImport('game_countries', IMPORT_GAME_COUNTRIES);
     const country = Blockly.Python.nameDB_.getName(block.getFieldValue('VAR'), Blockly.VARIABLE_CATEGORY_NAME);
     const element = block.getFieldValue('ELEMENT');
     return [`countries[${country}]["${element}"]`, Blockly.Python.ORDER_ATOMIC];

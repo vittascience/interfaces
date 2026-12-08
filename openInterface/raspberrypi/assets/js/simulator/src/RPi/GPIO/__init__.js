@@ -454,7 +454,7 @@ var $builtinmodule = function (name) {
             return Sk.builtin.none();
         });
 
-    });
+    }, 'PWM', []);
 
     return GPIO;
 };

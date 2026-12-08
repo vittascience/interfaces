@@ -18,6 +18,8 @@ const $builtinmodule = function () {
             return Sk.ffi.remapToPy(result ?? null);
         };
         if (defaults.length) func.$defaults = defaults.map((value) => Sk.ffi.remapToPy(value));
+        // python name in the error messages (else the generic "func")
+        func.co_name = new Sk.builtin.str(name);
         func.co_varnames = callback.toString().match(/\(([^)]*)\)/)[1].split(',').map((arg) => arg.trim()).filter(Boolean);
         matatalab[name] = new Sk.builtin.func(func);
     };
@@ -48,7 +50,7 @@ const $builtinmodule = function () {
         const start = Object.assign({}, RobotSimulator.robot.rotationCenter);
         setMotors(Math.sign(cm) * SPEED, Math.sign(cm) * SPEED);
         return RobotSimulator.delayOnMovement(duration * 1000, () => {
-            RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(start, cm);
+            RobotSimulator.snapToDistance(start, cm);
         }, true, 300);
     };
     const simulateTurn = function (degrees) {

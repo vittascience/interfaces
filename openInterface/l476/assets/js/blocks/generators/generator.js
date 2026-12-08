@@ -1,6 +1,7 @@
 Blockly.Python.Generators = Object.create(null);
 
 Blockly.Python.Generators.digital_read = function (pin, codeFlag) {
+  Blockly.Python.addImport('machine', IMPORT_MACHINE); // machine.Pin below
   const pins = Blockly.Constants.Pins.digital[Blockly.Constants.getSelectedBoard()];
   pin = pin || pins[0][1];
   const pinName = pins.find(p => p[1] == pin)[0];
@@ -23,6 +24,7 @@ Blockly.Python.Generators.analog_read = function (pin, codeFlag) {
 };
 
 Blockly.Python.Generators.digital_write = function (pin, codeFlag) {
+  Blockly.Python.addImport('machine', IMPORT_MACHINE); // machine.Pin below
   const pins = Blockly.Constants.Pins.digital[Blockly.Constants.getSelectedBoard()];
   pin = pin || pins[0][1];
   const pinName = pins.find(p => p[1] == pin)[0];

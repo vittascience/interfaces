@@ -21,6 +21,8 @@ Simulator.Mosaic.specific = (() => {
     const state = {
         type: 'input',
         listeners: [listener('_v', 'OFF')],
+        releaser: true, // pressed with a click on its picture
+        class: "button",
         picture: "Bouton.png",
         pictureAnimation: "Bouton-animation.png",
         animate: (Animator) => Animator.button()
@@ -37,24 +39,29 @@ Simulator.Mosaic.specific = (() => {
         music: 'buttonMusic'
     };
 
-    const light = async (id, rgb) => {
+    const fill = (element, rgb) => {
+        if (element) element.style.fill = rgb.some((c) => c > 0) ? `rgb(${rgb.join(',')})` : '';
+    };
+    const setEye = async (side, rgb) => {
         // the program can start before the picture of the board is loaded
         await Simulator.waitBoardViewer();
-        const board = document.getElementById("board-viewer")?.contentDocument;
-        const element = board?.getElementById(id);
-        if (!element) return;
-        element.style.fill = rgb.some((c) => c > 0) ? `rgb(${rgb.join(',')})` : '';
-        if (id.startsWith('led-')) {
-            // the MatataCon controller is an option of the robot: shown when its LED ring is used
-            board.getElementById('controller').style.display = '';
-            board.documentElement.setAttribute('viewBox', '0 0 490 300');
-        }
+        fill(document.getElementById("board-viewer")?.contentDocument?.getElementById('eye-' + side), rgb);
     };
+    // the MatataCon controller, an option of the robot, is a module of the mosaic
+    const CONTROLLER_PICTURE = `<svg class="matatacon-picture" xmlns="http://www.w3.org/2000/svg" viewBox="320 110 160 160" width="104" height="104" aria-hidden="true">
+        <defs><filter id="matatacon-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <style>.matatacon-picture .off{fill:#d5dbe3;stroke:#9aa7b8;stroke-width:1.5}.matatacon-picture [id^="matatacon-led-"][style*="fill"]{filter:url(#matatacon-glow)}</style>
+        <circle cx="400" cy="190" r="78" fill="#ffffff" stroke="#c9ced6" stroke-width="3"/>
+        <circle cx="400" cy="190" r="64" fill="#f3f4f7"/>
+        <circle id="matatacon-led-1" class="off" cx="425.0" cy="146.7" r="7.5"/><circle id="matatacon-led-2" class="off" cx="443.3" cy="165.0" r="7.5"/><circle id="matatacon-led-3" class="off" cx="450.0" cy="190.0" r="7.5"/><circle id="matatacon-led-4" class="off" cx="443.3" cy="215.0" r="7.5"/><circle id="matatacon-led-5" class="off" cx="425.0" cy="233.3" r="7.5"/><circle id="matatacon-led-6" class="off" cx="400.0" cy="240.0" r="7.5"/><circle id="matatacon-led-7" class="off" cx="375.0" cy="233.3" r="7.5"/><circle id="matatacon-led-8" class="off" cx="356.7" cy="215.0" r="7.5"/><circle id="matatacon-led-9" class="off" cx="350.0" cy="190.0" r="7.5"/><circle id="matatacon-led-10" class="off" cx="356.7" cy="165.0" r="7.5"/><circle id="matatacon-led-11" class="off" cx="375.0" cy="146.7" r="7.5"/><circle id="matatacon-led-12" class="off" cx="400.0" cy="140.0" r="7.5"/>
+        <circle cx="400" cy="190" r="26" fill="#f7a52c"/><path d="M392 177l22 13-22 13z" fill="#fff"/>
+    </svg>`;
+    const CONTROLLER = /matatalab\.(is_(button|gesture|color|light|message|sound|obstacle)|get_(acceleration|angle|brightness|color|message|shaking)|send_message|set_ring\w*|ring_\w+)\(/;
 
     return {
         ringLeds: Array.from({ length: 12 }, (_, i) => i + 1),
-        setEye: (side, rgb) => light('eye-' + side, rgb),
-        setRingLed: (led, rgb) => light('led-' + led, rgb),
+        setEye,
+        setRingLed: (led, rgb) => fill(document.getElementById('matatacon-led-' + led), rgb),
 
         createSliders: function () {
             const set = (id, min, max, value) => $('#matatalab-' + id).slider({ min, max, value });
@@ -69,6 +76,7 @@ Simulator.Mosaic.specific = (() => {
         },
 
         definitions: [
+            module('controller', 'matatacon', CONTROLLER, { type: 'output', value: '', getBodyInjection: () => CONTROLLER_PICTURE }),
             module('motorLeft', 'motorLeft', MOTORS, motor),
             module('motorRight', 'motorRight', MOTORS, motor),
             ...Object.entries(buttons).map(([button, title]) => module('button-' + button, title, call('is_button', button), state)),

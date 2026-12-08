@@ -40,6 +40,7 @@ class SkykickSimLink {
         this.heading = 0; // deg, counterclockwise
         this.flying = false;
         this.trim = [0, 0, 0, 0];
+        this.headless = 2; // Normal
         this.last = null;
         this._shown = null;
         this.render(0);
@@ -90,8 +91,8 @@ class SkykickSimLink {
         switch (dataType) {
             case SKYKICK_DT.STATE:
                 if (to === SKYKICK_CONTROLLER) return new Uint8Array([0, 128, 0, 0, 0, 0, 0, 0]); // Link mode
-                // Ready / Flight, movement Ready / Hovering / Moving, Normal (not headless), battery
-                return new Uint8Array([0, this.flying ? 19 : 16, 0, this.flying ? (this.quad.some(q => q) ? 3 : 2) : 1, 2, 0, 1, SKYKICK_SIM.BATTERY]);
+                // Ready / Flight, movement Ready / Hovering / Moving, headless mode, battery
+                return new Uint8Array([0, this.flying ? 19 : 16, 0, this.flying ? (this.quad.some(q => q) ? 3 : 2) : 1, this.headless, 0, 1, SKYKICK_SIM.BATTERY]);
             case SKYKICK_DT.MOTION: // acc, gyro, then angles roll, pitch, yaw
                 return bytes(18, v => v.setInt16(16, Math.round(((this.heading % 360) + 540) % 360 - 180), true));
             case SKYKICK_DT.ALTITUDE:
@@ -108,6 +109,8 @@ class SkykickSimLink {
 
     command(type, option) {
         if (type === 1) return this.land(SKYKICK_SIM.FALL_MS); // Stop: the motors stop
+        if (type === 3) this.headless = option; // 1 headless, 2 normal
+        if (type === 6) this.trim = [0, 0, 0, 0]; // clear trim
         if (type === 7 && option === 17 && !this.flying) {
             this.flying = true;
             this.pos.z = SKYKICK_SIM.TAKEOFF_HEIGHT;

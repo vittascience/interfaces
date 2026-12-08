@@ -21,7 +21,7 @@ const createPoseBlock = (statementsNode, availablePoses, defaultPose, blockType)
 };
 
 utils.prototypeBlocks['motion_service.pose'] = function (type, identifier, values, mutations, statementsNode, statement) {
-	const poseAvailable = ["Yeah", "HandsOnHips", "ScanningHorizon", "Relaxed", "TPose"];
+	const poseAvailable = ["Yeah", "HandsOnhips", "ScanningHorizon", "Relaxed", "TPose"];
 	return createPoseBlock(statementsNode, poseAvailable, "Yeah", 'movements_poseMode');
 };
 
@@ -147,7 +147,7 @@ const createPostureBlock = (statementsNode, availablePostures, defaultPosture, b
 };
 
 utils.prototypeBlocks['motion_service.goToPosture'] = function (type, identifier, values, mutations, statementsNode, statement) {
-	const postureAvailable = ["Stand", "Sit"];
+	const postureAvailable = ["Stand", "Crouch"];
 	return createPostureBlock(statementsNode, postureAvailable, "Stand", 'movements_goToPosture');
 };
 

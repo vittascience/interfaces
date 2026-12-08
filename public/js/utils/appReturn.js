@@ -23,7 +23,9 @@
 
     function addButton() {
         if (document.getElementById('vitta-app-return')) return;
-        const label = document.documentElement.lang.startsWith('fr') ? "Retour à l'application" : 'Back to the app';
+        // lng cookie first: some pages (classroom header.html) hardcode <html lang="fr">
+        const lang = (document.cookie.match(/(?:^|;\s*)lng=([^;]*)/) || [])[1] || document.documentElement.lang;
+        const label = lang.startsWith('fr') ? "Retour à l'application" : 'Back to the app';
         const button = document.createElement('a');
         button.id = 'vitta-app-return';
         button.href = url.href;

@@ -89,7 +89,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
             "name": "MESSAGE_NAME"
         }],
         "inputsInline": true,
-        "output": "String",
+        "output": null,
         "style": "network_blocks",
         "tooltip": "%{BKY_CYBERPI_WIFI_BROADCAST_GET_TOOLTIP}",
         "extensions": [

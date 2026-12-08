@@ -154,7 +154,9 @@ var $builtinmodule = function (name) {
             }
         });
 
-        var config = function (self, param, essid, password, max_clients, dhcp_hostname, channel, hidden, authmode) {
+        var config = function (self, param, essid, password, max_clients, dhcp_hostname, channel, hidden, authmode, security) {
+            // security: name of authmode on the Pico W (rp2)
+            if ((authmode === undefined || Sk.builtin.checkNone(authmode)) && security !== undefined && !Sk.builtin.checkNone(security)) authmode = security;
             if (Sk.ffi.remapToJs(param) === null) {
                 const ssid = Sk.ffi.remapToJs(essid);
                 if (ssid !== null) {
@@ -223,8 +225,8 @@ var $builtinmodule = function (name) {
             }
         };
 
-        config.co_varnames = ['self', 'param', 'essid', 'password', 'max_clients', 'dhcp_hostname', 'channel', 'hidden', 'authmode'];
-        config.$defaults = [Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none()];
+        config.co_varnames = ['self', 'param', 'essid', 'password', 'max_clients', 'dhcp_hostname', 'channel', 'hidden', 'authmode', 'security'];
+        config.$defaults = [Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none(), Sk.builtin.none()];
         $loc.config = new Sk.builtin.func(config);
 
     }, "WLAN", []);

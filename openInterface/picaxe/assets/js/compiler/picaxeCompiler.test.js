@@ -13,6 +13,8 @@ const OFFICIAL = [
     ["if w0 = 1 and w1 = 2 and pinC.3 > 3 then\npause 0\nendif", "000116c4995291a529858803d320210f8fc0"],
     ["main:\ndo while w0 = 1 and w1 < 2\npause 0\nloop\ndo until w0 = 1 or w1 = 2\nloop", "00018cc4996e91a180381f0c8017624cb948d0802fd900e1f8"],
     ["for w1 = 2 to w2 step 3\nfor w3 = 0 to 1000\nnext w3\nnext w1", "000166552342a0e17938f03e88007cbd3348da9002cfc0"],
+    ["symbol i = w0\nfor i = 5 to 1 step -1\nnext i", "0000c0555325e4c95640167e"],
+    ["symbol i = w0\nfor i = 5 to 1 step -2\nnext i", "0000c6555325e9192ac802cfc0"],
     ["gosub a1\ngosub a2\nend\na1:\nreturn\na2:\npause 0\nreturn", "0000ea7008058380802f7e6cf86ff0000006801440"],
     ["readadc A.0, w0\nreadadc10 C.7, w5\nsound B.2, (w1, 255)\nsertxd(\"Bonjour\",13,10)\nsertxd(#w0,13,10)", "00024e3c0c87c273c4a96ff1a13c295f2139bdcdce6a737b9d5ce4dd6d09e14ae32eeb68fc"],
 ];

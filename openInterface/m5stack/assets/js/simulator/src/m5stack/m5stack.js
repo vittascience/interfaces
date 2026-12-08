@@ -37,6 +37,29 @@ var $builtinmodule = function (name) {
 
 	m5stack.lcd = new M5Screen();
 
+	// Battery (power): not wired to a battery in the simulator, values of a charged battery on USB
+	var M5Power = new Sk.misceval.buildClass(m5stack, function ($gbl, $loc) {
+		$loc.__init__ = new Sk.builtin.func(function (self) {
+			self.charge = true;
+			return Sk.builtin.none();
+		});
+		$loc.isCharging = new Sk.builtin.func(function (self) {
+			return Sk.builtin.bool(self.charge !== false); // created from JS: no __init__, charging by default
+		});
+		$loc.isChargeFull = new Sk.builtin.func(function (self) {
+			return Sk.builtin.bool(true);
+		});
+		$loc.getBatteryLevel = new Sk.builtin.func(function (self) {
+			return new Sk.builtin.int_(100);
+		});
+		$loc.setCharge = new Sk.builtin.func(function (self, state) {
+			self.charge = Sk.misceval.isTrue(state);
+			return Sk.builtin.none();
+		});
+	}, "M5Power", []);
+
+	m5stack.power = new M5Power();
+
 	var BtnChild = new Sk.misceval.buildClass(m5stack, function ($gbl, $loc) {
 
 		BtnChild__init__ = function (self, btn) {

@@ -354,7 +354,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LED", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -391,7 +391,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LED", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -1004,7 +1004,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LEDs", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -1052,7 +1052,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                     ["1", "1"],
                     ["2", "2"],
                     ["3", "3"],
-                    ["les 4 LED", "all"]
+                    ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
                 ]
             }, {
                 "type": "input_value",
@@ -3340,7 +3340,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LED", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -3377,7 +3377,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LED", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -4107,7 +4107,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LEDs", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -4144,7 +4144,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LEDs", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -4983,7 +4983,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LED", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -5020,7 +5020,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["les 4 LED", "all"]
+                ["%{BKY_ROBOTS_ALL_4_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",

@@ -61,14 +61,10 @@ Blockly.Python.sensors_get_microphone = function (block) {
 
 //ir communication
 Blockly.Python.sensors_get_ir_communication = function (block) {
-    return ["prox_com_rx", Blockly.Python.ORDER_ATOMIC];
+    return ["prox_comm_rx", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.sensors_get_ir_remote = function (block) {
     const mode = block.getFieldValue('MODE');
     return [`rc5_${mode}`, Blockly.Python.ORDER_ATOMIC];
-}
-
-
-
-
+};

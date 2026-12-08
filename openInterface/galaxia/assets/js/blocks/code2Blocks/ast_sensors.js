@@ -40,7 +40,7 @@ utils.prototypeBlocks['accelerometer.get_x'] = function (type, fields, values, m
 utils.prototypeBlocks['accelerometer.get_y'] = function (type, fields, values, mutations, statementsNode, statement) {
     return {
         type: 'sensors_getAcceleration',
-        fields: { AXIS: 'x' },
+        fields: { AXIS: 'y' },
         values: null,
         mutations: null,
         statementsNode: null,

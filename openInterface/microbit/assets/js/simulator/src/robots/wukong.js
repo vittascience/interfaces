@@ -62,6 +62,17 @@ var $builtinmodule = function (name) {
 
         $loc.set_servo = new Sk.builtin.func(set_servo);
 
+        // ambient light of the board (0 to 100, breathing mode): no visual in the simulator, the state is kept
+        $loc.set_light = new Sk.builtin.func(function (self, light) {
+            self.light = Sk.ffi.remapToJs(light);
+            return Sk.builtin.none.none$;
+        });
+
+        $loc.set_light_breath = new Sk.builtin.func(function (self, breath) {
+            self.lightBreath = Sk.misceval.isTrue(breath);
+            return Sk.builtin.none.none$;
+        });
+
         $loc.set_servo_speed = new Sk.builtin.func(function (self, servo, speed) {
 
             if (speed.v > 100 || speed.v < -100) {

@@ -211,7 +211,16 @@ function stm32_alphabot_v2_mod(stm32_alphabot_v2, import_modules) {
             return Sk.builtin.none();
         });
 
-        $loc.readInfrared = new Sk.builtin.func(function (self) { });
+        // obstacles of the IR detectors (sliders of the obstacle module), with the values of the library
+        $loc.LEFT_OBSTACLE = new Sk.builtin.str('L');
+        $loc.RIGHT_OBSTACLE = new Sk.builtin.str('R');
+        $loc.BOTH_OBSTACLE = new Sk.builtin.str('B');
+        $loc.NO_OBSTACLE = new Sk.builtin.str('N');
+        $loc.readInfrared = new Sk.builtin.func(function (self) {
+            const left = Simulator.getSliderValue('alphabot-obstacle', '_l') == 1;
+            const right = Simulator.getSliderValue('alphabot-obstacle', '_r') == 1;
+            return new Sk.builtin.str(left && right ? 'B' : left ? 'L' : right ? 'R' : 'N');
+        });
 
         $loc._pcf8574_write = new Sk.builtin.func(function (self, data) { });
 

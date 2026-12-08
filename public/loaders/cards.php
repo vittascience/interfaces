@@ -33,7 +33,7 @@ return [
     "photon" => ["photon-pers", 320, 317],
     "pico" => ["pico-logo", 320, 127],
     "primastem" => ["primastem-pers", 253, 320],
-    "matatalab" => ["matatalab-pers", 253, 320],
+    "matatalab" => ["matatalab-pers", 296, 320],
     "skykick" => ["skykick-pers", 253, 320],
     "python" => ["python-couleur", 320, 320],
     "quickpi" => ["quickpi", 320, 166],

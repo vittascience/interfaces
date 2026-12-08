@@ -21,6 +21,10 @@ Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TOOLTIP'] = 'يتيح عرض أيقو�
 // Input/Output - STeaMi Buttons
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TITLE'] = 'إذا كان الزر %1 %2 ف';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TOOLTIP'] = 'يتيح تنفيذ تعليمات حسب حالة أزرار بطاقة STeaMi المدمجة (A, B, Menu, Up, Down, Left, Right).';
+Blockly.Msg['IO_STEAMI_BUTTON_UP'] = 'Up';
+Blockly.Msg['IO_STEAMI_BUTTON_DOWN'] = 'Down';
+Blockly.Msg['IO_STEAMI_BUTTON_LEFT'] = 'Left';
+Blockly.Msg['IO_STEAMI_BUTTON_RIGHT'] = 'Right';
 // Sensors - STeaMi APDS9960 - Ambient Light / Proximity / Gesture
 Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TITLE"] = "[APDS9960] %1";
 Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TOOLTIP"] = "يعيد مستوى الإضاءة المحيطة (باللوكس)، المسافة المقاسة (بحد أقصى 100 مم) أو الإيماءة المكتشفة (left, right, up, down, near, far أو 'unknown' إذا لم يتم اكتشاف أي إيماءة) بواسطة المستشعر APDS9960";

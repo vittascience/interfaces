@@ -1,4 +1,13 @@
 /**
+ * Arguments of a colour input: "r, g, b" for a fixed colour, "*colour" for a variable (tuple), which crashed the
+ * generator (no components to read in its code).
+ */
+Blockly.Python.cyberpiColourArgs = function (colour) {
+    const fixed = String(colour).match(/^\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/);
+    return fixed ? fixed.slice(1, 4).join(", ") : "*" + colour;
+};
+
+/**
  * @fileoverview Display generators for CyberPi.
  */
 
@@ -15,8 +24,8 @@ Blockly.Python.cyberpi_led_on_all_RGB = function (block) {
 Blockly.Python.cyberpi_led_on_all_palette = function (block) {
     Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
     const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
-    const colourList = colour.match(/([0-9]{1,3})/g);
-    return "cyberpi.led.on(" + colourList[0] + ", " + colourList[1] + ", " + colourList[2] + ")" + NEWLINE;
+    const colourArgs = Blockly.Python.cyberpiColourArgs(colour);
+    return "cyberpi.led.on(" + colourArgs + ")" + NEWLINE;
 };
 
 Blockly.Python.cyberpi_led_on_RGB = function (block) {
@@ -31,9 +40,9 @@ Blockly.Python.cyberpi_led_on_RGB = function (block) {
 Blockly.Python.cyberpi_led_on_palette = function (block) {
     Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
     const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
-    const colourList = colour.match(/([0-9]{1,3})/g);
+    const colourArgs = Blockly.Python.cyberpiColourArgs(colour);
     const id = Blockly.Python.valueToCode(block, "ID", Blockly.Python.ORDER_NONE) || "\'all\'";
-    return "cyberpi.led.on(" + colourList[0] + ", " + colourList[1] + ", " + colourList[2] + ", id=" + id + ")" + NEWLINE;
+    return "cyberpi.led.on(" + colourArgs + ", id=" + id + ")" + NEWLINE;
 };
 
 Blockly.Python.cyberpi_led_on_duration = function (block) {
@@ -41,10 +50,10 @@ Blockly.Python.cyberpi_led_on_duration = function (block) {
     Blockly.Python.addImport('utime', IMPORT_UTIME);
     const id = block.getFieldValue("ID");
     const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
-    const colourList = colour.match(/([0-9]{1,3})/g);
+    const colourArgs = Blockly.Python.cyberpiColourArgs(colour);
     const duration = Blockly.Python.valueToCode(block, "DURATION", Blockly.Python.ORDER_NONE) || "1";
     const idArg = id == "all" ? "" : "id=" + id;
-    return "cyberpi.led.on(" + colourList[0] + ", " + colourList[1] + ", " + colourList[2] + (idArg ? ", " + idArg : "") + ")" + NEWLINE
+    return "cyberpi.led.on(" + colourArgs + (idArg ? ", " + idArg : "") + ")" + NEWLINE
         + "utime.sleep(" + duration + ")" + NEWLINE
         + "cyberpi.led.off(" + idArg + ")" + NEWLINE;
 };
@@ -166,7 +175,7 @@ Blockly.Python.cyberpi_chart_map = function (block) {
     const value = Blockly.Python.valueToCode(block, "VALUE", Blockly.Python.ORDER_ADDITIVE) || "0";
     const min1 = Blockly.Python.valueToCode(block, "MIN", Blockly.Python.ORDER_ADDITIVE) || "0";
     const max1 = Blockly.Python.valueToCode(block, "MAX", Blockly.Python.ORDER_ADDITIVE) || "0";
-    return ["map(" + value + ", " + min1 + ", " + max1 + ", 0, 100)", Blockly.Python.ORDER_ATOMIC];
+    return ["map_value(" + value + ", " + min1 + ", " + max1 + ", 0, 100)", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.cyberpi_chart_set_brush = function (block) {
@@ -180,6 +189,28 @@ Blockly.Python.cyberpi_chart_set_brush = function (block) {
 Blockly.Python.cyberpi_chart_set_brush_palette = function (block) {
     Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
     const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
-    const colourList = colour.match(/([0-9]{1,3})/g);
-    return "cyberpi.display.set_brush(" + colourList[0] + ", " + colourList[1] + ", " + colourList[2] + ")" + NEWLINE;
+    const colourArgs = Blockly.Python.cyberpiColourArgs(colour);
+    return "cyberpi.display.set_brush(" + colourArgs + ")" + NEWLINE;
+};
+
+Blockly.Python.cyberpi_led_show = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    const colours = Blockly.Python.valueToCode(block, "COLORS", Blockly.Python.ORDER_NONE) || "''";
+    return "cyberpi.led.show(" + colours + ")" + NEWLINE;
+};
+
+Blockly.Python.cyberpi_led_add_brightness = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    const brightness = Blockly.Python.valueToCode(block, "BRIGHTNESS", Blockly.Python.ORDER_NONE) || "10";
+    return "cyberpi.led.add_bri(" + brightness + ")" + NEWLINE;
+};
+
+Blockly.Python.cyberpi_display_rotate_to = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi.display.rotate_to(" + block.getFieldValue("ANGLE") + ")" + NEWLINE;
+};
+
+Blockly.Python.cyberpi_display_off = function () {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi.display.off()" + NEWLINE;
 };

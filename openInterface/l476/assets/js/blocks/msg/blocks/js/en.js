@@ -86,9 +86,9 @@ Blockly.Msg["DISPLAY_CHAINABLE_PALETTERGBLED_TOOLTIP"] = IMG_MODULE_LED_RGB + Bl
 Blockly.Msg["DISPLAY_CHAINABLE_ALLRGBLED_TITLE"] = "[Chainable LED] control all LED to R %1 G %2 B %3 on pins CIN %4 DIN %5";
 Blockly.Msg["DISPLAY_CHAINABLE_ALLRGBLED_TOOLTIP"] = IMG_MODULE_LED_RGB + Blockly.Tooltip.SEP + "Block controlling the color of the RGB LED, give a value between 0 and 255 for Red, Green and Blue.";
 Blockly.Msg["DISPLAY_CHAINABLE_PALETTEALLRGBLED_TITLE"] = "[Chainable LED] control all LED to %1 on pins CIN %2 DIN %3";
-Blockly.Msg["DISPLAY_CHAINABLE_PALETTEALLRGBLED_TOOLTIP"] = IMG_MODULE_LED_RGB + Blockly.Tooltip.SEP + "Bloc contrôlant la couleur des DEL RGB, choisir une couleur dans la palette.";
-Blockly.Msg["DISPLAY_CHAINABLE_RESETALLRGBLED_TITLE"] = "[Chainable LED] éteindre sur les broches CIN %1 DIN %2";
-Blockly.Msg["DISPLAY_CHAINABLE_RESETALLRGBLED_TOOLTIP"] = IMG_MODULE_LED_RGB + Blockly.Tooltip.SEP + "Bloc éteignant toutes les DEL RGB.";
+Blockly.Msg["DISPLAY_CHAINABLE_PALETTEALLRGBLED_TOOLTIP"] = IMG_MODULE_LED_RGB + Blockly.Tooltip.SEP + "Block controlling the color of the RGB LEDs, choose a color in the palette.";
+Blockly.Msg["DISPLAY_CHAINABLE_RESETALLRGBLED_TITLE"] = "[Chainable LED] turn off on pins CIN %1 DIN %2";
+Blockly.Msg["DISPLAY_CHAINABLE_RESETALLRGBLED_TOOLTIP"] = IMG_MODULE_LED_RGB + Blockly.Tooltip.SEP + "Block turning off all the RGB LEDs.";
 // Input/Output - L476
 Blockly.Msg["IO_WAIT_TITLE"] = "wait %1 %2";
 Blockly.Msg["IO_WAIT_TOOLTIP"] = "Stop the code execution (duration in seconds or milliseconds).";
@@ -768,3 +768,7 @@ Blockly.Msg['WIO_GET_CLASS_DATA_BY_ID_KEYWORDS'] = 'Wio, class, ID';
 Blockly.Msg['WIO_GET_CLASS_MAX_ID_KEYWORDS'] = 'Wio, class, maximum, ID';
 Blockly.Msg['WIO_GET_STATUS_KEYWORDS'] = 'Wio, status';
 Blockly.Msg['SENSORS_VL53L0X_GETRANGEMILLIMETERS_KEYWORDS'] = 'VL53L0X, distance, laser';
+
+// Robots - option "all the LEDs" of the Alphabot (4) and Donutbot (8) RGB LEDs
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";
+Blockly.Msg["ROBOTS_ALL_8_LEDS"] = "all 8 LEDs";

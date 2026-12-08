@@ -21,6 +21,26 @@ const TOOLBOX_SCRATCH_CATEGORIES = [
     },
     {
         "kind": "category",
+        "toolboxitemid": "communication",
+        "name": "%{BKY_CATEGORY_COMMUNICATION}",
+        "style": "communication_category",
+        "cssConfig": {
+            "icon": "icon_blockly far fa-comment-dots"
+        },
+        "contents": []
+    },
+    {
+        "kind": "category",
+        "toolboxitemid": "sound",
+        "name": "%{BKY_CATEGORY_SOUND}",
+        "style": "sound_category",
+        "cssConfig": {
+            "icon": "icon_blockly fas fa-volume-up"
+        },
+        "contents": []
+    },
+    {
+        "kind": "category",
         "toolboxitemid": "sensors",
         "name": "%{BKY_CATEGORY_SENSORS}",
         "style": "sensors_category",
@@ -126,7 +146,9 @@ const TOOLBOX_SCRATCH_CONTENT = {
             "label": "%{BKY_SUBCATEGORY_TIME}",
             "blocks": [
                 'io_pause',
-                'io_waitUntil'
+                'io_waitUntil',
+                'io_initChronometer',
+                'io_getChronometer'
             ]
         },
         {
@@ -146,6 +168,24 @@ const TOOLBOX_SCRATCH_CONTENT = {
                 'controls_if',
                 'controls_if-else',
                 'logic_ternary'
+            ]
+        }
+    ],
+    "communication": [
+        {
+            "blocks": [
+                'communication_serialWrite',
+                'communication_graphSerialWrite'
+            ]
+        }
+    ],
+    "sensors": [
+        {
+            "blocks": [
+                'sensors_get_distance_from_obstacle',
+                'sensors_get_line_sensors',
+                'sensors_get_light',
+                'sensors_get_battery'
             ]
         }
     ],

@@ -212,8 +212,9 @@ const $builtinmodule = function () {
             const soundPATH = `/openInterface/winky/assets/media/simulator/sounds/s_${soundName.toLowerCase()}.mp3`;
             if (!Simulator.Mosaic.specific.soundPlaying) {
                 const audio = new Audio(soundPATH);
+                // default volume of the robot: half of the 0-255 scale
                 if (typeof self.volume === 'undefined') {
-                    self.volume = 0.5;
+                    self.volume = 128;
                 }
                 audio.volume = (self.volume / 255).toFixed(2);
                 audio.addEventListener('ended', function () {

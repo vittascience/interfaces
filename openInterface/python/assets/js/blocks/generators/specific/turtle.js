@@ -64,7 +64,8 @@ Blockly.Python.turtle_write = function (block) {
     Blockly.Python.addImport('turtle', IMPORT_TURTLE_ALL);
     const size = Blockly.Python.valueToCode(block, "VALUE", Blockly.Python.ORDER_NONE) || "None";
     const word = Blockly.Python.valueToCode(block, "TYPE", Blockly.Python.ORDER_NONE) || "None";
-    return "turtle.write(" + word + ", None, None, \"" + size + "pt normal\")" + NEWLINE;
+    // align and font as expected by CPython too (font: tuple family, size, style), also read by Skulpt
+    return "turtle.write(" + word + ", False, \"left\", (\"Arial\", " + size + ", \"normal\"))" + NEWLINE;
 };
 
 Blockly.Python.turtle_shape = function (block) {

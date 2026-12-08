@@ -84,7 +84,7 @@ Blockly.Msg["DISPLAY_4DIGIT_SETNUMBER_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blo
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TITLE"] = "[4-Digit module] show clock on pins CLK %1 DIO %2";
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blockly.Tooltip.SEP + "Enable to show clock on grove 4-digit display (TM1637) on digital pins from P0 to P20. Warning, getting real clock is possible only if micro:bit stay in power on mode.";
 Blockly.Msg["DISPLAY_4DIGIT_NUMBER"] = "number";
-Blockly.Msg["DISPLAY_4DIGIT_TEMPERATURE"] = Blockly.Msg["SENSORS_TEMPERATURE"];
+Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = "temperature";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TITLE"] = "[LED Bar module] set level of %1 on pins DI %2 DCKI %3";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TOOLTIP"] = IMG_MODULE_LED_BAR + Blockly.Tooltip.SEP + "Enable to show level of input value on grove LED bar display (MY9221) on digital pins from P0 to P20.";
 Blockly.Msg["DISPLAY_MY9221_REVERSE_TITLE"] = "[LED Bar Module] invert display %1 DI pins %2 DCKI %3";
@@ -505,7 +505,7 @@ Blockly.Msg["SENSORS_SCD30_READDATA_TOOLTIP"] = IMG_MODULE_SCD30 + Blockly.Toolt
 Blockly.Msg["SENSORS_SCD30_CO2"] = "carbon dioxide (CO2) (ppm)";
 Blockly.Msg["SENSORS_SCD30_TEMP"] = Blockly.Msg["SENSORS_TEMPERATURE"];
 Blockly.Msg["SENSORS_SCD30_HUM"] = Blockly.Msg["SENSORS_HUMIDITY"];
-Blockly.Msg["SENSORS_SCD30_FORCED_CALIBRATION_TITLE"] = "[Capteur SCD30] force recalibration to %1 (ppm)";
+Blockly.Msg["SENSORS_SCD30_FORCED_CALIBRATION_TITLE"] = "[SCD30 sensor] force recalibration to %1 (ppm)";
 Blockly.Msg["SENSORS_SCD30_FORCED_CALIBRATION_TOOLTIP"] = IMG_MODULE_SCD30 + Blockly.Tooltip.SEP + "Force the calibration of the SCD30 sensor to the given value (in ppm). Go outside (where the concentration is around approximately 420 ppm, i.e. clean air), reset the board, then wait 2 minutes. Tip: Use button A or B on the BBC micro:bit board to control the start of calibration. Otherwise, by reconnecting the board, the program launches and performs a calibration again that is not necessarily desired.";
 Blockly.Msg["SENSORS_AIR_QUALITY_GETVALUE_TITLE"] = "[Air Quality Sensor] value on pin %1";
 Blockly.Msg["SENSORS_AIR_QUALITY_GETVALUE_TOOLTIP"] = IMG_MODULE_AIR_QUALITY + Blockly.Tooltip.SEP + "Returns value of air quality (from 0 to 1023) on pins P0 through P4, or P10.";
@@ -2289,3 +2289,6 @@ Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_NAME_KEYWORDS'] = 'learned, assign, labe
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_OSD_KEYWORDS'] = 'annotation';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_CLEAR_OSD_KEYWORDS'] = 'remove, displayed, text';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_SAVE_MODEL_TO_TF_CARD_KEYWORDS'] = 'load, storage';
+
+// Robots - option "all the LEDs" of the 4 RGB LEDs of the robots
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";

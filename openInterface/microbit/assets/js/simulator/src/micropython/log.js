@@ -26,12 +26,21 @@ var $builtinmodule = function (name) {
     // async wait board to ensure that log module is loaded before adding button
     const waitBoard = async () => {
         return new Promise(resolve => {
-          const image = document.querySelector('.mb-log_base');
-          if (image.complete) {
-            resolve("board loaded");
-          } else {
-            image.addEventListener('load', () => resolve("board loaded"));
-          }
+          // the module can be added to the mosaic after the import of the library: waits for it (5 s at most)
+          let tries = 0;
+          const find = () => {
+            const image = document.querySelector('.mb-log_base');
+            if (!image) {
+              if (++tries < 50) setTimeout(find, 100);
+              return;
+            }
+            if (image.complete) {
+              resolve("board loaded");
+            } else {
+              image.addEventListener('load', () => resolve("board loaded"));
+            }
+          };
+          find();
         });
       };
       

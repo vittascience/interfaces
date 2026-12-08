@@ -1420,6 +1420,11 @@
     "noCodeToBlocksWarning": "Handskriven kod kan inte konverteras till block: om du går tillbaka till blockläge kommer det att ersättas av blockkoden vid nästa ändring. Fortsätta?",
     "placeholderError": "Fyll i alla fält ___ innan du kör programmet",
     "nameError": "Kontrollera att funktionsnamnet är korrekt",
+    "pythonSyntaxError": "Python-syntaxfel: kontrollera på den här raden (eller den föregående) \":\" i slutet av if/for/while/def, indraget, parenteserna och citattecknen.",
+    "webPreview": {
+        "showConsole": "Visa konsolen",
+        "hideConsole": "Dölj konsolen"
+    },
     "rewriteSpecialChar": "Byt namn på variabeln så att den inte innehåller specialtecken på rad ",
     "serialAPI": {
       "allowSerial": "Tillåt #enable-experimental-web-platform-features i 'chrome://flags/' för att öppna en seriell port.",
@@ -1428,6 +1433,10 @@
       "boardConnected": "Anslutning till seriell port lyckades!",
       "serialPortClosed": "Seriell port stängdes!",
       "boardDisconnected": "Kortet har kopplats från.",
+      "raspberrypiInvalidHostname": "[Raspberry Pi] Värdnamnet är ogiltigt. Ange Raspberry Pi:s värdnamn eller IP-adress i blocket \"[Raspberry Pi-server] värdnamn\".",
+      "raspberrypiConnecting": "[Raspberry Pi] Ansluter till värden {{host}}…",
+      "raspberrypiConnected": "[Raspberry Pi] Ansluten till värden: {{host}}",
+      "raspberrypiConnectionFailed": "[Raspberry Pi] Anslutningen till värden \"{{host}}\" misslyckades.",
       "raspberrypiDisconnected": "Raspberry Pi har kopplats från.",
       "boardMustBeConnectedForDownload": "Kortet måste vara anslutet till den seriella porten för att ladda upp programmet.",
       "boardMustBeConnectedForREPL": "Kortet måste vara anslutet till den seriella porten för att öppna Micropython REPL.",
@@ -1447,6 +1456,7 @@
       "checkBoardSettings": "Välj rätt kort i Inställningar, sedan Kortalternativ.",
       "flashFailed": "Det gick inte att skicka programmet.",
       "boardNotResponding": "Kortet svarar inte: kontrollera att roboten är påslagen.",
+      "cyberpiOldFirmware": "CyberPis firmware är för gammal för LAN-blocken: uppdatera den med mBlock och ladda sedan upp programmet igen.",
       "baudrateError": "Ett fel uppstod vid läsning från den seriella porten. Försök ändra baudrate i monitorinställningarna.",
       "firmwareWarning": "Observera: för att få alla funktioner med STM32-kortet, uppgradera firmware till version 1.17 enligt denna handledning: <b><a href=\"https://en.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Uppdatera firmware</a></b>",
       "compiling": "Kompilering pågår. Detta kan ta några sekunder...",
@@ -1465,7 +1475,7 @@
       "picaxeUnsupportedChip": "Direktuppladdning finns bara för AutoProgX2 (PICAXE-28X2). För detta kort, ladda ner .bas-filen och öppna den i PICAXE Editor."
     },
     "WebBluetoothAPI": {
-      "noWebBluetoothAPI": "Denna webbläsare stöder inte noWebBluetoothAPI. För att använda noWebBluetoothAPI behöver du en kompatibel webbläsare: <a href=\"https://www.google.com/intl/fr_fr/chrome/\">Chrome</a>, <a href=\"https://www.opera.com/\">Opera</a> eller <a href=\"https://www.microsoftedgeinsider.com/\">Edge</a>",
+      "noWebBluetoothAPI": "Denna webbläsare stöder inte Web Bluetooth API. För att använda Web Bluetooth API behöver du en kompatibel webbläsare: <a href=\"https://www.google.com/intl/fr_fr/chrome/\">Chrome</a>, <a href=\"https://www.opera.com/\">Opera</a> eller <a href=\"https://www.microsoftedgeinsider.com/\">Edge</a>",
       "noDeviceSelected": "Bluetooth-anslutning avbröts.",
       "badResponse": "Ett fel uppstod under uppladdningen. Försök ladda upp via Bluetooth igen.",
       "uploadFailed": "Bluetooth-uppladdningen misslyckades. Ladda upp programmet via USB och försök sedan igen med Bluetooth.",
@@ -1754,6 +1764,7 @@
         "importAdacraft": "Importera ett projekt från din dator",
         "synchronizeArduino": "Synkronisera C++-koden med blocken",
         "synchronizePython": "Synkronisera Python-koden med blocken",
+        "synchronizeWeb": "Synkronisera HTML-, CSS- och JavaScript-koden med blocken",
         "disableSynchronize": "Det finns ingen skillnad mellan kod och block",
         "alreadySynchronize": "Koden är redan synkroniserad",
         "disableConnectBoard": "Din webbläsare stöder inte den här funktionen",
@@ -1985,6 +1996,7 @@
         "axeY": "<i class=\"fas fa-arrows-alt-v\"></i> Y-axel",
         "axeYShort": "Y-axel",
         "buttons": {
+          "settings": "Konsolinställningar",
           "datasToShow": "<span class=\"fa fa-chart-line\"></span>Visa befintliga data:",
           "datasToShowShort": "<span class=\"fa fa-chart-line\"></span> Data: ",
           "valuesToShow": "<span class=\"fa fa-filter\"></span> Antal värden:",
@@ -2053,6 +2065,9 @@
           "selectBoard": "Välj kortet",
           "boardView": "Simulerad kortvy",
           "describeBoard": "Beskriv tillståndet för kortet",
+          "boardButton": "Knapp",
+          "boardLogo": "Pekkänslig logotyp",
+          "boardPin": "Stift",
           "stateEmpty": "Ingen utdata har ändrats än: kör programmet.",
           "stateOn": "hög",
           "stateOff": "låg",
@@ -2103,11 +2118,14 @@
         }
       },
       "messages": {
+        "senseHatRequired": "Välj kortet \"Sense HAT\" i simulatorns kortväljare för att använda dessa block.",
         "start": "Starta simulering",
         "stop": "Stoppa simulering",
         "module": "Modulen",
         "importError": "är ännu inte implementerad.</br>Du kan fortfarande ladda upp kod till enheten för att se hur den faktiskt fungerar.",
         "sentData": "Skickade data:",
+        "niryoPoseOutOfRange": "Positionen är utom räckhåll för Niryo-roboten.",
+        "photonFollowLineRobotOnly": "Linjeföljning är inte tillgänglig i simulatorn: skicka programmet till Photon-roboten.",
         "crash": "Kraschskydd aktiverat: Det här sker när din kod innehåller en oändlig loop utan anrop till sleep(). Åtgärda koden innan du försöker igen.",
         "variables-panel-msg": "Detta program innehåller inga variabler",
         "replaySimulator": "Kör om simulatorn för att skicka data",
@@ -2640,6 +2658,7 @@
         },
         "searchPlaceholder": "Sök projekt",
         "categories": {
+          "pendingSync": "Väntar på synkronisering",
           "public": "&nbsp;Offentlig",
           "private": "&nbsp;Privat",
           "userTitle": "Mina projekt",
@@ -2766,6 +2785,7 @@
       },
       "microbitBLE": {
         "title": "Hur parar du din Micro:bit V2?",
+        "dontShowAgain": "Visa inte igen",
         "content": "För att sätta Micro:bit V2-kortet i <strong>parningsläge</strong>, tryck samtidigt på <strong>A</strong>- och <strong>B</strong>-knapparna på kortet. Med A- och B-knapparna fortsatt intryckta, tryck och släpp <strong>reset</strong>-knappen på <strong>kortets baksida</strong>. Flera dioder i matrisen tänds. Bluetooth-symbolen visas kort, sedan bildar dioderna ett mönster. Micro:bit-kortet är nu i <strong>parningsläge</strong>."
       }
     },
@@ -3673,6 +3693,7 @@
         "rgpdInfoClose": "Stäng GDPR-information"
       },
       "edgeDevice": {
+        "paramTitle": "Inställningar",
         "title": "Mikrokontroller",
         "deviceConnection": "Anslut kortet",
         "deviceDisconnection": "Koppla från kortet",
@@ -3963,6 +3984,7 @@
       }
     },
     "aiTextInterface": {
+      "temperatureGauge": "Temperaturreglage",
       "quickPrompts": {
         "length": 91,
         "text": [
@@ -4191,6 +4213,7 @@
         "clear": "Rensa",
         "regenerate": "Generera om",
         "send": "Skicka",
+        "stop": "Stoppa genereringen",
         "tuto": "Guide",
         "report": "Rapportera",
         "moderation": "Moderering",
@@ -4399,7 +4422,7 @@
           "contextLength": "32k Tokens",
           "availableState": "Kommer snart!"
         },
-        "mistral-small-3.2-24b-instruct-2506": {
+        "mistral-small-3-2-24b-instruct-2506": {
           "description": "Kompakt, snabb modell för vardagliga uppgifter."
         },
         "mistral-medium-3-5": {
@@ -4614,6 +4637,7 @@
       }
     },
     "imageGenerate": {
+      "collapsePanel": "Fäll ihop panelen",
       "editor": {
         "imagePrompt": "bildprompt",
         "negativePrompt": "negativ prompt",
@@ -6734,6 +6758,7 @@
           }
         },
         "warning-message": "Laddar projekt ...",
+        "offline": "Ingen internetanslutning. Endast projekt som sparats på den här enheten kan öppnas.",
         "no-project": "Inget projekt hittades.",
         "toggle-all": "Växla alla kategorier",
         "localSelection": {
@@ -6773,6 +6798,7 @@
           },
           "messages": {
             "saveConnect": "Logga in för att spara ditt projekt.",
+            "offline": "Ingen internetanslutning: det går att spara i kontot när anslutningen är tillbaka. Skriptet kan fortfarande laddas ner.",
             "success": {
               "new": "Nytt projekt har skapats!",
               "already": "Projektet är redan sparat",
@@ -7506,7 +7532,7 @@
       "sync": {
         "content": {
           "warn": {
-            "question": "Vill du synkronisera Python-läget med blocken?",
+            "question": "Vill du synkronisera koden med blocken?",
             "hint": " Du kommer att förlora de ändringar du gjort manuellt..."
           }
         },

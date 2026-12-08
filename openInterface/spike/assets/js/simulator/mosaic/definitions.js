@@ -93,7 +93,7 @@ Simulator.Mosaic.specific = {
             value: "",
         },
         {
-            regex: /motor\.(run(|_for_time|_to_relative_position|_to_absolute_position|stop))\(port\.A/,
+            regex: /motor\.(run(_for_time|_to_relative_position|_to_absolute_position)?|stop)\(port\.A/,
             id: "spike-motor-portA",
             get title() { return i18next.t('code.simulator.modules.motor') },
             pin: "Port A",
@@ -102,7 +102,7 @@ Simulator.Mosaic.specific = {
             picture: "lego_motor.svg"
         },
         {
-            regex: /motor\.(run(|_for_time|_to_relative_position|_to_absolute_position|stop))\(port\.B/,
+            regex: /motor\.(run(_for_time|_to_relative_position|_to_absolute_position)?|stop)\(port\.B/,
             id: "spike-motor-portB",
             get title() { return i18next.t('code.simulator.modules.motor') },
             pin: "Port B",
@@ -110,17 +110,17 @@ Simulator.Mosaic.specific = {
             value: 0,
             picture: "lego_motor.svg"
         },
-        {
-            regex: /color_sensor\.color\(port\.A\)/gi,
-            id: "spike-ColorSensor-portA",
+        ...['A', 'B'].map(port => ({
+            regex: new RegExp(`color_sensor\\.color\\(port\\.${port}\\)`),
+            id: `spike-ColorSensor-port${port}`,
             get title() { return i18next.t('code.simulator.modules.colorSensor') },
-            pin: "Port A",
-            type: 'input',            
+            pin: `Port ${port}`,
+            type: 'input',
             class: 'RGB-circle',
             pictureAnimation: "Transparent.png",
             animate: function (Animator) {
 
             }
-        }
+        }))
     ]
 };

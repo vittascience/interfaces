@@ -21,6 +21,10 @@ Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TOOLTIP'] = 'Consente di visualizzare 
 // Input/Output - STeaMi Buttons
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TITLE'] = 'se il pulsante %1 %2 allora';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TOOLTIP'] = 'Consente di eseguire istruzioni in base allo stato dei pulsanti integrati nella scheda STeaMi (A, B, Menu, Up, Down, Left, Right).';
+Blockly.Msg['IO_STEAMI_BUTTON_UP'] = 'Up';
+Blockly.Msg['IO_STEAMI_BUTTON_DOWN'] = 'Down';
+Blockly.Msg['IO_STEAMI_BUTTON_LEFT'] = 'Left';
+Blockly.Msg['IO_STEAMI_BUTTON_RIGHT'] = 'Right';
 // Sensors - STeaMi APDS9960 - Ambient Light / Proximity / Gesture
 Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TITLE"] = "[APDS9960] %1";
 Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TOOLTIP"] = "Restituisce il livello di luce ambientale (in lux), la distanza misurata (massima 100 mm) o il gesto rilevato (sinistra, destra, su, giù, vicino, lontano o 'sconosciuto' se non è stato rilevato alcun gesto) dal sensore APDS9960";

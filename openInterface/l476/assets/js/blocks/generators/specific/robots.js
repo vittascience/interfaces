@@ -154,16 +154,9 @@ Blockly.Python.robots_alphabot_controlMotor = function (block) {
     if (block.getFieldValue("DIR") == "ANTICLOCKWISE") {
         dir = "-";
     }
-    let motor = "";
-    switch (block.getFieldValue("MOTOR")) {
-        case "RIGHT":
-            motor = "right";
-            break;
-        case "LEFT":
-            motor = "left";
-            break;
-    }
-    return "alphabot.setMotors(" + motor + "=" + dir + speed + ")" + NEWLINE;
+    // the AlphaBot_v2 library has one method per motor (setMotorLeft/setMotorRight), like on the WB55
+    const motor = block.getFieldValue("MOTOR") === "LEFT" ? "Left" : "Right";
+    return "alphabot.setMotor" + motor + "(" + dir + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")") + ")" + NEWLINE;
 };
 
 Blockly.Python.robots_alphabot_turnTo = function (block) {
@@ -187,9 +180,9 @@ Blockly.Python.robots_alphabot_stopMotors = function (block) {
         case "BOTH":
             return "alphabot.stop()" + NEWLINE;
         case "LEFT":
-            return "alphabot.setMotors(left=0)" + NEWLINE;
+            return "alphabot.setMotorLeft(0)" + NEWLINE;
         case "RIGHT":
-            return "alphabot.setMotors(right=0)" + NEWLINE;
+            return "alphabot.setMotorRight(0)" + NEWLINE;
         default:
             return "alphabot.stop()" + NEWLINE;
     }

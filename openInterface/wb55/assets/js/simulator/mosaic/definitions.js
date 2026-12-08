@@ -243,7 +243,9 @@ Simulator.Mosaic.specific = {
     extractPin: {
         'read-digital': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, ""),
         'write-digital': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, ""),
-        'pwm': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, "")
+        'pwm': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, ""),
+        // ADC('A0') => A0: an analog Grove module on the pin (# Potentiometer on A0) shares it with this generic reader
+        'read-analog': (str) => str.split('ADC(')[1].replace(/['")]/g, "")
     },
 
     setLed: function (state, selector, specificClass) {
@@ -264,6 +266,7 @@ Simulator.Mosaic.specific = {
     },
 
     createSliders: function () {
+        $('#alphabot-obstacle_slider_l, #alphabot-obstacle_slider_r').slider({ min: 0, max: 1, value: 0 });
         // Specific sliders
         // !Slider base : ultrasonic round-trip duration (in ms) _t
         $('#alphabot-ultrasonic_slider_t,' +
@@ -432,6 +435,20 @@ Simulator.Mosaic.specific = {
             type: 'output',
             value: "",
             picture: null
+        },
+        {
+            regex: /alphabot\.readInfrared\(\)/,
+            id: "alphabot-obstacle",
+            get title() { return i18next.t('code.simulator.modules.obstacleDetector') },
+            pin: 'AlphaBot2-Ar',
+            type: 'input',
+            // 1: obstacle in front of the IR detector
+            listeners: [
+                { default: 0, unit: '', color: "#f9d142", suffix: "_l", get title() { return i18next.t('code.simulator.modules.left') } },
+                { default: 0, unit: '', color: "#f9d142", suffix: "_r", get title() { return i18next.t('code.simulator.modules.right') } }
+            ],
+            pictureAnimation: "Transparent.png",
+            animate: Animator => $(Animator.valueId).html(Animator.value)
         },
         {
             regex: /AlphaBot_v2\(/gi,

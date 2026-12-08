@@ -203,6 +203,7 @@ Simulator.closingSimulator = async function () {
     await this.stop();
     if (this.audioContext !== null) {
         this.audioContext.close();
+        this.audioContext = null; // a closed context can't play again: the next sound creates a new one
     }
     if (this._hasTIsimulator()) {
         this.Mosaic.specific.ti.clearScreen(true);
@@ -470,7 +471,7 @@ Simulator.play = async function () {
     if (this.isVittaCompanionConnected()) return;
     $("#simulator_play").prop('disabled', true);
     $("#simulator_pause").prop('disabled', false);
-    if (this._has3DRobotSimulator() && typeof Simulator3D !== 'undefined' && typeof Simulator3D.pause === 'function') {
+    if (this._needs3DRobot() && typeof Simulator3D !== 'undefined' && typeof Simulator3D.pause === 'function') {
         Simulator3D.play();
     }
     if (this.wasPaused) {
@@ -537,7 +538,7 @@ Simulator.pause = function () {
         AndroidInterface.buddySayNo(40, 5);
     }
 
-    if (this._has3DRobotSimulator() && typeof Simulator3D !== 'undefined' && typeof Simulator3D.pause === 'function') {
+    if (this._needs3DRobot() && typeof Simulator3D !== 'undefined' && typeof Simulator3D.pause === 'function') {
         Simulator3D.pause();
     }
 
@@ -569,7 +570,7 @@ Simulator.replay = async function () {
         RobotSimulator.restartRobot();
         RobotSimulator.Pen.positions = new Array();
     }
-    if ((this._has3DRobotSimulator() || this._has3DInterface()) && typeof Simulator3D !== 'undefined') {
+    if ((this._needs3DRobot() || this._has3DInterface()) && typeof Simulator3D !== 'undefined') {
         // the scene is created at its first use: its model may still be loading (the program would act on nothing)
         await waitFor(() => Simulator3D.loadedHierarchie);
         if (typeof Simulator3D.startPosition !== 'undefined') {
@@ -1037,7 +1038,8 @@ Simulator.getSliderValue = function (id, suffix) {
  */
 Simulator.setSliderValue = function (id, value, suffix) {
     const sliderId = "#" + id + "_slider" + (suffix ? suffix : "");
-    if (typeof $(sliderId).slider('option', 'value') === 'object') {
+    // slider not created yet (module being added to the mosaic): nothing to set
+    if (!$(sliderId).data('ui-slider') || typeof $(sliderId).slider('option', 'value') === 'object') {
         return;
     }
     $(sliderId).slider('value', value);
@@ -1183,6 +1185,22 @@ Simulator._has3DInterface = function () {
  * check if interface has to add 3D Robot simulator.
  * @returns {boolean} state
  */
+/**
+ * 3D robot of the interface needed now: already created, or its robot used by the program. "typeof Simulator3D" creates
+ * the scene (models of several MB, rendering): not for a program of the board alone (l476 without Donutbot).
+ * @returns {boolean}
+ */
+Simulator._needs3DRobot = function () {
+    if (!this._has3DRobotSimulator()) return false;
+    if (typeof window.isSimulator3DCreated === 'function' && window.isSimulator3DCreated()) return true;
+    if (typeof window.isSimulator3DCreated !== 'function') return true; // not lazy: as before
+    if (!this.Mosaic || typeof this.Mosaic.getCurrentRobot3D !== 'function' || typeof Robots3D === 'undefined') return true;
+    const robotName = this.Mosaic.getCurrentRobot3D();
+    if (robotName === 'error') return true;
+    const robot = Robots3D[robotName];
+    return Boolean(robot && typeof this.code === 'string' && this.code.match(robot.CODE_REGEXP));
+};
+
 Simulator._has3DRobotSimulator = function (board) {
     if (INTERFACE_NAME == "esp32") {
         if (!board) board = Blockly.Constants.getSelectedBoard();
@@ -1620,6 +1638,21 @@ Simulator._getInterfaceModules = function () {
 /**
  * Update modules of mosaic simulator.
  */
+/**
+ * Code read to find the simulated modules: the pins given by a constant (#define LED 4, const int LED = 4) replaced by
+ * their value when the interface knows how (Mosaic.resolvePinConstants), the program itself is unchanged.
+ * @returns {string}
+ */
+Simulator._getDetectionCode = function () {
+    const code = this.code || '';
+    if (typeof this.Mosaic.resolvePinConstants !== 'function') return code;
+    if (this._detectionCodeSource !== code) {
+        this._detectionCodeSource = code;
+        this._detectionCode = this.Mosaic.resolvePinConstants(code);
+    }
+    return this._detectionCode;
+};
+
 Simulator.updateModules = async function () {
     if (this._hasTIsimulator()) {
         this.Mosaic.manageCompatibleTIboards();
@@ -1635,7 +1668,8 @@ Simulator.updateModules = async function () {
     //check all modules, add them if they weren't already present
     for (var i in this.modules) {
         const regex = this._checkRegex(this.modules[i]);
-        if (regex !== undefined && this.code.match(regex) && this.code.match(regex)[0]) {
+        const detectionCode = this._getDetectionCode();
+        if (regex !== undefined && detectionCode.match(regex) && detectionCode.match(regex)[0]) {
             this.addModule(this.modules[i], regex);
         }
     }
@@ -1677,7 +1711,7 @@ Simulator.updateModules = async function () {
         }
     }
 
-    if (this._has3DRobotSimulator() && typeof Simulator3D !== 'undefined') {
+    if (this._needs3DRobot() && typeof Simulator3D !== 'undefined') {
         if (typeof this.Mosaic !== 'undefined' && typeof this.Mosaic.getCurrentRobot3D === "function") {
             const robotName = this.Mosaic.getCurrentRobot3D();
             if (robotName === "error") {
@@ -1698,6 +1732,10 @@ Simulator.updateModules = async function () {
                 }
             }
         }
+    } else if (this._has3DRobotSimulator()) {
+        // no 3D robot in the program: scene not created, its container hidden
+        const container3D = document.getElementById('experience-3d-container');
+        if (container3D) container3D.style.display = 'none';
     }
 
     // Manage Web Server Simulator running.
@@ -1765,7 +1803,7 @@ Simulator.update_pinList = function () {
  * @param {RegExp} regex module regexp
  */
 Simulator.addModule = function (mod, regex) {
-    const moduleCode = this.code.split('\n')
+    const moduleCode = this._getDetectionCode().split('\n')
         .filter(line => (regex.test && regex.test(line)) || line.match(regex))
         .filter(unique);
 
@@ -1790,6 +1828,13 @@ Simulator.addModule = function (mod, regex) {
                 this.Components.Button.setPull(moduleId, mod.pull ? mod.pull : 'down');
             }
         }
+    };
+
+    // first group of the regex of the module that is a pin (ex: /PIN_UV_SENSOR_(A[0-9]{1,2})/), null otherwise
+    const capturedPin = (line) => {
+        if (!(regex instanceof RegExp)) return null;
+        const groups = line.match(new RegExp(regex.source, regex.flags.replace('g', ''))) || [];
+        return groups.slice(1).find((group) => group && new RegExp('^' + this.Mosaic.pin_regex.source + '$').test(group)) || null;
     };
 
     for (let i = 0; i < moduleCode.length; i++) {
@@ -1821,7 +1866,8 @@ Simulator.addModule = function (mod, regex) {
                                     secondPin = secondPin.match(this.Mosaic.pin_regex);
                                 }
                                 if (/UART/.test(pin_line)) {
-                                    pin = pin_line.match(/UART( |)[0-9]{1}/)[0].trim();
+                                    // "UART 1" (STM32) or "UART" alone (micro:bit: "# GPS on UART")
+                                    pin = pin_line.match(/UART( |)[0-9]?/)[0].trim();
                                 } else {
                                     pin = pin_line.match(this.Mosaic.pin_regex);
                                     if (!pin) {
@@ -1829,6 +1875,9 @@ Simulator.addModule = function (mod, regex) {
                                     }
                                 }
                             }
+                        } else if (capturedPin(moduleCode[i])) {
+                            // pin captured by the regex of the module (ex: mpx5700_readPressure(A0), PIN_UV_SENSOR_A0)
+                            pin = capturedPin(moduleCode[i]);
                         } else if (/PIN_/.test(moduleCode[i]) && regex.source.includes('PIN_')) {
                             const constantName = "PIN_" + codeFlag.toUpperCase().replace(/ /g, '_') + '_';
                             pin = moduleCode[i].match(regex)[0].replace(constantName, "");

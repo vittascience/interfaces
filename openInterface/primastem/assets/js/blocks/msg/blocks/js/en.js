@@ -27,9 +27,9 @@ Blockly.Msg['ACTUATORS_MOVE_FORWARD_DISTANCE_TOOLTIP'] = 'Allows the primaSTEM r
 Blockly.Msg['ACTUATORS_MOVE_BACKWARD_DISTANCE_TITLE'] = 'move backward by %1 (mm)';
 Blockly.Msg['ACTUATORS_MOVE_BACKWARD_DISTANCE_TOOLTIP'] = 'Allows the primaSTEM robot to move backward by a given distance.';
 Blockly.Msg['ACTUATORS_TURN_LEFT_TITLE'] = 'turn left by %1';
-Blockly.Msg['ACTUATORS_TURN_LEFT_TOOLTIP'] = 'Allows the primaSTEM robot to turn left by 45°, 90°, or 135°.';
+Blockly.Msg['ACTUATORS_TURN_LEFT_TOOLTIP'] = 'Allows the primaSTEM robot to turn left by the given angle (in degrees).';
 Blockly.Msg['ACTUATORS_TURN_RIGHT_TITLE'] = 'turn right by %1';
-Blockly.Msg['ACTUATORS_TURN_RIGHT_TOOLTIP'] = 'Allows the primaSTEM robot to turn right by 45°, 90°, or 135°.';
+Blockly.Msg['ACTUATORS_TURN_RIGHT_TOOLTIP'] = 'Allows the primaSTEM robot to turn right by the given angle (in degrees).';
 Blockly.Msg['ACTUATORS_PLAY_SOUND_TITLE'] = 'play sound no.%1';
 Blockly.Msg['ACTUATORS_PLAY_SOUND_TOOLTIP'] = 'Allows playing a sound between 1 and 20.';
 

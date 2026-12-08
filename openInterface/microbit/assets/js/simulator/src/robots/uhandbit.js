@@ -13,7 +13,7 @@ const $builtinmodule = function (name) {
             return new Sk.builtin.none();
         });
 
-    });
+    }, 'UhandbitServo', []);
 
     uhandbit.UhandbitColorSensor = new Sk.misceval.buildClass(uhandbit, function ($gbl, $loc) {
 
@@ -53,7 +53,7 @@ const $builtinmodule = function (name) {
             return new Sk.builtin.str(color);
         });
 
-    });
+    }, 'UhandbitColorSensor', []);
 
     return uhandbit;
 };

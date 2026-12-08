@@ -228,7 +228,16 @@ class CodeManager {
      * @returns {void}
      */
     _xmlToWorkspace(xml) {
-        Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), this._workspace);
+        // The translation of the code connects its blocks without the input checks: the saved project may not match them, and
+        // Blockly would reject the whole project.
+        const checker = this._workspace.connectionChecker;
+        const doTypeChecks = checker.doTypeChecks;
+        checker.doTypeChecks = () => true;
+        try {
+            Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), this._workspace);
+        } finally {
+            checker.doTypeChecks = doTypeChecks;
+        }
     };
     /**
      * Converts workspace dom to code in xml form.
@@ -356,7 +365,14 @@ class CodeManager {
      * @returns {string} code
      */
     getCode() {
-        return (this._getSelectedMode() == MODE_CODE || this._getSelectedMode() == MODE_CODE_ONLY) ? this.getTextCode() : this.getGeneratedCode();
+        const mode = this._getSelectedMode();
+        if (mode == MODE_CODE || mode == MODE_CODE_ONLY) return this.getTextCode();
+        // mixed mode with code -> blocks: the code typed by the user stays the reference (Code.generateCode shows it);
+        // the generated code is not regenerated after the translation and would replace the user's program
+        if (mode == MODE_MIXED && this.isCodeManuallyModified() && typeof Main !== 'undefined' && (Main.hasPython2Blocks() || Main.hasCpp2Blocks())) {
+            return this.getTextCode();
+        }
+        return this.getGeneratedCode();
     };
     /**
      * Gets default xml code.

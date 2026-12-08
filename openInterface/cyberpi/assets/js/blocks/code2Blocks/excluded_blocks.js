@@ -12,6 +12,23 @@ const LEARNED_REVERSE_TRANSLATION = true;
 // to modify each time we add a new block in reverse translation
 
 const AUTHORIZED_BLOCKS_DISPLAY = [
+    // sprites (methods of a variable, see ast_sprites.js)
+    'cyberpi_sprite_draw',
+    'cyberpi_sprite_draw_sketch',
+    'cyberpi_sprite_move',
+    'cyberpi_sprite_move_to',
+    'cyberpi_sprite_move_random',
+    'cyberpi_sprite_rotate',
+    'cyberpi_sprite_set_size',
+    'cyberpi_sprite_set_align',
+    'cyberpi_sprite_set_color',
+    'cyberpi_sprite_close_color',
+    'cyberpi_sprite_mirror',
+    'cyberpi_sprite_visibility',
+    'cyberpi_sprite_layer',
+    'cyberpi_sprite_get',
+    'cyberpi_sprite_is_touch',
+    'cyberpi_sprite_is_touch_edge',
     "cyberpi_led_on_all_palette",
     "cyberpi_led_on_all_RGB",
     "cyberpi_led_on_RGB",
@@ -58,6 +75,9 @@ const AUTHORIZED_BLOCKS_IO = [
     // Events
     'io_event_start',
     'io_event_is_press',
+    'io_event_motion',
+    'io_event_threshold',
+    'io_event_wifi_broadcast',
     'io_cyberpi_broadcast',
     'io_event_receive',
     // io blocks

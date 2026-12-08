@@ -2,13 +2,21 @@
  * @fileoverview Actuators generators for Loti-bot.
  */
 
+/**
+ * DISTANCE input (cm) in mm for the robot: computed here for a number, by the robot for a variable or an expression.
+ */
+const lotibotDistanceMm = function (block) {
+    const distance = Blockly.Python.valueToCode(block, "DISTANCE", Blockly.Python.ORDER_MULTIPLICATIVE) || '0';
+    return isNaN(Number(distance)) ? `${distance} * 10` : Number(distance) * 10;
+};
+
 Blockly.Python.actuators_set_motors = function (block) {
     Blockly.Python.addImport('lotibot', IMPORT_LOTIBOT);
     Blockly.Python.addInit('lotibot_init', 'lotibot = lotibot()');
     const direction = block.getFieldValue('DIRECTION');
-    const distance = Blockly.Python.valueToCode(block, "DISTANCE", Blockly.Python.ORDER_NONE);
+    const distance = lotibotDistanceMm(block);
     const speed = block.getFieldValue('SPEED');
-    return `lotibot.move${direction}(${distance * 10}, '${speed}')` + NEWLINE;
+    return `lotibot.move${direction}(${distance}, '${speed}')` + NEWLINE;
 };
 
 Blockly.Python.actuators_rotate_with_angle = function (block) {
@@ -23,8 +31,7 @@ Blockly.Python.actuators_rotate_with_angle = function (block) {
 Blockly.Python.actuators_draw_square = function (block) {
     Blockly.Python.addImport('lotibot', IMPORT_LOTIBOT);
     Blockly.Python.addInit('lotibot_init', 'lotibot = lotibot()');
-    const distance = Blockly.Python.valueToCode(block, "DISTANCE", Blockly.Python.ORDER_NONE);
-    return `lotibot.drawSquare(${distance * 10})` + NEWLINE;
+    return `lotibot.drawSquare(${lotibotDistanceMm(block)})` + NEWLINE;
 };
 
 Blockly.Python.actuators_stop = function (block) {

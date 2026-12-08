@@ -89,7 +89,7 @@ const uiButtons = {
     'sync': {
         classes: 'sync-code-span hide-sm hide-vsm',
         fontAwesome: 'fa fa-sync',
-        title: 'code.topbar.tooltips.synchronizePython',
+        title: 'code.topbar.tooltips.synchronizeWeb',
         onclick: 'syncCode()'
     },
     'redo': {

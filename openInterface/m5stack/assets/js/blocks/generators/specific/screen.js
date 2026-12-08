@@ -4,43 +4,57 @@
 
 // Screen
 
+// Color as an integer 0xRRGGBB at run time: tuple / list (r, g, b), "#rrggbb" text or integer, components within 0-255
+const DEF_M5_COLOR = `def m5_color(c, g=None, b=None):
+  if g is not None:
+    c = (c, g, b)
+  if isinstance(c, str):
+    return int(c.replace('#', '').replace('0x', ''), 16)
+  if isinstance(c, (tuple, list)):
+    r, g, b = [max(0, min(255, int(v))) for v in c[:3]]
+    return (r << 16) | (g << 8) | b
+  return int(c)`;
+
+/**
+ * Code of a color input: 0xRRGGBB computed here for a fixed color (picker, RGB numbers), m5_color() at run time for a
+ * variable or a calculation (they gave 0x00, 0xNaN or a crash of the generator).
+ */
+Blockly.Python.m5ColorFromInput = function (block, name) {
+    const inputBlock = block.getInputTargetBlock(name);
+    const code = Blockly.Python.valueToCode(block, name, Blockly.Python.ORDER_NONE);
+    if (!inputBlock || !code) return "0x000000";
+    const literal = code.match(/^\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/);
+    if (inputBlock.type === 'colour_picker' && literal) return Blockly.Python.m5ColorFromComponents(literal[1], literal[2], literal[3]);
+    Blockly.Python.addFunction('m5_color', DEF_M5_COLOR);
+    return "m5_color(" + code + ")";
+};
+
+Blockly.Python.m5ColorFromComponents = function (r, g, b) {
+    const isNumber = (value) => /^-?\d+(\.\d+)?$/.test(String(value));
+    if ([r, g, b].every(isNumber)) {
+        const hex = (value) => Math.max(0, Math.min(255, Math.round(Number(value)))).toString(16).padStart(2, '0');
+        return "0x" + hex(r) + hex(g) + hex(b);
+    }
+    Blockly.Python.addFunction('m5_color', DEF_M5_COLOR);
+    return "m5_color(" + r + ", " + g + ", " + b + ")";
+};
+
 Blockly.Python.screen_setBackgroundColorPalette = function (block) {
-    const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0, 0, 0)";
-    const colourList = colour.match(/([0-9]{1,3})/g);
-    // two hexadecimal digits per component (ex: 10 => "0a")
-    const addColor = (index) => parseInt(colourList[index]).toString(16).padStart(2, '0');
-    const colorHex = "0x" + addColor(0) + addColor(1) + addColor(2);
-    return "setScreenColor(" + colorHex + ")" + NEWLINE;
+    return "setScreenColor(" + Blockly.Python.m5ColorFromInput(block, "COLOR") + ")" + NEWLINE;
 };
 
 Blockly.Python.screen_setBackgroundColorRGB = function (block) {
     const r = Blockly.Python.valueToCode(block, "R", Blockly.Python.ORDER_NONE) || "0";
     const g = Blockly.Python.valueToCode(block, "G", Blockly.Python.ORDER_NONE) || "0";
     const b = Blockly.Python.valueToCode(block, "B", Blockly.Python.ORDER_NONE) || "0";
-    const addColor = (color) => parseInt(color).toString(16).padStart(2, '0');
-    const colorHex = "0x" + addColor(r) + addColor(g) + addColor(b);
-    return "setScreenColor(" + colorHex + ")" + NEWLINE;
+    return "setScreenColor(" + Blockly.Python.m5ColorFromComponents(r, g, b) + ")" + NEWLINE;
 };
 
 // Drawing
 
 // Common utils - color getter function
 Blockly.Python.getInputColor = function (block, name) {
-    let colorCode;
-    const inputBlock = block.getInput(name).connection.targetBlock();
-    if (inputBlock && inputBlock.type == 'colour_rgb') {
-        const c = Blockly.Python.valueToCode(block, name, Blockly.Python.ORDER_NONE);
-        colorCode = "int(" + c + '.replace("#", "0x"))';
-    } else if (inputBlock && inputBlock.type == 'colour_picker') {
-        const colour = Blockly.Python.valueToCode(block, name, Blockly.Python.ORDER_NONE);
-        const colourList = colour.match(/([0-9]{1,3})/g);
-        // two hexadecimal digits per component (ex: 10 => "0a")
-        const addColor = (index) => parseInt(colourList[index]).toString(16).padStart(2, '0');
-        colorCode = "0x" + addColor(0) + addColor(1) + addColor(2);
-    } else {
-        colorCode = "0x00";
-    }
-    return colorCode;
+    return Blockly.Python.m5ColorFromInput(block, name);
 };
 
 // Common utils - id getter function

@@ -459,7 +459,7 @@ Simulator.Mosaic.specific = {
 
 		},
 		{
-			regex: /prox_com\(\)/g,
+			regex: /prox_comm?\(\)/g,
 			id: 'thymio-prox-com',
 			get title() { return i18next.t('code.simulator.modules.irCom') },
 			pin: 'thymio',

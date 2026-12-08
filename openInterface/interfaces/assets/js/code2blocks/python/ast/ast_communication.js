@@ -19,42 +19,20 @@ utils.prototypeBlocks['print'] = function (type, fields, values, mutations, stat
 		statementsNode: {},
 		statement: null,
 	};
-	let argumentList = null;
-	let jumpLines = false;
-	let linesNumber = 1;
-
-	const checkType = ['integer', 'identifier', 'subscript', 'binary_operator', 'string', 'call'];
-	if (statementsNode[0].type === 'binary_operator') {
-		for (const node of statementsNode[0].children) {
-			if (checkType.includes(node.type)) {
-				if (node.type === 'string') {
-					const stringContent = node.children[1];
-					const checkSequence = stringContent.children.filter((child) => child.type === 'escape_sequence').length;
-					if (checkSequence > 0) {
-						jumpLines = true;
-						linesNumber = stringContent.children.length;
-					} else {
-						serialPrintBlock.statementsNode.TEXT = { type: 'string', text: stringContent.text.replace(/["']/g, '') };
-					}
-				} else {
-					serialPrintBlock.statementsNode.TEXT = node;
-				}
-			}
-		}
-	} else {
-		if (checkType.includes(statementsNode[0].type)) {
-			statementsNode[0].text = statementsNode[0].text.replace(/["']/g, '');
-			serialPrintBlock.statementsNode = { TEXT: statementsNode[0] };
+	let text = statementsNode[0];
+	let linesNumber = 0;
+	if (text.type === 'binary_operator') {
+		// print(text + "\n"): the newlines of the block are at the end of the text
+		const [left, operator, right] = text.children;
+		const suffix = operator.type === '+' && right.type === 'string' ? utils.extractString(right)?.text : '';
+		if (/^(\\n)+$/.test(suffix)) {
+			text = left;
+			linesNumber = suffix.length / 2;
 		}
 	}
-
-	if (jumpLines) {
-		serialPrintBlock.mutations = { newlines: true };
-		serialPrintBlock.fields = { NEWLINES: linesNumber };
-	} else {
-		serialPrintBlock.mutations = { newlines: false };
-		serialPrintBlock.statementsNode.TEXT = statementsNode[0];
-	}
+	if (linesNumber) serialPrintBlock.fields = { NEWLINES: linesNumber };
+	serialPrintBlock.mutations = { newlines: linesNumber > 0 };
+	serialPrintBlock.statementsNode = { TEXT: text };
 	return serialPrintBlock;
 };
 
@@ -138,3 +116,20 @@ utils.prototypeBlocks['print_with_separator'] = function (type, fields, values, 
 
 	return serialPrintSeparatorBlock;
 };
+// "play the frequency on the computer" block of the MicroPython STM32 boards: print('@music:' + str(440) + '|')
+const musicFrequency = function (type, fields, values, mutations, statementsNode) {
+	const concat = statementsNode?.[0];
+	const call = concat?.type === 'binary_operator' ? concat.children[0]?.children?.[2] : null;
+	if (!/^'@music:'\s*\+\s*str\(/.test(concat?.text || '') || call?.type !== 'call' || call.children[0]?.text !== 'str') return null;
+	const frequency = utils.getArgumentList(call.children.find((child) => child.type === 'argument_list').children)[0];
+	if (!frequency) return null;
+	return {
+		type: 'communication_playComputerFrequency',
+		fields: {},
+		values: { FREQUENCY: null },
+		mutations: null,
+		statementsNode: { FREQUENCY: frequency },
+		statement: null,
+	};
+};
+for (const board of ['wb55', 'l476', 'steami']) utils.prototypeBlocks[`music_note_${board}`] = musicFrequency;

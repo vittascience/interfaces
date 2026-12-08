@@ -45,7 +45,7 @@ const LIB_IMPORT = {
 
     // Grove modules libraries - I2C
     IMPORT_STM32_BMP280: "from stm32_bmp280 import BMP280",
-    IMPORT_STM32_COLOR_SENSOR: "from stm32_colorSensor import GroveI2cColorSensorV2",
+    IMPORT_STM32_COLOR_SENSOR: "from stm32_colorSensor import TCS34725",
     IMPORT_STM32_GAS: "from stm32_gas import GAS",
     IMPORT_STM32_HM330X: "from stm32_hm330x import HM330X",
     IMPORT_STM32_LCD1602: "from stm32_lcd_i2c import LCD1602",

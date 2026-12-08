@@ -49,7 +49,7 @@ const InterfaceTour = {
      * board, start block in the workspace)
      */
     mission() {
-        const mission = this.MISSIONS[INTERFACE_NAME];
+        const mission = typeof INTERFACE_NAME !== 'undefined' && this.MISSIONS[INTERFACE_NAME];
         if (!mission || !this.isVisible(document.querySelector('.blocklyToolbox')) || !Blockly.Blocks[mission.block]) return null;
         const workspace = Main.getWorkSpace();
         const toolbox = workspace.getToolbox();
@@ -198,8 +198,8 @@ const InterfaceTour = {
         }
         if (typeof Shepherd !== 'undefined') return;
         await Promise.all([
-            VittaInterface.loadResources([`${CDN_PATH}${this.SHEPHERD_PATH}.js`], VittaInterface.loadScript),
-            VittaInterface.loadResources([`${CDN_PATH}${this.SHEPHERD_PATH}.css`], VittaInterface.loadCSS)
+            loadTourResource(`${CDN_PATH}${this.SHEPHERD_PATH}.js`),
+            loadTourResource(`${CDN_PATH}${this.SHEPHERD_PATH}.css`)
         ]);
     },
 

@@ -26,8 +26,11 @@ Blockly.MESSAGES = {
     setText: "Set a text :",
     setNumber: "Set a number :",
     radioMessage: "I'm the radio message !",
+    cyberpiEventName: "event_name",
+    cyberpiMessageName: "message_name",
+    cyberpiMessageValue: "value",
     // For Esp32/Pico/Galaxia/M5Stack
-    webPage_title: "Esp32 Server",
+    webPage_title: "Web server",
     buttonName: "button_id",
     htmlAddText: 'Add text...',
     htmlGaugeTitle: 'Temperature (°C)',

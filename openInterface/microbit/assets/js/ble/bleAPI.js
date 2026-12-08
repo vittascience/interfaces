@@ -122,7 +122,7 @@ async function getHardwareType() {
 async function doConnectBLE() {
 	try {
 		WebBLEAPI.hardwareType = PartialFlashingBaseService.MICROBIT_V2;
-		await WebBLEAPI.requestDevice();
+		await WebBLEAPI.requestDevice([{ namePrefix: 'BBC micro:bit' }]);
 		if (!WebBLEAPI._bluetoothAPIDetected) {
 			return BLE_writeMessage('noWebBluetoothAPI', 'interrupt');
 		}

@@ -5,7 +5,7 @@ utils.prototypeBlocks['moveBuddy'] = function (type, identifier, values, mutatio
 	if (!checkClass) return null;
 
 	const getStatementValue = (index, defaultValue) => {
-		return statementsNode && statementsNode[index] ? statementsNode[index] : { type: 'integer', value: defaultValue };
+		return statementsNode && statementsNode[index] ? statementsNode[index] : { type: 'integer', text: defaultValue, children: [] };
 	};
 
 	let distance = getStatementValue(3, '0.1');
@@ -18,9 +18,12 @@ utils.prototypeBlocks['moveBuddy'] = function (type, identifier, values, mutatio
 		}
 	}
 
-	distance.text = Number(distance.text * 100);
-
-	console.log('distance', distance, 'speed', speed);
+	// distance in m in the code, in cm on the block (copy: the node is not modified)
+	if (statementsNode.length === 4) {
+		const meters = Number(distance.text);
+		if (!Number.isFinite(meters)) return null; // expression: kept as code
+		distance = { type: 'integer', text: String(Math.round(meters * 100 * 1000) / 1000), children: [] };
+	}
 
 	if (statementsNode.length === 4) {
 		return {
@@ -53,11 +56,12 @@ utils.prototypeBlocks['rotateBuddy'] = function (type, identifier, values, mutat
     if (!checkClass) return null;
 
     const getStatementValue = (index, defaultValue) => {
-        return statementsNode && statementsNode[index] ? statementsNode[index] : { type: 'integer', value: defaultValue };
+        return statementsNode && statementsNode[index] ? statementsNode[index] : { type: 'integer', text: defaultValue, children: [] };
     };
 
-    let angle = getStatementValue(0, '30');
-    let speed = getStatementValue(3, '90');
+    // buddy.rotateBuddy(speed, callback, lock[, angle]) (generators/specific/actuators.js)
+    let speed = getStatementValue(0, '30');
+    let angle = getStatementValue(3, '90');
 
     let waiting = 'True';
     if (statementsNode && statementsNode[2]) {

@@ -138,7 +138,8 @@ Blockly.JavaScript.id = function (block) {
 Blockly.JavaScript.emptyarg = function (block) {
   const property = block.getFieldValue('property');
   const value = block.getFieldValue('value');
-  return fullEscape(property) + '="' + looseEscape(value) + '" ';
+  // name of the attribute: letters, digits, - _ : . only (no url encoding: Propriété stays readable)
+  return property.replace(/[^-\p{L}\p{N}_:.]/gu, '') + '="' + looseEscape(value) + '" ';
 };
 
 Blockly.JavaScript.htmlcomment = function (block) {
@@ -155,7 +156,22 @@ Blockly.JavaScript.emptytext = function (block) {
 Blockly.JavaScript.span = function (block) {
   const content = Blockly.JavaScript.statementToCode(block, 'content');
   const block_modifier = Blockly.JavaScript.statementToCode(block, 'modifier', Blockly.JavaScript.ORDER_ATOMIC);
-  return '<span' + (block_modifier ? ' ' + block_modifier.trim() : '') + '>' + content + '</span>';
+  // in a text (paragraph, heading...): inline, a line break would add a space; elsewhere (body, div): own line
+  const parent = block.getSurroundParent();
+  const inText = parent && ['paragraph', 'header', 'link', 'span', 'textmod', 'button'].includes(parent.type);
+  return '<span' + (block_modifier ? ' ' + block_modifier.trim() : '') + '>' + content + '</span>' + (inText ? '' : '\n');
+};
+
+Blockly.JavaScript.textmod = function (block) {
+  const tag = block.getFieldValue('type');
+  const content = Blockly.JavaScript.statementToCode(block, 'content');
+  const block_modifier = Blockly.JavaScript.statementToCode(block, 'modifier', Blockly.JavaScript.ORDER_ATOMIC);
+  // in a text (paragraph, heading...): inline, a line break would add a space; elsewhere (body, div) or for the block
+  // tags (blockquote, aside, legend): own line
+  const parent = block.getSurroundParent();
+  const inText = parent && ['paragraph', 'header', 'link', 'span', 'textmod', 'button'].includes(parent.type);
+  const blockTag = ['blockquote', 'aside', 'legend'].includes(tag);
+  return '<' + tag + (block_modifier ? ' ' + block_modifier.trim() : '') + '>' + content + '</' + tag + '>' + (blockTag || !inText ? '\n' : '');
 };
 
 Blockly.JavaScript.paragraph = function (block) {
@@ -178,7 +194,8 @@ Blockly.JavaScript.link = function (block) {
   const block_modifier = Blockly.JavaScript.statementToCode(block, 'modifier', Blockly.JavaScript.ORDER_ATOMIC);
   let target = '';
 
-  if (isNewTabUrl(bareLink)) {
+  // target already among the attributes (kept by the code -> blocks translation): not added a second time
+  if (isNewTabUrl(bareLink) && !/(^|\s)target\s*=/.test(block_modifier)) {
     target = ' target="_blank"';
   }
 
@@ -368,12 +385,11 @@ Blockly.JavaScript.cssitem = function (block) {
 };
 
 Blockly.JavaScript.othercss = function (block) {
-  const property = fullEscape(block.getFieldValue('property'));
+  // free CSS: name of property (letters, digits, -), value kept as typed (repeat(2, 1fr), "#"...) without the
+  // characters ending the declaration or the rule
+  const property = block.getFieldValue('property').replace(/[^-\w]/g, '');
 
-  const value = fullEscape(block.getFieldValue('value'))
-    .replace(/%20/g, ' ')
-    .replace(/%28/g, '(')
-    .replace(/%29/g, ')');
+  const value = block.getFieldValue('value').replace(/[;{}<]/g, '');
   const code = property + ': ' + value + ';\n';
   return code;
 };
@@ -475,7 +491,8 @@ Blockly.JavaScript.padding = function (block) {
 Blockly.JavaScript.overflow = function (block) {
   const value = block.getFieldValue('content');
   const direction = block.getFieldValue('direction');
-  return `overflow-${direction}: ${value};\n`;
+  // overflow (both directions), overflow-x or overflow-y
+  return `overflow${direction && direction !== 'all' ? '-' + direction : ''}: ${value};\n`;
 };
 
 Blockly.JavaScript.float = function (block) {
@@ -585,7 +602,7 @@ Blockly.JavaScript.transition = function (block) {
   const duration = fullEscape(block.getFieldValue('duration')).trim();
   const delay = fullEscape(block.getFieldValue('delay')).trim();
   const timing = (Blockly.JavaScript.statementToCode(block, 'timing-function', Blockly.JavaScript.ORDER_ATOMIC) || 'linear').trim();
-  return `transition-property: ${property};\ntransition-duration: ${duration}s;\ntransition-delay: ${delay};\ntransition-timing-function: ${timing.trim()};\n`;
+  return `transition-property: ${property};\ntransition-duration: ${duration}s;\ntransition-delay: ${delay}s;\ntransition-timing-function: ${timing.trim()};\n`;
 };
 
 Blockly.JavaScript.transitiontimingdropdown = function (block) {

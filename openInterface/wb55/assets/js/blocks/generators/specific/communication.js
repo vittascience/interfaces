@@ -41,7 +41,7 @@ Blockly.Python.communication_graphSerialWrite = function (block) {
 
 Blockly.Python.communication_graphSerialWrite_datasFormat = function (block) {
     var name = block.getFieldValue("NAME");
-    var data = Blockly.Python.valueToCode(block, "DATA", Blockly.Python.ORDER_ATOMIC);
+    var data = Blockly.Python.valueToCode(block, "DATA", Blockly.Python.ORDER_ATOMIC) || "0"; // empty input: str() alone is not valid
     if (name == "") name = '""';
     if (!isNaN(data)) {
         data = data.toString();

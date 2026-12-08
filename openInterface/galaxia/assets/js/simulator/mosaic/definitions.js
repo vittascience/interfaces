@@ -729,7 +729,8 @@ Simulator.Mosaic.specific = {
             id: "linky",
             get title() { return i18next.t('code.simulator.modules.linkySensor') },
             pin: 'pin n°',
-            pins: 'analog',
+            // the block chooses a digital pin (TIC output of the meter)
+            pins: 'digital',
             type: 'input',
             codeFlag: 'Linky',
             listeners: [{

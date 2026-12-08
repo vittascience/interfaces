@@ -129,10 +129,10 @@ utils.prototypeBlocks['on'] = function (node, identifier) {
 	if (!mode === 'Pin.OUT') {
 		return '';
 	}
-	if (pin === "2"){
+	if (pin === "25"){
 		return {
-			type: 'display_controlBuiltInLED',
-			state: null,
+			type: 'display_controlPicoLed',
+			fields: {},
 			values: { STATE: null },
 			mutations: null,
 			statementsNode: { STATE: {type:"bypass", block: "HIGH_STATE_BOOL", text:"HIGH", children:[]} },
@@ -162,10 +162,10 @@ utils.prototypeBlocks['off'] = function (node, identifier) {
 	if (!mode === 'Pin.OUT') {
 		return '';
 	}
-	if (pin === "2"){
+	if (pin === "25"){
 		return {
-			type: 'display_controlBuiltInLED',
-			state: null,
+			type: 'display_controlPicoLed',
+			fields: {},
 			values: { STATE: null },
 			mutations: null,
 			statementsNode: { STATE: {type:"bypass", block: "LOW_STATE_BOOL", text:"HIGH", children:[]} },
@@ -208,7 +208,6 @@ utils.prototypeBlocks['LOW_STATE_BOOL'] = function (type, identifier, values, mu
 };
 
 utils.prototypeBlocks['value'] = function (type, identifier, values, mutations, statementsNode, statement) {
-	console.log("type", type, "identifier", identifier, "values", values, "mutations", mutations, "statementsNode", statementsNode, "statement", statement);
 	const checkClasses = utils.python2Blocks._classes[identifier];
 	if (!checkClasses) {
 		return null;
@@ -219,13 +218,11 @@ utils.prototypeBlocks['value'] = function (type, identifier, values, mutations, 
 		return null
 	}
 	const checkValue = statementsNode[0];
-	const state = {type:"bypass", block: "LOW_STATE_BOOL", text:"HIGH", children:[]}
-	if (checkValue.type === 'integer') {
-		if (checkValue.text === '0'){
-			state.text = "LOW";
-		} else if (checkValue.text === '1'){
-			state.text = "HIGH";
-		}
+	// 0 / 1: state block (LOW / HIGH); other value (variable, expression): kept as the value of the block
+	let state = checkValue;
+	if (checkValue.type === 'integer' && (checkValue.text === '0' || checkValue.text === '1')) {
+		const high = checkValue.text === '1';
+		state = { type: "bypass", block: high ? "HIGH_STATE_BOOL" : "LOW_STATE_BOOL", text: high ? "HIGH" : "LOW", children: [] };
 	}
 	if (pin === "25"){
 		return {
@@ -246,7 +243,7 @@ utils.prototypeBlocks['value'] = function (type, identifier, values, mutations, 
 			statements: null,
 		}
 	}
-
+	return null;
 };	
 
 

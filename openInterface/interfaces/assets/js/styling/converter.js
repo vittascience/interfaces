@@ -101,6 +101,7 @@ function adaptVittascienceToScratch(workspaceXml) {
     // 5. Ajouter les fonctions (en convertissant les forever internes)
     user_functions.forEach(n => {
         const functionClone = n.cloneNode(true);
+        convertEventBlock(functionClone, true);
         
         // Convertir les forever internes en scratch_forever
         const foreverBlocks = functionClone.querySelectorAll('block[type="forever"]');
@@ -333,6 +334,7 @@ function adaptScratchToVittascience(workspaceXml) {
     // 4) Autres blocs top-level
     userFunctions.forEach((node, index) => {
         const clone = node.cloneNode(true);
+        convertEventBlock(clone, false);
 
         if (getType(clone) === 'scratch_forever') {
             clone.setAttribute('type', 'forever');
@@ -402,3 +404,54 @@ function searchingNextBlocks(children) {
         }
     }
 };
+
+/**
+ * Event blocks of the two toolboxes (ex: CyberPi "when button A is pressed"): the Vittascience block X holds its
+ * statements in DO, the Scratch block scratch_X is a hat block followed by them.
+ * @param {Element} block top-level block of the workspace XML (modified)
+ * @param {boolean} toScratch
+ */
+function convertEventBlock(block, toScratch) {
+    const type = block.getAttribute('type') || '';
+    const isElement = (node) => node && node.nodeType === 1;
+    const directChild = (tag, name) => Array.from(block.childNodes).find((child) => isElement(child) && child.tagName === tag && (!name || child.getAttribute('name') === name));
+    if (['on_start', 'forever', 'scratch_on_start', 'scratch_forever'].includes(type)) return;
+    // shape of a block type: statement input DO, next connection
+    const shape = (blockType) => {
+        if (!Blockly.Blocks[blockType]) return null;
+        const workspace = new Blockly.Workspace();
+        try {
+            const probe = workspace.newBlock(blockType);
+            return { hasDo: !!probe.getInput('DO'), hasNext: !!probe.nextConnection };
+        } catch (e) {
+            return null;
+        } finally {
+            workspace.dispose();
+        }
+    };
+    if (toScratch) {
+        const statement = directChild('statement', 'DO');
+        const target = statement && !directChild('next') ? shape('scratch_' + type) : null;
+        if (!target || target.hasDo || !target.hasNext) return;
+        block.setAttribute('type', 'scratch_' + type);
+        const first = Array.from(statement.childNodes).find((child) => isElement(child) && child.tagName === 'block');
+        block.removeChild(statement);
+        if (first) {
+            const next = block.ownerDocument.createElement('next');
+            next.appendChild(first);
+            block.appendChild(next);
+        }
+    } else {
+        const target = type.replace(/^scratch_/, '');
+        const targetShape = type.startsWith('scratch_') && !directChild('statement', 'DO') ? shape(target) : null;
+        if (!targetShape || !targetShape.hasDo) return;
+        block.setAttribute('type', target);
+        const next = directChild('next');
+        const first = next && Array.from(next.childNodes).find((child) => isElement(child) && child.tagName === 'block');
+        if (next) block.removeChild(next);
+        const statement = block.ownerDocument.createElement('statement');
+        statement.setAttribute('name', 'DO');
+        if (first) statement.appendChild(first);
+        block.appendChild(statement);
+    }
+}

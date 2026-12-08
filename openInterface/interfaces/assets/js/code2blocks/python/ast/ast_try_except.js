@@ -35,6 +35,18 @@ const errorTable = [
 
 
 utils.prototypeBlocks['try_statement'] = function (node, parent) {
+    // Grove colored button of the STM32 boards: try: d2.on() / except: d2.value(1)
+    const button = node.text.match(/^try:\s*\n\s*([dp]\d+)\.(on|off)\(\)\s*\n\s*except:\s*\n\s*\1\.value\(([01])\)\s*$/);
+    if (button && Blockly.Blocks['io_setGroveColoredButton'] && (button[2] === 'on') === (button[3] === '1')) {
+        return {
+            type: 'io_setGroveColoredButton',
+            fields: { PIN: `'${button[1].toUpperCase()}'` },
+            values: { STATE: null },
+            mutations: null,
+            statementsNode: { STATE: { type: 'bypass', block: button[3] === '1' ? 'HIGH_STATE_BOOL' : 'LOW_STATE_BOOL', text: '' } },
+            statement: null,
+        };
+    }
     // "except ErrorType:" clauses (EXCEPTn/DOn) and the bare "except:" clause (EXCEPTARG)
     const tryBlock = {
         type: 'exception_try',
@@ -82,14 +94,19 @@ utils.prototypeBlocks['exception_type'] = function (node, parent) {
     }
 }
 
+// exception name used as a value, null for any other name
+utils.prototypeBlocks['exception_name'] = function (node) {
+    return errorTable.includes(node.text) ? utils.prototypeBlocks['exception_type'](node.text) : null;
+};
+
 utils.prototypeBlocks['raise_statement'] = function (error, parent) {
     let checkIfException = null;
 
-    if (error.type === 'identifier') {
+    if (error?.type === 'identifier') {
         if (errorTable.includes(error.text)) {
             checkIfException = {type: 'bypass', block: 'exception_type', text: error.text};
         }
-    } else if (error.type === 'call') {
+    } else if (error?.type === 'call') {
         checkIfException = error;
     }
 

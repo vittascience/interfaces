@@ -35,7 +35,7 @@ Blockly.Python.communication_graphSerialWrite = function (block) {
             code += data[0] + ":' + str(" + data[1] + ") + '|";
         }
     }
-    code += "')" + NEWLINE + "time.sleep(50)" + NEWLINE;
+    code += "')" + NEWLINE + "time.sleep(0.05)" + NEWLINE;
     return code;
 };
 

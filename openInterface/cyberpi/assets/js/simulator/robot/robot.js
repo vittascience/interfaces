@@ -51,7 +51,9 @@ const Robots = {
           if ($(sliderId).data("ui-slider")) {
             $(sliderId).slider('value', value < 50 ? 1 : 0);
           }
-          document.querySelector(".mbuildFinder-" + id + "_base polygon").style.fill = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+          // the module may not be in the mosaic yet (program run again)
+          const polygon = document.querySelector(".mbuildFinder-" + id + "_base polygon");
+          if (polygon) polygon.style.fill = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
         }
       };
       this.lineFinder = new LineFinderSimulator(this, [

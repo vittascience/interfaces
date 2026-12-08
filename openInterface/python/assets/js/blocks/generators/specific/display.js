@@ -34,7 +34,7 @@ Blockly.Python.time_sleep = function (block) {
 
 Blockly.Python.time_time = function () {
     Blockly.Python.addImport('time', IMPORT_TIME);
-    return "time.time()" + NEWLINE;
+    return ["time.time()", Blockly.Python.ORDER_FUNCTION_CALL];
 };
 
 Blockly.Python.time_waitUntil = function (block) {
@@ -45,19 +45,21 @@ Blockly.Python.time_waitUntil = function (block) {
 Blockly.Python.time_initChronometer = function (block) {
     Blockly.Python.addImport('time', IMPORT_TIME);
     block.workspace.getVariableMap().createVariable('t0');
-    return "t0 = time.clock()" + NEWLINE;
+    return "t0 = time.time()" + NEWLINE;
 };
 
 Blockly.Python.time_getChronometer = function (block) {
     Blockly.Python.addImport('time', IMPORT_TIME);
     block.workspace.getVariableMap().createVariable('t0');
+    // without the "start the chronometer" block, it counts from the start of the program
+    Blockly.Python.addInit('t0', "t0 = time.time()");
     switch (block.getFieldValue("UNIT")) {
         case "SEC":
-            return ["(time.clock() - t0)", Blockly.Python.ORDER_ATOMIC];
+            return ["(time.time() - t0)", Blockly.Python.ORDER_ATOMIC];
         case "MILLI":
-            return ["(time.clock() - t0)*1e3", Blockly.Python.ORDER_ATOMIC];
+            return ["(time.time() - t0)*1e3", Blockly.Python.ORDER_ATOMIC];
         case "MICRO":
-            return ["(time.clock() - t0)*1e6", Blockly.Python.ORDER_ATOMIC];
+            return ["(time.time() - t0)*1e6", Blockly.Python.ORDER_ATOMIC];
     }
 };
 

@@ -50,7 +50,7 @@ const downloadOptions = {
         classes: 'ide-btn-check ide-btn-left-dropdown',
         fontAwesome: 'fa-brands fa-bluetooth',
         tooltipPlacement: "left",
-        onclick: "pseudoModal.openModal('modal-microbit-bluetooth-pairing')",
+        onclick: "openMicrobitBluetoothPairing()",
         show: true,
         label: {
             value: "code.topbar.label.uploadBluetooth"

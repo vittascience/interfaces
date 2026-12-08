@@ -533,6 +533,78 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "extensions": [
             "block_init_helpurl"
         ]
-    }
+    },
+
+    // BUILTIN LEDs _ SHOW COLORS
+    {
+        "type": "cyberpi_led_show",
+        "message0": "%{BKY_CYBERPI_LED_SHOW_TITLE}",
+        "args0": [{
+            "type": "input_value",
+            "name": "COLORS",
+            "check": "String"
+        }],
+        "style": "display_blocks",
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_CYBERPI_LED_SHOW_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BUILTIN LEDs _ ADD BRIGHTNESS
+    {
+        "type": "cyberpi_led_add_brightness",
+        "message0": "%{BKY_CYBERPI_LED_ADD_BRIGHTNESS_TITLE}",
+        "args0": [{
+            "type": "input_value",
+            "name": "BRIGHTNESS",
+            "check": "Number"
+        }],
+        "style": "display_blocks",
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_CYBERPI_LED_ADD_BRIGHTNESS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // SCREEN _ DISPLAY DIRECTION
+    {
+        "type": "cyberpi_display_rotate_to",
+        "message0": "%{BKY_CYBERPI_DISPLAY_ROTATE_TO_TITLE}",
+        "args0": [{
+            "type": "field_dropdown",
+            "name": "ANGLE",
+            "options": [
+                ["0°", "0"],
+                ["90°", "90"],
+                ["-90°", "-90"],
+                ["180°", "180"]
+            ]
+        }],
+        "style": "display_blocks",
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_CYBERPI_DISPLAY_ROTATE_TO_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // SCREEN _ BACKLIGHT OFF
+    {
+        "type": "cyberpi_display_off",
+        "message0": "%{BKY_CYBERPI_DISPLAY_OFF_TITLE}",
+        "style": "display_blocks",
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_CYBERPI_DISPLAY_OFF_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
 
 ]); // END JSON EXTRACT (Do not delete this comment.)

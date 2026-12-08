@@ -78,7 +78,7 @@ var $builtinmodule = function () {
                     $(row[j]).css('background-color', '#000000');
             }    
         });
-    });
+    }, 'GroveTwoRGBLedMatrix', []);
     
     const COLOURS = {
         '0' : '#ff0000',

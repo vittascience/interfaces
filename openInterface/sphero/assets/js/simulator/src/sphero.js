@@ -22,9 +22,14 @@ const $builtinmodule = function () {
             }
         };
 
+        // heading 0 of the robot (resetHeading): offset from the angle of the simulated robot
+        const headingToAngle = function (self, heading) {
+            return heading + (self.headingOffset || 0);
+        };
+
         const roll_simu = function (self, speed, heading) {
             self.heading = heading;
-            Robots['sphero_mini'].angle = heading;
+            Robots['sphero_mini'].angle = headingToAngle(self, heading);
             setMotor('Left', Math.abs(speed), speed > 0 ? 'forward' : 'backward');
             setMotor('Right', Math.abs(speed), speed > 0 ? 'forward' : 'backward');
         };
@@ -80,8 +85,20 @@ const $builtinmodule = function () {
             if (SpheroWebBLEAPI.isConnected) {
                 SpheroWebBLEAPI.setHeading(_heading);
             } else {
+                // the robot turns towards the heading (roll at a very low speed on the real robot)
                 self.heading = _heading;
+                Robots['sphero_mini'].angle = headingToAngle(self, _heading);
             }
+        });
+
+        $loc.resetHeading = new Sk.builtin.func(function (self) {
+            if (SpheroWebBLEAPI.isConnected) {
+                return Sk.misceval.promiseToSuspension(SpheroWebBLEAPI.resetHeading().then(() => Sk.builtin.none.none$));
+            }
+            // the current direction becomes the heading 0
+            self.headingOffset = Robots['sphero_mini'].angle;
+            self.heading = 0;
+            return Sk.builtin.none.none$;
         });
 
         $loc.get_fall_detection = new Sk.builtin.func(function (self) {
@@ -163,7 +180,7 @@ const $builtinmodule = function () {
                 return new Sk.builtin.float_();
             }
         });
-    });
+    }, 'sphero_mini', []);
 
     return sphero;
 };

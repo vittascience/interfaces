@@ -35,8 +35,15 @@ function cssEscape(input) {
 const URLRegex = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/;
 const hashRegex = /#([A-z0-9]*)/;
 
+// domain typed without the protocol (example.com, www.example.org/page): external link
+const bareDomainRegex = /^(www\.)?[\w-]+(\.[\w-]+)*\.(com|net|org|fr|edu|gov|io|info|eu|be|ch|ca|uk|de|es|it|ma|tn|dz|sn|re)(\/|$)/i;
+
+/**
+ * External link (opened in a new tab): full URL or domain typed without the protocol. A relative path (page2.html,
+ * images/cat.png) or an anchor is a link of the site itself.
+ */
 function isNewTabUrl(input) {
-  return URLRegex.test(input) || (!input.includes('http://') && !input.includes('https://')) && !hashRegex.test(input) && input.length > 0;
+  return URLRegex.test(input) || (!hashRegex.test(input) && bareDomainRegex.test(input));
 }
 
 function URLInput(input) {

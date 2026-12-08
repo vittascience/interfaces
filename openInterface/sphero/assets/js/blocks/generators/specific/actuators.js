@@ -38,7 +38,8 @@ Blockly.Python.actuators_set_motors_with_heading = function (block) {
         case 'forward':
             return `sm.roll(${speed}, ${heading})` + NEWLINE;
         case 'backward':
-            return `sm.roll(${-speed}, ${heading})` + NEWLINE;
+            // minus of the python value (variable, expression): -(speed)
+            return `sm.roll(${!isNaN(Number(speed)) ? -speed : /^\w+$/.test(speed) ? `-${speed}` : `-(${speed})`}, ${heading})` + NEWLINE;
     }
 };
 

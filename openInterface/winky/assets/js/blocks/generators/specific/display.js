@@ -64,5 +64,5 @@ Blockly.Python.display_text = function (block) {
 Blockly.Python.display_clearEyes = function () {
     Blockly.Python.addImport('winky', IMPORT_WINKY);
     Blockly.Python.addInit('winkyObject', "winky = WinkyObject()");
-    return `winky.set_display_pattern(first_pattern=[0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000], option=0)`;
+    return `winky.set_display_pattern(first_pattern=[0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000], option=0)` + NEWLINE;
 };

@@ -439,7 +439,7 @@ MAKE_TYPE_INFO(float)
    * @return {void}
    */
   DEF_MAKEBLOCK_RUN_MINI_FAN:
-`void miniFan_run(uint8_t port, int8_t dir) {
+`void miniFan_run(MePort &miniFan, int8_t dir) {
   pinMode(miniFan.pin1(), OUTPUT);
   pinMode(miniFan.pin2(), OUTPUT);
   if (dir == 1) {

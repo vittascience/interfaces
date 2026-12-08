@@ -266,7 +266,7 @@ var $builtinmodule = function () {
 			throw new Sk.builtin.NotImplementedError("attribute 'mapper' of 'Pin' object is not yet implemented");
 		});
 
-	});
+	}, 'Pin', []);
 
 	pyb.Timer = new Sk.misceval.buildClass(pyb, function ($gbl, $loc) {
 
@@ -502,7 +502,7 @@ var $builtinmodule = function () {
 		$loc.callback = new Sk.builtin.func(function (self) {
 			throw new Sk.builtin.NotImplementedError("'callback' argument of 'Timer' is not yet implemented");
 		});
-	});
+	}, 'Timer', []);
 
 	pyb.ADC = new Sk.misceval.buildClass(pyb, function ($gbl, $loc) {
 
@@ -549,7 +549,7 @@ var $builtinmodule = function () {
 			throw new Sk.builtin.NotImplementedError("pyb.ADC.read_timed_multi() is not yet implemented");
 		});
 
-	});
+	}, 'ADC', []);
 
 	pyb.LED = new Sk.misceval.buildClass(pyb, function ($gbl, $loc) {
 
@@ -611,7 +611,7 @@ var $builtinmodule = function () {
 			}
 		});
 
-	});
+	}, 'LED', []);
 
 	return pyb;
 };

@@ -57,8 +57,13 @@ Simulator.Mosaic.externalLibraries = {
     'src/lib/stm32_nec.js': Simulator.PATH_LIB_COMMON + 'stm32/infrared/stm32_nec.js',
     // js steami libraries
     'src/lib/ssd1327.js': Simulator.PATH_LIB + 'steami/ssd1327.js',
-    'src/lib/HTS221.js': Simulator.PATH_LIB + 'steami/HTS221.js',
+    'src/lib/hts221.js': Simulator.PATH_LIB + 'steami/HTS221.js',
     'src/lib/vl53l1x.js': Simulator.PATH_LIB + 'steami/vl53l1x.js',
+    'src/lib/bq27441.js': Simulator.PATH_LIB + 'steami/bq27441.js',
+    'src/lib/wsen_hids.js': Simulator.PATH_LIB + 'steami/wsen_hids.js',
+    'src/lib/wsen_pads.js': Simulator.PATH_LIB + 'steami/wsen_pads.js',
+    'src/lib/lis2mdl.js': Simulator.PATH_LIB + 'steami/lis2mdl.js',
+    'src/lib/ism330dl.js': Simulator.PATH_LIB + 'steami/ism330dl.js',
     'src/lib/mcp23009e/__init__.js': Simulator.PATH_LIB + 'steami/mcp23009e/__init__.js',
     'src/lib/mcp23009e/const/__init__.js': Simulator.PATH_LIB + 'steami/mcp23009e/const/__init__.js',
     'src/lib/apds9960/__init__.js': Simulator.PATH_LIB + 'steami/apds9960/__init__.js',
@@ -308,6 +313,20 @@ Simulator.Mosaic.specific = {
             value: 50,
             step: 0.01
         });
+
+        $('#apds9960-light_slider').slider({ min: 0, max: 1000, value: 100 });
+        // other sensors of the board
+        const range = (selector, min, max, value, step = 1) => $(selector).slider({ min, max, value, step });
+        range('#bq27441_slider_soc', 0, 100, 80);
+        range('#bq27441_slider_v', 3000, 4200, 3900);
+        range('#bq27441_slider_i', -1000, 1000, 0);
+        range('#wsen-hids_slider_hum', 0, 100, 50, 0.1);
+        range('#wsen-hids_slider_temp, #wsen-pads_slider_temp, #lis2mdl-temp_slider, #ism330dl-temp_slider', -40, 85, 20, 0.1);
+        range('#wsen-pads_slider_p', 260, 1260, 1013, 0.1);
+        range('#lis2mdl_slider_x, #lis2mdl_slider_y, #lis2mdl_slider_z', -100, 100, 0, 0.1);
+        range('#ism330dl-acc_slider_x, #ism330dl-acc_slider_y, #ism330dl-acc_slider_z', -2, 2, 0, 0.01);
+        range('#ism330dl-gyro_slider_x, #ism330dl-gyro_slider_y, #ism330dl-gyro_slider_z', -250, 250, 0);
+        $('#apds9960-proximity_slider').slider({ min: 0, max: 255, value: 0 });
     },
 
     calculs: {
@@ -595,5 +614,48 @@ Simulator.Mosaic.specific = {
                 Animator.opacity(30, 1000);
             }
         },
+        {
+            regex: /apds\.ambient_light\(\)/,
+            id: "apds9960-light",
+            get title() { return 'APDS9960 - ' + i18next.t('code.simulator.modules.brightness') },
+            pin: 'I2C',
+            type: 'input',
+            listeners: [{ default: 100, unit: '', color: "#f9d142", suffix: "", title: "" }],
+            picture: "Luminosité.png",
+            pictureAnimation: "Luminosité-animation.png",
+            animate: function (Animator) {
+                Animator.opacity(0, 1000);
+            }
+        },
+        {
+            regex: /apds\.proximity\(\)/,
+            id: "apds9960-proximity",
+            get title() { return 'APDS9960 - ' + i18next.t('code.simulator.modules.proximity') },
+            pin: 'I2C',
+            type: 'input',
+            listeners: [{ default: 0, unit: '', color: "#2D82E1", suffix: "", title: "" }],
+            pictureAnimation: "Transparent.png",
+            animate: Animator => $(Animator.valueId).html(Animator.value)
+        },
+        // other sensors of the board: one slider per value
+        ...[
+            { regex: /bq\.\w+\(\)/, id: 'bq27441', title: ['BQ27441', 'battery'], listeners: [['_soc', 80, '%'], ['_v', 3900, 'mV'], ['_i', 0, 'mA']] },
+            { regex: /hids\.read_one_shot\(\)/, id: 'wsen-hids', title: ['WSEN-HIDS', 'humidity'], listeners: [['_hum', 50, '%'], ['_temp', 20, '°C']] },
+            { regex: /pads\.read\(\)/, id: 'wsen-pads', title: ['WSEN-PADS', 'pressure'], listeners: [['_p', 1013, 'hPa'], ['_temp', 20, '°C']] },
+            { regex: /lis2mdl\.magnetic_field_ut\(\)/, id: 'lis2mdl', title: ['LIS2MDL', 'magneticField'], listeners: [['_x', 0, 'µT'], ['_y', 0, 'µT'], ['_z', 0, 'µT']] },
+            { regex: /lis2mdl\.temperature\(\)/, id: 'lis2mdl-temp', title: ['LIS2MDL', 'temperature'], listeners: [['', 20, '°C']] },
+            { regex: /ism330dl\.acceleration_g\(\)/, id: 'ism330dl-acc', title: ['ISM330DL', 'accelerometer'], listeners: [['_x', 0, 'g'], ['_y', 0, 'g'], ['_z', 0, 'g']] },
+            { regex: /ism330dl\.gyroscope_dps\(\)/, id: 'ism330dl-gyro', title: ['ISM330DL', 'gyroscope'], listeners: [['_x', 0, '°/s'], ['_y', 0, '°/s'], ['_z', 0, '°/s']] },
+            { regex: /ism330dl\.temperature\(\)/, id: 'ism330dl-temp', title: ['ISM330DL', 'temperature'], listeners: [['', 20, '°C']] },
+        ].map(sensor => ({
+            regex: sensor.regex,
+            id: sensor.id,
+            get title() { return sensor.title[0] + ' - ' + i18next.t('code.simulator.modules.' + sensor.title[1]) },
+            pin: 'I2C',
+            type: 'input',
+            listeners: sensor.listeners.map(([suffix, value, unit]) => ({ suffix, default: value, unit, color: "#f9d142", title: suffix.replace('_', '') })),
+            pictureAnimation: "Transparent.png",
+            animate: Animator => $(Animator.valueId).html(Animator.value)
+        })),
     ]
 };

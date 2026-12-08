@@ -113,7 +113,6 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "robots_donutbot_neopixel_setColor": this.Set.number("R", 255) + this.Set.number("G") + this.Set.number("B"),
             "robots_donutbot_neopixel_setPaletteColor": this.Set.colour_picker('#22b573'),
             "robots_donutbot_blinkRobot": this.Set.colour_picker('#ff0000'),
-            "robots_donutbot_BLE_SendData": this.Set.text("DATA"),
             "robots_donutbot_lineDetectorThreshold": this.Set.number("THRESHOLD", 50),
             // camera - Wio Lite
             "wio_get_class_data_by_id": this.Set.number("ID", 1),

@@ -280,7 +280,7 @@ Blockly.Msg["SENSORS_ACCELEROMETER_INTEGRATED_LSM6DSO_TITLE"] = "[Accelerometer 
 Blockly.Msg["SENSORS_ACCELEROMETER_INTEGRATED_LSM6DSO_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "يعيد التسارع على المحور X أو Y أو Z (بـ mg).";
 Blockly.Msg["SENSORS_GYROSCOPE_INTEGRATED_LSM6DSO_TITLE"] = "[Gyroscope LSM6DSO] السرعة الزاوية على المحور %1";
 Blockly.Msg["SENSORS_GYROSCOPE_INTEGRATED_LSM6DSO_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "يعيد السرعة الزاوية على المحور X أو Y أو Z (بـ rad/s).";
-Blockly.Msg["SENSORS_MAGNETOSCOPE_INTEGRATED_LIS2MDL_TITLE"] = "[Magnetoscope LIS2MDL] المجال المغناطيسي على المحور %1";
+Blockly.Msg["SENSORS_MAGNETOSCOPE_INTEGRATED_LIS2MDL_TITLE"] = "[Magnetometer LIS2MDL] المجال المغناطيسي على المحور %1";
 Blockly.Msg['SENSORS_MAGNETOSCOPE_INTEGRATED_LIS2MDL_TOOLTIP'] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + 'تُرجع المجال المغناطيسي بعد X أو Y أو Z (gauss)';
 Blockly.Msg["SENSORS_THERMOMETER_INTEGRATED_LPS22HH_TITLE"] = "[Thermometer LPS22HH] درجة الحرارة";
 Blockly.Msg["SENSORS_THERMOMETER_INTEGRATED_LPS22HH_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "يعيد درجة الحرارة (بـ °C).";
@@ -667,3 +667,7 @@ Blockly.Msg['ROBOTS_ALPHABOT_NEOPIXEL_SETPALETTECOLOR_KEYWORDS'] = 'الشريط
 Blockly.Msg['ROBOTS_ALPHABOT_NEOPIXEL_SETRAINBOW_KEYWORDS'] = 'قوس قزح، قابل للتوجيه';
 Blockly.Msg['ROBOTS_ALPHABOT_BUZZER_CONTROLSTATE_KEYWORDS'] = 'جهاز التنبيه، الصوت، تفعيل';
 Blockly.Msg['ROBOTS_ALPHABOT_JOYSTICK_ONCOMMANDRECEIVED_KEYWORDS'] = 'التحكم، الأمر';
+
+// Robots - option "all the LEDs" of the Alphabot (4) and Donutbot (8) RGB LEDs
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";
+Blockly.Msg["ROBOTS_ALL_8_LEDS"] = "all 8 LEDs";

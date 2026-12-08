@@ -149,5 +149,5 @@ Blockly.Python.io_getGroveColoredButton = function (block) {
 Blockly.Python.io_setGroveColoredButton = function (block) {
     const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
     const pinName = Blockly.Python.Generators.digital_write(block.getFieldValue("PIN"), 'Colored Button W');
-    return pinName + ".value(" + state + ")";
+    return pinName + ".value(" + state + ")" + NEWLINE;
 };

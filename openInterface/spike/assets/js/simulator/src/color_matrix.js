@@ -78,6 +78,10 @@ const $builtinmodule = function () {
         const _x = Sk.ffi.remapToJs(x);
         const _y = Sk.ffi.remapToJs(y);
         const _color = Sk.ffi.remapToJs(color);
+        // 3x3 matrix
+        if (![0, 1, 2].includes(_x) || ![0, 1, 2].includes(_y)) {
+            throw new Sk.builtin.ValueError("x and y must be between 0 and 2");
+        }
         const index = _y * 3 + _x;
         const colors = color_matrix.pixels[_port];
         colors[index] = _color;

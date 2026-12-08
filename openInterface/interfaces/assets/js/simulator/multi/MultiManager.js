@@ -506,7 +506,7 @@ export class MultiManager {
     }
 
     _removeUploadPythonBleModale() {
-        document.querySelector('#upload-python-ble-opt').setAttribute('onclick', "pseudoModal.openModal('modal-microbit-bluetooth-pairing')");
+        document.querySelector('#upload-python-ble-opt').setAttribute('onclick', "openMicrobitBluetoothPairing()");
     }
 }
 

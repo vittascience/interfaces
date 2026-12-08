@@ -55,9 +55,11 @@ Blockly.Python.display_fadeFaceRGB_palette = function (block) {
     Blockly.Python.addImport('leds_service', IMPORT_LEDS_SERVICE);
     const side = block.getFieldValue("SIDE");
     const id = Blockly.Python.valueToCode(block, "ID", Blockly.Python.ORDER_NONE) || "0";
-    const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE).replace('(', '').replace(')', '') || "0,0,0";
+    const colour = (Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE).replace('(', '').replace(')', '') || "0,0,0").split(',');
     const duration = Blockly.Python.valueToCode(block, "DURATION", Blockly.Python.ORDER_NONE) || "0";
-    return `leds_service.fadeRGB('FaceLed${side}', ${colour}, ${duration}, ${id})` + NEWLINE;
+    // fadeRGB takes intensities in % (like display_fadeRGB_palette)
+    const colorIntensity = colour.map((elem) => parseInt(elem) / 255 * 100);
+    return `leds_service.fadeRGB('FaceLed${side}', ${colorIntensity.join(', ')}, ${duration}, ${id})` + NEWLINE;
 };
 
 Blockly.Python.display_rotateEyes = function (block) {

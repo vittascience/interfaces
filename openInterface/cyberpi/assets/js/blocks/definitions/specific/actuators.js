@@ -39,6 +39,40 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "tooltip": "%{BKY_ACTUATORS_AUDIO_PLAY_TOOLTIP}",
     },
 
+    {
+        "type": "actuators_audio_play_until",
+        "message0": "%{BKY_ACTUATORS_AUDIO_PLAY_UNTIL_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "SOUND",
+            "options": [
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_HI}", "hi"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_BYE}", "bye"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_YEAH}", "yeah"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_WOW}", "wow"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_LAUGH}", "laugh"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_HUM}", "hum"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_SAD}", "sad"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_SIGH}", "sigh"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_ANNOYED}", "annoyed"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_ANGRY}", "angry"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_SURPRISED}", "surprised"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_YUMMY}", "yummy"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_CURIOUS}", "curious"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_EMBARRASSED}", "embarrassed"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_READY}", "ready"],
+                ["%{BKY_ACTUATORS_AUDIO_PLAY_SPRINT}", "sprint"]
+            ]
+        }],
+        "previousStatement": null,
+        "nextStatement": null,
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color"
+        ],
+        "tooltip": "%{BKY_ACTUATORS_AUDIO_PLAY_UNTIL_TOOLTIP}",
+    },
+
     // CYBERPI AUDIO - PLAY FREQUENCY
     {
         "type": "actuators_audio_play_tone",
@@ -151,6 +185,18 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
             "block_init_color"
         ],
         "tooltip": "%{BKY_ACTUATORS_AUDIO_PLAY_RECORDING_TOOLTIP}",
+    },
+
+    {
+        "type": "actuators_audio_play_recording_until",
+        "message0": "%{BKY_ACTUATORS_AUDIO_PLAY_RECORDING_UNTIL_TITLE}",
+        "previousStatement": null,
+        "nextStatement": null,
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color"
+        ],
+        "tooltip": "%{BKY_ACTUATORS_AUDIO_PLAY_RECORDING_UNTIL_TOOLTIP}",
     },
 
     // CYBERPI AUDIO - ADD TEMPO
@@ -286,7 +332,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_MOTORS_SET_POWER_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -312,7 +359,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_MOTORS_ADD_POWER_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -333,7 +381,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_MOTORS_GET_POWER_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -355,7 +404,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_MOTORS_STOP_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -385,7 +435,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_SERVOS_SET_ANGLE_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -413,7 +464,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_SERVOS_ADD_ANGLE_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -436,7 +488,33 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_SERVOS_GET_ANGLE_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+
+    // CYBERPI SERVOS - RELEASE
+    {
+        "type": "mbot2_servos_release",
+        "message0": "%{BKY_MBOT2_SERVOS_RELEASE_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S3", "S3"],
+                ["S4", "S4"],
+                ["S1 à S4", "all"],
+            ]
+        }],
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "actuators_blocks",
+        "tooltip": "%{BKY_MBOT2_SERVOS_RELEASE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
         ]
     },
 
@@ -460,7 +538,320 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "style": "actuators_blocks",
         "tooltip": "%{BKY_MBOT2_SERVOS_RESET_TOOLTIP}",
         "extensions": [
-            "block_init_helpurl"
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+
+
+    /* Begin LED strips and pins of the mBot2 shield or the Pocket Shield */
+
+    {
+        "type": "mbot2_ledstrip_on",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_ON_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "ID",
+            "check": "Number"
+        },
+        {
+            "type": "input_value",
+            "name": "COLOR",
+            "check": "Colour"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_ON_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_ledstrip_show",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_SHOW_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "COLORS",
+            "check": "String"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_SHOW_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_ledstrip_move",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_MOVE_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "STEP",
+            "check": "Number"
+        },
+        {
+            "type": "input_value",
+            "name": "CYCLE",
+            "check": "Number"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_MOVE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_ledstrip_off",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_OFF_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_OFF_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_ledstrip_set_brightness",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_SET_BRIGHTNESS_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "BRIGHTNESS",
+            "check": "Number"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_SET_BRIGHTNESS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_ledstrip_add_brightness",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_ADD_BRIGHTNESS_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "BRIGHTNESS",
+            "check": "Number"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_ADD_BRIGHTNESS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_ledstrip_get_brightness",
+        "message0": "%{BKY_MBOT2_LEDSTRIP_GET_BRIGHTNESS_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"]
+            ]
+        }
+        ],
+        "inputsInline": true,
+        "output": "Number",
+        "style": "display_blocks",
+        "tooltip": "%{BKY_MBOT2_LEDSTRIP_GET_BRIGHTNESS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "cyberpi_shield"
+        ]
+    },
+
+    {
+        "type": "mbot2_pin_write_digital",
+        "message0": "%{BKY_MBOT2_PIN_WRITE_DIGITAL_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "STATE"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_MBOT2_PIN_WRITE_DIGITAL_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_pin_read_digital",
+        "message0": "%{BKY_MBOT2_PIN_READ_DIGITAL_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"]
+            ]
+        }
+        ],
+        "inputsInline": true,
+        "output": "Number",
+        "tooltip": "%{BKY_MBOT2_PIN_READ_DIGITAL_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_pin_set_pwm",
+        "message0": "%{BKY_MBOT2_PIN_SET_PWM_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"],
+                ["S1 & S2", "all"]
+            ]
+        },
+        {
+            "type": "input_value",
+            "name": "DUTY",
+            "check": "Number"
+        },
+        {
+            "type": "input_value",
+            "name": "FREQUENCY",
+            "check": "Number"
+        }
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "tooltip": "%{BKY_MBOT2_PIN_SET_PWM_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color",
+            "cyberpi_shield"
+        ]
+    },
+    {
+        "type": "mbot2_pin_read_analog",
+        "message0": "%{BKY_MBOT2_PIN_READ_ANALOG_TITLE}",
+        "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "PORT",
+            "options": [
+                ["S1", "S1"],
+                ["S2", "S2"]
+            ]
+        }
+        ],
+        "inputsInline": true,
+        "output": "Number",
+        "tooltip": "%{BKY_MBOT2_PIN_READ_ANALOG_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl",
+            "block_init_color",
+            "cyberpi_shield"
         ]
     },
 
@@ -493,3 +884,10 @@ Blockly.Extensions.register('actuators_audio_play_tone_init',
 // Mutator
 Blockly.Extensions.registerMutator("actuators_audio_play_tone_mutator",
     Blockly.Constants.Actuators.AUDIO_PLAY_TONE_DURATION_MUTATOR_MIXIN);
+/**
+ * Extension board driving the block: mBot2 shield (mbot2 module) or Pocket Shield (cyberpi.pocket).
+ * The field is added before the first field so the messages of the blocks are unchanged.
+ */
+Blockly.Extensions.register('cyberpi_shield', function () {
+    this.inputList[0].insertFieldAt(0, new Blockly.FieldDropdown([['mBot2', 'mbot2'], ['Pocket Shield', 'pocket']]), 'SHIELD');
+});

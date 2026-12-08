@@ -192,7 +192,7 @@ const $builtinmodule = function (name) {
 			return Sk.builtin.none();
 		});
 
-	});
+	}, 'Pin', []);
 
 	machine.ADC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -249,7 +249,7 @@ const $builtinmodule = function (name) {
 			}
 		});
 
-	});
+	}, 'ADC', []);
 
 	machine.PWM = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -350,7 +350,7 @@ const $builtinmodule = function (name) {
 			}
 		});
 
-	});
+	}, 'PWM', []);
 
 	machine.I2C = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -371,7 +371,7 @@ const $builtinmodule = function (name) {
 
 		$loc.__init__ = new Sk.builtin.func(I2C__init__);
 
-	});
+	}, 'I2C', []);
 
 	return machine;
 };

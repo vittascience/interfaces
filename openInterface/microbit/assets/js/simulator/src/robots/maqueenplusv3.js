@@ -125,6 +125,27 @@ function maqueenplusv3_mod(maqueenplusv3, modules) {
         return maqueenplusv2.set_servo_angle.tp$call([pin, angle]);
     });
 
+    // line patrol of the robot: state kept, the simulated robot does not patrol by itself
+    maqueenplusv3.setPatrollingState = new Sk.builtin.func(function (state) {
+        if (RobotSimulator.robot) RobotSimulator.robot.patrolling = Sk.misceval.isTrue(state) && state.v !== 'OFF';
+        return Sk.builtin.none.none$;
+    });
+
+    // intersection seen by the patrol: none in the simulator
+    maqueenplusv3.intersectionDetecting = new Sk.builtin.func(function () {
+        return new Sk.builtin.int_(0);
+    });
+
+    maqueenplusv3.pidControlStop = new Sk.builtin.func(function () {
+        return Sk.misceval.callsimArray(maqueenplusv3.stop, []);
+    });
+
+    // light sensors of the robot (0 to 1023): the light level of the micro:bit board
+    maqueenplusv3.readLightIntensity = new Sk.builtin.func(function (sensor) {
+        const slider = $("#mb-light_slider");
+        return new Sk.builtin.int_(slider.length ? Math.round(slider.slider('option', 'value') * 1023 / 255) : 0);
+    });
+
     maqueenplusv3.setPatrolSpeed = new Sk.builtin.func(function (speed) {
         RobotSimulator.robot.patrolSpeed = speed.v;
         return Sk.builtin.none();
@@ -165,7 +186,7 @@ function maqueenplusv3_mod(maqueenplusv3, modules) {
             maqueenplusv3.backup.func_code(pwm);
         }
         return RobotSimulator.delayOnMovement(Math.abs(movementDuration * 1000), () => {
-            RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distance.v);
+            RobotSimulator.snapToDistance(startPosition, distance.v);
         }, wait.v);
     };
 

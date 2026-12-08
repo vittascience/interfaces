@@ -33,7 +33,7 @@ const IMPORT_STM32_ALPHABOT_V2 = "from stm32_alphabot_v2 import AlphaBot_v2";
 const IMPORT_STM32_TRSENSORS = "from stm32_TRsensors import TRSensors";
 //grove modules libraries - I2C
 const IMPORT_STM32_BMP280 = "from stm32_bmp280 import BMP280";
-const IMPORT_STM32_COLOR_SENSOR = "from stm32_colorSensor import GroveI2cColorSensorV2";
+const IMPORT_STM32_COLOR_SENSOR = "from stm32_colorSensor import TCS34725";
 const IMPORT_STM32_GAS = "from stm32_gas import GAS";
 const IMPORT_STM32_HM330X = "from stm32_hm330x import HM330X";
 const IMPORT_STM32_LCD1602 = "from stm32_lcd_i2c import LCD1602";

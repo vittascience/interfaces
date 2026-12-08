@@ -233,8 +233,10 @@ class SERVER:
         raise ValueError("File named '" + fileName + "' can't be added into HTML web page.")
       f.close()
     except OSError as e:
-      if 'ENOENT' in str(e): pass
-      print('[Server INFOS]: ' + str(e) + ": " + fileName)
+      if 'ENOENT' in str(e):
+        print("[Server INFOS]: Web interface file '" + fileName + "' missing on the board. Upload the program again from Vittascience to reinstall it.")
+      else:
+        print('[Server INFOS]: ' + str(e) + ": " + fileName)
 
   def updateDataWithRequest(self):
     if self.client_data is not None:

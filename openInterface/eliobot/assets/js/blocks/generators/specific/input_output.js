@@ -9,9 +9,10 @@ Blockly.Python.io_pause = function (block) {
         case "SEC":
             return "time.sleep(" + duration + ")" + NEWLINE;
         case "MILLI":
-            return "time.sleep_ms(" + duration + ")" + NEWLINE;
+            // CircuitPython (firmware of Eliobot): time.sleep only, in seconds
+            return "time.sleep(" + duration + " / 1000)" + NEWLINE;
         case "MICRO":
-            return "time.sleep_us(" + duration + ")" + NEWLINE;
+            return "time.sleep(" + duration + " / 1000000)" + NEWLINE;
         default:
             return "sleep(" + duration + ")" + NEWLINE;
     }
@@ -24,14 +25,15 @@ Blockly.Python.io_waitUntil = function (block) {
 
 Blockly.Python.io_initChronometer = function (block) {
     Blockly.Python.addImport('time', IMPORT_TIME);
-    Blockly.Python.addConstant('chronometer', "t0 = time.ticks_ms()");
+    Blockly.Python.addConstant('chronometer', "t0 = time.monotonic()");
     block.workspace.getVariableMap().createVariable('t0');
     return "";
 };
 
 Blockly.Python.io_initChronometer_simple = function (block) {
     Blockly.Python.addImport('time', IMPORT_TIME);
-    return ["time.ticks_ms()", Blockly.Python.ORDER_ATOMIC];
+    // CircuitPython has no ticks_ms: time.monotonic() in seconds
+    return ["time.monotonic()", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.io_getChronometer = function (block) {
@@ -39,10 +41,10 @@ Blockly.Python.io_getChronometer = function (block) {
     block.workspace.getVariableMap().createVariable('t0');
     switch (block.getFieldValue("UNIT")) {
         case "SEC":
-            return ["time.ticks_diff(time.ticks_ms(), t0)/1e3", Blockly.Python.ORDER_ATOMIC];
+            return ["(time.monotonic() - t0)", Blockly.Python.ORDER_ATOMIC];
         case "MILLI":
-            return ["time.ticks_diff(time.ticks_ms(), t0)", Blockly.Python.ORDER_ATOMIC];
+            return ["(time.monotonic() - t0) * 1000", Blockly.Python.ORDER_MULTIPLICATIVE];
         case "MICRO":
-            return ["time.ticks_diff(time.ticks_ms(), t0)/1e-3", Blockly.Python.ORDER_ATOMIC];
+            return ["(time.monotonic() - t0) * 1000000", Blockly.Python.ORDER_MULTIPLICATIVE];
     }
 };

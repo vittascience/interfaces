@@ -25,7 +25,7 @@ const TOOLBOX_STYLE_DEFAULT = TOOLBOX_STYLE_VITTA;
 const BOARD_CYBERPI = "cyberpi";
 const BOARD_DEFAULT = BOARD_CYBERPI;
 //standalone_blocks
-const BLOCKS_OUTSIDE_SCOPE = ["on_start", "forever", "scratch_on_start", "procedures_defnoreturn", "procedures_defreturn", "io_event_start", "io_event_is_press", "io_event_receive"];
+const BLOCKS_OUTSIDE_SCOPE = ["on_start", "forever", "scratch_on_start", "procedures_defnoreturn", "procedures_defreturn", "io_event_start", "io_event_is_press", "io_event_receive", "scratch_io_event_start", "scratch_io_event_is_press", "scratch_io_event_receive", "io_event_motion", "io_event_threshold", "io_event_wifi_broadcast", "scratch_io_event_motion", "scratch_io_event_threshold", "scratch_io_event_wifi_broadcast"];
 //example projects
 const EXAMPLE_PROJECT_LINKS = [];
 //adc

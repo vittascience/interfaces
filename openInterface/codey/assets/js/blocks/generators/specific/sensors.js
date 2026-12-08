@@ -54,14 +54,14 @@ Blockly.Python.sensors_getGyroscope = function (block) {
 
 Blockly.Python.sensors_get_loudness = function () {
     Blockly.Python.addImport('codey', IMPORT_CODEY);
-    return ["sound_sensor.sound_sensor.get_loudness()", Blockly.Python.ORDER_NONE];
+    return ["sound_sensor.get_loudness()", Blockly.Python.ORDER_NONE];
 };
 
 // LIGHT SENSOR
 
 Blockly.Python.sensors_get_light = function () {
     Blockly.Python.addImport('codey', IMPORT_CODEY);
-    return ["light_sensor.light_sensor.get_value()", Blockly.Python.ORDER_NONE];
+    return ["light_sensor.get_value()", Blockly.Python.ORDER_NONE];
 };
 
 // BATTERY SENSOR

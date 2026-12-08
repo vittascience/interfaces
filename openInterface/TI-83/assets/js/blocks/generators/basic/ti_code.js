@@ -811,7 +811,7 @@ Blockly.Python.io_hub_imports_outputs_varrelease_code = function () {
 };
 
 Blockly.Python.io_hub_commands_ti_system_code = function () {
-    Blockly.Python.addImport('system_all', IMPORT_SYSTEM_ALL);
+    Blockly.Python.addImport('system_all', IMPORT_TI_SYSTEM_ALL);
     return "";
 };
 
@@ -1025,6 +1025,11 @@ Blockly.Python.ti_rover_drive_stop_code = function () {
     return "rv.stop()" + NEWLINE;
 };
 
+Blockly.Python.ti_rover_drive_resume_code = function () {
+    Blockly.Python.addImport('ti_rover', IMPORT_TI_ROVER);
+    return "rv.resume()" + NEWLINE;
+};
+
 Blockly.Python.ti_rover_drive_stay_code = function () {
     Blockly.Python.addImport('ti_rover', IMPORT_TI_ROVER);
     return "rv.stay(3)" + NEWLINE;
@@ -1108,7 +1113,7 @@ Blockly.Python.ti_rover_io_blue_measurement_code = function () {
     return "rv.blue_measurement()" + NEWLINE;
 };
 
-Blockly.Python.ti_rover_io_measurement_code = function () {
+Blockly.Python.ti_rover_io_gray_measurement_code = function () {
     Blockly.Python.addImport('ti_rover', IMPORT_TI_ROVER);
     return "rv.gray_measurement()" + NEWLINE;
 };
@@ -2738,3 +2743,5 @@ Blockly.Python.tello_getAltitude_code = function () {
     Blockly.Python.addImport('tello', IMPORT_TELLO_ALL);
     return "tello.altitude()" + NEWLINE;
 };
+// block type written "strngth" in the definition and the toolbox
+Blockly.Python.microbit_compass_get_field_strngth_code = Blockly.Python.microbit_compass_get_field_strength_code;

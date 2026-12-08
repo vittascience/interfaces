@@ -10,7 +10,7 @@ Blockly.Msg['NETWORK_CONNECT_TOOLTIP'] = 'يتيح الاتصال بروبوت W
 // Display
 Blockly.Msg['DISPLAY_PATTERN_TITLE'] = '[Winky] عرض على %1';
 Blockly.Msg['DISPLAY_PATTERN_TOOLTIP'] = 'يتيح تخصيص عرض مصفوفة LED في العين اليسرى لروبوت Winky.';
-Blockly.Msg['DISPLAY_PRESET_EACH_EYE_TITLE'] = '[Winky] العين اليسرى %1 العين اليمنى %2';
+Blockly.Msg['DISPLAY_PRESET_EACH_EYE_TITLE'] = '[Winky] العين اليسرى %2 العين اليمنى %1';
 Blockly.Msg['DISPLAY_PRESET_TITLE'] = '[Winky] توجيه النظرة %1 على %2';
 Blockly.Msg['DISPLAY_PRESET_TOOLTIP'] = 'يتيح عرض نمط على مصفوفات LED في روبوت Winky.';
 Blockly.Msg['DISPLAY_PRESET_AMUSED'] = 'مسرور';

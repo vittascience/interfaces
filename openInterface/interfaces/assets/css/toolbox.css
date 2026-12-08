@@ -305,3 +305,8 @@
 .blocklyToolboxCategoryContainer[aria-expanded="true"]>.blocklyToolboxCategory::after {
   transform: rotate(360deg);
 }
+
+/* Canvas of Blockly for measuring the texts (added to the body): nothing to show or read, outside the landmarks */
+.blocklyComputeCanvas {
+  display: none;
+}

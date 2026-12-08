@@ -58,7 +58,8 @@ Blockly.Arduino.robots_makeBlock_setServoAngle = function (block) {
     Blockly.Arduino.addInclude('servo', INCLUDE_SERVO);
     Blockly.Arduino.addDeclaration(objName + '-simu', "// Servo on " + port + " SLOT_" + slot);
     Blockly.Arduino.addDeclaration(objName, "Servo " + objName + ";");
-    Blockly.Arduino.addDeclaration(objName + '-port', "MePort port_" + portNum + "(" + port + ");");
+    // port object shared by the two slots of the port (declared once)
+    Blockly.Arduino.addDeclaration('port_' + portNum, "MePort port_" + portNum + "(" + port + ");");
     Blockly.Arduino.addSetup(objName, objName + ".attach(port_" + portNum + ".pin" + slot + "());");
     return objName + ".write(" + value + ");" + NEWLINE;
 };
@@ -66,7 +67,9 @@ Blockly.Arduino.robots_makeBlock_setServoAngle = function (block) {
 // MAKEBLOCK _ CONTROL MINI FAN
 Blockly.Arduino.robots_makeBlock_controlMiniFan = function (block) {
     const port = block.getFieldValue("PORT");
-    Blockly.Arduino.addDeclaration(port, "MePort miniFan(" + port + ");");
+    // one object per port (two fans gave two "MePort miniFan" and drove the same one)
+    const objName = "miniFan_" + port.substr(port.length - 1);
+    Blockly.Arduino.addDeclaration(objName, "MePort " + objName + "(" + port + ");");
     Blockly.Arduino.addFunction('miniFan_run', FUNCTIONS_MBOT.DEF_MAKEBLOCK_RUN_MINI_FAN);
-    return "miniFan_run(" + port + ", " + block.getFieldValue("DIR") + ");" + NEWLINE;
+    return "miniFan_run(" + objName + ", " + block.getFieldValue("DIR") + ");" + NEWLINE;
 };

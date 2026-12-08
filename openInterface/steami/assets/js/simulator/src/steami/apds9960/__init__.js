@@ -35,7 +35,7 @@ const $builtinmodule = function () {
         $loc.enable_light_sensor = new Sk.builtin.func(enable_light_sensor);
 
         const ambient_light = function (self) {
-            return new Sk.builtin.int_(Simulator.getSliderValue('steami-ambient-light-sensor'));
+            return new Sk.builtin.int_(Simulator.getSliderValue('apds9960-light'));
         };
         $loc.ambient_light = new Sk.builtin.func(ambient_light);
 
@@ -61,7 +61,7 @@ const $builtinmodule = function () {
         $loc.enable_proximity_sensor = new Sk.builtin.func(enable_proximity_sensor);
 
         const proximity = function (self) {
-            return new Sk.builtin.none();
+            return new Sk.builtin.int_(Simulator.getSliderValue('apds9960-proximity'));
         };
         $loc.proximity = new Sk.builtin.func(proximity);
 

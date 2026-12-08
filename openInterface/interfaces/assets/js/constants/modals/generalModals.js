@@ -184,9 +184,9 @@ let stdModals = {};
                     <p>${jsonPath('modals.help-modals.download-project.content.to-save')}</p>
                         <ol>
                             <li>${jsonPath('modals.help-modals.download-project.content.step-1')}</li>
-                            <li>${jsonPath('modals.help-modals.download-project.content.step-2') + '<i>' + (["arduino", "mbot", "letsstartcoding"].includes(INTERFACE_NAME) ? jsonPath('modals.help-modals.download-project.type.arduino.name') : jsonPath('modals.help-modals.download-project.type.python.name')) + '</i>' + jsonPath('modals.help-modals.download-project.content.step-2-bis')}</li>
+                            <li>${jsonPath('modals.help-modals.download-project.content.step-2') + '<i>' + (["arduino", "mbot", "letsstartcoding"].includes(String(INTERFACE_NAME).toLowerCase()) ? jsonPath('modals.help-modals.download-project.type.arduino.name') : jsonPath('modals.help-modals.download-project.type.python.name')) + '</i>' + jsonPath('modals.help-modals.download-project.content.step-2-bis')}</li>
                             <li>${jsonPath('modals.help-modals.download-project.content.step-3')} <i class="fas fa-folder-open"></i> ${jsonPath('modals.help-modals.download-project.content.step-3-bis')}</li>
-                            <li>${jsonPath('modals.help-modals.download-project.content.step-4') + ' (<i>' + (["arduino", "mbot", "letsstartcoding"].includes(INTERFACE_NAME) ? jsonPath('modals.help-modals.download-project.type.arduino.extension') : jsonPath('modals.help-modals.download-project.type.python.extension')) + '</i>) ' + jsonPath('modals.help-modals.download-project.content.step-4-bis')}</li>
+                            <li>${jsonPath('modals.help-modals.download-project.content.step-4') + ' (<i>' + (["arduino", "mbot", "letsstartcoding"].includes(String(INTERFACE_NAME).toLowerCase()) ? jsonPath('modals.help-modals.download-project.type.arduino.extension') : jsonPath('modals.help-modals.download-project.type.python.extension')) + '</i>) ' + jsonPath('modals.help-modals.download-project.content.step-4-bis')}</li>
                             <li>${jsonPath('modals.help-modals.download-project.content.step-5')}</li>
                         </ol>
                     </p>
@@ -838,12 +838,16 @@ let stdModals = {};
                         <img loading="lazy" class="w-50 h-50" src="${CDN_PATH}/openInterface/interfaces/assets/media/modals/microbit_buttons.png" alt="">
                         <img loading="lazy" class="w-50 h-50" src="${CDN_PATH}/openInterface/interfaces/assets/media/modals/microbit_reset.png" alt="">
                     </div>
+                    <div class="form-check d-flex align-items-center gap-2 mt-3 text-start">
+                        <input class="form-check-input" type="checkbox" id="microbit-ble-pairing-skip">
+                        <label class="form-check-label" for="microbit-ble-pairing-skip">${jsonPath('code.popups.microbitBLE.dontShowAgain')}</label>
+                    </div>
                 </div>`,
             footer: `
             <button type="button" id="modal-microbit-bluetooth-pairing-cancel" class="btn btn-secondary me-4 ms-5" style="flex:1;" data-i18n="modals.standard.codeOnly.cancel" onclick="pseudoModal.closeModal('modal-microbit-bluetooth-pairing')">
                 Cancel
             </button>
-            <button type="button" id="modal-microbit-bluetooth-pairing-confirm" class="btn btn-green me-5 ms-4" style="flex:1;" data-i18n="modals.standard.codeOnly.confirm" onclick="uploadPythonBLE()">
+            <button type="button" id="modal-microbit-bluetooth-pairing-confirm" class="btn btn-green me-5 ms-4" style="flex:1;" data-i18n="modals.standard.codeOnly.confirm" onclick="confirmMicrobitBluetoothPairing()">
                 Confirm
             </button>`
         },
@@ -1378,3 +1382,19 @@ let stdModals = {};
         Object.assign(stdModals, specificModals);
     }
 })();
+
+// Shared, not in microbit/ble/bleAPI.js: the app bundles this file but downloads the microbit interface
+// separately, both must keep working whichever version of the other one is there.
+// Page lifetime only: the instructions come back on each opening of the interface.
+let microbitBluetoothPairingSkipped = false;
+
+/** Bluetooth upload button: the pairing instructions first, unless "don't show again" was ticked. */
+function openMicrobitBluetoothPairing() {
+    if (microbitBluetoothPairingSkipped) return uploadPythonBLE();
+    pseudoModal.openModal('modal-microbit-bluetooth-pairing');
+}
+
+function confirmMicrobitBluetoothPairing() {
+    if (document.getElementById('microbit-ble-pairing-skip')?.checked) microbitBluetoothPairingSkipped = true;
+    return uploadPythonBLE();
+}

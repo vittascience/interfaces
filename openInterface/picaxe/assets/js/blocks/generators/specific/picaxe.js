@@ -11,6 +11,13 @@ Blockly.Python.on_start = function (block) {
 };
 
 Blockly.Python.forever = function (block) {
+  // one main loop: a second one is never reached and "main:" twice is refused by the official compilers
+  const first = block.workspace.getAllBlocks(true).find(b => b.type === 'forever' && b.isEnabled());
+  if (first && first !== block) {
+    picaxeWarn(block, true, 'PICAXE_WARNING_FOREVER');
+    return '';
+  }
+  picaxeWarn(block, false);
   return 'main:' + NEWLINE + 'do' + NEWLINE + Blockly.Python.statementToCode(block, 'DO') + 'loop' + NEWLINE;
 };
 
@@ -28,22 +35,28 @@ Blockly.Python.io_picaxe_analog_read = function (block) {
 };
 
 Blockly.Python.io_picaxe_pause = function (block) {
+  picaxeWarnInputs(block, ['TIME']);
   return 'pause ' + (Blockly.Python.valueToCode(block, 'TIME', Blockly.Python.ORDER_NONE) || '0') + NEWLINE;
 };
 
 Blockly.Python.communication_picaxe_sertxd = function (block) {
-  const value = Blockly.Python.valueToCode(block, 'VALUE', Blockly.Python.ORDER_NONE) || '0';
+  let value = Blockly.Python.valueToCode(block, 'VALUE', Blockly.Python.ORDER_NONE) || '0';
   const isText = block.getInputTargetBlock('VALUE')?.type === 'text';
+  picaxeWarnInputs(block, ['VALUE'], ['text', 'io_picaxe_digital_read']);
+  // the terminal of the board is ASCII: accents removed like the LCD
+  if (isText) value = value.normalize('NFD').replace(/[^ -~]/g, '');
   return 'sertxd(' + (isText ? value : '#' + value) + ',13,10)' + NEWLINE;
 };
 
 Blockly.Python.actuators_picaxe_servo = function (block) {
+  picaxeWarnInputs(block, ['POS']);
   return 'servo ' + block.getFieldValue('PIN') + ', ' + (Blockly.Python.valueToCode(block, 'POS', Blockly.Python.ORDER_NONE) || '150') + NEWLINE;
 };
 
 Blockly.Python.actuators_picaxe_sound = function (block) {
   const note = Blockly.Python.valueToCode(block, 'NOTE', Blockly.Python.ORDER_NONE) || '100';
   const duration = Blockly.Python.valueToCode(block, 'DURATION', Blockly.Python.ORDER_NONE) || '50';
+  picaxeWarnInputs(block, ['NOTE', 'DURATION']);
   return 'sound ' + block.getFieldValue('PIN') + ', (' + note + ', ' + duration + ')' + NEWLINE;
 };
 

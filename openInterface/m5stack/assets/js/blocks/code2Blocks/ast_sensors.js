@@ -12,6 +12,11 @@ utils.prototypeBlocks['SHT31'] = function (node, identifier) {
 		}
 	}
 
+	// declaration written by the SHT31 block (sht31 = SHT31(<default I2C>)): written again by the block, not kept as a
+	// generic declaration (its I2C argument was lost: sht31 = SHT31())
+	const defaultI2C = typeof Blockly.Python.Generators?.default_I2C === 'function' ? Blockly.Python.Generators.default_I2C() : 'I2C(scl=Pin(22), sda=Pin(21))';
+	if (identifier === 'sht31' && classArgs && utils.rmSpaces(classArgs.text) === utils.rmSpaces(defaultI2C)) return '';
+
 	// add the init in blockly so that is not added again
 	Blockly.Python.addInit('sht31', `${identifier} = SHT31(i2c=I2C(scl=Pin(22), sda=Pin(21)))`);
 

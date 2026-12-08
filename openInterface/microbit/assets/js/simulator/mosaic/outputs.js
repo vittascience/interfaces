@@ -351,6 +351,8 @@ Simulator.Behaviours.output.oobybot = function () {
 	}
 	mod['oobybot_controlMotors'] = new Sk.builtin.func(function (motor, direction, speed) {
 		let s = speed.v
+		// microbit pin object (name = pin number) or pin name
+		const pinName = typeof motor.name === 'number' ? 'pin' + motor.name : motor.v;
 
 		if (s > 100 || s < 0) {
 			UIManager.showErrorMessage("error-message", 'La vitesse des moteurs doit être comprise entre 0 et 100');
@@ -359,7 +361,7 @@ Simulator.Behaviours.output.oobybot = function () {
 				UIManager.resetMessage("error-message");
 			}
 		}
-		if (motor.v == "pin2") {
+		if (pinName == "pin2") {
 			mod.data.motorLeft[1] = s;
 			if (mod.data.motorLeft[1] != 0) {
 				mod.data.motorLeft[0] = direction.v == 1 ? 'forward' : 'backward';
@@ -373,7 +375,7 @@ Simulator.Behaviours.output.oobybot = function () {
 				$('.mb-oobybot-motorLeft').css('animation', 'none');
 			}
 		}
-		if (motor.v == "pin1") {
+		if (pinName == "pin1") {
 			mod.data.motorRight[1] = s;
 			if (mod.data.motorRight[1] != 0) {
 				mod.data.motorRight[0] = direction.v == 1 ? 'forward' : 'backward';

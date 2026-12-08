@@ -2,6 +2,16 @@ import utils from '/openInterface/interfaces/assets/js/code2blocks/python/utils/
 
 const authorizedPorts = ['A', 'B'];
 
+const number = text => ({ type: 'integer', text: String(text), children: [] });
+
+// speed of the code: a negative value is the backward direction of the block
+const signedSpeed = (node) => {
+	if (node.type === 'unary_operator' && node.children[0].text === '-') return { speed: node.children[1], direction: 'backward' };
+	if (node.type === 'integer' && Number(node.text) < 0) return { speed: number(-Number(node.text)), direction: 'backward' };
+	// any other expression (variable, calculation...) is the speed of the forward direction
+	return { speed: node, direction: 'forward' };
+};
+
 const getAttributeIdentifier = (node) => {
 	let method = null;
 	let subMethod = null;
@@ -29,12 +39,7 @@ utils.prototypeBlocks['motor.run'] = function (type, fields, values, mutations, 
 				port = subMethod;
 			}
 		}
-		if (statementsNode[1].type === 'unary_operator') {
-			speed = statementsNode[1].children[1];
-			direction = 'backward';
-		} else if (statementsNode[1].type === 'integer' || statementsNode[1].type === 'identifier') {
-			speed = statementsNode[1];
-		}
+		({ speed, direction } = signedSpeed(statementsNode[1]) || { speed, direction });
 	}
 
 	return {
@@ -63,17 +68,16 @@ utils.prototypeBlocks['motor.run_for_time'] = function (type, fields, values, mu
 				port = subMethod;
 			}
 		}
-		if (statementsNode[1].type === 'unary_operator') {
-			speed = statementsNode[1].children[1];
-			direction = 'backward';
-		} else if (statementsNode[1].type === 'integer' || statementsNode[1].type === 'identifier') {
-			speed = statementsNode[1];
-		}
-		if (statementsNode[2].type === 'integer') {
-			time = statementsNode[2];
-			time.text = Number(time.text) / 1000;
+		({ speed, direction } = signedSpeed(statementsNode[1]) || { speed, direction });
+		// milliseconds in the code, seconds in the block; int(x * 1000) is the code of an expression
+		const ms = statementsNode[2];
+		const arg = ms.type === 'call' && ms.children[0]?.text === 'int' ? ms.children[1]?.children?.[1] : null;
+		if (ms.type === 'integer') {
+			time = number(Number(ms.text) / 1000);
+		} else if (arg?.type === 'binary_operator' && arg.children[1]?.text === '*' && arg.children[2]?.text === '1000') {
+			time = arg.children[0];
 		} else {
-			time = statementsNode[2];
+			time = ms;
 		}
 	}
 
@@ -90,7 +94,7 @@ utils.prototypeBlocks['motor.run_for_time'] = function (type, fields, values, mu
 	};
 };
 
-utils.prototypeBlocks['motor.run_to_relative_position'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
+utils.prototypeBlocks['motor.run_to_absolute_position'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
 	let port = 'A';
 
 	let speed = { type: 'integer', text: '50' };
@@ -107,18 +111,15 @@ utils.prototypeBlocks['motor.run_to_relative_position'] = function (type, fields
 		if (statementsNode[1].type === 'integer') {
 			position = statementsNode[1];
 			if (Number(position.text) < 0) {
-				position.text = 0;
+				position = number(0);
 			}
-		} else if (statementsNode[1].type === 'identifier') {
+		} else {
 			position = statementsNode[1];
 		}
 
 		if (statementsNode[2].type === 'integer') {
-			speed = statementsNode[2];
-			if (Number(speed.text) < 0) {
-				speed.text = 0;
-			}
-		} else if (statementsNode[2].type === 'identifier') {
+			speed = Number(statementsNode[2].text) < 0 ? number(0) : statementsNode[2];
+		} else {
 			speed = statementsNode[2];
 		} 
 	}
@@ -136,7 +137,7 @@ utils.prototypeBlocks['motor.run_to_relative_position'] = function (type, fields
 	};
 };
 
-utils.prototypeBlocks['motor.run_to_absolute_position'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
+utils.prototypeBlocks['motor.run_to_relative_position'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
 	let port = 'A';
 
 	let speed = { type: 'integer', text: '50' };
@@ -154,26 +155,13 @@ utils.prototypeBlocks['motor.run_to_absolute_position'] = function (type, fields
 		if (statementsNode[1].type === 'integer') {
 			position = statementsNode[1];
 			if (Number(position.text) < 0) {
-				position.text = 0;
+				position = number(0);
 			}
-		} else if (statementsNode[1].type === 'identifier') {
+		} else {
 			position = statementsNode[1];
 		}
 
-		if (statementsNode[2].type === 'integer') {
-			speed = statementsNode[2];
-			if (Number(speed.text) < 0) {
-				speed.text = 0;
-			}
-		} else if (statementsNode[2].type === 'identifier') {
-			speed = statementsNode[2];
-		} else if (statementsNode[2].type === 'unary_operator') {
-			speed = statementsNode[2].children[1];
-			direction = 'backward';
-			if (speed.type === 'integer') {
-				speed.text = Number(speed.text);
-			}
-		}
+		({ speed, direction } = signedSpeed(statementsNode[2]) || { speed, direction });
 	}
 
 

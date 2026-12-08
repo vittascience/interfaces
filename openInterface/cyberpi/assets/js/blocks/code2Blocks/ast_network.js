@@ -67,44 +67,57 @@ utils.prototypeBlocks['cyberpi.wifi.reconnect'] = function (type, identifier, va
 
 // ========== LAN BROADCAST BLOCKS ==========
 
-utils.prototypeBlocks['cyberpi.wifi_broadcast.set'] = function (type, identifier, values, mutations, statementsNode, statement) {
-    const defaultMessageName = { type: 'string', text: 'message1' };
-    const defaultValue = { type: 'string', text: 'value' };
-    
-    const messageNameArg = (statementsNode && statementsNode[0]) ? statementsNode[0] : defaultMessageName;
-    const valueArg = (statementsNode && statementsNode[1]) ? statementsNode[1] : defaultValue;
-    
-    return {
-        type: 'cyberpi_wifi_broadcast_set',
-        fields: {},
-        values: {
-            MESSAGE_NAME: null,
-            VALUE: null
-        },
-        mutations: null,
-        statementsNode: {
-            MESSAGE_NAME: messageNameArg,
-            VALUE: valueArg
-        },
-        statement: null
-    };
+/**
+ * Arguments of a broadcast call, positional or named like in the board firmware: (message, val).
+ * @param {Array} statementsNode
+ * @returns {{message: object|undefined, val: object|undefined}}
+ */
+const getBroadcastArguments = function (statementsNode) {
+    const nodes = statementsNode || [];
+    const [message, val] = nodes.filter((node) => node.type !== 'keyword_argument');
+    const args = { message, val };
+    for (const node of nodes) {
+        const { key, value } = utils.extractKeyWordArgument(node);
+        if (key) args[key.text] = value;
+    }
+    return args;
 };
 
-utils.prototypeBlocks['cyberpi.wifi_broadcast.get'] = function (type, identifier, values, mutations, statementsNode, statement) {
-    const defaultMessageName = { type: 'string', text: 'message1' };
-    
-    const messageNameArg = (statementsNode && statementsNode[0]) ? statementsNode[0] : defaultMessageName;
-    
-    return {
-        type: 'cyberpi_wifi_broadcast_get',
-        fields: {},
-        values: {
-            MESSAGE_NAME: null
-        },
-        mutations: null,
-        statementsNode: {
-            MESSAGE_NAME: messageNameArg
-        },
-        statement: null
+// mesh_broadcast and wifi_broadcast are the same functions on the board
+for (const module of ['wifi_broadcast', 'mesh_broadcast']) {
+    utils.prototypeBlocks['cyberpi.' + module + '.set'] = function (type, identifier, values, mutations, statementsNode, statement) {
+        const args = getBroadcastArguments(statementsNode);
+        return {
+            type: 'cyberpi_wifi_broadcast_set',
+            fields: {},
+            values: {
+                MESSAGE_NAME: null,
+                VALUE: null
+            },
+            mutations: null,
+            statementsNode: {
+                MESSAGE_NAME: args.message || { type: 'string', text: 'message1' },
+                VALUE: args.val || { type: 'integer', text: '0', children: [] }
+            },
+            statement: null
+        };
     };
-};
+
+    utils.prototypeBlocks['cyberpi.' + module + '.get'] = function (type, identifier, values, mutations, statementsNode, statement) {
+        return {
+            type: 'cyberpi_wifi_broadcast_get',
+            fields: {},
+            values: {
+                MESSAGE_NAME: null
+            },
+            mutations: null,
+            statementsNode: {
+                MESSAGE_NAME: getBroadcastArguments(statementsNode).message || { type: 'string', text: 'message1' }
+            },
+            statement: null
+        };
+    };
+}
+
+// Initialization generated again by the "get" block
+utils.prototypeBlocks['cyberpi.mesh.start_with_mode'] = () => '';

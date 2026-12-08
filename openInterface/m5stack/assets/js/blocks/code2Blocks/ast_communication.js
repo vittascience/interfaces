@@ -22,6 +22,12 @@ utils.prototypeBlocks['write'] = function (method, identifier, values, mutations
     // write of another object than a file (ex: "np_2.write()" of a neopixel): generated again by its blocks
     if (classVariable.fileName === undefined) return "used";
     const filePath = classVariable.fileName || { type: 'string', text: '/sd/data.txt' };
+    // "data + '\n'": the line end is added again by the block (it was doubled at each translation)
+    let data = statementsNode[0];
+    if (data?.type === 'binary_operator' && data.children?.length === 3 && data.children[1].text === '+'
+        && /^(['"])\\n\1$/.test(String(data.children[2].text).trim())) {
+        data = data.children[0];
+    }
     return {
         type: 'communication_writeSd',
         fields: {},
@@ -30,7 +36,7 @@ utils.prototypeBlocks['write'] = function (method, identifier, values, mutations
             DATA: null,
         },
         mutations: null,
-        statementsNode: {PATH: filePath , DATA: statementsNode[0]},
+        statementsNode: {PATH: filePath , DATA: data},
     }
 }
 

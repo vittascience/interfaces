@@ -14,6 +14,21 @@ const $builtinmodule = function (name) {
             self.reverse = false;
             self.di = di.pin;
             self.dcki = dcki.pin;
+            addBars(self.di);
+        };
+
+        // module of the bar: its id has the pin of the code (ex: ledBar_1 for p1), which can differ from the pin number
+        const barModule = function (di) {
+            return document.getElementById('ledBar_' + di) || [...document.querySelectorAll('[id^="ledBar_"]')].find((el) => /^ledBar_[^_]+$/.test(el.id)) || null;
+        };
+
+        const barsOf = function (di) {
+            const module = barModule(di);
+            return module ? module.querySelectorAll(':scope > div.module-body.body-output > div.ledBar-container > div.ledBar') : [];
+        };
+
+        // the 10 bars of the module, added when the module is in the mosaic (it may appear after the creation of the object)
+        const addBars = function (di) {
             const htmlString = `
                 <div class="ledBar-container">
                     <div class="ledBar"></div>
@@ -27,8 +42,8 @@ const $builtinmodule = function (name) {
                     <div class="ledBar"></div>
                     <div class="ledBar"></div>
                 </div>`;
-            const ledBarModule = document.querySelector(`#ledBar_${self.di} > div.module-body.body-output`);
-            if (ledBarModule && ledBarModule.children.length < 2) ledBarModule.insertAdjacentHTML('afterbegin', htmlString);
+            const ledBarModule = barModule(di)?.querySelector(':scope > div.module-body.body-output');
+            if (ledBarModule && !ledBarModule.querySelector('.ledBar-container')) ledBarModule.insertAdjacentHTML('afterbegin', htmlString);
         };
 
         MY9221__init__.co_varnames = ['self', 'di', 'dcki', 'reverse'];
@@ -42,7 +57,8 @@ const $builtinmodule = function (name) {
          * @param {string} direction - La direction 'greenToRed' : 0 ou 1.
          */
         const colorLedBarsUntil = function (pinClock, index, direction = 0) {
-            const ledBars = document.querySelectorAll(`#ledBar_${pinClock} > div.module-body.body-output > div.ledBar-container > div.ledBar`);
+            addBars(pinClock);
+            const ledBars = barsOf(pinClock);
 
             // Vérifie que l'index est valide
             if (index < 0 || index > ledBars.length) {
@@ -82,7 +98,7 @@ const $builtinmodule = function (name) {
         };
 
         const ledBarReset = function (pinClock) {
-            const ledBars = document.querySelectorAll(`#ledBar_${pinClock} > div.module-body.body-output > div.ledBar-container > div.ledBar`);
+            const ledBars = barsOf(pinClock);
             // Réinitialise toutes les barres
             ledBars.forEach((bar) => {
                 bar.style.backgroundColor = ''; // Réinitialise les barres non concernées
