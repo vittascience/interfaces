@@ -1242,22 +1242,23 @@ var $builtinmodule = function () {
 					self.fadeAllLedIsRunning = false;
 					const id = ['shoulder-2', 'shoulder', 'circle_b', 'b-2'];
 					const color = iColor.v,
-						duration = iPeriod.v,
-						opacity = 0;
+						duration = Math.max(iPeriod.v, 1),
+						step = 20;
+					let opacity = 0;
 					const BUDDY = document.getElementById("board-viewer").contentDocument;
 					for (let i = 0; i < id.length; i++) {
 						BUDDY.getElementById(id[i]).style.opacity = opacity;
 						BUDDY.getElementById(id[i]).style.fill = color;
 					}
 					const fadeIntervalOn = setInterval(() => {
-						opacity += 1 / duration;
+						opacity = Math.min(opacity + step / duration, 1);
 						for (let i = 0; i < id.length; i++)
 							BUDDY.getElementById(id[i]).style.opacity = opacity;
 						if (opacity >= 1) {
 							self.fadeAllLedIsRunning = true;
 							clearInterval(fadeIntervalOn);
 						}
-					}, 1 / duration);
+					}, step);
 				}
 			}
 		});
@@ -1290,8 +1291,16 @@ var $builtinmodule = function () {
 					period: Sk.ffi.remapToJs(iPeriod),
 					step: Sk.ffi.remapToJs(iStep)
 				};
-				//console.log(args);
-				//throw new Sk.builtin.NotImplementedError('updateAllLedWithPattern simulation is not yet implemented');
+				// pattern not animated in the simulator: the LEDs take the colour (the block had no visible effect)
+				stopAllLed(self);
+				const BUDDY = document.getElementById("board-viewer").contentDocument;
+				for (const id of ['shoulder', 'shoulder-2', 'circle_b', 'b-2']) {
+					const led = BUDDY.getElementById(id);
+					if (led) {
+						led.style.opacity = 1;
+						led.style.fill = args.color;
+					}
+				}
 			}
 		});
 
@@ -1601,7 +1610,7 @@ var $builtinmodule = function () {
 				if (iSpeed.v >= 50 && iSpeed.v <= 400)
 					self.speed = iSpeed.v;
 				else
-					UIManager.showErrorMessage("error-message", "BuddyException" + ": " + "\'" + iSpeed.v + "\' La vitesse doit être comprise entre 50 et 150.");
+					UIManager.showErrorMessage("error-message", "BuddyException" + ": " + "\'" + iSpeed.v + "\' La vitesse doit être comprise entre 50 et 400.");
 			}
 		});
 
@@ -1617,10 +1626,10 @@ var $builtinmodule = function () {
 			if (self.buddyConnected) {
 				AndroidInterface.setSpeakerVolume(iVolume.v);
 			} else {
-				if (iVolume.v >= 0 && iVolume.v <= 150)
+				if (iVolume.v >= 0 && iVolume.v <= 300) // range of the block tooltip (0-300 %)
 					self.volume = iVolume.v;
 				else
-					UIManager.showErrorMessage("error-message", "BuddyException" + ": " + "\'" + iVolume.v + "\' Le volume doit être compris entre 0 et 150.");
+					UIManager.showErrorMessage("error-message", "BuddyException" + ": " + "\'" + iVolume.v + "\' Le volume doit être compris entre 0 et 300.");
 			}
 		});
 

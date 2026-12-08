@@ -341,8 +341,9 @@ class PicaxeCompiler {
                 return this.label(block.end);
             }
             case 'for': {
-                if (!(m = args.match(/^(\S+)\s*=\s*(\S+)\s+to\s+(\S+)(?:\s+step\s+(\S+))?$/i))) throw new PicaxeCompileError('for variable = start to end [step n] expected', n);
-                const block = { type: 'for', variable: m[1], start: m[2], limit: m[3], step: m[4] || '1', top: this.newLabel() };
+                if (!(m = args.match(/^(\S+)\s*=\s*(\S+)\s+to\s+(\S+)(?:\s+step\s+(-?)\s*(\S+))?$/i))) throw new PicaxeCompileError('for variable = start to end [step n] expected', n);
+                // step -n: counting down
+                const block = { type: 'for', variable: m[1], start: m[2], limit: m[3], step: m[5] || '1', down: m[4] === '-', top: this.newLabel() };
                 this.blocks.push(block);
                 const [bits, op] = this.expression(m[1], m[2], n);
                 this.emit(n, bits, false, op);
@@ -351,9 +352,11 @@ class PicaxeCompiler {
             case 'next': {
                 const block = this.blocks.pop();
                 if (!block || block.type !== 'for') throw new PicaxeCompileError('next without for', n);
-                const head = '10111' + this.operand(block.step, n) + picaxeBits(this.variable(block.variable, n), 8) + '1' + this.operand(block.limit, n) + this.operand(block.start, n);
+                // up: 1 + limit + start, down (step -n): 0 + start + limit (official compiler output)
+                const bounds = block.down ? '0' + this.operand(block.start, n) + this.operand(block.limit, n) : '1' + this.operand(block.limit, n) + this.operand(block.start, n);
+                const head = '10111' + this.operand(block.step, n) + picaxeBits(this.variable(block.variable, n), 8) + bounds;
                 return this.emit(n, this.jump(head, block.top), false,
-                    { op: 'next', v: this.slot(block.variable, n), step: this.ref(block.step, n), limit: this.ref(block.limit, n), target: block.top });
+                    { op: 'next', v: this.slot(block.variable, n), step: this.ref(block.step, n), limit: this.ref(block.limit, n), down: block.down, target: block.top });
             }
         }
         throw new PicaxeCompileError(`unsupported instruction: ${text}`, n);

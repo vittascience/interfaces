@@ -189,7 +189,7 @@ class Utils {
 	 * @returns {Array} list of arguments
 	 * */
 	getArgumentList(nodes, allNode = false) {
-		const argumentTypes = ["comparison_operator", 'subscript', 'conditional_expression', 'not_operator', 'none', 'integer', 'float', 'string', 'identifier', 'binary_operator', 'unary_operator', 'call', 'parenthesized_expression', 'attribute', 'list', 'keyword_argument', 'false', 'true', 'keyword_argument', 'tuple', 'block'];
+		const argumentTypes = ["comparison_operator", 'subscript', 'conditional_expression', 'not_operator', 'none', 'integer', 'float', 'string', 'identifier', 'binary_operator', 'unary_operator', 'call', 'parenthesized_expression', 'attribute', 'list', 'keyword_argument', 'false', 'true', 'keyword_argument', 'tuple', 'block', 'boolean_operator', 'dictionary', 'list_comprehension', 'dictionary_comprehension', 'set_comprehension', 'lambda', 'set', 'concatenated_string', 'await', 'named_expression', 'list_splat', 'dictionary_splat'];
 		for (const node of nodes) {
 			if (node.type === 'parenthesized_expression' && !allNode) {
 				return this.getArgumentList(node.children);
@@ -223,7 +223,8 @@ class Utils {
 	checkForStringLiteralOnly(node) {
 		let stringsNodes = [];
 
-		for (const nodeChild of node.children) {
+		for (let nodeChild of node.children) {
+			while (nodeChild.type === 'parenthesized_expression') nodeChild = nodeChild.children[1];
 			if (nodeChild.type === 'binary_operator') {
 				const stringsNodesChild = this.checkForStringLiteralOnly(nodeChild);
 

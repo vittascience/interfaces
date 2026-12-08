@@ -4,6 +4,8 @@ async function uploadPythonBLE() {
 	if (LegoSpikeWebBLEAPI.device === null || !LegoSpikeWebBLEAPI.gattConnected()) {
 		await doConnectBLE();
 	}
+	// not connected: no simulator launched instead (the user would think the program is on the robot)
+	if (!LegoSpikeWebBLEAPI.isConnected) return;
 	if ($("#simulator").is(":visible") === false) {
 		toggleSimulator();
 	} else {
@@ -13,16 +15,21 @@ async function uploadPythonBLE() {
 };
 
 async function doConnectBLE() {
+	if (!navigator.bluetooth) {
+		InterfaceMonitor.writeConsole(jsonPath('code.WebBluetoothAPI.noWebBluetoothAPI'), 'interrupt');
+		return;
+	}
 	try {
 		await LegoSpikeWebBLEAPI.connect();
 	} catch (e) {
 		const err = String(e);
 		console.error(err);
 		if (err.match(/User cancelled the requestDevice/)) {
-			LegoSpikeWebBLEAPI.notif.displayNotification(null, jsonPath('User cancelled the requestDevice()'), 'bg-danger');
+			LegoSpikeWebBLEAPI.notif.displayNotification(null, jsonPath('code.WebBluetoothAPI.noDeviceSelected'), 'bg-danger');
 			LegoSpikeWebBLEAPI.device = null;
 		} else {
-			LegoSpikeWebBLEAPI.displayNotification(null, jsonPath('code.serialAPI.badResponse'), 'bg-danger');
+			LegoSpikeWebBLEAPI.notif.displayNotification(null, jsonPath('code.serialAPI.badResponse'), 'bg-danger');
+			LegoSpikeWebBLEAPI.device = null;
 		}
 	}
 };
@@ -163,6 +170,8 @@ class LegoSpikeWebBLE {
 		} catch (error) {
 			console.error('Failed to connect', error);
 			this.isConnected = false;
+			// reported to the user by doConnectBLE
+			throw error;
 		}
 	}
 

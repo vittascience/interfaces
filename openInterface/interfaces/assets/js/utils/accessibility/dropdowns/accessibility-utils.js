@@ -15,6 +15,14 @@ export function initDropdownAccessibility(options) {
     const lastElement = focusableElements[focusableElements.length - 1];
 
     dropdownMenu.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeButton.click();
+            // back on the button that opened the menu
+            const toggle = dropdownMenu.previousElementSibling;
+            if (toggle?.matches('button')) toggle.focus();
+            return;
+        }
         if (event.key === "Tab") {
             if (!event.shiftKey && document.activeElement === lastElement) {
                 event.preventDefault();

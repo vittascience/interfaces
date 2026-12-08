@@ -140,7 +140,7 @@ Blockly.Constants.Utils.isInputTextBlock = function (block, name) {
     const input = block.getInput(name);
     if (input) {
         const inputBlock = input.connection.targetBlock();
-        if (inputBlock && (inputBlock.type == "text" || inputBlock.type == "text_join")) {
+        if (inputBlock && (inputBlock.type == "text" || inputBlock.type == "text_join" || (inputBlock.type == "variables_type_of" && !Blockly.Arduino))) { // "str(type(x))" in Python
             return true;
         } else {
             return false;

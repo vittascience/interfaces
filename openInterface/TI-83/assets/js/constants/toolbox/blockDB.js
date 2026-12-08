@@ -127,7 +127,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "robots_rover_setLEDRGBPalette": this.Set.colour_picker('#ff0000'),
             "robots_rover_blinkLEDRGB": this.Set.number("FREQ", 10) + this.Set.number("DURATION", 5),
             // microbit - commands
-            "microbit_sleep": this.Set.number("TIME", 1000),
+            "microbit_sleep": this.Set.number("TIME", 1),
             "microbit_while_condition": '<value name="CONDITION"><shadow type="logic_negate"><value name="BOOL"><shadow type="microbit_escape"></shadow></value></shadow></value>',
             "microbit_store_list": this.Set.variable("LIST", '{listVariable}'),
             // microbit - screen

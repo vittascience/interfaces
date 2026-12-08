@@ -68,8 +68,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
             "type": "field_grid_dropdown",
             "name": "MODE",
             "options": [
-                ["INPUT_PULLUP", "PUD_DOWN"],
-                ["INPUT_PULLDOWN", "PUD_UP"],
+                ["INPUT_PULLUP", "PUD_UP"],
+                ["INPUT_PULLDOWN", "PUD_DOWN"],
                 ["INPUT_PULLOFF", "PUD_OFF"],
                 ["OUTPUT", "OUTPUT"],
             ]

@@ -83,7 +83,7 @@ Blockly.Msg["DISPLAY_4DIGIT_SETNUMBER_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blo
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TITLE"] = "[وحدة 4 أرقام] عرض ساعة على الدبابيس CLK %1 DIO %2";
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blockly.Tooltip.SEP + "يتيح عرض ساعة على شاشة Grove ذات 4 أرقام (TM1637) على الدبابيس الرقمية P0 إلى P20. تحذير: الحصول على الوقت الحقيقي ممكن فقط إذا بقيت لوحة micro:bit في وضع التشغيل.";
 Blockly.Msg["DISPLAY_4DIGIT_NUMBER"] = "رقم";
-Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = Blockly.Msg['SENSORS_TEMPERATURE'];
+Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = "درجة الحرارة";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TITLE"] = "[وحدة شريط LED] اضبط مستوى %1 على الدبابيس DI %2 DCKI %3";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TOOLTIP"] = IMG_MODULE_LED_BAR + Blockly.Tooltip.SEP + "يتيح عرض مستوى القيمة المدخلة على شريط LED من Grove (MY9221) على الدبابيس الرقمية P0 إلى P20.";
 Blockly.Msg["DISPLAY_MY9221_REVERSE_TITLE"] = "[وحدة شريط LED] عكس العرض %1 دبابيس DI %2 DCKI %3";
@@ -2266,3 +2266,6 @@ Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_NAME_KEYWORDS'] = 'المكتسبة، ت
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_OSD_KEYWORDS'] = 'توضيح';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_CLEAR_OSD_KEYWORDS'] = 'إزالة، نص، معروض';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_SAVE_MODEL_TO_TF_CARD_KEYWORDS'] = 'تحميل، تخزين';
+
+// Robots - option "all the LEDs" of the 4 RGB LEDs of the robots
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";

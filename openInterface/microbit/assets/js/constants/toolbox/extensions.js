@@ -983,5 +983,8 @@ const BLOCK_EXTENSIONS_CATALOG = (() => {
         if (block.imports.includes('import tpbot')) block.imports = '""" TPBot robot """\n' + block.imports;
         if (block.imports.includes('import tinybit')) block.imports = '""" Tiny:bit robot """\n' + block.imports;
     }
-    return catalog;
+    // The most used robots first (in the catalog and the "Robots" category)
+    const FIRST = ['maqueen', 'maqueen_plus', 'cutebot', 'cutebot_pro'];
+    const rank = ext => FIRST.includes(ext.id) ? FIRST.indexOf(ext.id) : FIRST.length;
+    return catalog.sort((a, b) => rank(a) - rank(b));
 })();

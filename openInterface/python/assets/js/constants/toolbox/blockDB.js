@@ -38,7 +38,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "graph_matplotlib_scatter": this.Set.valueInput("X", '<shadow type="numpy_linspace">' + this.Set.number("MIN") + this.Set.number("MAX", 10) + this.Set.number("N", 100) + '</shadow>')
                 + this.Set.valueInput("Y", '<shadow type="numpy_trig"><field name="OP">SIN</field>' + this.Set.valueInput("NUM", '<shadow type="numpy_linspace">' + this.Set.number("MIN") + this.Set.number("MAX", 10) + this.Set.number("N", 100) + '</shadow>') + '</shadow>'),
             "graph_matplotlib_bar": this.Set.valueInput("LEFT", '<shadow type="numpy_linspace">' + this.Set.number("MIN") + this.Set.number("MAX", 100) + this.Set.number("N", 50) + '</shadow>')
-                + this.Set.valueInput("HEIGHT", '<shadow type="numpy_trig"><field name="OP">SIN</field>' + this.Set.valueInput("NUM", '<shadow type="numpy_linspace">' + this.Set.number("MIN") + this.Set.number("MAX", 50) + this.Set.number("N", 250) + '</shadow>') + '</shadow>'),
+                + this.Set.valueInput("HEIGHT", '<shadow type="numpy_trig"><field name="OP">SIN</field>' + this.Set.valueInput("NUM", '<shadow type="numpy_linspace">' + this.Set.number("MIN") + this.Set.number("MAX", 10) + this.Set.number("N", 50) + '</shadow>') + '</shadow>'),
             // numpy
             "numpy_linspace": this.Set.number("MIN") + this.Set.number("MAX", 10) + this.Set.number("N", 100),
             "numpy_arange": this.Set.number("MIN") + this.Set.number("MAX", 10) + this.Set.number("STEP", 1),

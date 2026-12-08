@@ -94,6 +94,7 @@ Blockly.Msg['MATATACON_SET_RING_LEDS_TOOLTIP'] = 'يختار لون الـ 12 LE
 Blockly.Msg['MATATACON_RING_ANIMATION_TITLE'] = '[الخاتم] بدء الرسوم المتحركة %1';
 Blockly.Msg['MATATACON_RING_ANIMATION_TOOLTIP'] = 'يبدأ رسم متحرك ضوئي على حلقة جهاز التحكم ماتاتا كون.';
 Blockly.Msg['MATATACON_CLEAR_RING_TITLE'] = '[الخاتم] إيقاف تشغيل جميع LEDs';
+Blockly.Msg['MATATACON_CLEAR_RING_TOOLTIP'] = 'يطفئ حلقة LED في وحدة التحكم MatataCon.';
 Blockly.Msg['MATATACON_SEND_MESSAGE_TITLE'] = 'أرسل الرسالة رقم %1';
 Blockly.Msg['MATATACON_SEND_MESSAGE_TOOLTIP'] = 'يرسل رسالة، من 1 إلى 6، إلى وحدات التحكم الأخرى من ماتاتاكون.';
 Blockly.Msg['MATATACON_IS_MESSAGE_TITLE'] = 'تم استلام الرسالة رقم %1';

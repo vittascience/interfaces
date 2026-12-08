@@ -36,6 +36,8 @@ Simulator.Mosaic.getPinDef = Simulator.Mosaic.GETPINDEF_MICROBIT;
 Simulator.Mosaic.getCurrentBoard = function () {
     const mb_regExp = /(from microbit import *|import microbit( as (mb|uBit)|))/;
     const ih_regExp = /(from ti_(rover|hub) import *|import ti_(rover|hub)( as rv|))/;
+    // simulator closed (wiring mode): no code
+    if (typeof Simulator.code !== 'string') return null;
 
     if (Simulator.code.match(mb_regExp) && !Simulator.code.match(ih_regExp)) {
         return 'microbit';

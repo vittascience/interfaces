@@ -683,3 +683,5 @@ Blockly.Msg['SENSORS_GETANEMOMETER_KEYWORDS'] = 'Wind, Geschwindigkeit';
 Blockly.Msg['SENSORS_GETGROVELIGHT_KEYWORDS'] = 'Helligkeit, Beleuchtung';
 Blockly.Msg['SENSORS_SUNLIGHT_GETDATA_KEYWORDS'] = 'Sonnenlicht, Ultraviolett';
 Blockly.Msg['SENSORS_GETUVINDEX_KEYWORDS'] = 'Sonnenlicht, Strahlung';
+Blockly.Msg['SENSORS_PRESSURE'] = 'Druck';
+Blockly.Msg['SENSORS_ALTITUDE'] = 'Höhe';

@@ -1,4 +1,277 @@
 {
+  "affiliate": {
+    "dashboard": {
+      "title": "Affiliate area",
+      "lead": "Hello {{firstname}}",
+      "suspended": {
+        "title": "Affiliate account suspended",
+        "text": "Your link no longer earns commissions. Commissions already earned remain due and your history remains available. Any questions? <a href=\"/about?contact=1\">Contact us</a>."
+      },
+      "bubble": {
+        "money": "Your commission balance is growing, well done!",
+        "start": "Share your link to receive your first commissions!"
+      },
+      "link": {
+        "title": "Your affiliate link",
+        "text": "Anyone who creates an account through this link is attached to you, for life.",
+        "copy": "Copy",
+        "copied": "Copied!",
+        "copyFailed": "Copy failed",
+        "share": "Share",
+        "shareTitle": "Vittascience",
+        "shareText": "Discover Vittascience, digital tools to teach science and coding:"
+      },
+      "wallet": {
+        "title": "Commission balance",
+        "available": "Next statement",
+        "next": "Statement on {{date}}",
+        "pending": "Awaiting customer payment",
+        "awaiting": "Awaiting your invoice",
+        "paid": "Already received",
+        "info": "Every quarter, you will receive an email summarising your commissions and inviting you to send your invoice to Vittascience. There is no minimum payment threshold."
+      },
+      "stats": {
+        "clicks": "Clicks on your link",
+        "referrals": "Sign-ups via your link",
+        "orders": "Purchases",
+        "revenue": "Revenue generated (excl. VAT)"
+      },
+      "commissions": {
+        "title": "Commission history",
+        "empty": "No commissions yet. They appear here as soon as a referred user makes a purchase.",
+        "date": "Date",
+        "referral": "User",
+        "label": "Details",
+        "base": "Amount excl. VAT",
+        "amount": "Commission",
+        "status": "Status",
+        "referralNumber": "User #{{n}}",
+        "category": {
+          "subscription": "Subscription",
+          "kit": "Vittascience kits",
+          "other": "Other products"
+        },
+        "renewal": "renewal",
+        "clawback": "Refund of a purchase already included in a statement",
+        "manual": "Adjustment",
+        "state": {
+          "pending": "Awaiting customer payment",
+          "available": "Available",
+          "frozen": "In a statement",
+          "paid": "Paid",
+          "cancelled": "Cancelled"
+        }
+      },
+      "payouts": {
+        "title": "Your payments",
+        "empty": "No statement yet. Your first one will be sent at the start of next quarter.",
+        "period": "Quarter",
+        "reference": "Reference",
+        "amount": "Amount excl. VAT",
+        "status": "Status",
+        "state": {
+          "awaiting_invoice": "Awaiting your invoice",
+          "paid": "Paid on {{date}}",
+          "cancelled": "Cancelled"
+        }
+      },
+      "company": {
+        "title": "Your organisation",
+        "name": "Company name",
+        "siret": "SIRET",
+        "companyId": "Registration number",
+        "vat": "VAT number",
+        "address": "Address",
+        "contact": "Contact",
+        "edit": "Something changed? <a href=\"/about?contact=1\">Contact us</a> to update it."
+      },
+      "rules": {
+        "lead": "To keep the programme fair for everyone, please follow these rules.",
+        "terms": "Read the programme terms again"
+      },
+      "rates": {
+        "title": "Your commission rates",
+        "subscription": "Subscriptions",
+        "kit": "Vittascience kits",
+        "other": "Other products"
+      }
+    },
+    "hero": {
+      "title": "Become a <span>Vittascience partner</span>",
+      "lead": "Do you train, advise or create content for teachers? Join our affiliate programme, introduce Vittascience to your community and earn commissions of up to {{maxRate}}% on purchases made through your link.",
+      "bubble": "Introduce Vittascience to your community!"
+    },
+    "cta": {
+      "join": "Join the programme",
+      "reapply": "Send a new application",
+      "dashboard": "Go to my affiliate area",
+      "loginHint": "Programme reserved for professionals with a SIRET number (or equivalent). Log in or create an account to apply."
+    },
+    "status": {
+      "pending": {
+        "title": "Application under review",
+        "text": "We have received your application. You will receive our answer by email."
+      },
+      "rejected": {
+        "title": "Your application was not accepted",
+        "reason": "Reason:",
+        "text": "You can send a new application by completing or correcting your information."
+      },
+      "suspended": {
+        "title": "Your affiliate account is suspended",
+        "text": "Your link no longer generates commissions. Contact us to find out more."
+      },
+      "closed": {
+        "title": "Applications closed",
+        "text": "The programme is not accepting new applications at the moment. Come back soon!"
+      }
+    },
+    "how": {
+      "title": "How does it work?",
+      "step1": {
+        "title": "Apply",
+        "text": "Fill in the application form. Our team reviews your request and answers by email."
+      },
+      "step2": {
+        "title": "Share your link",
+        "text": "Once your application is accepted, share your personal affiliate link with your community."
+      },
+      "step3": {
+        "title": "Receive your commissions",
+        "text": "Earn commissions on purchases made through your affiliate link. Every quarter, you will receive an email inviting you to send your invoice to Vittascience."
+      }
+    },
+    "who": {
+      "title": "Who is the programme for?",
+      "text": "The affiliate programme is reserved for professionals and organisations with a SIRET number (or equivalent) working in education, science or digital technology.",
+      "item1": "Digital education trainers and consultants",
+      "item2": "Content creators and authors of teaching resources",
+      "item3": "Educational media",
+      "item4": "EdTech resellers and integrators",
+      "item5": "Science outreach associations and organisations"
+    },
+    "scope": {
+      "title": "Programme benefits",
+      "item1": {
+        "title": "{{rateSubscription}}% on subscriptions",
+        "text": "On all subscriptions and their renewals, for the whole duration of the subscription."
+      },
+      "item2": {
+        "title": "{{rateKit}}% on Vittascience kits",
+        "text": "On every Vittascience kit bought through your link."
+      },
+      "item3": {
+        "title": "{{rateOther}}% on other products",
+        "text": "On all other products in the shop."
+      },
+      "item4": {
+        "title": "Paid every quarter",
+        "text": "Your commissions are paid every quarter, with no minimum threshold."
+      }
+    },
+    "rules": {
+      "title": "Code of conduct",
+      "lead": "Transparent, honest communication that respects our educational community.",
+      "item1": "Present Vittascience accurately, without misleading promises.",
+      "item2": "Clearly state the commercial nature of your partnership.",
+      "item3": "Do not send unsolicited messages.",
+      "item4": "Do not present yourself as a representative of Vittascience and do not use our brand in paid advertising.",
+      "item5": "Do not solicit pupils or schools as part of the programme.",
+      "item6": "Avoid any conflict of interest and respect your professional obligations.",
+      "item7": "Do not use your own link to generate commissions and do not create fake accounts."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Who can become an affiliate?",
+      "a1": "Professionals and organisations with a SIRET number (or equivalent) and a Vittascience account, working in education, science or digital technology. Every application is reviewed by our team.",
+      "q2": "How are my commissions calculated?",
+      "a2": "Each commission is a percentage of the purchase amount excluding VAT, after discounts and excluding shipping: {{rateSubscription}}% on subscriptions, renewals included, {{rateKit}}% on Vittascience kits and {{rateOther}}% on other products. A commission becomes available as soon as the purchase is paid; it is reduced or cancelled in the event of a refund.",
+      "q3": "Which purchases earn a commission?",
+      "a3": "All purchases made in the shop by the people you referred: subscriptions, kits and other products. Shipping costs, gift cards, orders placed by a reseller and your own purchases do not earn commissions.",
+      "q4": "How does my affiliate link work?",
+      "a4": "When someone clicks your link, then creates an account or places their first order within {{days}} days, they are attached to you, provided they have never bought before. They stay attached afterwards: all their following purchases earn you commissions.",
+      "q5": "When and how are my commissions paid?",
+      "a5": "At the start of each quarter, you will receive an email stating the amount of your commissions and the information needed to issue your invoice. Payment is made by bank transfer once your invoice is received. There is no minimum amount.",
+      "q6": "Is there a minimum payment amount?",
+      "a6": "No. Your commissions are paid every quarter, whatever their amount."
+    },
+    "terms": {
+      "title": "Affiliate programme terms",
+      "item1": "The programme is reserved for professionals and organisations with a SIRET number (or equivalent) and a Vittascience account. Vittascience reviews every application and may accept or reject it.",
+      "item2": "Commissions amount to {{rateSubscription}}% of the amount excluding VAT of subscriptions, renewals included and for the whole duration of the subscription, {{rateKit}}% of that of Vittascience kits and {{rateOther}}% of that of other shop products, after discounts and excluding shipping. Gift cards, orders placed by a reseller and your own purchases do not earn any commission.",
+      "item3": "A customer is attached to you if they create an account or place their first order within {{days}} days of clicking your link, without ever having bought before. If several links were clicked, the last one wins. The attachment is then permanent.",
+      "item4": "A commission is \"pending\" until the corresponding purchase is paid, then \"available\" once paid. It is reduced or cancelled in the event of a refund or cancellation, including after its payment: the amount concerned is then deducted from your following commissions.",
+      "item5": "At the start of each calendar quarter, Vittascience emails you the statement of your available commissions, with no minimum amount. You then issue an invoice to Vittascience including your bank details. Payment is made by bank transfer within 30 days of receiving a compliant invoice.",
+      "item6": "Commissions are income of your organisation: you are responsible for the related tax and social obligations, including the VAT applicable to your invoice.",
+      "item7": "Failure to comply with the code of conduct leads to the suspension of your affiliate account and the cancellation of unpaid commissions.",
+      "item8": "Vittascience may change the commission rates or these terms, or end the programme. Commissions already earned are not affected.",
+      "version": "Terms version:"
+    },
+    "final": {
+      "title": "Ready to introduce Vittascience?"
+    },
+    "form": {
+      "title": "Affiliate programme application",
+      "close": "Close",
+      "intro": "Fill in the information below to join our affiliate programme. Our team will review your application and answer by email. Fields marked with * are required.",
+      "you": "Your contact details",
+      "firstname": "First name",
+      "lastname": "Last name",
+      "job": "Job title",
+      "jobPlaceholder": "E.g. trainer, manager, marketing lead",
+      "phone": "Phone",
+      "email": "Contact email",
+      "emailHelp": "We will write to this address about the programme.",
+      "company": "Your organisation",
+      "country": "Country",
+      "siret": "SIRET (or equivalent)",
+      "siretHelp": "14 digits. We automatically fill in your organisation's details.",
+      "siretHelpOther": "Official registration number of your organisation in your country.",
+      "vat": "EU VAT number",
+      "companyName": "Company name",
+      "street": "Address",
+      "complement": "Address line 2",
+      "zipcode": "Postcode",
+      "city": "City",
+      "activity": "Your activity",
+      "website": "Website or social network",
+      "audience": "Estimated audience",
+      "audienceNone": "I don't know",
+      "audience_lt1k": "Fewer than 1,000 people",
+      "audience_1k10k": "1,000 to 10,000 people",
+      "audience_gt10k": "More than 10,000 people",
+      "promotion": "How would you like to introduce Vittascience?",
+      "promotionPlaceholder": "Training, video channel, newsletter, blog, teacher support…",
+      "terms": "I accept the <a href=\"/affiliate#aff-terms\" target=\"_blank\" rel=\"noopener\">programme terms</a> and agree to follow its code of conduct.",
+      "cancel": "Cancel",
+      "submit": "Send my application",
+      "sending": "Sending…",
+      "doneTitle": "Your application has been sent!",
+      "doneText": "Our team will review your request. You will receive an answer by email.",
+      "doneClose": "Close"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalid": "This value is not valid.",
+      "too_long": "This value is too long.",
+      "siret_invalid": "This SIRET number is not valid (14 digits, check digit).",
+      "invalid_id": "This registration number is not valid (4 to 30 letters or digits).",
+      "terms": "You must accept the programme terms.",
+      "closed": "The programme is not accepting new applications at the moment.",
+      "already_applied": "You have already sent an application. Reload the page to see its status.",
+      "session": "Your session has expired. Reload the page and try again.",
+      "login": "You must be logged in to apply.",
+      "server": "An error occurred. Please try again in a few moments.",
+      "fields": "Some fields need to be corrected."
+    },
+    "siret": {
+      "searching": "Looking up the company…",
+      "found": "Company found: {{name}}",
+      "closed": "Warning: this establishment is listed as closed.",
+      "notFound": "Company not found in the directory: check the number or fill in the details manually.",
+      "unavailable": "Lookup unavailable: fill in the details manually."
+    }
+  },
   "webinars": {
     "hero": {
       "title": "Vittascience <span>Webinars</span>",
@@ -798,6 +1071,8 @@
       },
       "premiumRemovedFromCart": "The Premium subscription has been removed from your cart: your account is already subscribed.",
       "premiumAlreadySubscribedCart": "Your account already has a Premium subscription: this subscription cannot be added to the cart.",
+      "renewalPrefilled": "Your renewal is ready: the subscription from your order no. {{number}} is in your cart and your details have been filled in. Check the summary, then confirm.",
+      "renewalCartKept": "The items already in your cart are still there: remove them if you do not want to order them.",
       "premiumModal": {
         "title": "Premium subscription from your profile",
         "message": "By card, an order can only include one 1-user Premium subscription. Multi-user subscriptions are taken out from your profile, through our secure recurring payment, or by quote.",
@@ -985,6 +1260,21 @@
         "already_reviewed": "You have already reviewed this product.",
         "generic": "Your review could not be saved. Please try again."
       }
+    },
+    "shopRenew": {
+      "loginTitle": "Renew your Premium subscription",
+      "loginText": "Log in to your Vittascience account: your subscription will be waiting in your cart, with your details.",
+      "loginButton": "Log in",
+      "subscribedTitle": "Your account is already subscribed",
+      "subscribedText": "Your account already has an automatically renewed Premium subscription: there is nothing to do. If you have any questions, contact us.",
+      "unavailableTitle": "Plan no longer available online",
+      "unavailableText": "This plan is no longer offered in the shop. Contact us and we will prepare an equivalent offer.",
+      "notfoundTitle": "Invalid renewal link",
+      "notfoundText": "This link has expired or is no longer valid. You can choose your subscription in the shop or contact us.",
+      "errorTitle": "An error occurred",
+      "errorText": "Your renewal could not be prepared. Please try again in a moment or contact us.",
+      "shopButton": "Go to the shop",
+      "contact": "Contact us"
     },
     "shopPayLink": {
       "thanksTitle": "Thank you, your payment has been received",
@@ -1348,6 +1638,16 @@
       "console": "Console",
       "simulator": "Simulator"
     },
+    "multiSelect": {
+      "start": "Multiple selection",
+      "title": "Selected blocks",
+      "selected": "{{count}} block(s) selected",
+      "copied": "{{count}} block(s) copied",
+      "duplicated": "{{count}} block(s) duplicated",
+      "deleted": "{{count}} block(s) deleted",
+      "delete": "Delete",
+      "close": "Clear the selection"
+    },
     "blockExtensions": {
       "category": "Extensions",
       "title": "Block extensions",
@@ -1420,6 +1720,11 @@
     "noCodeToBlocksWarning": "Hand-written code cannot be converted to blocks: if you switch back to blocks mode, it will be replaced by the blocks code at the next change. Continue?",
     "placeholderError": "Please complete all the fields ___ before executing the program",
     "nameError": "Please check that the function name is correct",
+    "pythonSyntaxError": "Python syntax error: on this line (or the previous one), check the \":\" at the end of if/for/while/def, the indentation, the brackets and the quotes.",
+    "webPreview": {
+        "showConsole": "Show console",
+        "hideConsole": "Hide console"
+    },
     "rewriteSpecialChar": "Please rename variable without special characters on line ",
     "serialAPI": {
       "allowSerial": "Allow #enable-experimental-web-platform-features in the 'chrome://flags/' to open a serial port.",
@@ -1428,8 +1733,13 @@
       "boardConnected": "Connection to serial port successful!",
       "serialPortClosed": "Serial port closure successful!",
       "boardDisconnected": "The card has been disconnected.",
+      "raspberrypiInvalidHostname": "[Raspberry Pi] The hostname is invalid. Enter the hostname or the IP address of the Raspberry Pi in the \"[Raspberry Pi server] hostname\" block.",
+      "raspberrypiConnecting": "[Raspberry Pi] Connecting to the host {{host}}…",
+      "raspberrypiConnected": "[Raspberry Pi] Connected to the host: {{host}}",
+      "raspberrypiConnectionFailed": "[Raspberry Pi] The connection with the host \"{{host}}\" failed.",
       "raspberrypiDisconnected": "The Raspberry Pi has been disconnected.",
       "boardMustBeConnectedForDownload": "The card must be connected to the serial port to upload the program.",
+      "boardMustBeConnectedForFiles": "The board must be connected to the serial port to show its files.",
       "boardMustBeConnectedForREPL": "The board must be connected to the serial port to open the Micropython REPL.",
       "boardMustBeConnectedVariables": "The board must be connected to the serial port to view variables panel.",
       "boardMustBeConnectedForArduino": "The board must be connected to the serial port to send command.",
@@ -1447,6 +1757,7 @@
       "checkBoardSettings": "Select the correct board in Settings, then Card options.",
       "flashFailed": "Failed to send program.",
       "boardNotResponding": "The board is not responding: check that the robot is switched on.",
+      "cyberpiOldFirmware": "The CyberPi firmware is too old for the LAN blocks: update it with mBlock, then upload the program again.",
       "baudrateError": "An error occurred while reading data from the serial port. Try to change the baudrate in the monitor settings.",
       "firmwareWarning": "Attention, to benefit from all the functionalities of this interface with the STM32 board, please upgrade to firmware version 1.17 by following this tutorial: <b><a href=\"https://en.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Update the firmware</a></b>",
       "compiling": "Compilation in progress. This can take up to a few seconds...",
@@ -1465,7 +1776,7 @@
       "picaxeUnsupportedChip": "Direct upload is only available for the AutoProgX2 (PICAXE-28X2). For this board, download the .bas file and open it in PICAXE Editor."
     },
     "WebBluetoothAPI": {
-      "noWebBluetoothAPI": "This browser does not support noWebBluetoothAPI. To use noWebBluetoothAPI, you have to go on compatible browser: <a href=\"https://www.google.com/intl/fr_fr/chrome/\">Chrome</a>, <a href=\"https://www.opera.com/\">Opera</a> or <a href=\"https://www.microsoftedgeinsider.com/\">Edge</a>",
+      "noWebBluetoothAPI": "This browser does not support the Web Bluetooth API. To use the Web Bluetooth API, you have to go on compatible browser: <a href=\"https://www.google.com/intl/fr_fr/chrome/\">Chrome</a>, <a href=\"https://www.opera.com/\">Opera</a> or <a href=\"https://www.microsoftedgeinsider.com/\">Edge</a>",
       "noDeviceSelected": "Bluetooth connection canceled.",
       "badResponse": "An error occurred during the upload. Please try the bluetooth upload again.",
       "uploadFailed": "Bluetooth upload failed. Please upload your program via USB, then try again by Bluetooth.",
@@ -1547,7 +1858,7 @@
       "m5stack": "Welcome to the Vittascience interface for the M5Stack!</br> To program the M5Stack board on this interface, you must first flash the MicroPython firmware in the board by this tutorial: <b><a href=\"https://en.vittascience.com/learn/tutorial.php?id=458/flasher-le-firmware-micropython-dans-la-m5stack\" style=\"color:var(--vitta-blue-dark);\" target=\"_blank\" rel=\"noopener noreferrer\">Flashing MicroPython firmware</a></b>",
       "cyberpi": "Welcome to the Vittascience interface for CyberPi and mBot2 robot from Makeblock!",
       "eliobot": "Welcome to the Vittascience interface for Eliobot!",
-      "thymio": "Welcome to the Vittascience interface for Thymio robot! Feel free to consult the tutorial available here: : <b><a href=\"https://en.vittascience.com/learn/tutorial.php?id=812\" target=\"_blank\" rel=\"noopener noreferrer\">Getting Started with the Vittascience Interface for the Thymio Robot</a></b></br> To program the Thymio robot on this interface, you need to first launch the TDMLauncher program available for download <span class='thymio-download-tdm' onclick='asebaTranspiler.downloadTDM()'>here</span>",
+      "thymio": "Welcome to the Vittascience interface for Thymio robot! Feel free to consult the tutorial available here: <b><a href=\"https://en.vittascience.com/learn/tutorial.php?id=812\" target=\"_blank\" rel=\"noopener noreferrer\">Getting Started with the Vittascience Interface for the Thymio Robot</a></b></br> To program the Thymio robot on this interface, you need to first launch the TDMLauncher program available for download <span class='thymio-download-tdm' onclick='asebaTranspiler.downloadTDM()'>here</span>",
       "letsstartcoding": "Welcome to the Vittascience interface for Let's start coding boards! If you need more information, go to this link : <a href=\"https://www.letsstartcoding.com\" target=\"_blank\" rel=\"noopener noreferrer\">Let's start coding</a>",
       "pico": "Welcome to the Vittascience interface Vittascience for Raspberry Pi Pico!</br> To program the Raspberry Pi Pico board on this interface, you must first flash the MicroPython firmware in the board by following this tutorial: <a href=\"https://en.vittascience.com/learn/tutorial.php?id=910/flasher-le-firmware-micropython-dans-la-carte-raspberry-pi-pico\" style=\"color:var(--vitta-blue-dark);\" target=\"_blank\" rel=\"noopener noreferrer\">Flashing MicroPython firmware</a>",
       "winky": "Welcome to the Vittascience interface for Winky!",
@@ -1754,11 +2065,12 @@
         "importAdacraft": "Import a project from your computer",
         "synchronizeArduino": "Synchronize C++ code with blocks",
         "synchronizePython": "Synchronize python code with blocks",
+        "synchronizeWeb": "Synchronize the HTML, CSS and JavaScript code with the blocks",
         "disableSynchronize": "There is no difference between code and blocks",
         "alreadySynchronize": "The code is already synchronized",
         "disableConnectBoard": "Your browser does not support this feature",
-        "undo": "Cancel",
-        "redo": "Restore",
+        "undo": "Undo",
+        "redo": "Redo",
         "newProject": "New project",
         "saveProject": "Save project",
         "shareProject": "Share project",
@@ -1985,6 +2297,7 @@
         "axeY": "<i class=\"fas fa-arrows-alt-v\"></i> Ordinate axis Y",
         "axeYShort": "Y-axis",
         "buttons": {
+          "settings": "Console settings",
           "datasToShow": "<span class=\"fa fa-chart-line\"></span>Show existing data:",
           "datasToShowShort": "<span class=\"fa fa-chart-line\"></span> Data: ",
           "valuesToShow": "<span class=\"fa fa-filter\"></span> Number of values:",
@@ -2053,6 +2366,9 @@
           "selectBoard": "Select the board",
           "boardView": "Simulated board view",
           "describeBoard": "Describe the state of the board",
+          "boardButton": "Button",
+          "boardLogo": "Touch logo",
+          "boardPin": "Pin",
           "stateEmpty": "No output has changed yet: run the program.",
           "stateOn": "high",
           "stateOff": "low",
@@ -2071,6 +2387,17 @@
           "erase-pencil": "Erase pencil",
           "color-pencil": "Line color",
           "initial-angle": "Set initial angle",
+          "colors": {
+            "white": "White",
+            "black": "Black",
+            "red": "Red",
+            "green": "Green",
+            "blue": "Blue",
+            "yellow": "Yellow",
+            "purple": "Purple",
+            "orange": "Orange",
+            "grey": "Grey"
+          },
           "record": "Record",
           "screenshot": "Screenshot"
         },
@@ -2103,11 +2430,16 @@
         }
       },
       "messages": {
+        "senseHatRequired": "Choose the \"Sense HAT\" board in the board selector of the simulator to use these blocks.",
+        "notSimulated": "{{name}} is not available in the simulator. You can still upload this code to your board.",
+        "noVoice": "No voice for the language \"{{lang}}\" in this browser",
         "start": "Start simulation",
         "stop": "Stop simulation",
         "module": "The module",
         "importError": "is not yet implemented.</br>You can still upload code on device to visualize the actual operation.",
         "sentData": "Sent data:",
+        "niryoPoseOutOfRange": "Position out of range of the Niryo robot.",
+        "photonFollowLineRobotOnly": "Line following is not available in the simulator: send the program to the Photon robot.",
         "crash": "Crash prevention mode enabled: This happens when your code includes an infinite loop without a sleep() function call. Fix your code before trying again.",
         "variables-panel-msg": "This program does not contain any variables",
         "replaySimulator": "Replay the simulator for sending data",
@@ -2119,6 +2451,7 @@
         "bluebot-buttons": "You can use the buttons of the Blue-bot robot to program it!"
       },
       "modules": {
+        "matatacon": "MatataCon",
         "lcdGrove": "Grove LCD Screen",
         "oled": "OLED Screen",
         "neopixel": "Neopixel",
@@ -2227,6 +2560,8 @@
         "bodyAccelerometer": "Body - Accelerometer",
         "bodyAngularSpeed": "Body - Angular speed",
         "bodyTouchSensor": "Body touch sensor",
+        "rpm": "rpm",
+        "proximity": "Proximity",
         "brightness": "Brightness",
         "builtinBuzzer": "Built-in Buzzer",
         "builtinLed": "Built-in LED",
@@ -2640,6 +2975,7 @@
         },
         "searchPlaceholder": "Project search",
         "categories": {
+          "pendingSync": "Waiting to sync",
           "public": "&nbsp;Public",
           "private": "&nbsp;Private",
           "userTitle": "My projects",
@@ -2766,6 +3102,7 @@
       },
       "microbitBLE": {
         "title": "How to pair your Micro:bit V2?",
+        "dontShowAgain": "Don't show again",
         "content": "To put the Micro:bit V2 board in <strong>pairing</strong> mode, press the <strong>A</strong> and <strong>B</strong> buttons on the board <strong>simultaneously</strong>. While keeping the A and B buttons pressed, press and release the <strong>reset</strong> button located on the <strong>back of the board</strong>. Several LEDs of the matrix light up. The Bluetooth logo is briefly displayed, then the LEDs form a pattern. The Micro:bit board is now in <strong>pairing</strong> mode."
       }
     },
@@ -3673,6 +4010,7 @@
         "rgpdInfoClose": "Close GDPR Information"
       },
       "edgeDevice": {
+        "paramTitle": "Settings",
         "title": "Microcontroller",
         "deviceConnection": "Connect the card",
         "deviceDisconnection": "Disconnect the card",
@@ -3963,6 +4301,7 @@
       }
     },
     "aiTextInterface": {
+      "temperatureGauge": "Temperature gauge",
       "quickPrompts": {
         "length": 91,
         "text": [
@@ -4191,6 +4530,7 @@
         "clear": "Clear",
         "regenerate": "Regenerate",
         "send": "Send",
+        "stop": "Stop the generation",
         "tuto": "Tutorial",
         "report": "Report",
         "moderation": "Moderation",
@@ -4399,7 +4739,7 @@
           "contextLength": "32k Tokens",
           "availableState": "Comming soon !"
         },
-        "mistral-small-3.2-24b-instruct-2506": {
+        "mistral-small-3-2-24b-instruct-2506": {
           "description": "Compact, fast model for everyday tasks."
         },
         "mistral-medium-3-5": {
@@ -4614,6 +4954,7 @@
       }
     },
     "imageGenerate": {
+      "collapsePanel": "Collapse the panel",
       "editor": {
         "imagePrompt": "Describe what you want in the image",
         "negativePrompt": "Describe what you do not want in the image",
@@ -6734,6 +7075,7 @@
           }
         },
         "warning-message": "Projects loading ...",
+        "offline": "No internet connection. Only the projects saved on this device can be opened.",
         "no-project": "No project found.",
         "toggle-all": "Toggle all categories",
         "localSelection": {
@@ -6773,6 +7115,7 @@
           },
           "messages": {
             "saveConnect": "To save your project, please log in.",
+            "offline": "No internet connection: saving to the account will be possible once the connection is back. The script can still be downloaded.",
             "success": {
               "new": "New project successfully created!",
               "already": "Project already saved",
@@ -7329,7 +7672,13 @@
           "toggleComment": "Comment / uncomment",
           "find": "Find",
           "replace": "Find and replace",
-          "navigateBlocks": "Navigate between blocks"
+          "navigateBlocks": "Navigate between blocks",
+          "selectBlock": "Add the block to the selection, or remove it",
+          "selectBox": "Select the blocks in a box"
+        },
+        "gestures": {
+          "click": "Click",
+          "drag": "Drag"
         }
       },
       "codeOnly": {
@@ -7506,7 +7855,7 @@
       "sync": {
         "content": {
           "warn": {
-            "question": "Are you sure you want to synchronize the python mode with the block?",
+            "question": "Are you sure you want to synchronize the code with the blocks?",
             "hint": " You're going to lose your progress made manually.."
           }
         },
@@ -7918,6 +8267,32 @@
         "not-exist": "https://thispersondoesnotexist.fr",
         "vittascience-datasets": "Use data sets available on Vittascience",
         "understood": "I understood"
+      },
+      "pii-detected": {
+        "title": "Personal data detected",
+        "intro": "Your text seems to contain <b>personal data</b>. It would be sent to an artificial intelligence service.",
+        "list-label": "Detected items:",
+        "item-separator": ": ",
+        "excerpt-label": "Passages spotted in your text:",
+        "advice": "To protect yourself and others, replace it with made-up information.",
+        "edit": "Edit my text",
+        "send-anyway": "Send anyway",
+        "types": {
+          "name": "Person's name",
+          "email": "Email address",
+          "phone": "Phone number",
+          "address": "Address or place",
+          "birth-date": "Date of birth",
+          "date": "Date",
+          "bank": "Bank details",
+          "card": "Bank card number",
+          "id-number": "ID or official number",
+          "ip": "IP address",
+          "url": "Web address",
+          "credentials": "Username or password",
+          "organization": "Organisation or school",
+          "other": "Personal data"
+        }
       },
       "camera-blocked": {
         "title": "Error while loading the camera",
@@ -8535,6 +8910,7 @@
     "isActiveToken": "The token you selected is currently in use, please select another one !",
     "modelNotFound": "There is a temporary problem with the model. Please try another model.",
     "temporaryError": "This artificial intelligence is currently experiencing a problem, please try another model.",
+    "messageTooLong": "This message is too long for this model. Shorten it or choose a model with a larger context window.",
     "backendNotificationFailed": "The image was generated but could not be saved to the database.",
     "noResource": "No resource available for your request.",
     "noCompatible": "The feature is not compatible with « thinking »",
@@ -9475,6 +9851,14 @@
     "tts": {
       "title": "Text-to-Speech",
       "desc": "Convert text into human speech"
+    },
+    "assistant": {
+      "badge": "New",
+      "title": "Vitta Assistant",
+      "desc": "Hand off your everyday tasks to a sovereign AI.",
+      "aria_labels": {
+        "title": "Vitta Assistant - Hand off your everyday tasks to a sovereign AI (new tab)"
+      }
     },
     "useExistingModel": {
       "title": "Use an already trained model",

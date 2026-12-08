@@ -198,3 +198,44 @@ utils.prototypeBlocks['invert'] = function (type, identifier, values, mutations,
         statements: null,
     };
 };
+
+/**
+ * DonutBot: speeds and angles written as numbers by the generator (speed 0-100 => 0-7000, see donutbotValue in
+ * interfaces/assets/js/blocks/generators/python/stm32/robots.js). A number goes back to the value of the block; an
+ * expression (variable) is left to the learned translation.
+ */
+const donutbotNumber = (node, divisor = 1) => {
+    if (!node || !['integer', 'float', 'unary_operator'].includes(node.type)) return null;
+    const value = Number(String(node.text).replace(/\s/g, ''));
+    if (!Number.isFinite(value)) return null;
+    return { type: 'integer', text: String(Math.round(Math.abs(value) / divisor)), children: [] };
+};
+const donutbotBlock = (type, fields, values) => {
+    if (Object.values(values).some((value) => value === null)) return null;
+    utils.python2Blocks.learned?.recognize(type, fields);
+    return {
+        type,
+        fields,
+        values: Object.fromEntries(Object.keys(values).map((name) => [name, null])),
+        mutations: null,
+        statementsNode: values,
+        statements: null,
+    };
+};
+for (const [name, field, option] of [
+    ['donutbot_move_forward', 'DIR', 'FORWARD'], ['donutbot_move_backward', 'DIR', 'REVERSE'],
+    ['donutbot_rot_clock', 'MOTOR', 'RIGHT'], ['donutbot_rot_trigo', 'MOTOR', 'LEFT'],
+]) {
+    utils.prototypeBlocks[name] = function (type, identifier, values, mutations, statementsNode) {
+        if (!statementsNode || statementsNode.length !== 1) return null;
+        const blockType = field === 'DIR' ? 'robots_donutbot_setGo' : 'robots_donutbot_turnTo';
+        return donutbotBlock(blockType, { [field]: option }, { SPEED: donutbotNumber(statementsNode[0], 70) });
+    };
+}
+utils.prototypeBlocks['donutbot_turnAngle'] = function (type, identifier, values, mutations, statementsNode) {
+    if (!statementsNode || statementsNode.length !== 2) return null;
+    const angle = Number(String(statementsNode[0].text).replace(/\s/g, ''));
+    if (!Number.isFinite(angle)) return null;
+    return donutbotBlock('robots_donutbot_turnToAngle', { DIR: angle < 0 ? '-1' : '1' },
+        { ANGLE: donutbotNumber(statementsNode[0]), SPEED: donutbotNumber(statementsNode[1], 70) });
+};

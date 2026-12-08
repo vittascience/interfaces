@@ -46,7 +46,9 @@ utils.prototypeBlocks['len'] = function (type, fields, values, mutations, statem
 	}
 };
 
+// the blocks have a list: with other arguments (ex: max(x, 1), max(x, key=len)), generic call
 utils.prototypeBlocks['sum'] = function (type, fields, values, mutations, statementsNode, statement) {
+	if (statementsNode.length > 1) return null;
 	return {
 		type: 'math_on_list',
 		fields: { OP: 'SUM' },
@@ -58,6 +60,7 @@ utils.prototypeBlocks['sum'] = function (type, fields, values, mutations, statem
 };
 
 utils.prototypeBlocks['max'] = function (type, fields, values, mutations, statementsNode, statement) {
+	if (statementsNode.length > 1) return null;
 	return {
 		type: 'math_on_list',
 		fields: { OP: 'MAX' },
@@ -74,7 +77,7 @@ utils.prototypeBlocks['min'] = function (type, fields, values, mutations, statem
 	let min= null;
 	let max = null;
 	let valueConstraint = null;
-	if (statementsNode.length > 1){
+	if (statementsNode.length === 2){
 		if (statementsNode[0].type === 'call' && statementsNode[0].children[0]?.text === 'max'){
 			const getArgs = utils.getArgumentList(statementsNode[0].children.filter((child) => child.type === 'argument_list')[0].children);
 			if (getArgs.length === 2) {
@@ -95,7 +98,7 @@ utils.prototypeBlocks['min'] = function (type, fields, values, mutations, statem
 			};
 		}
 	} 
-
+	if (statementsNode.length > 1) return null;
 
 	return {
 		type: 'math_on_list',
@@ -178,6 +181,7 @@ utils.prototypeBlocks['list'] = function (type, fields, values, mutations, state
 				statement: null,
 			};
 	}
+	return null;
 };
 
 /**
@@ -191,6 +195,10 @@ utils.prototypeBlocks['list'] = function (type, fields, values, mutations, state
  */
 // identifier, varID, child.text, statementsNode
 utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, parent) {
+	// arguments that the blocks do not have (ex: x.split(',', 1), x.strip('a')): generic call
+	const maxArguments = { split: 1, strip: 0, lstrip: 0, rstrip: 0, find: 1, rfind: 1, replace: 2, count: 1, index: 1 };
+	if (statementsNode?.length > maxArguments[type]) return null;
+
 	let standAlone = false;
 	if (parent.type === 'block' || parent.type === 'statement') {
 		standAlone = true;
@@ -253,20 +261,13 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 			let textBloc = false;
 			if (typeof list === 'string') {
 				textValue = { type: 'identifier', text: list };
-			} else if (list.type === 'call' && list.text.match(/str\(.*\)/)) {
-				console.log('childrenList', list.children.filter((child) => child.type === 'argument_list'));
+			} else if (list.type === 'call' && list.children[0].text === 'str') {
 				textValue = utils.getArgumentList(list.children.filter((child) => child.type === 'argument_list')[0].children)[0];
 				textBloc = true;
-			} else if (list.type === 'string') {
-				textValue = utils.extractString(list);
+			} else {
+				textValue = list;
 			}
-			let delimiter = '';
-			
-			if (statementsNode[0].type === 'string') {
-				delimiter = utils.extractString(statementsNode[0])
-			} else if (statementsNode[0].type === 'identifier') {
-				delimiter = statementsNode[0];
-			}
+			const delimiter = statementsNode[0];
 
 			if (textBloc) {
 				return {
@@ -292,15 +293,9 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 			if (typeof list === 'string') {
 				joinValue = { type: 'identifier', text: list };
 			} else {
-				joinValue = { type: 'string', text: list.children[1].text };
+				joinValue = list;
 			}
-			let joinList = null;
-			if (statementsNode[0].type === 'string') {
-				joinList = { type: 'string', text: statementsNode[0].children[1].text };
-			} else if (statementsNode[0].type === 'identifier') {
-				joinList = statementsNode[0];
-			
-			}
+			const joinList = statementsNode[0];
 
 			return {
 				type: 'lists_split',
@@ -318,7 +313,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 						type: 'lists_getIndex',
 						fields: { MODE: 'REMOVE', WHERE: 'LAST' },
 						values: { VALUE: null },
-						mutations: { statement: 'true', at: 'false' },
+						mutations: { statement: 'true', at: 'false', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list } },
 						statement: null,
 					};
@@ -327,7 +322,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 						type: 'lists_getIndex',
 						fields: { MODE: 'REMOVE', WHERE: 'FIRST' },
 						values: { VALUE: null },
-						mutations: { statement: 'true', at: 'false' },
+						mutations: { statement: 'true', at: 'false', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list } },
 						statement: null,
 					};
@@ -337,7 +332,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 							type: 'lists_getIndex',
 							fields: { MODE: 'REMOVE', WHERE: 'FIRST' },
 							values: { VALUE: null },
-							mutations: { statement: 'true', at: 'false' },
+							mutations: { statement: 'true', at: 'false', mode: 'true' },
 							statementsNode: { VALUE: { type: 'identifier', text: list } },
 							statement: null,
 						};
@@ -348,7 +343,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 							type: 'lists_getIndex',
 							fields: { MODE: 'REMOVE', WHERE: 'FROM_END' },
 							values: { VALUE: null, AT: null },
-							mutations: { statement: 'true', at: 'true' },
+							mutations: { statement: 'true', at: 'true', mode: 'true' },
 							statementsNode: { VALUE: { type: 'identifier', text: list }, AT: value },
 							statement: null,
 						};
@@ -358,7 +353,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 						type: 'lists_getIndex',
 						fields: { MODE: 'REMOVE', WHERE: 'FROM_START' },
 						values: { VALUE: null, AT: null },
-						mutations: { statement: 'true', at: 'true' },
+						mutations: { statement: 'true', at: 'true', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list }, AT: statementsNode[0] },
 						statement: null,
 					};
@@ -369,8 +364,8 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 					return {
 						type: 'lists_getIndex',
 						fields: { MODE: 'GET_REMOVE', WHERE: 'FIRST' },
-						values: { VALUE: nullll },
-						mutations: { statement: 'false', at: 'true' },
+						values: { VALUE: null },
+						mutations: { statement: 'false', at: 'false', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list } },
 						statement: null,
 					};
@@ -381,7 +376,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 						type: 'lists_getIndex',
 						fields: { MODE: 'GET_REMOVE', WHERE: 'FROM_END' },
 						values: { VALUE: null, AT: null },
-						mutations: { statement: 'false', at: 'true' },
+						mutations: { statement: 'false', at: 'true', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list }, AT: value },
 						statement: null,
 					};
@@ -390,9 +385,9 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 				if (statementsNode.length === 0 || statementsNode[0].text === '0') {
 					return {
 						type: 'lists_getIndex',
-						fields: { MODE: 'GET_REMOVE', WHERE: 'FIRST' },
+						fields: { MODE: 'GET_REMOVE', WHERE: statementsNode.length === 0 ? 'LAST' : 'FIRST' },
 						values: { VALUE: null },
-						mutations: { statement: 'false', at: 'true' },
+						mutations: { statement: 'false', at: 'false', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list } },
 						statement: null,
 					};
@@ -401,7 +396,7 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 						type: 'lists_getIndex',
 						fields: { MODE: 'GET_REMOVE', WHERE: 'FROM_START' },
 						values: { VALUE: null, AT: null },
-						mutations: { statement: 'false', at: 'true' },
+						mutations: { statement: 'false', at: 'true', mode: 'true' },
 						statementsNode: { VALUE: { type: 'identifier', text: list }, AT: statementsNode[0] },
 						statement: null,
 					};
@@ -418,29 +413,11 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 				statement: null,
 			};
 
-			// need to to rework this very bad implementation of format method to the proper way
-			let count = 0;
-			let format = null;
-			if (list.type === 'parenthesized_expression') {
-				for (const child of list.children) {
-					if (child.type === 'binary_operator') {
-						format = child
-						for (const childNode of child.children) {
-							if (childNode.type === 'integer') {
-								count = Number(childNode.text);
-							}
-						}
-					}
-				}
-			}
-			const stringsToFormat = []
-			for (const child of statementsNode) {
-				if (child.type === 'string') {
-					stringsToFormat.push(utils.extractString(child));
-				} else if (child.type === 'identifier') {
-					stringsToFormat.push(child);
-				}
-			}
+			// only the templates joining the texts: '{}{}', or ('{}' * 2) generated by the block. The others (ex: 'T: {}', '{:.2f}')
+			// have no block: generic call
+			const [, template, times = 1] = (typeof list === 'string' ? '' : list.text).match(/^\(?["']((?:\{\})+)["'](?:\s*\*\s*(\d+)\))?$/) || [];
+			const stringsToFormat = statementsNode;
+			if (!template || template.length / 2 * times !== stringsToFormat.length || stringsToFormat.some((child) => child.type === 'keyword_argument')) return null;
 			const items = stringsToFormat.length;
 
 			for (let i = 0; i < items; i++) {
@@ -593,7 +570,13 @@ utils.prototypeBlocks['list_slice'] = function (identifier, sliceNode) {
 		statement: null,
 	};
 
-	if (sliceNode.children.length === 2) {
+	if (sliceNode.children.length === 1) {
+		// list[:] : copy of the whole list
+		sliceBlock.mutations = { at1: 'false', at2: 'false' };
+		sliceBlock.values = { LIST: null };
+		sliceBlock.statementsNode = { LIST: identifier };
+		sliceBlock.fields = { WHERE1: 'FIRST', WHERE2: 'LAST' };
+	} else if (sliceNode.children.length === 2) {
 		if (sliceNode.children[0].type === 'integer' || sliceNode.children[0].type === 'identifier' || sliceNode.children[0].type === 'unary_operator') {
 			sliceBlock.mutations = { at1: 'true', at2: 'false' };
 			sliceBlock.values = { LIST: null, AT1: null };
@@ -661,7 +644,7 @@ utils.prototypeBlocks['list_subscript'] = function (subscript, statementsNode) {
 				subscriptIdentifier = child;
 				listsBlock.statementsNode.LIST = child;
 			} else {
-				// subscriptIndex = child;
+				listsBlock.values.AT = null;
 				listsBlock.statementsNode.AT = child;
 			}
 		} else if (child.type === 'unary_operator') {

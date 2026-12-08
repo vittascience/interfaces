@@ -325,12 +325,12 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     // trig radians
     {
         "type": "math_trig_radians_code",
-        "message0": "1: radians()   degrès > radians",
+        "message0": "1: radians()   degrés > radians",
     },
     // degrees
     {
         "type": "math_trig_degrees_code",
-        "message0": "2: degrees()   radians > degrès",
+        "message0": "2: degrees()   radians > degrés",
     },
     // sin
     {
@@ -678,7 +678,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     //imports builtins
     {
         "type": "io_hub_imports_builtins_color_code",
-        "message0": '1: Color   DEL RVG de sortie'
+        "message0": '1: Color   DEL RVB de sortie'
     },
     {
         "type": "io_hub_imports_builtins_light_code",
@@ -739,7 +739,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     },
     {
         "type": "io_hub_imports_inputs_loundness_code",
-        "message0": 'B: Loundness'
+        "message0": 'B: Loudness'
     },
     {
         "type": "io_hub_imports_inputs_color_code",

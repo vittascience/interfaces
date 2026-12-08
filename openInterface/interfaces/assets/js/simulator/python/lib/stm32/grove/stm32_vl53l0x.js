@@ -30,7 +30,7 @@ var $builtinmodule = function () {
 		    return new Sk.builtin.int_(distance);
         });
 
-    });
+    }, 'VL53L0X', []);
 
 	return stm32_vl53l0x;
 };

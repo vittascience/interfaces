@@ -313,9 +313,9 @@ class VittapytherButton {
 								this.setUserDimension();
 							}, 1500);
 						}
-					});
+					}).catch(() => console.warn('[vittapyther] VNC service unreachable (local setup)'));
 				}
-			});
+			}).catch(() => console.warn('[vittapyther] node service unreachable (local setup): certificate page opened'));
 		}
 	}
 

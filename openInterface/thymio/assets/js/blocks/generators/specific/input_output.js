@@ -6,6 +6,12 @@
 
 Blockly.Python.regexVarGlobals_ = /(motor_left_target|motor_right_target|prox_ground_delta|prox_horizontal)/g;
 
+// Functions and events already declare the variables they use as global (see the generators below),
+// a "global" block would only duplicate that line.
+Blockly.Python.variables_global = function () {
+	return '';
+};
+
 Blockly.Python.io_pause = function (block) {
 	Blockly.Python.addImport('time', IMPORT_TIME);
 	const duration = Blockly.Python.valueToCode(block, 'TIME', Blockly.Python.ORDER_NONE) || '0';

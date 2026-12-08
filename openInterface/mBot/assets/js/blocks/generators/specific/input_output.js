@@ -35,45 +35,40 @@ Blockly.Arduino.io_getChronometer = function (block) {
 
 // External modules
 
+// Makeblock modules: one object per port (and slot), named after them (two modules of the same type on two ports
+// shared one object); parenthesis initialization (the Arduino simulator has no brace initialization)
+const makeBlockObject = (block, type, name, withSlot = false) => {
+    const port = block.getFieldValue("PORT");
+    const slot = withSlot ? block.getFieldValue("SLOT") : null;
+    const objName = name + "_" + port.substr(port.length - 1) + (withSlot ? "_" + slot : "");
+    Blockly.Arduino.addDeclaration('init_makeBlock_' + objName, type + " " + objName + "(" + port + (withSlot ? ", " + slot : "") + ");");
+    return objName;
+};
+
 // MAKEBLOCK - GET SWITCH STATE
 Blockly.Arduino.robots_makeBlock_getSwitchState = function (block) {
-    const port = block.getFieldValue("PORT");
-    const slot = block.getFieldValue("SLOT");
-    Blockly.Arduino.addDeclaration('init_makeBlock_switch_' + slot, "MeLimitSwitch switch_" + slot + "(" + port + ", " + slot + ");");
-    return ["switch_" + slot + ".touched()", Blockly.Arduino.ORDER_ATOMIC]
+    return [makeBlockObject(block, "MeLimitSwitch", "switch", true) + ".touched()", Blockly.Arduino.ORDER_ATOMIC]
 };
 
 // MAKEBLOCK - GET JOYSTICK AXIS VALUE
 Blockly.Arduino.robots_makeBlock_getJoystickAxis = function (block) {
-    const port = block.getFieldValue("PORT");
-    Blockly.Arduino.addDeclaration('init_makeBlock_joystick', "MeJoystick joystick{" + port + "};");
-    switch(block.getFieldValue("AXIS")) {
-        case "X":
-            return ["joystick.readX()", Blockly.Arduino.ORDER_ATOMIC]
-        case "Y":
-            return ["joystick.readY()", Blockly.Arduino.ORDER_ATOMIC]
-    }
+    const joystick = makeBlockObject(block, "MeJoystick", "joystick");
+    return [joystick + (block.getFieldValue("AXIS") === "Y" ? ".readY()" : ".readX()"), Blockly.Arduino.ORDER_ATOMIC]
 };
 
 // MAKEBLOCK - GET POTENTIOMETER VALUE
 Blockly.Arduino.robots_makeBlock_getPotentiometer = function (block) {
-    const port = block.getFieldValue("PORT");
-    Blockly.Arduino.addDeclaration('init_makeBlock_potentiometer', "MePotentiometer potentiometer{" + port + "};");
-    return ["potentiometer.read()", Blockly.Arduino.ORDER_ATOMIC]
+    return [makeBlockObject(block, "MePotentiometer", "potentiometer") + ".read()", Blockly.Arduino.ORDER_ATOMIC]
 };
 
 // MAKEBLOCK - GET 4 BUTTONS PRESSED
 Blockly.Arduino.robots_makeBlock_getPressedButton = function (block) {
-    const port = block.getFieldValue("PORT");
-    Blockly.Arduino.addDeclaration('init_makeBlock_4buttons', "Me4Button buttons{" + port + "};");
-    return ["buttons.pressed()", Blockly.Arduino.ORDER_ATOMIC]
+    return [makeBlockObject(block, "Me4Button", "buttons") + ".pressed()", Blockly.Arduino.ORDER_ATOMIC]
 };
 
 // MAKEBLOCK - GET STATE TOUCH SENSOR
 Blockly.Arduino.robots_makeBlock_getTouchSensorState = function (block) {
-    const port = block.getFieldValue("PORT");
-    Blockly.Arduino.addDeclaration('init_makeBlock_touch', "MeTouchSensor touchButton{" + port + "};");
-    return ["touchButton.touched()", Blockly.Arduino.ORDER_ATOMIC]
+    return [makeBlockObject(block, "MeTouchSensor", "touchButton") + ".touched()", Blockly.Arduino.ORDER_ATOMIC]
 };
 
 // Pins

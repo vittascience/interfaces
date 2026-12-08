@@ -67,6 +67,16 @@ var $builtinmodule = function () {
             setSVGLed(self, b.v);
             return Sk.builtin.none();
         });
+        // current color of the LED
+        $loc.get_red = new Sk.builtin.func(function (self) {
+            return new Sk.builtin.int_(self.RGB[0]);
+        });
+        $loc.get_green = new Sk.builtin.func(function (self) {
+            return new Sk.builtin.int_(self.RGB[1]);
+        });
+        $loc.get_blue = new Sk.builtin.func(function (self) {
+            return new Sk.builtin.int_(self.RGB[2]);
+        });
         //read light level from luminosity slider
         $loc.read_light_level = new Sk.builtin.func(function (self) {
             const light = $("#galaxia-light_slider").slider('option', 'value');
@@ -165,6 +175,11 @@ var $builtinmodule = function () {
             return new Sk.builtin.int_(z);
         }
         );
+
+        // the simulated compass is always calibrated
+        $loc.calibrate = new Sk.builtin.func(function (self) {
+            return Sk.builtin.none.none$;
+        });
 
 
     });
@@ -323,6 +338,9 @@ var $builtinmodule = function () {
             self.presses = 0;
             return new Sk.builtin.int_(presses);
         });
+
+        // number of touches since the last call (same counter as get_presses)
+        $loc.get_touches = $loc.get_presses;
 
         $loc.on_touch_touched = new Sk.builtin.func(function (self, callback) {
             const buttons = {
@@ -512,6 +530,7 @@ var $builtinmodule = function () {
     }
 
     const addText = (x, y, text, color = "#FFF") => {
+        if (!Simulator.Mosaic.specific.galaxiaUi.ctx) Simulator.Mosaic.specific.galaxiaUi.initGraphic();
         const ctx = Simulator.Mosaic.specific.galaxiaUi.ctx
         ctx.font = "10px Monospace";
         ctx.fillStyle = color || "#FFFFFF";
@@ -519,6 +538,8 @@ var $builtinmodule = function () {
     }
 
     const addRect = (x, y, width, height, color) => {
+        // drawing without display.raw_show() before (ex: thermal camera MLX90621): the screen switches to graphic mode
+        if (!Simulator.Mosaic.specific.galaxiaUi.ctx) Simulator.Mosaic.specific.galaxiaUi.initGraphic();
         const ctx = Simulator.Mosaic.specific.galaxiaUi.ctx
         ctx.fillStyle = color || "#FFFFFF";
         ctx.fillRect(x, y, width, height);

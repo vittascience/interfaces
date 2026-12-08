@@ -409,5 +409,12 @@ const $builtinmodule = function () {
 		return Sk.builtin.none();
 	});
 
+	// LEDs and buttons of the STeaMi version (not rendered by the 3D robot)
+	const noop = new Sk.builtin.func(() => Sk.builtin.none.none$);
+	stm32_donutbot.donutbot_set_led = noop;
+	stm32_donutbot.donutbot_blinkRobot = noop;
+	stm32_donutbot.donutbot_rainbow = noop;
+	stm32_donutbot.donutbot_button = new Sk.builtin.func(() => Sk.builtin.bool.false$);
+
 	return stm32_donutbot;
 };

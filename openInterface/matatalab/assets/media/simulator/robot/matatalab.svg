@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
-  <defs><radialGradient id="dome" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffd05a"/><stop offset="1" stop-color="#f39a1f"/></radialGradient></defs>
-  <rect x="80" y="4" width="80" height="30" rx="10" fill="#3c4654"/>
-  <rect x="80" y="206" width="80" height="30" rx="10" fill="#3c4654"/>
-  <rect x="14" y="18" width="208" height="204" rx="34" fill="#fbfbfd" stroke="#c9ced6" stroke-width="4"/>
-  <path d="M216 74h12v30h-12zM216 136h12v30h-12z" fill="#141414"/>
-  <circle cx="114" cy="120" r="92" fill="url(#dome)" stroke="#f8bf56" stroke-width="5"/>
-  <rect x="98" y="62" width="30" height="16" rx="8" fill="#e0851f"/><rect x="98" y="162" width="30" height="16" rx="8" fill="#e0851f"/>
-  <circle cx="114" cy="120" r="46" fill="#e8902a"/>
-  <circle cx="148" cy="106" r="5" fill="#8a2f12"/><circle cx="148" cy="134" r="5" fill="#8a2f12"/>
-  <path d="M58 84c10-18 26-30 48-36l6 20c-16 4-28 12-36 26z" fill="#fff" opacity=".35"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206.07 206.07" width="206.07" height="206.07">
+  <defs>
+    <style>
+      .cls-1 { fill: #fcdcad; opacity: .52; }
+      .cls-2 { fill: #e07d20; }
+      .cls-3 { fill: #8a2f12; }
+      .cls-4 { fill: #f7a732; stroke: #fccb82; stroke-miterlimit: 10; stroke-width: 4px; }
+    </style>
+  </defs>
+  <!-- seen from above, the front of the robot (eyes) points to the right -->
+  <rect id="cap" class="cls-4" x="2" y="2" width="202.07" height="202.07" rx="101.04" ry="101.04"/>
+  <rect class="cls-2" x="87.33" y="50.3" width="29.33" height="16" rx="8" ry="8"/>
+  <rect class="cls-2" x="87.33" y="139.19" width="29.33" height="16" rx="8" ry="8"/>
+  <circle id="head" class="cls-2" cx="103.01" cy="102.89" r="42.22"/>
+  <ellipse class="cls-3" cx="135.06" cy="116.81" rx="3.36" ry="4.89"/>
+  <ellipse class="cls-3" cx="135.06" cy="89.26" rx="3.36" ry="4.89"/>
+  <path id="light" class="cls-1" d="M85.41,44.58c-14.36,10.25-23.32,19.51-28.76,27.64-.09.14-29.04-15.41-28.95-15.55,7.62-11.99,27.07-30.76,40.8-35.66C68.56,20.99,86.34,43.91,85.41,44.58Z"/>
 </svg>

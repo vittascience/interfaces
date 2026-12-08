@@ -21,6 +21,10 @@ Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TOOLTIP'] = 'Отображает зн
 // Input/Output - STeaMi Buttons
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TITLE'] = 'если кнопка %1 %2, то';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TOOLTIP'] = 'Позволяет выполнять действия в зависимости от состояния встроенных кнопок платы STeaMi (A, B, Menu, Up, Down, Left, Right).';
+Blockly.Msg['IO_STEAMI_BUTTON_UP'] = 'Up';
+Blockly.Msg['IO_STEAMI_BUTTON_DOWN'] = 'Down';
+Blockly.Msg['IO_STEAMI_BUTTON_LEFT'] = 'Left';
+Blockly.Msg['IO_STEAMI_BUTTON_RIGHT'] = 'Right';
 // Sensors - STeaMi APDS9960 - Ambient Light / Proximity / Gesture
 Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TITLE"] = "[APDS9960] %1";
 Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TOOLTIP"] = "Возвращает уровень освещённости (в люксах), расстояние (макс. 100 мм) или обнаруженный жест (left, right, up, down, near, far или 'unknown', если жест не обнаружен) датчика APDS9960";

@@ -4,17 +4,22 @@ import '/openInterface/interfaces/assets/js/code2blocks/python/utils/chronometer
 
 utils.prototypeBlocks['sleep'] = function (type, identifier, values, mutations, statementsNode, statement) {
 	const checkImport = utils.checkImport(identifier);
-	let sleep_count = window.Python2Blocks.interface_specific.time_sleep_count;
+	const python2Blocks = window.Python2Blocks;
 
-	if (sleep_count === 0) {
-		window.Python2Blocks.interface_specific.time_sleep_count++;
-		return "first sleep";
+	// the "on start" block generates utime.sleep(1) at the top level after the imports: only this sleep is skipped
+	// (generated again by the block), not the first pause of the program
+	if (python2Blocks.interface_specific.time_sleep_count === 0 && identifier === 'utime' && statementsNode?.[0]?.text === '1') {
+		const firstSleep = (python2Blocks.code || '').split('\n').find((line) => /\bsleep(_ms|_us)?\(/.test(line));
+		if (firstSleep === 'utime.sleep(1)') {
+			python2Blocks.interface_specific.time_sleep_count++;
+			return 'first sleep';
+		}
 	}
 	
 	if (checkImport && identifier === 'utime') {
 		return {
 			type: 'io_pause',
-			fields: { UNIT: 'SECOND' },
+			fields: { UNIT: 'SEC' },
 			values: {
 				TIME: null,
 			},

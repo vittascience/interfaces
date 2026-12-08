@@ -43,8 +43,16 @@ const ARDUINO_H = {
             };
             rt.String_t = String_t;
 
-            rt.regFunc(function (rt, _this, input) {
+            rt.regFunc(function (rt, _this, input, second) {
                 if (!input) input = rt.charArray_makeFromJSString("");
+                // String(value, decimals) for a float / double, String(value, base) for an integer (DEC, HEX, OCT, BIN)
+                if (rt.isPrimitiveType(input) && second && rt.isPrimitiveType(second) && input.t.name !== "char") {
+                    const n = Number(second.v);
+                    const text = ['float', 'double'].includes(input.t.name)
+                        ? Number(input.v).toFixed(Math.max(0, n))
+                        : Math.trunc(Number(input.v)).toString(n >= 2 && n <= 36 ? n : 10);
+                    return rt.String_makeValueFromJSString(text);
+                }
                 if (rt.isPrimitiveType(input)) {
                     if (input.t.name === "char") {
                         input = rt.charArray_makeFromJSString(String.fromCharCode(input.v));
@@ -60,6 +68,7 @@ const ARDUINO_H = {
                     throw new Error('Unable to make String class with value: ' + String(input));
                 }
             }, "global", "String", ['?'], String_t);
+
 
             /****  basics methods ****/
 
@@ -337,8 +346,9 @@ const ARDUINO_H = {
                         const base = option ? option.v : rt.readVar('DEC').v;
                         string = input.v.toString(base)
                     } else if (rt.isFloatType(input)) {
+                        // Serial.print(x, digits): 2 decimals by default, as on the board
                         const digits = option ? option.v : 2;
-                        string = number.v.toFixed(digits.v);
+                        string = input.v.toFixed(digits);
                     } else {
                         if (option) rt.raiseException("invalid arguments")
                         if (rt.isCharType(input)) {
@@ -640,11 +650,12 @@ const ARDUINO_H = {
                 rt.getFunc("global", "srand", [rt.unsignedintTypeLiteral])(rt, _this, seed);
             }), "global", "randomSeed", [rt.unsignedintTypeLiteral], rt.voidTypeLiteral);
 
-            //constrain
+            //constrain: result of the type of the value (an integer stays an integer: 255, not 255.00)
             rt.regFunc((function (rt, _this, value, minimum, maximum) {
-                const constrain = (x, min, max) => Math.max(min, Math.min(x, max));
-                return rt.val(rt.doubleTypeLiteral, constrain(value.v, minimum.v, maximum.v));
-            }), "global", "constrain", [rt.doubleTypeLiteral, rt.doubleTypeLiteral, rt.doubleTypeLiteral], rt.doubleTypeLiteral);
+                const result = Math.max(minimum.v, Math.min(value.v, maximum.v));
+                const isInteger = rt.isPrimitiveType(value) && !['float', 'double'].includes(value.t.name);
+                return rt.val(isInteger ? value.t : rt.doubleTypeLiteral, result);
+            }), "global", "constrain", ['?'], rt.doubleTypeLiteral);
 
             // constants arduino
             rt.defVar("HIGH", rt.boolTypeLiteral, rt.val(rt.boolTypeLiteral, true));

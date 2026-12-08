@@ -1,7 +1,7 @@
 import utils from '/openInterface/interfaces/assets/js/code2blocks/python/utils/utils.js';
 
 const animalSounds = ['dog', 'cow', 'boar', 'chick', 'frog', 'sheep', 'cuckoo', 'wolf', 'chicken', 'donkey', 'owl', 'goat', 'rooster', 'angry_dog', 'pig', 'cat', 'horse'];
-const emotionSounds = ['yahoo', 'aaa', 'approval', 'be_be_be', 'change_decision', 'yuck', 'laughing_mad', 'nice', 'ooo', 'anger', 'fear', 'sad', 'sigh', 'disagreement', 'pplplplplp', 'wow', 'bleah', 'laughing', 'positive_surprise','woooow', 'jupiyeah', 'awesome'];
+const emotionSounds = ['yahoo', 'aaa', 'approval', 'be_be_be', 'change_decision', 'yuck', 'laughing_mad', 'nice', 'ooo', 'angry', 'fear', 'sad', 'sigh', 'disagreement', 'pplplplplp', 'wow', 'bleah', 'laughing', 'positive_surprise','woooow', 'jupiyeah', 'awesome'];
 const specialSound = ['siren_fire_brigade', 'siren_police', 'siren_ambulance', 'random'];
 const behaviorSounds = ['boo', 'random', 'shh', 'cold', 'fart', 'hic', 'sneeze'];
 

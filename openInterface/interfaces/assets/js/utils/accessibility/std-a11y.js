@@ -34,9 +34,19 @@ function addZoneHeadings() {
   }
 }
 
+/**
+ * The editor zones in a main landmark (the page has none): the screen reader users reach them with the landmark
+ * navigation, like the menu of the site and the editor bar.
+ */
+function addMainLandmark() {
+  if (document.querySelector('main, [role="main"]')) return;
+  document.getElementById('ide-content')?.setAttribute('role', 'main');
+}
+
 $(document).ready(function () {
   setTimeout(() => {
     addZoneHeadings();
+    addMainLandmark();
     initMicrobitDropdownAccessibility();
     initParametersDropdownAccessibility();
     initControlsDropdownAccessibility();

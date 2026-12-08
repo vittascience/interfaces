@@ -76,7 +76,7 @@ Blockly.Msg['DISPLAY_4DIGIT_SETNUMBER_TOOLTIP'] = IMG_MODULE_4DIGITDISPLAY + Blo
 Blockly.Msg['DISPLAY_4DIGIT_SETCLOCK_TITLE'] = '[4-значный дисплей] часы на пинах CLK %1 DIO %2';
 Blockly.Msg['DISPLAY_4DIGIT_SETCLOCK_TOOLTIP'] = IMG_MODULE_4DIGITDISPLAY + Blockly.Tooltip.SEP + 'Позволяет показать часы на 4-значном дисплее grove (TM1637) с цифровыми пинами P0–P20. Внимание, текущее время отображается только пока micro:bit включена.';
 Blockly.Msg['DISPLAY_4DIGIT_NUMBER'] = 'целое число';
-Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = Blockly.Msg['SENSORS_TEMPERATURE'];
+Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = 'температура';
 Blockly.Msg['DISPLAY_MY9221_SET_LEVEL_TITLE'] = '[LED Bar модуль] показать уровень %1 на пинах DI %2 DCKI %3';
 Blockly.Msg['DISPLAY_MY9221_SET_LEVEL_TOOLTIP'] = IMG_MODULE_LED_BAR + Blockly.Tooltip.SEP + 'Позволяет показать уровень входного значения на LED Bar модуле (MY9221) с цифровыми пинами P0–P20.';
 Blockly.Msg['DISPLAY_MY9221_REVERSE_TITLE'] = '[LED Bar модуль] инвертировать дисплей %1 пины DI %2 DCKI %3';
@@ -2208,3 +2208,6 @@ Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_NAME_KEYWORDS'] = 'изученные, �
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_OSD_KEYWORDS'] = 'аннотация';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_CLEAR_OSD_KEYWORDS'] = 'удалить, отображаемый, текст';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_SAVE_MODEL_TO_TF_CARD_KEYWORDS'] = 'загрузить, место хранения';
+
+// Robots - option "all the LEDs" of the 4 RGB LEDs of the robots
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";

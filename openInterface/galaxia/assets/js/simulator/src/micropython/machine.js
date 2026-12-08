@@ -71,8 +71,9 @@ var $builtinmodule = function (name) {
 		throw new Sk.builtin.NotImplementedError("<b>machine.enable_irq()</b> is not yet implemented");
 	});
 
+	// no pulse is simulated on the pins: the timeout value of MicroPython (-1), as with nothing connected
 	machine.time_pulse_us = new Sk.builtin.func(function (Pin, pulse_level, timeout_us = 1000000) {
-		throw new Sk.builtin.NotImplementedError("<b>machine.time_pulse_us()</b> is not yet implemented");
+		return new Sk.builtin.int_(-1);
 	});
 
 	machine.Pin = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
@@ -226,7 +227,7 @@ var $builtinmodule = function (name) {
 			return Sk.builtin.none();
 		});
 
-	});
+	}, 'Pin', []);
 
 	machine.ADC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -284,7 +285,7 @@ var $builtinmodule = function (name) {
 			}
 		});
 
-	});
+	}, 'ADC', []);
 
 	machine.PWM = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -389,14 +390,26 @@ var $builtinmodule = function (name) {
 		$loc.duty_ns = new Sk.builtin.func(function (self, duty) {
 		});
 
-	});
+	}, 'PWM', []);
 
 	machine.I2C = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
-		I2C__init__ = function (self, scl, sda, freq) {
-			Sk.builtin.pyCheckArgsLen("__init__", arguments.length, 3, 4);
-			Sk.builtin.pyCheckType("freq", "integer", Sk.builtin.checkInt(freq));
-			if (scl.pin && sda.pin) {
+		// I2C(id, scl=Pin(22), sda=Pin(21), freq=400000) or I2C(scl=..., sda=...)
+		I2C__init__ = function (kwargs, self, id, scl, sda, freq) {
+			for (let i = 0; i < kwargs.length; i += 2) {
+				const value = kwargs[i + 1];
+				if (kwargs[i] === 'scl') scl = value;
+				else if (kwargs[i] === 'sda') sda = value;
+				else if (kwargs[i] === 'freq') freq = value;
+				else if (kwargs[i] === 'id') id = value;
+			}
+			// I2C(scl, sda): pins given without the bus id
+			if (id && id.pin !== undefined && (!sda || sda === Sk.builtin.none.none$)) {
+				sda = scl;
+				scl = id;
+			}
+			freq = freq && freq !== Sk.builtin.none.none$ ? freq : new Sk.builtin.int_(400000);
+			if (scl && sda && scl.pin && sda.pin) {
 				self.scl = scl;
 				self.sda = sda;
 				self.freq = freq.v;
@@ -405,14 +418,35 @@ var $builtinmodule = function (name) {
 			}
 		};
 
-		I2C__init__.co_varnames = ['self', 'scl', 'sda', 'freq'];
-		I2C__init__.$defaults = [new Sk.builtin.int_(5000)];
-
+		I2C__init__.co_kwargs = true;
 		$loc.__init__ = new Sk.builtin.func(I2C__init__);
 
-	});
+		// exchanges with an I2C device (ex: the Wio AI module) are not simulated: clear message
+		$loc.__getattr__ = new Sk.builtin.func(function (self, name) {
+			const label = 'machine.I2C.' + Sk.ffi.remapToJs(name);
+			throw new Sk.builtin.NotImplementedError(i18next.t('code.simulator.messages.notSimulated', { name: label, defaultValue: label + ' is not available in the simulator' }));
+		});
+
+	}, 'I2C', []);
 
 	machine.SoftI2C = machine.I2C;
+
+	// DAC of the ESP32 (8 bits, pins 25 and 26): value shown by the module of the pin, as an analog output
+	machine.DAC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
+		$loc.__init__ = new Sk.builtin.func(function (self, pin) {
+			self.pin = pin;
+			return Sk.builtin.none.none$;
+		});
+		$loc.write = new Sk.builtin.func(function (self, value) {
+			const pinName = self.pin && self.pin.pin !== undefined ? String(Sk.ffi.remapToJs(self.pin.pin)) : '';
+			const component = Simulator.pinList.find((item) => String(item.pin).replace(/^\D+/, '') === pinName);
+			if (component) {
+				const module = Simulator.getModuleByKey(component.id.split('_')[0]);
+				if (module) Simulator.setAnimator(module, component.id, Sk.ffi.remapToJs(value) * 4);
+			}
+			return Sk.builtin.none.none$;
+		});
+	}, "DAC", []);
 
 	machine.UART = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -557,7 +591,7 @@ var $builtinmodule = function (name) {
 		$loc.irq = new Sk.builtin.func(function (self) {
 		});
 
-	});
+	}, 'UART', []);
 
 	return machine;
 };

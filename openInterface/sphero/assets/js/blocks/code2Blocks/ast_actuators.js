@@ -13,7 +13,7 @@ utils.prototypeBlocks['sm_move'] = function (type, fields, values, mutations, st
             direction = directions.includes(utils.extractString(statementsNode[1]).text) ? utils.extractString(statementsNode[1]).text : "forward";
         }
     } else if (statementsNode.length === 1){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
+        if (statementsNode[0]){
             speed = statementsNode[0]
         }
     }
@@ -42,11 +42,11 @@ utils.prototypeBlocks['sm_move_step'] = function (type, fields, values, mutation
             direction = directions.includes(utils.extractString(statementsNode[1]).text) ? utils.extractString(statementsNode[1]).text : "forward";
         }
     } else if (statementsNode.length === 2){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
+        if (statementsNode[0]){
             speed = statementsNode[0]
         }
 
-        if (statementsNode[1].type === "integer" || statementsNode[1].type === "identifier"){
+        if (statementsNode[1].type !== "string"){
             timeout = statementsNode[1]
         }
     }
@@ -65,7 +65,7 @@ utils.prototypeBlocks['setHeading'] = function (type, fields, values, mutations,
     let heading = {type: "integer", text: "0"};
 
     if (statementsNode.length === 1){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
+        if (statementsNode[0]){
             heading = statementsNode[0]
         }
     }
@@ -85,13 +85,12 @@ utils.prototypeBlocks['roll'] = function (type, fields, values, mutations, state
     let speed = null;
     let direction = "forward";
     if (statementsNode.length > 1){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
-            speed = statementsNode[0]
-        } else if (statementsNode[0].type === "unary_operator" && speed === null){
+        // -speed: backward block, any other expression: forward
+        if (statementsNode[0].type === "unary_operator" && statementsNode[0].children[0].text === '-'){
             speed = statementsNode[0].children[1]
             direction = "backward"
-        } else if (statementsNode[1].type === "unary_operator"){
-            speed = statementsNode[1].children[1]
+        } else {
+            speed = statementsNode[0]
         }
         heading = statementsNode[1]
     }
@@ -122,7 +121,7 @@ utils.prototypeBlocks['sm_rotate'] = function (type, fields, values, mutations, 
             direction = directions.includes(utils.extractString(statementsNode[1]).text) ? utils.extractString(statementsNode[1]).text : "right";
         }
     } else if (statementsNode.length === 1){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
+        if (statementsNode[0]){
             speed = statementsNode[0]
         }
     }
@@ -150,11 +149,11 @@ utils.prototypeBlocks['sm_rotate_step'] = function (type, fields, values, mutati
             direction = directions.includes(utils.extractString(statementsNode[1]).text) ? utils.extractString(statementsNode[1]).text : "right";
         }
     } else if (statementsNode.length === 2){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
+        if (statementsNode[0]){
             speed = statementsNode[0]
         }
 
-        if (statementsNode[1].type === "integer" || statementsNode[1].type === "identifier"){
+        if (statementsNode[1].type !== "string"){
             timeout = statementsNode[1]
         }
     }
@@ -221,7 +220,7 @@ utils.prototypeBlocks['sm_turn'] = function (type, fields, values, mutations, st
         }
 
     } else if (statementsNode.length === 1){
-        if (statementsNode[0].type === "integer" || statementsNode[0].type === "identifier"){
+        if (statementsNode[0]){
             speed = statementsNode[0]
         }
     }

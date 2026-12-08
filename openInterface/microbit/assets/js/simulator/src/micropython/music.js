@@ -190,7 +190,7 @@ const $builtinmodule = function () {
 		const startOscillator = function (self, freq) {
 			const volume = self._data.audioCtx.createGain();
 			volume.connect(self._data.audioCtx.destination);
-			volume.gain.value = self._data.volume;
+			volume.gain.value = self._data.volume * (Simulator.microbitVolume ?? 1); // set_volume of microbit
 			self._data.osc = self._data.audioCtx.createOscillator();
 			self._data.osc.type = 'sine';
 			self._data.osc.frequency.value = freq;

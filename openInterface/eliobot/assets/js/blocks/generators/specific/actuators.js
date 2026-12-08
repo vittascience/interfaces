@@ -59,7 +59,7 @@ Blockly.Python.robot_stop = function () {
 
 Blockly.Python.robot_setSpeed = function (block) {
     addMotorDefs();
-    let speed = Blockly.Python.valueToCode(block, 'speed', Blockly.Python.ORDER_NONE) || '50';
+    let speed = Blockly.Python.valueToCode(block, 'SPEED', Blockly.Python.ORDER_NONE) || '50';
     if (speed < 0) speed = 0;
     if (speed > 100) speed = 100;
     return `speed = ${speed}` + NEWLINE;

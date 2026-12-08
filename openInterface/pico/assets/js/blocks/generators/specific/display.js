@@ -277,8 +277,8 @@ Blockly.Python.display_setClockGrove4Digit = function (block) {
     Blockly.Python.addConstant('chronometer', "t0 = utime.ticks_ms()");
     block.workspace.getVariableMap().createVariable('t0');
     Blockly.Python.addConstant('time_read',
-        "#Warning, the clock is recovered by browser when ESP32 is flashed." + NEWLINE +
-        "#If ESP32 is powered off, time will not flow." + NEWLINE +
+        "#Warning, the clock is recovered by browser when the board is flashed." + NEWLINE +
+        "#If the board is powered off, time will not flow." + NEWLINE +
         "MIN_START = " + date.getMinutes() + NEWLINE +
         "HOUR_START = " + date.getHours());
     Blockly.Python.addFunction('getCurrentTime', FUNCTIONS_PICO.DEF_GET_CURRENT_TIME);

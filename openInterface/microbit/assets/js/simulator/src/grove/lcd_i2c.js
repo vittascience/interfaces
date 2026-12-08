@@ -75,7 +75,7 @@ var $builtinmodule = function () {
             self.printText();
         });
 
-    });
+    }, 'LCD1602', []);
 
     return lcd_i2c;
 };

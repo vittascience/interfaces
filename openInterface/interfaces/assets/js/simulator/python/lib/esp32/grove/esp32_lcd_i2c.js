@@ -105,7 +105,7 @@ var $builtinmodule = function () {
             throw new Sk.builtin.NotImplementedError("<b>[lcd1602]._command()</b> is not yet implemented");
         });
 
-    });
+    }, 'LCD1602', []);
 
     return esp32_lcd_i2c;
 };

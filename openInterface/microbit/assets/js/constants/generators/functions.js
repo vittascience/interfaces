@@ -993,10 +993,10 @@ DEF_BITCAR_SERVO_SPEED:
   if (speed >= 0 and speed <= 100):
     if direction == 1:
       pinBackward.write_analog(0)
-      pinForward.write_analog(map(speed, 0, 100, 0, 1023))
+      pinForward.write_analog(map_value(speed, 0, 100, 0, 1023))
     elif direction == -1:
       pinForward.write_analog(0)
-      pinBackward.write_analog(map(speed, 0, 100, 0, 1023))
+      pinBackward.write_analog(map_value(speed, 0, 100, 0, 1023))
     else:
       raise ValueError("continuous servomotor has no direction: '" + str(direction) + "'")
   else:
@@ -1237,5 +1237,12 @@ DEF_HUSKYLENS_LINE_DIRECTION:
     print("[LiDAR INFOS] Matix configuration failed!")
     if type is not 4 or type is not 8:
       print("[LiDAR INFOS] Please, use MATRIX_4X4 or MATRIX_8X8")
-    sleep(1000)`
+    sleep(1000)`,
+    // Cutebot Pro: all the servos (SERVO = ALL)
+    DEF_CUTEBOTPRO_SERVO_ALL: `def cutebotpro_servo_all(angle):
+  for servo in range(4):
+    CutebotPro.controlServo(servo + 1, angle)`,
+    DEF_CUTEBOTPRO_CONTINUOUS_SERVO_ALL: `def cutebotpro_continuous_servo_all(speed):
+  for servo in range(4):
+    CutebotPro.controlContinuousServo(servo + 1, speed)`
 };

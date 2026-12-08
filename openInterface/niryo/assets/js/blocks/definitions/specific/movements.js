@@ -39,7 +39,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 "check": "Number"
             },
         ],
-        "output": "Number",
+        "output": "Array",
         "inputsInline": true,
         "style": "movement_inputs_blocks",
         "tooltip": "%{BKY_NIRYO_JOINTS_TOOLTIP}",
@@ -113,7 +113,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 "check": "Number"
             },
         ],
-        "output": "Number",
+        "output": "Array",
         "inputsInline": true,
         "style": "movement_inputs_blocks",
         "tooltip": "%{BKY_NIRYO_POSE_TOOLTIP}",

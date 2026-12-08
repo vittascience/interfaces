@@ -52,7 +52,7 @@ Blockly.Python.robots_sensors_get_light = function (block) {
 
 Blockly.Python.robots_sensors_is_obstacle_ahead = function () {
     Blockly.Python.addImport('rocky', IMPORT_ROCKY);
-    return [`color_ir_sensor.is_obstacle_ahead`, Blockly.Python.ORDER_NONE];
+    return [`color_ir_sensor.is_obstacle_ahead()`, Blockly.Python.ORDER_NONE];
 };
 
 Blockly.Python.robots_sensors_set_led_color = function (block) {

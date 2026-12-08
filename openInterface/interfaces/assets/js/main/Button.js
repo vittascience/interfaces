@@ -49,7 +49,7 @@ function Button(json) {
             html += `<i class="${json.fontAwesome}"></i>`;
         }
         if (json.icon) {
-            html += `<img src="${json.icon}" x="0" y="0" height="15px" width="15px"/>`;
+            html += `<img src="${json.icon}" alt="" x="0" y="0" height="15px" width="15px"/>`;
         }
         if (json.label && json.i18 == true) {
             if (json.label.hidden == true) {

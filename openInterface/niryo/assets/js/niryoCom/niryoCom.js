@@ -140,7 +140,7 @@ class NiryoNed {
 	sendCommand(command, route) {
 		try {
 			InterfaceMonitor.writeConsole(`[Niryo Ned2] sending program to Ned2: @${this.niryoAddress}`, 'success');
-			if (!this.calibrationNeeded || code.math(/\.calibrate_auto\(\)/g)) {
+			if (!this.calibrationNeeded || command.match(/\.calibrate_auto\(\)/g)) {
 				this.socket.emit(route, { data: command });
 			}
 		} catch (error) {
@@ -202,7 +202,7 @@ const sendNiryoCommand = async (requiredStop = false) => {
 		try {
 			// connectVittaCompanion()
 			// const socketConnection = await niryo.socketIOConnect(simu);
-			const socketConnection = connectVittaCompanion();
+			const socketConnection = await connectVittaCompanion();
 			if (socketConnection) {
 				let command = CodeManager.getSharedInstance().getCode() || '';
 				command += `\n\nprint('END_OFF_PROGRAMME') \n`;

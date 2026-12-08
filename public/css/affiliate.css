@@ -1,0 +1,1140 @@
+#affiliate-page {
+    --aff-green: var(--vitta-green);
+    --aff-green-soft: rgba(var(--vitta-green-rgb), 0.08);
+    --aff-green-line: rgba(var(--vitta-green-rgb), 0.2);
+    --aff-radius: 18px;
+    color: var(--text-0);
+    background: var(--bg-0);
+    overflow-x: clip;
+}
+
+#affiliate-page h1,
+#affiliate-page h2,
+#affiliate-page h3 {
+    font-family: var(--header-font);
+    color: var(--text-0);
+}
+
+.aff-hero {
+    padding: 3.5rem 0 2.5rem;
+    background:
+        radial-gradient(60rem 30rem at 85% 0%, rgba(var(--vitta-green-rgb), 0.12), transparent 70%),
+        linear-gradient(180deg, var(--aff-green-soft), transparent 80%);
+}
+
+.aff-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.aff-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--bg-0);
+    border: 1px solid var(--aff-green-line);
+    color: var(--aff-green);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.aff-hero-title {
+    font-weight: 800;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+    text-wrap: balance;
+}
+
+.aff-hero-title span {
+    color: var(--aff-green);
+}
+
+.aff-hero-lead {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--text-1);
+    max-width: 52ch;
+    margin-bottom: 1.75rem;
+}
+
+.aff-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+.aff-cta {
+    border-radius: 999px;
+    padding-inline: 1.75rem;
+    font-weight: 700;
+}
+
+.aff-hero-hint {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.92rem;
+}
+
+.aff-link {
+    color: var(--aff-green);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.aff-status {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    border: 1px solid;
+    max-width: 52ch;
+}
+
+.aff-hero-lead + .aff-status {
+    margin-top: 0;
+}
+
+.aff-status i {
+    margin-top: 0.2rem;
+    font-size: 1.15rem;
+}
+
+.aff-status p {
+    margin: 0.25rem 0 0;
+    color: var(--text-1);
+}
+
+.aff-status-info {
+    background: rgba(var(--vitta-blue-rgb), 0.07);
+    border-color: rgba(var(--vitta-blue-rgb), 0.25);
+}
+
+.aff-status-info i {
+    color: var(--vitta-blue);
+}
+
+.aff-status-warning {
+    background: rgba(var(--vitta-orange-rgb), 0.08);
+    border-color: rgba(var(--vitta-orange-rgb), 0.3);
+}
+
+.aff-status-warning i {
+    color: var(--vitta-orange-dark);
+}
+
+.aff-hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.aff-bot-stage {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.aff-bot-stage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 165%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--vitta-green-rgb), 0.28), rgba(var(--vitta-green-rgb), 0.12) 55%, transparent 70%);
+}
+
+.aff-bot {
+    width: min(150px, 40vw);
+    height: auto;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.35)) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.14));
+}
+
+.aff-bubble {
+    position: relative;
+    max-width: 16rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 16px;
+    background: var(--bg-0);
+    border: 1px solid var(--aff-green-line);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.aff-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    border-right: 1px solid var(--aff-green-line);
+    border-bottom: 1px solid var(--aff-green-line);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.aff-section {
+    padding: 5rem 0;
+}
+
+.aff-section-alt {
+    background: var(--bg-2);
+}
+
+.aff-section-title {
+    font-weight: 800;
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    margin-bottom: 1.25rem;
+}
+
+.aff-steps {
+    list-style: none;
+    counter-reset: aff-step;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.aff-step {
+    counter-increment: aff-step;
+    position: relative;
+    padding: 1.5rem;
+    border-radius: var(--aff-radius);
+    border: 1px solid var(--bg-3);
+    background: var(--bg-0);
+}
+
+.aff-step::after {
+    content: counter(aff-step);
+    position: absolute;
+    top: 1.1rem;
+    right: 1.25rem;
+    font-family: var(--header-font);
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--aff-green-line);
+}
+
+.aff-step h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem;
+}
+
+.aff-step p {
+    margin: 0;
+    color: var(--text-1);
+    line-height: 1.55;
+}
+
+.aff-step-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    background: var(--aff-green-soft);
+    color: var(--aff-green);
+    font-size: 1.25rem;
+}
+
+.aff-two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+}
+
+.aff-two-cols p {
+    color: var(--text-1);
+    line-height: 1.6;
+}
+
+.aff-checklist,
+.aff-gains,
+.aff-rules-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.aff-checklist li {
+    position: relative;
+    padding-left: 1.6rem;
+    line-height: 1.5;
+}
+
+.aff-checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.55em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--aff-green);
+}
+
+.aff-panel {
+    padding: 1.75rem;
+    border-radius: var(--aff-radius);
+    background: var(--bg-0);
+    border: 1px solid var(--bg-3);
+}
+
+.aff-panel .aff-step-icon {
+    margin-bottom: 1rem;
+}
+
+.aff-gains {
+    gap: 1.1rem;
+}
+
+.aff-gains li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+}
+
+.aff-gains i {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--aff-green-soft);
+    color: var(--aff-green);
+    font-size: 0.9rem;
+}
+
+#affiliate-page .aff-gains h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0.2rem 0 0.25rem;
+}
+
+.aff-gains p {
+    margin: 0;
+    color: var(--text-1);
+    line-height: 1.5;
+}
+
+.aff-rules {
+    padding: 1.75rem;
+    border-radius: var(--aff-radius);
+    background: var(--aff-green-soft);
+    border: 1px solid var(--aff-green-line);
+}
+
+.aff-rules-head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.aff-rules-head .aff-section-title {
+    margin-bottom: 0.35rem;
+}
+
+.aff-rules-head p {
+    margin: 0;
+    color: var(--text-1);
+}
+
+.aff-rules-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 0.9rem 2rem;
+    counter-reset: aff-rule;
+}
+
+.aff-rules-list li {
+    position: relative;
+    padding-left: 2.25rem;
+    line-height: 1.5;
+    counter-increment: aff-rule;
+}
+
+.aff-rules-list li::before {
+    content: counter(aff-rule);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--aff-green);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.aff-narrow {
+    max-width: 820px;
+}
+
+.aff-faq-item {
+    border-bottom: 1px solid var(--bg-3);
+}
+
+.aff-faq-item summary,
+.aff-terms summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.aff-faq-item summary::-webkit-details-marker,
+.aff-terms summary::-webkit-details-marker {
+    display: none;
+}
+
+.aff-faq-item summary {
+    position: relative;
+    padding: 1.1rem 3rem 1.1rem 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.aff-faq-item summary::after,
+.aff-terms summary::after {
+    content: "\f054";
+    font-family: "Font Awesome 7 Free", "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    width: 2rem;
+    height: 2rem;
+    margin-top: -1rem;
+    border: 1px solid var(--bg-3);
+    border-radius: 50%;
+    font-size: 0.8rem;
+    line-height: 2rem;
+    text-align: center;
+    color: var(--text-2);
+    transition: transform 0.2s ease;
+}
+
+.aff-faq-item[open] summary::after,
+.aff-terms[open] summary::after {
+    transform: rotate(90deg);
+}
+
+.aff-faq-item p {
+    margin: 0 0 1.1rem;
+    color: var(--text-1);
+    line-height: 1.6;
+}
+
+.aff-terms {
+    border: 1px solid var(--bg-3);
+    border-radius: var(--aff-radius);
+    padding: 0 1.5rem;
+}
+
+.aff-terms summary {
+    position: relative;
+    padding: 1.25rem 3rem 1.25rem 0;
+}
+
+.aff-terms summary .aff-section-title {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.aff-terms ol {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.65rem;
+    color: var(--text-1);
+    line-height: 1.6;
+}
+
+.aff-terms-version {
+    color: var(--text-2);
+    font-size: 0.9rem;
+}
+
+.aff-final {
+    padding: 3rem 0;
+    background: #187A52;
+    text-align: center;
+}
+
+#affiliate-page .aff-final h2 {
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+}
+
+.aff-final .btn {
+    border-radius: 999px;
+    padding-inline: 2rem;
+    font-weight: 700;
+    color: #187A52;
+}
+
+#aff-apply-modal .modal-content {
+    border-radius: var(--aff-radius, 18px);
+}
+
+#aff-apply-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+#aff-apply-form .modal-body {
+    overflow-y: auto;
+}
+
+#aff-apply-modal .modal-header,
+#aff-apply-modal .modal-footer {
+    border-color: var(--bg-3);
+}
+
+.aff-form-intro {
+    color: var(--text-1);
+}
+
+.aff-fieldset {
+    margin-bottom: 1.5rem;
+}
+
+.aff-fieldset legend {
+    font-family: var(--header-font);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--bg-3);
+}
+
+.aff-terms-check {
+    padding: 0.9rem 1rem 0.9rem 2.6rem;
+    border-radius: 12px;
+    background: var(--bg-2);
+}
+
+.aff-terms-check a {
+    color: var(--vitta-green);
+}
+
+#aff-siret-help.is-ok {
+    color: var(--vitta-green);
+}
+
+#aff-siret-help.is-warning {
+    color: var(--vitta-orange-dark);
+}
+
+.aff-apply-done {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+}
+
+.aff-apply-done i {
+    font-size: 3rem;
+    color: var(--vitta-green);
+    margin-bottom: 1rem;
+}
+
+.aff-apply-done p {
+    color: var(--text-1);
+    max-width: 44ch;
+    margin: 0.5rem auto 1.5rem;
+}
+
+.aff-dash-head {
+    padding: 2.5rem 0 1.5rem;
+    background:
+        radial-gradient(50rem 24rem at 90% 0%, rgba(var(--vitta-green-rgb), 0.12), transparent 70%),
+        linear-gradient(180deg, var(--aff-green-soft), transparent 85%);
+}
+
+.aff-dash-head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: center;
+}
+
+.aff-dash-title {
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.aff-dash-lead {
+    color: var(--text-0);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0.35rem 0 0;
+}
+
+.aff-dash-bot {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-right: 3rem;
+}
+
+.aff-dash-bot .aff-bot {
+    width: 84px;
+}
+
+.aff-dash-bot .aff-bot-unplugged {
+    width: 150px;
+}
+
+.aff-dash-bot .aff-bubble {
+    margin-bottom: 4.5rem;
+    max-width: 14rem;
+    font-size: 0.95rem;
+}
+
+.aff-dash-bot .aff-bubble::after {
+    left: auto;
+    right: -8px;
+    bottom: 1rem;
+    border-right: 1px solid var(--aff-green-line);
+    border-bottom: none;
+    border-top: 1px solid var(--aff-green-line);
+    transform: rotate(45deg);
+}
+
+.aff-dash-body {
+    padding: 0.5rem 0 3.5rem;
+}
+
+.aff-dash-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.aff-dash-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 16px;
+    background: var(--aff-green-soft);
+    border: 1px solid var(--aff-green-line);
+    color: var(--aff-green);
+    font-size: 1.5rem;
+}
+
+#affiliate-page .aff-dash-title {
+    color: var(--aff-green);
+}
+
+.aff-dash-body .container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.aff-card-link .aff-card-text {
+    margin: 0;
+}
+
+.aff-wallet-main .aff-wallet-amount {
+    margin-bottom: 0.85rem;
+}
+
+.aff-kpis {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.aff-kpi {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 7rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--aff-radius);
+    background: var(--bg-0);
+    border: 1px solid var(--bg-3);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+}
+
+.aff-kpi-label {
+    color: var(--text-1);
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+.aff-kpi-value {
+    font-family: var(--header-font);
+    font-weight: 800;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--text-0);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.aff-kpi-value.is-accent {
+    color: var(--aff-green);
+}
+
+.aff-card {
+    padding: 1.5rem;
+    border-radius: var(--aff-radius);
+    background: var(--bg-0);
+    border: 1px solid var(--bg-3);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+.aff-card-link {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem 2rem;
+    align-items: center;
+}
+
+.aff-card-wallet {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem 2rem;
+    align-items: center;
+    border-color: var(--aff-green-line);
+}
+
+#affiliate-page .aff-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.85rem;
+}
+
+.aff-card-title i {
+    color: var(--aff-green);
+}
+
+.aff-card-text {
+    color: var(--text-1);
+    margin-bottom: 0.85rem;
+}
+
+.aff-card-hint {
+    color: var(--text-2);
+    font-size: 0.9rem;
+    margin: 0.85rem 0 0;
+    line-height: 1.5;
+}
+
+.aff-link-box {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.aff-link-box .form-control {
+    flex: 1 1 16rem;
+    min-width: 0;
+    font-family: var(--bs-font-monospace, monospace);
+    font-size: 0.95rem;
+    background: var(--bg-2);
+}
+
+.aff-link-box .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#aff-link-copy.is-copied {
+    background: #187A52;
+    border-color: #187A52;
+}
+
+.aff-wallet-label {
+    margin: 0;
+    color: var(--text-1);
+    font-weight: 600;
+}
+
+.aff-wallet-amount {
+    font-family: var(--header-font);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4vw, 2.9rem);
+    line-height: 1.1;
+    margin: 0.2rem 0 1rem;
+    color: var(--aff-green);
+    font-variant-numeric: tabular-nums;
+}
+
+.aff-wallet-amount.is-negative,
+.aff-amount.is-negative {
+    color: var(--vitta-red);
+}
+
+.aff-wallet-lines {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.aff-wallet-lines div,
+.aff-company-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--bg-3);
+}
+
+.aff-wallet-lines dt,
+.aff-company-list dt {
+    font-weight: 400;
+    color: var(--text-1);
+}
+
+.aff-wallet-lines dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.aff-wallet-next {
+    margin: 0;
+    color: var(--text-1);
+    font-weight: 600;
+}
+
+.aff-wallet-next i {
+    color: var(--aff-green);
+    margin-right: 0.35rem;
+}
+
+.aff-wallet-info {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--aff-green-line);
+    color: var(--text-1);
+    line-height: 1.55;
+}
+
+.aff-rates-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.aff-rates-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: var(--aff-green-soft);
+}
+
+.aff-rate-value {
+    font-family: var(--header-font);
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: var(--aff-green);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.aff-rate-label {
+    color: var(--text-0);
+    font-weight: 600;
+}
+
+.aff-empty {
+    margin: 0;
+    color: var(--text-2);
+}
+
+.aff-table {
+    margin: 0;
+    color: var(--text-0);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-0);
+    font-variant-numeric: tabular-nums;
+}
+
+.aff-table th {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-color: var(--bg-3);
+    white-space: nowrap;
+}
+
+.aff-table td {
+    border-color: var(--bg-3);
+    vertical-align: middle;
+}
+
+.aff-amount {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.aff-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--bg-2);
+    color: var(--text-1);
+}
+
+.aff-badge-available,
+.aff-badge-paid,
+.aff-badge-payout-paid {
+    background: rgba(var(--vitta-green-rgb), 0.12);
+    color: var(--vitta-green);
+}
+
+.aff-badge-pending,
+.aff-badge-frozen,
+.aff-badge-payout-awaiting_invoice {
+    background: rgba(var(--vitta-orange-rgb), 0.14);
+    color: var(--vitta-orange-dark);
+}
+
+.aff-badge-cancelled,
+.aff-badge-payout-cancelled {
+    background: rgba(var(--vitta-red-rgb), 0.1);
+    color: var(--vitta-red);
+}
+
+.aff-reject-reason {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--text-2);
+}
+
+.aff-dash-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.aff-company {
+    display: flex;
+    flex-direction: column;
+}
+
+.aff-company .aff-card-hint {
+    margin-top: auto;
+    padding-top: 0.85rem;
+}
+
+.aff-company-list {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.aff-company-list dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.aff-dash-rules .aff-rules-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 991.98px) {
+    .aff-hero-grid {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .aff-card-link,
+    .aff-card-wallet {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aff-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aff-dash-bottom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aff-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aff-two-cols,
+    .aff-rules-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aff-rules-list {
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .aff-hero {
+        padding-top: 2rem;
+    }
+
+    .aff-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aff-hero-visual {
+        display: none;
+    }
+
+    .aff-section {
+        padding: 3.5rem 0;
+    }
+
+    .aff-rules,
+    .aff-panel {
+        padding: 1.25rem;
+    }
+
+    .aff-dash-head-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aff-dash-bot {
+        display: none;
+    }
+
+    .aff-card {
+        padding: 1.15rem;
+    }
+
+    .aff-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .aff-rates-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+
+    .aff-kpi {
+        min-height: 0;
+        padding: 0.9rem 1rem;
+    }
+
+    .aff-kpi-value {
+        font-size: 1.4rem;
+    }
+
+    .aff-dash-icon {
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 1.2rem;
+    }
+
+    .aff-link-box .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .aff-table thead {
+        display: none;
+    }
+
+    .aff-table,
+    .aff-table tbody,
+    .aff-table tr,
+    .aff-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .aff-table tr {
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--bg-3);
+    }
+
+    .aff-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.2rem 0;
+        border: none;
+        text-align: right !important;
+    }
+
+    .aff-table td::before {
+        content: attr(data-label);
+        color: var(--text-2);
+        font-size: 0.85rem;
+        text-align: left;
+        font-weight: 400;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aff-faq-item summary::after,
+    .aff-terms summary::after {
+        transition: none;
+    }
+}

@@ -221,7 +221,20 @@ const Simulator = {
 		Sk.python3 = INTERFACE_NAME === 'TI-83' ? Sk.python3 : true;
 		Sk.execLimit = Infinity;
 
-		const mainCall = Sk.misceval.callsimAsync({ "Sk.debug": _this.doStep }, function () {
+		// A run replaced by a new one (replay, play) is abandoned at its next line: else, once its pending promise
+		// resolves (stop_flag is reset by the new run), it goes on and fills the module cache of the new run
+		const runId = Simulator.runId = (Simulator.runId || 0) + 1;
+		// promises too (sleep, loading of a library .py): resumed only if the run is still the current one
+		const resumeIfCurrent = (susp, key, value) => {
+			if (runId !== Simulator.runId) return "Simulator stopped.";
+			susp.data[key] = value;
+			return susp.resume();
+		};
+		const handlers = {
+			"Sk.debug": (susp) => _this.doStep(susp, runId),
+			"Sk.promise": (susp) => susp.data.promise.then((x) => resumeIfCurrent(susp, 'result', x), (e) => resumeIfCurrent(susp, 'error', e))
+		};
+		const mainCall = Sk.misceval.callsimAsync(handlers, function () {
 			_this.mainExecutionStarted = true;
 			_this.startTime = Date.now();
 			return Sk.importMainWithBody("<stdin>", false, _this.code, true);
@@ -260,7 +273,7 @@ const Simulator = {
 		const importError = err.toString().match(/ImportError/);
 		if (importError && importError.length > 0) {
 			const message = err.toString().replace(
-				/ImportError: No module named ([a-zA-Z0-9_]{1,50}) on line ([0-9]{1,5})/,
+				/ImportError: No module named ([a-zA-Z0-9_.]{1,80}) on line ([0-9]{1,5})/,
 				jsonPath('code.simulator.messages.module') + "<b> $1 </b>" + jsonPath('code.simulator.messages.importError')
 			);
 			UIManager.showErrorMessage("error-message", message);
@@ -297,7 +310,25 @@ const Simulator = {
 		this.Debugger.refreshDisplayVars();
 	},
 
-	doStep: async function (susp) {
+	/**
+	 * @param {Object} susp
+	 * @param {number} [runId] the run of the suspension (runCode): a run replaced by a newer one is not resumed
+	 */
+	/**
+	 * Whether a debug suspension stops on a line of the user's program (and not of an imported library).
+	 * @param {Sk.misceval.Suspension} susp
+	 * @returns {boolean}
+	 */
+	_isUserCodeStep: function (susp) {
+		let filename = susp.$filename;
+		// the innermost frame is the one that runs
+		for (let s = susp.child; s; s = s.child) {
+			if (s.$filename) filename = s.$filename;
+		}
+		return !filename || filename.startsWith('<stdin>');
+	},
+
+	doStep: async function (susp, runId) {
 		const resetStep = function () {
 			Simulator.Debugger.nextStep = false;
 			clearTimeout(Simulator.debugDelay);
@@ -306,6 +337,10 @@ const Simulator = {
 			Simulator.timeoutInCodeExecutionStarted = false;
 		};
 		try {
+			// replaced run: abandoned without touching the timers of the current run
+			if (runId !== undefined && runId !== Simulator.runId) {
+				return "Simulator stopped.";
+			}
 			if (Simulator.stop_flag || Sk.execLimit == 0) {
 				resetStep();
 				return await Promise.resolve("Simulator stopped.");
@@ -329,7 +364,7 @@ const Simulator = {
 				}
 				return new Promise((resolve, reject) => {
 					setTimeout(function () {
-						return resolve(Simulator.doStep(susp));
+						return resolve(Simulator.doStep(susp, runId));
 					}, 100);
 				});
 			} else {
@@ -337,11 +372,12 @@ const Simulator = {
 				if (Simulator._hasTIsimulator() && Simulator.Mosaic.specific.ti.turtleMoving) {
 					return new Promise((resolve, reject) => {
 						setTimeout(function () {
-							return resolve(Simulator.doStep(susp));
+							return resolve(Simulator.doStep(susp, runId));
 						}, 50);
 					});
 				}
-				if (Simulator._has3DRobotSimulator()) {
+				// the pause is only for the user's code: libraries (thousands of lines for some robots) are imported at full speed
+				if (Simulator._has3DRobotSimulator() && Simulator._isUserCodeStep(susp)) {
 					await new Promise((r) => setTimeout(r, 5)); // Allow a short pause to avoid overloading the cpu (to adjust if needed) 
 				}
 				return Promise.resolve(susp.resume());

@@ -1420,6 +1420,11 @@
     "noCodeToBlocksWarning": "Il codice scritto a mano non può essere convertito in blocchi: se torni alla modalità blocchi, verrà sostituito dal codice dei blocchi al prossimo cambiamento. Continuare?",
     "placeholderError": "Compila tutti i campi ___ prima di eseguire il programma",
     "nameError": "Verificare che il nome della funzione sia corretto",
+    "pythonSyntaxError": "Errore di sintassi Python: controllare su questa riga (o la precedente) i \":\" alla fine di if/for/while/def, il rientro, le parentesi e le virgolette.",
+    "webPreview": {
+        "showConsole": "Mostra la console",
+        "hideConsole": "Nascondi la console"
+    },
     "rewriteSpecialChar": "Rinomina la variabile senza caratteri speciali ",
     "serialAPI": {
       "allowSerial": "Autorizza #enable-experimental-web-platform-features nei 'chrome://flags/' per aprire una porta seriale.",
@@ -1428,6 +1433,10 @@
       "boardConnected": "Collegamento alla porta seriale riuscito!",
       "serialPortClosed": "Chiusura della porta seriale riuscita!",
       "boardDisconnected": "La scheda è stata scollegata.",
+      "raspberrypiInvalidHostname": "[Raspberry Pi] Il nome host non è valido. Indica il nome host o l'indirizzo IP del Raspberry Pi nel blocco «[Server Raspberry Pi] nome host».",
+      "raspberrypiConnecting": "[Raspberry Pi] Connessione all'host {{host}}…",
+      "raspberrypiConnected": "[Raspberry Pi] Connesso all'host: {{host}}",
+      "raspberrypiConnectionFailed": "[Raspberry Pi] La connessione con l'host «{{host}}» non è riuscita.",
       "raspberrypiDisconnected": "Il Raspberry Pi è stato disconnesso.",
       "boardMustBeConnectedForDownload": "Per scaricare il programma è necessario che la scheda sia collegata alla porta seriale.",
       "boardMustBeConnectedForREPL": "Per aprire il REPL Micropython è necessario che la scheda sia collegata alla porta seriale.",
@@ -1447,6 +1456,7 @@
       "checkBoardSettings": "Seleziona la scheda corretta in Impostazioni, quindi Opzioni scheda.",
       "flashFailed": "Impossibile trasferire il codice.",
       "boardNotResponding": "La scheda non risponde: verifica che il robot sia acceso.",
+      "cyberpiOldFirmware": "Il firmware della CyberPi è troppo vecchio per i blocchi LAN: aggiornalo con mBlock, poi carica di nuovo il programma.",
       "baudrateError": "Si è verificato un errore durante la lettura dei dati dalla porta seriale. Prova a cambiare il baudrate nelle impostazioni della console.",
       "firmwareWarning": "Attenzione, per beneficiare di tutte le funzionalità di questa interfaccia con la scheda STM32, eseguire l'aggiornamento alla <b>versione 1.17</b> del firmware MicroPython seguendo questo tutorial: <a href=\"https://it.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Aggiorna il firmware</a>",
       "compiling": "Compilazione in corso. Questo potrebbe richiedere fino a qualche secondo...",
@@ -1754,6 +1764,7 @@
         "importAdacraft": "Importa un progetto dal tuo computer",
         "synchronizeArduino": "Sincronizza il codice C++ con i blocchi",
         "synchronizePython": "Sincronizza il codice Python con i blocchi",
+        "synchronizeWeb": "Sincronizza il codice HTML, CSS e JavaScript con i blocchi",
         "disableSynchronize": "Non ci sono differenze nel codice",
         "alreadySynchronize": "Il codice è già sincronizzato",
         "disableConnectBoard": "Il tuo browser non supporta questa funzione",
@@ -1985,6 +1996,7 @@
         "axeY": "<i class=\"fas fa-ruler-combined\"></i> Scala delle ordinate asse Y",
         "axeYShort": "Asse Y",
         "buttons": {
+          "settings": "Impostazioni della console",
           "datasToShow": "<span class=\"fa fa-chart-line\"></span> Dato da visualizzare: ",
           "datasToShowShort": "<span class=\"fa fa-chart-line\"></span> Dati: ",
           "valuesToShow": "<span class=\"fa fa-filter\"></span> Numero di valori: ",
@@ -2053,6 +2065,9 @@
           "selectBoard": "Scegli la scheda",
           "boardView": "Vista della scheda simulata",
           "describeBoard": "Descrivi lo stato della scheda",
+          "boardButton": "Pulsante",
+          "boardLogo": "Logo touch",
+          "boardPin": "Pin",
           "stateEmpty": "Nessuna uscita è ancora cambiata: avvia il programma.",
           "stateOn": "stato alto",
           "stateOff": "stato basso",
@@ -2103,11 +2118,14 @@
         }
       },
       "messages": {
+        "senseHatRequired": "Scegli la scheda «Sense HAT» nel selettore di schede del simulatore per usare questi blocchi.",
         "start": "Avvio della simulazione",
         "stop": "Arresta la simulazione",
         "module": "Il modulo",
         "importError": "non è stato ancora implementato nel simulatore.</br>Puoi comunque trasferire questo codice sul tuo hardware per vedere come funziona effettivamente.",
         "sentData": "Dati inviati:",
+        "niryoPoseOutOfRange": "Posizione fuori dalla portata del robot Niryo.",
+        "photonFollowLineRobotOnly": "Il seguimento della linea non è disponibile nel simulatore: invia il programma al robot Photon.",
         "crash": "Modalità di prevenzione dei crash abilitata: si verifica quando il codice include un ciclo infinito senza una chiamata alla funzione sleep(). Correggi il codice prima di riprovare.",
         "variables-panel-msg": "Questo programma non contiene variabili",
         "replaySimulator": "Riavvia il simulatore per inviare dati",
@@ -2640,6 +2658,7 @@
         },
         "searchPlaceholder": "Cerca un progetto",
         "categories": {
+          "pendingSync": "In attesa di sincronizzazione",
           "public": "&nbsp;Pubblico",
           "private": "&nbsp;Privato",
           "userTitle": "I miei progetti",
@@ -2766,6 +2785,7 @@
       },
       "microbitBLE": {
         "title": "Come associare il tuo Micro:bit V2?",
+        "dontShowAgain": "Non mostrare più",
         "content": "Per mettere la scheda Micro:bit V2 in modalità di <strong>accoppiamento</strong>, premere <strong>contemporaneamente</strong> i pulsanti <strong>A</strong> e <strong>B</strong> sulla scheda. Mentre si tengono premuti i pulsanti A e B, premere e rilasciare il pulsante di <strong>reset</strong> situato sul <strong>retro della scheda</strong>. Diverse LED della matrice si illuminano. Il logo Bluetooth viene visualizzato momentaneamente, poi le LED formano un motivo. La scheda Micro:bit è ora in modalità di <strong>accoppiamento</strong>."
       }
     },
@@ -3673,6 +3693,7 @@
         "rgpdInfoClose": "Chiudi Informativa GDPR"
       },
       "edgeDevice": {
+        "paramTitle": "Parametri",
         "title": "Microcontrollore",
         "deviceConnection": "Connetti una scheda",
         "deviceDisconnection": "Disconnetti la scheda",
@@ -3963,6 +3984,7 @@
       }
     },
     "aiTextInterface": {
+      "temperatureGauge": "Indicatore di temperatura",
       "quickPrompts": {
         "length": 91,
         "text": [
@@ -4191,6 +4213,7 @@
         "clear": "Pulisci",
         "regenerate": "Rigenera",
         "send": "Invia",
+        "stop": "Interrompi la generazione",
         "tuto": "Tutorial",
         "report": "Segnala",
         "moderation": "Moderazione",
@@ -4399,7 +4422,7 @@
           "contextLength": "32k Token",
           "availableState": "Disponibile presto!"
         },
-        "mistral-small-3.2-24b-instruct-2506": {
+        "mistral-small-3-2-24b-instruct-2506": {
           "description": "Modello compatto e veloce per compiti quotidiani."
         },
         "mistral-medium-3-5": {
@@ -4614,6 +4637,7 @@
       }
     },
     "imageGenerate": {
+      "collapsePanel": "Comprimi il pannello",
       "editor": {
         "imagePrompt": "Descrivi cosa vuoi nell’immagine",
         "negativePrompt": "Descrivi cosa non vuoi nell’immagine",
@@ -6734,6 +6758,7 @@
           }
         },
         "warning-message": "Caricamento progetti ...",
+        "offline": "Nessuna connessione internet. Si possono aprire solo i progetti salvati su questo dispositivo.",
         "no-project": "Nessun progetto trovato.",
         "toggle-all": "Apri/chiudi tutte le sottocategorie",
         "localSelection": {
@@ -6773,6 +6798,7 @@
           },
           "messages": {
             "saveConnect": "Per salvare il progetto, effettua il login.",
+            "offline": "Nessuna connessione internet: il salvataggio nell'account sarà possibile quando la connessione sarà ripristinata. Lo script può comunque essere scaricato.",
             "success": {
               "new": "Nuovo progetto creato con successo!",
               "already": "Progetto già salvato",
@@ -7506,7 +7532,7 @@
       "sync": {
         "content": {
           "warn": {
-            "question": "Sei sicuro/a di voler sincronizzare la modalità python con i blocchi?",
+            "question": "Sei sicuro/a di voler sincronizzare il codice con i blocchi?",
             "hint": "Perderai i progressi compiuti manualmente."
           }
         },

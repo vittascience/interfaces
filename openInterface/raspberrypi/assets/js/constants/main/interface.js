@@ -13,7 +13,7 @@ const specific_toolboxInterfaceOption =
         <label for="toolboxModeScratchShare" class="switcher__label">Scratch</label>
     
         <input type="radio" name="toolboxModeShare" value="hardware" id="toolboxModeHardwareShare" class="switcher__input switcher__input--right">
-        <label for="toolboxModeHardwareShare" class="switcher__label">Texas Instruments</label>
+        <label for="toolboxModeHardwareShare" class="switcher__label">Hardware</label>
 
 
         <span class="switcher__toggle"></span>

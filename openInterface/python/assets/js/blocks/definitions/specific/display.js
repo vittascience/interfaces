@@ -84,9 +84,8 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     {
         "type": "time_time",
         "message0": "%{BKY_TIME_TIME_TITLE}",
-        "previousStatement": null,
-        "nextStatement": null,
-        "tooltip": "%{BKY_TIME_SLEEP_TOOLTIP}",
+        "output": "Number",
+        "tooltip": "%{BKY_TIME_TIME_TOOLTIP}",
         "extensions": [
             "block_init_helpurl",
             "block_init_color"

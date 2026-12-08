@@ -469,13 +469,6 @@ const TOOLBOX_SCRATCH_CONTENT = {
         //     "blocks": [
         //         'robots_donutbot_buttons_onPressed'
         //     ]
-        // },
-        // {
-        //     "label": "%{BKY_SUBCATEGORY_DONUTBOT_COMMUNICATION}",
-        //     "blocks": [
-        //         'robots_donutbot_BLE_SendData',
-        //         'robots_donutbot_BLE_ReadData'
-        //     ]
         // }
     ],
     "ia": [

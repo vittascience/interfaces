@@ -12,6 +12,13 @@ Blockly.Python.robots_mbot2_move = function (block) {
     return "mbot2." + direction + "(" + speed + (duration ? "," + duration : "") + ")" + NEWLINE;
 };
 
+Blockly.Python.robots_mbot2_drive = function (block) {
+    Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
+    const em1 = Blockly.Python.valueToCode(block, "EM1", Blockly.Python.ORDER_NONE) || "0";
+    const em2 = Blockly.Python.valueToCode(block, "EM2", Blockly.Python.ORDER_NONE) || "0";
+    return "mbot2." + block.getFieldValue("UNIT") + "(" + em1 + ", " + em2 + ")" + NEWLINE;
+};
+
 Blockly.Python.robots_mbot2_move_by = function (block) {
     Blockly.Python.addImport('mbot2', IMPORT_MBOT2);
     const direction = block.getFieldValue("DIR") == "-1" ? "-" : "";
@@ -67,8 +74,8 @@ Blockly.Python.robots_mbot2_turn_motor = function (block) {
     const motor = block.getFieldValue("MOTOR");
     const direction = block.getFieldValue("DIR") == "-1" ? "-" : "";
     let angle = Blockly.Python.valueToCode(block, "ANGLE", Blockly.Python.ORDER_NONE) || "0";
-    const angleBlockType = block.getInput("SPEED").connection.targetBlock().type;
-    if (angleBlockType == 'math_arithmetic' && direction == "-") angle = "(" + angle + ")";
+    // backwards: a calculated angle in parentheses (-10 + 20 is not -(10 + 20))
+    if (direction == "-" && !/^[\w.]+$/.test(angle)) angle = "(" + angle + ")";
     const speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_NONE) || "0";
     return "mbot2.EM_turn(" + direction + angle + ", math.fabs(" + speed + "), \'" + motor + "\')" + NEWLINE;
 };

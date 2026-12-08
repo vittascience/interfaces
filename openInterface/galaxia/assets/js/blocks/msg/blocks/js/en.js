@@ -730,3 +730,5 @@ Blockly.Msg['VITTAIA_LOAD_CLOUD_MODEL_KEYWORDS'] = 'learning, intelligence';
 Blockly.Msg['VITTAIA_MAKE_PREDICTION_KEYWORDS'] = 'classification, inference';
 Blockly.Msg['VITTAIA_DETECT_CLASS_KEYWORDS'] = 'recognition, classification';
 Blockly.Msg['VITTAIA_GET_HIGHEST_PROBABILITY_CLASS_KEYWORDS'] = 'recognition, classification';
+Blockly.Msg['SENSORS_PRESSURE'] = 'pressure';
+Blockly.Msg['SENSORS_ALTITUDE'] = 'altitude';

@@ -29,13 +29,26 @@ let fileImportInput = `
   </label>
 `;
 
+// web: several files (.html, .css, .js) or a .zip, handled by WebImportFileManager (#file-drag-area, not the generic
+// #importproject-dropzone of project_panel.js)
 if (INTERFACE_NAME === 'web') {
-    fileImportInput =
-        `
-    <div class="file-input">
-        
-    </div>
-    `;
+    fileImportInput = `
+  <label id="file-drag-area" class="import-dropzone" for="importproject-fileinput">
+    <i class="fas fa-file-import import-dropzone-icon" aria-hidden="true"></i>
+    <span class="import-dropzone-title" data-i18n="modals.standard.open.content.file-input.dropZoneTitle">Déposez vos fichiers ici...</span>
+    <span class="import-dropzone-button" data-i18n="modals.standard.open.content.file-input.btnBrowse">Ouvrir ...</span>
+    <span class="import-dropzone-extensions">.html .css .js .zip</span>
+    <input
+      id="importproject-fileinput"
+      name="importproject-fileinput[]"
+      type="file"
+      class="import-dropzone-input"
+      data-i18n="[title]modals.standard.open.content.form.importCode"
+      accept=".html,.css,.js,.zip"
+      multiple
+    />
+  </label>
+`;
 }
 
 const backModals = {
@@ -50,6 +63,8 @@ const backModals = {
         },
         content:
             `
+            <!-- Mobile app offline: shown with "My projects" and the import tab only (openProjectBtn) -->
+            <p class="openproject-offline-message" role="status" data-i18n="modals.standard.open.offline">Pas de connexion internet. Seuls les projets enregistrés sur cet appareil peuvent être ouverts.</p>
             <!-- Onglets de navigation -->
             <div class="openproject-tabs" role="tablist" aria-label="Ouvrir un projet" data-i18n="[aria-label]code.topbar.tooltips.openProject">
                 <button

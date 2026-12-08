@@ -83,7 +83,7 @@ Blockly.Msg["DISPLAY_4DIGIT_SETNUMBER_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blo
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TITLE"] = "[Modulo 4 cifre] mostra orologio sui pin CLK %1 DIO %2";
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blockly.Tooltip.SEP + "Permette di mostrare l'orologio sul display Grove a 4 cifre (TM1637) sui pin digitali da P0 a P20. Attenzione: l'ora reale è disponibile solo se il micro:bit resta acceso.";
 Blockly.Msg["DISPLAY_4DIGIT_NUMBER"] = "numero";
-Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = Blockly.Msg['SENSORS_TEMPERATURE'];
+Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = "temperatura";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TITLE"] = "[LED Bar module] imposta livello di %1 sui pin DI %2 DCKI %3";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TOOLTIP"] = IMG_MODULE_LED_BAR + Blockly.Tooltip.SEP + "Permette di mostrare il livello di un valore di ingresso sulla barra LED Grove (MY9221) sui pin digitali da P0 a P20.";
 Blockly.Msg['DISPLAY_MY9221_REVERSE_TITLE'] = '[Module LED Bar] invert display %1 DI pins %2 DCKI %3';
@@ -2267,3 +2267,6 @@ Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_NAME_KEYWORDS'] = 'appresi, assegna, eti
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_OSD_KEYWORDS'] = 'annotazione';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_CLEAR_OSD_KEYWORDS'] = 'rimuovi, visualizzato, testo';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_SAVE_MODEL_TO_TF_CARD_KEYWORDS'] = 'carica, memoria';
+
+// Robots - option "all the LEDs" of the 4 RGB LEDs of the robots
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "tutti i 4 LED";

@@ -635,3 +635,7 @@ Blockly.Msg['COMMUNICATION_STM32_RTC_READTIME_KEYWORDS'] = 'Uhrzeit, Kalender';
 Blockly.Msg['COMMUNICATION_BLE_STSENSORAPP_SEND_KEYWORDS'] = 'bluetooth, Messwerte';
 Blockly.Msg['COMMUNICATION_BLE_STSENSORAPP_SERVICE_KEYWORDS'] = 'bluetooth, Charakteristik';
 Blockly.Msg['COMMUNICATION_BLE_SEND_DATA_KEYWORDS'] = 'kabellos, Übertragung';
+
+// Robots - option "all the LEDs" of the Alphabot (4) and Donutbot (8) RGB LEDs
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "alle 4 LEDs";
+Blockly.Msg["ROBOTS_ALL_8_LEDS"] = "alle 8 LEDs";

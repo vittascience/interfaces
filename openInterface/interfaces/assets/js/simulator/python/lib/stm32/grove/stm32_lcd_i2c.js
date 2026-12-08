@@ -102,7 +102,7 @@ var $builtinmodule = function () {
             throw new Sk.builtin.NotImplementedError("_command() from stm32_lcd_i2c is not yet implemented");
         });
 
-    });
+    }, 'LCD1602', []);
     
     return stm32_lcd_i2c;
 };

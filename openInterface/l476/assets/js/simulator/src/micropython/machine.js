@@ -328,7 +328,7 @@ var $builtinmodule = function () {
 			throw new Sk.builtin.NotImplementedError("attribute 'mapper' of 'Pin' object is not yet implemented");
 		});
 
-	});
+	}, 'Pin', []);
 
 	machine.RTC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -412,7 +412,7 @@ var $builtinmodule = function () {
 			return new Sk.builtin.int_(805306368);
 		});
 
-	});
+	}, 'RTC', []);
 
 	machine.ADC = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -443,13 +443,14 @@ var $builtinmodule = function () {
 
 		$loc.read_u16 = new Sk.builtin.func(function (self) {
 			// read 16 bit value (from 0 to 65535)
-			const mod = Simulator.getModuleByKey(self.id.split('_')[0]);
+			const mod = self.id ? Simulator.getModuleByKey(self.id.split('_')[0]) : undefined;
+			if (!mod) return new Sk.builtin.int_(0); // floating pin, no simulated module
 			const suffix = mod.listeners[0].suffix || "";
 			const value = parseInt($("#" + self.id + "_slider" + suffix).slider('option', 'value'));
 			return new Sk.builtin.int_(Math.round(value * 65535 / 4096));
 		});
 
-	});
+	}, 'ADC', []);
 
 	machine.I2C = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -468,7 +469,13 @@ var $builtinmodule = function () {
 
 		$loc.__init__ = new Sk.builtin.func(I2C__init__);
 
-	});
+		// exchanges on the bus (ex: writeto of the Wio AI module) are not simulated: clear message
+		$loc.__getattr__ = new Sk.builtin.func(function (self, name) {
+			const label = 'machine.I2C.' + Sk.ffi.remapToJs(name);
+			throw new Sk.builtin.NotImplementedError(i18next.t('code.simulator.messages.notSimulated', { name: label, defaultValue: label + ' is not available in the simulator' }));
+		});
+
+	}, 'I2C', []);
 
 		machine.SPI = new Sk.misceval.buildClass(machine, function ($gbl, $loc) {
 
@@ -556,7 +563,7 @@ var $builtinmodule = function () {
 			Sk.builtin.pyCheckArgsLen("write", arguments.length, 3, 3);
 		});
 
-	});
+	}, 'SPI', []);
 
 	return machine;
 };

@@ -15,10 +15,10 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["A", "A_BUTTON"],
                 ["B", "B_BUTTON"],
                 ["Menu", "MENU_BUTTON"],
-                ["Up", "UP_BUTTON"],
-                ["Down", "DOWN_BUTTON"],
-                ["Left", "LEFT_BUTTON"],
-                ["Right", "RIGHT_BUTTON"]
+                ["%{BKY_IO_STEAMI_BUTTON_UP}", "UP_BUTTON"],
+                ["%{BKY_IO_STEAMI_BUTTON_DOWN}", "DOWN_BUTTON"],
+                ["%{BKY_IO_STEAMI_BUTTON_LEFT}", "LEFT_BUTTON"],
+                ["%{BKY_IO_STEAMI_BUTTON_RIGHT}", "RIGHT_BUTTON"]
             ]
         }, {
             "type": "field_grid_dropdown",

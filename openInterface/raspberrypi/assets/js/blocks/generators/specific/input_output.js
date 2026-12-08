@@ -111,6 +111,8 @@ Blockly.Python.io_stopPwm = function (block) {
 };
 
 Blockly.Python.io_setPinMode = function (block) {
+    Blockly.Python.addImport('RPi.GPIO', IMPORT_GPIO);
+    Blockly.Python.addInit('setupGPIO', 'GPIO.setmode(GPIO.BCM)');
     const pin = block.getFieldValue("PIN");
     const mode = block.getFieldValue("MODE");
     if (mode == "OUTPUT") {

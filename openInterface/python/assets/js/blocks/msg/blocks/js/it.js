@@ -18,6 +18,7 @@ Blockly.Msg["TIME_SLEEP_SECOND"] = "secondo(i)";
 Blockly.Msg["TIME_SLEEP_MILLISECOND"] = "millisecondo(i)";
 Blockly.Msg["TIME_SLEEP_MICROSECOND"] = "microsecondo(i)";
 Blockly.Msg['TIME_TIME_TITLE'] = 'Avere l\'ora corrente in secondi';
+Blockly.Msg['TIME_TIME_TOOLTIP'] = 'Restituisce il numero di secondi trascorsi dal 1° gennaio 1970 (time.time()).';
 Blockly.Msg["TIME_WAIT_UNTIL_TITLE"] = "[time] attendi finché %1";
 Blockly.Msg["TIME_WAIT_UNTIL_TOOLTIP"] = "Sospende l'esecuzione del codice fino a quando la condizione non è soddisfatta.";
 Blockly.Msg["TIME_INITCHRONOMETER_TITLE"] = "[time] inizializza il cronometro";
@@ -220,7 +221,7 @@ Blockly.Msg['VITTAIA_TEXT_MODEL_GPT-3.5_TURBO'] = 'gpt-3.5';
 Blockly.Msg['VITTAIA_TEXT_MODEL_LLAMA_3.1'] = 'llama-v3.1';
 Blockly.Msg['VITTAIA_TEXT_MODEL_LLAMA_3.3'] = 'llama-v3.3';
 Blockly.Msg['VITTAIA_TEXT_MODEL_GPT_4'] = 'gpt-4o';
-Blockly.Msg['VITTAIA_TEXT_MODEL_MIXTRAL'] = 'mixtral';
+Blockly.Msg['VITTAIA_TEXT_MODEL_MIXTRAL'] = 'mistral nemo';
 Blockly.Msg['VITTAIA_TEXT_MODEL_GPT_MINI'] = 'gpt-4o-mini';
 
 // Vittaia blocks. AST Python <-> Blocks

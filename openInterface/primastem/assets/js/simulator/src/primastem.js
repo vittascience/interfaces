@@ -59,7 +59,7 @@ const $builtinmodule = function () {
         speed = distance > 0 ? speed : -speed;
         setMotors(speed, speed);
         return RobotSimulator.delayOnMovement(movementDuration * 1000, () => {
-            RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distance);
+            RobotSimulator.snapToDistance(startPosition, distance);
         }, true, 1000);
     };
 

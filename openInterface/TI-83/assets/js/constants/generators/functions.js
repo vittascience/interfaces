@@ -26,11 +26,7 @@ DEF_TI_MICROBIT_SHOW_CLOCK:
 `def showClock(clock):
   i = Image
   CLOCKS = [i.CLOCK1, i.CLOCK2, i.CLOCK3, i.CLOCK4, i.CLOCK5, i.CLOCK6, i.CLOCK7, i.CLOCK8, i.CLOCK9, i.CLOCK10, i.CLOCK11, i.CLOCK12]
-  if (clock > 12): clock -= 12
-  for j in range(12):
-    if clock < j+1:
-      display.show(CLOCKS[j-1])
-      break`,
+  display.show(CLOCKS[(int(clock) - 1) % 12])`,
       
 // Buzzer module _ play notes
 DEF_BUZZER_PLAY_NOTES:
@@ -73,7 +69,6 @@ DEF_BUZZER_PLAY_NOTES:
     n['f'] = NOTE_FREQUENCIES[n['note']]
     for o in range(n['octave']):
       n['f'] = n['f'] * 2
-    print(n)
     callback(n['f'], timeout*n['ticks'])`,
 
 // Buzzer module _ play carribean pirates

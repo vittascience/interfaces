@@ -194,7 +194,15 @@ export default class Cpp2Blocks {
 	retreive_all_blocks = async () => {
 		const toolboxContent = Main.getToolboxManager().getToolboxBase().content;
 		// block types of a category (blocks, or subcategories; dynamic categories have no list)
-		const categoryBlocks = (catContent) => (Array.isArray(catContent) ? catContent : []).flatMap((cat) => cat.blocks || (cat.subCategoryId ? Object.values(cat.contents).flatMap((content) => content.blocks || []) : []))
+		// (any depth: sub-categories of sub-categories)
+		const collect = (content) => {
+			if (Array.isArray(content)) return content.flatMap(collect);
+			if (!content || typeof content !== 'object') return [];
+			if (Array.isArray(content.blocks)) return content.blocks;
+			if ('contents' in content) return collect(content.contents);
+			return Object.values(content).flatMap(collect);
+		};
+		const categoryBlocks = (catContent) => (Array.isArray(catContent) ? collect(catContent) : []).filter((block) => typeof block === 'string')
 			.map((block) => block.split('-')[0]);
 		// blocks of the basic categories are translated, even when a specific category shows them
 		// (blocks of the dynamic categories, ex: "variables", "procedures", recognized by their prefix)
@@ -235,11 +243,37 @@ export default class Cpp2Blocks {
 
 
 	/**
+	 * Helper code generated from a template (e.g. DEF_OLED_PAGE_BUFFER(cls, obj): #define, globals and functions of an
+	 * OLED screen) removed before the translation: written by the blocks again, else its functions would become user
+	 * functions (written twice, wrong signatures). Only when found as generated (same text).
+	 * @param {string} code
+	 * @returns {string}
+	 */
+	removeGeneratedTemplates(code) {
+		const templates = Object.values(arduinoFunctions || {}).filter((template) => typeof template === 'function');
+		if (!templates.length) return code;
+		// (class, object) of the generated helpers: "void <obj>_redraw(<cls> *oled)"
+		const candidates = [...code.matchAll(/void\s+(\w+)_redraw\s*\(\s*(\w+)\s*\*\s*oled\s*\)/g)].map((match) => [match[2], match[1]]);
+		for (const [cls, obj] of candidates) {
+			for (const template of templates) {
+				let text;
+				try {
+					text = template(cls, obj);
+				} catch (error) {
+					continue;
+				}
+				if (typeof text === 'string' && text && code.includes(text)) code = code.replace(text, '');
+			}
+		}
+		return code;
+	}
+
+	/**
 	 * Parse the code and reconstrut the AST recursively
 	 * @returns {object} - The AST in json format
 	 * */
 	parseCode() {
-		this.code = this.getTextCode();
+		this.code = this.removeGeneratedTemplates(this.getTextCode());
 		const time = new Date().getTime();
 		let tree;
 		try {
@@ -944,6 +978,23 @@ export default class Cpp2Blocks {
 	 * @returns {object} - The block xml node with child nodes (if any)
 	 * */
 	detectForStatementBlockType(node) {
+		// "repeat N times" block: for (int count = 0; count < N; count++) with a body not using its counter
+		const header = String(node.text).match(/^for\s*\(\s*int\s+(count\d*)\s*=\s*0\s*;\s*\1\s*<\s*([^;]+?)\s*;\s*\1\s*\+\+\s*\)/);
+		const body = node.children.find((child) => child.type === 'compound_statement');
+		const condition = node.children.find((child) => child.type === 'binary_expression');
+		if (header && body && condition && !new RegExp(`\\b${header[1]}\\b`).test(body.text)) {
+			const times = condition.children[condition.children.length - 1];
+			if (times) {
+				return {
+					type: 'controls_repeat',
+					fields: {},
+					values: { TIMES: null },
+					mutations: null,
+					statementsNode: { TIMES: times },
+					statements: { DO: body },
+				};
+			}
+		}
 		const forBlock = {
 			type: 'controls_for',
 			fields: {},

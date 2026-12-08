@@ -517,8 +517,11 @@ function thymio_mod(thymio, import_modules) {
 					return new Sk.builtin.bool(true);
 				} else if (signValue === '<' && detectionValue < 450 && obstacle === 1) {
 					return new Sk.builtin.bool(true);
+				} else if (!signValue) {
+					// value of the sensor: reflective ground ~900, black or nothing ~100
+					return new Sk.builtin.int_(obstacle === 1 ? 100 : 900);
 				} else {
-					// code to be executed if condition1 is false and condition2 is false ie: get the value of the sensor
+					return new Sk.builtin.bool(false);
 				}
 			});
 		},
@@ -533,7 +536,7 @@ function thymio_mod(thymio, import_modules) {
 	});
 
 	thymio.rc5_address = new Sk.builtin.func(function () {
-		return new Sk.builtin.none();
+		return new Sk.builtin.int_(0);
 	});
 
 	thymio.prox = new Prox();
@@ -554,6 +557,12 @@ function thymio_mod(thymio, import_modules) {
 	// Sound
 	thymio.nf_sound_system = new Sk.builtin.func(function (sound) {
 		const soundValue = sound.v;
+		// -1 stops the current system sound
+		if (soundValue < 0) {
+			Simulator.Mosaic.specific.onEvent.currentAudio?.pause();
+			Simulator.Mosaic.specific.onEvent.soundPlaying = false;
+			return Sk.builtin.none.none$;
+		}
 		const soundPATH = `/openInterface/thymio/assets/media/simulator/sounds/sound_system_${soundValue}.wav`;
 		if (sound && !Simulator.Mosaic.specific.onEvent.soundPlaying) {
 			let audio = new Audio(soundPATH);
@@ -563,8 +572,15 @@ function thymio_mod(thymio, import_modules) {
 					Simulator.Mosaic.specific.onEvent.soundPlaying = false;
 				}, 1000);
 			});
+			// a file that cannot be played never fires 'ended'
+			audio.addEventListener('error', function () {
+				Simulator.Mosaic.specific.onEvent.soundPlaying = false;
+			});
 			Simulator.Mosaic.specific.onEvent.soundPlaying = true;
-			audio.play();
+			Simulator.Mosaic.specific.onEvent.currentAudio = audio;
+			audio.play().catch(() => {
+				Simulator.Mosaic.specific.onEvent.soundPlaying = false;
+			});
 		}
 	});
 
@@ -615,7 +631,8 @@ function thymio_mod(thymio, import_modules) {
 				startOscillator(self, frequency.v);
 
 				if (duration && duration > 0) {
-					await sleep_ms(duration + 5);
+					// Thymio durations are in 1/60 s
+					await sleep_ms(duration * 1000 / 60 + 5);
 					stopMusic(self);
 					resolve();
 				} else {

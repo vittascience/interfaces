@@ -576,7 +576,7 @@ function microbit_mod(microbit, import_modules) {
 		});
 
 		$loc.get_values = new Sk.builtin.func(function (self) {
-			return new Sk.builtin.tuple([getValue("x"), getValue("y"), getValue("z")]);
+			return new Sk.builtin.tuple(["x", "y", "z"].map((axis) => new Sk.builtin.int_(Math.round(Number(getValue(axis)) || 0))));
 		});
 
 		$loc.current_gesture = new Sk.builtin.func(function (self) {
@@ -696,7 +696,26 @@ function microbit_mod(microbit, import_modules) {
 			}
 		});
 
-		$loc.is_event = new Sk.builtin.func(function (self) {
+		// event of the current sound level (slider of the microphone module): LOUD, QUIET or None
+		const soundEvent = function (self) {
+			self.sound_level = $('#mb-micro_slider').slider('option', 'value');
+			if (self.sound_level >= self.loudThresh) return microbit.SoundEvent.LOUD;
+			if (self.sound_level >= self.quietThresh) return microbit.SoundEvent.QUIET;
+			return Sk.builtin.none.none$;
+		};
+
+		$loc.is_event = new Sk.builtin.func(function (self, event) {
+			return new Sk.builtin.bool(soundEvent(self).v !== undefined && soundEvent(self).v === event?.v);
+		});
+
+		// micro:bit V2 API (was_sound, get_sounds): the simulator has no history, the current sound level gives the event
+		$loc.was_sound = new Sk.builtin.func(function (self, event) {
+			return new Sk.builtin.bool(soundEvent(self).v !== undefined && soundEvent(self).v === event?.v);
+		});
+
+		$loc.get_sounds = new Sk.builtin.func(function (self) {
+			const event = soundEvent(self);
+			return new Sk.builtin.tuple(event === Sk.builtin.none.none$ ? [] : [event]);
 		});
 
 		$loc.was_event = new Sk.builtin.func(function (self, state) {
@@ -712,9 +731,48 @@ function microbit_mod(microbit, import_modules) {
 	microbit.microphone = new MicroBitMicrophone();
 	microbit.microphone.tp$init();
 
+	// built-in sounds of the micro:bit V2 (audio.play(Sound.HAPPY)): a short tone in the simulator, one pitch per sound
 	const audio = function () {
 
 		var mod = {};
+		let oscillator = null;
+		const stop = function () {
+			if (oscillator) {
+				try { oscillator.stop(); } catch (e) { }
+				oscillator = null;
+			}
+		};
+
+		const play = function (sound, wait) {
+			stop();
+			const name = String(sound && sound.v !== undefined ? sound.v : sound);
+			const frequency = 300 + ([...name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 8) * 100;
+			Simulator.audioContext = Simulator.audioContext || new (window.AudioContext || window.webkitAudioContext)();
+			const context = Simulator.audioContext;
+			context.resume();
+			const gain = context.createGain();
+			gain.gain.value = 0.3 * (Simulator.microbitVolume ?? 1);
+			gain.connect(context.destination);
+			oscillator = context.createOscillator();
+			oscillator.frequency.value = frequency;
+			oscillator.connect(gain);
+			oscillator.start();
+			oscillator.stop(context.currentTime + 0.5);
+			if (wait === undefined || Sk.misceval.isTrue(wait)) return Simulator.sleep_ms(500);
+			return Sk.builtin.none.none$;
+		};
+		play.co_varnames = ['source', 'wait'];
+		play.$defaults = [Sk.builtin.bool.true$];
+		mod.play = new Sk.builtin.func(play);
+
+		mod.stop = new Sk.builtin.func(function () {
+			stop();
+			return Sk.builtin.none.none$;
+		});
+
+		mod.is_playing = new Sk.builtin.func(function () {
+			return new Sk.builtin.bool(oscillator !== null);
+		});
 		return mod;
 	};
 
@@ -725,10 +783,9 @@ function microbit_mod(microbit, import_modules) {
 
 		var mod = {};
 
+		// no device on the simulated bus: n zero bytes (bytes(n)), like an idle device
 		read = function (addr, n, repeat) {
-			if (repeat === undefined) {
-				repeat = new Sk.builtin.bool(false);
-			}
+			return Sk.misceval.callsimArray(Sk.builtin.bytes, [n instanceof Sk.builtin.int_ ? n : new Sk.builtin.int_(0)]);
 		};
 		read.co_varnames = ['addr', 'n', 'repeat'];
 		read.$defaults = [Sk.builtin.none(), Sk.builtin.none(), new Sk.builtin.bool(false)];
@@ -737,15 +794,25 @@ function microbit_mod(microbit, import_modules) {
 		mod.read = new Sk.builtin.func(read);
 
 		write = function (addr, buf, repeat) {
-			if (repeat === undefined) {
-				repeat = new Sk.builtin.bool(false);
-			}
+			return Sk.builtin.none.none$;
 		};
 		write.co_varnames = ['addr', 'buf', 'repeat'];
 		write.$defaults = [Sk.builtin.none(), Sk.builtin.none(), new Sk.builtin.bool(false)];
 		write.co_numargs = 3;
 
 		mod.write = new Sk.builtin.func(write);
+
+		// no device on the simulated bus: the configuration is accepted, the scan finds nothing
+		const init = function (freq, sda, scl) {
+			return Sk.builtin.none.none$;
+		};
+		init.co_varnames = ['freq', 'sda', 'scl'];
+		init.$defaults = [new Sk.builtin.int_(100000), Sk.builtin.none.none$, Sk.builtin.none.none$];
+		mod.init = new Sk.builtin.func(init);
+
+		mod.scan = new Sk.builtin.func(function () {
+			return new Sk.builtin.list([]);
+		});
 
 		return mod;
 	};
@@ -790,15 +857,13 @@ function microbit_mod(microbit, import_modules) {
 			}
 		});
 
+		// data only comes from the GPS module of the mosaic, one frame at a time (uart.any() is then False until the next one)
+		const hasGps = () => [...Simulator.getMosaicModules()].some((module) => /^gps(_|$)/.test(module.id));
+		let lastRead = 0;
+
 		mod.read = new Sk.builtin.func(function () {
-			let gps = false;
-			let modules = Simulator.getMosaicModules();
-			for (m in modules) {
-				if (modules[m].id == "gps") {
-					gps = true;
-				}
-			}
-			if (gps) {
+			if (hasGps()) {
+				lastRead = Date.now();
 				let latitude = '';
 				var nmea = '';
 				mod.data.gps.latitude = parseFloat($("#gps_slider_lat").slider('value'));
@@ -844,11 +909,12 @@ function microbit_mod(microbit, import_modules) {
 				var date = new Date().toISOString().slice(2, 10).replace("-", "").replace("-", "");
 
 				if (Math.random() > 0.5) {
-					var nmea = "b'$" + letters[Math.floor(Math.random() * letters.length)] + "GGA," + time + ".000," + latitude + "," + longitude + ",1,04,3.2," + mod.data.gps.altitude + ".0,M,,,,0000*0E\\r\\n'"
+					var nmea = "$" + letters[Math.floor(Math.random() * letters.length)] + "GGA," + time + ".000," + latitude + "," + longitude + ",1,04,3.2," + mod.data.gps.altitude + ".0,M,,,,0000*0E\r\n"
 				} else {
-					var nmea = "b'$" + letters[Math.floor(Math.random() * letters.length)] + "RMC," + time + ".000,A," + latitude + "," + longitude + ",0,0," + date + ",0,W*68\\r\\n'"
+					var nmea = "$" + letters[Math.floor(Math.random() * letters.length)] + "RMC," + time + ".000,A," + latitude + "," + longitude + ",0,0," + date + ",0,W*68\r\n"
 				}
-				return new Sk.builtin.str(nmea);
+				// bytes, as on the board (uart.read().decode())
+				return new Sk.builtin.bytes([...nmea].map((c) => c.charCodeAt(0)));
 			} else {
 				return Sk.builtin.none();
 			}
@@ -890,7 +956,7 @@ function microbit_mod(microbit, import_modules) {
 		mod.init = new Sk.builtin.func(init);
 
 		mod.any = new Sk.builtin.func(function () {
-			return new Sk.builtin.bool(true);
+			return new Sk.builtin.bool(hasGps() && Date.now() - lastRead > 500);
 		});
 
 		return mod;
@@ -930,8 +996,10 @@ function microbit_mod(microbit, import_modules) {
 		return new Sk.builtin.int_($("#mb-thermometer_slider").slider('option', 'value'));
 	});
 
-	microbit.set_volume = new Sk.builtin.func(function () {
-		throw new Sk.builtin.NotImplementedError("microbit.set_volume() is not yet implemented");
+	// volume of the sounds (0 to 255), used by the music and audio modules
+	microbit.set_volume = new Sk.builtin.func(function (volume) {
+		Simulator.microbitVolume = Math.max(0, Math.min(255, Sk.ffi.remapToJs(volume))) / 255;
+		return Sk.builtin.none.none$;
 	});
 
 	microbit.ws2812_write = new Sk.builtin.func(function () {

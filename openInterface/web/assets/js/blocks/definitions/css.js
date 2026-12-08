@@ -456,8 +456,17 @@ Blockly.defineBlocksWithJsonArray([
   //overflow block
   {
     "type": "overflow",
-    "message0": 'overflow: %1 ;',
+    "message0": 'overflow%1: %2 ;',
     "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "direction",
+        "options": [
+          ["", "all"],
+          ["-x", "x"],
+          ["-y", "y"]
+        ]
+      },
       {
         "type": "field_dropdown",
         "name": "content",

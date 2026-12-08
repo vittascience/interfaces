@@ -377,7 +377,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["5", "5"],
                 ["6", "6"],
                 ["7", "7"],
-                ["les 8 LEDs", "all"]
+                ["%{BKY_ROBOTS_ALL_8_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",
@@ -418,7 +418,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["5", "5"],
                 ["6", "6"],
                 ["7", "7"],
-                ["les 8 LEDs", "all"]
+                ["%{BKY_ROBOTS_ALL_8_LEDS}", "all"]
             ]
         }, {
             "type": "input_value",

@@ -72,7 +72,7 @@ var $builtinmodule = function (name) {
 		$loc.commit = new Sk.builtin.func(function (self) {
 			throw new Sk.builtin.NotImplementedError("<b>[nvs].commit()</b> is not yet implemented");
 		});
-	});
+	}, 'NVS', []);
 
 	esp32.Partition = new Sk.misceval.buildClass(esp32, function($gbl, $loc) {
 
@@ -85,7 +85,7 @@ var $builtinmodule = function (name) {
 		$loc.__init__ = new Sk.builtin.func(Partition__init__);
 
 		// TODO: ...
-	});
+	}, 'Partition', []);
 
 	esp32.RMT = new Sk.misceval.buildClass(esp32, function($gbl, $loc) {
 
@@ -128,7 +128,7 @@ var $builtinmodule = function (name) {
 		$loc.write_pulses = new Sk.builtin.func(function (self) {
 			throw new Sk.builtin.NotImplementedError("<b>[rmt].write_pulses()</b> is not yet implemented");
 		});
-	});
+	}, 'RMT', []);
 
 	esp32.ULP = new Sk.misceval.buildClass(esp32, function($gbl, $loc) {
 
@@ -154,7 +154,7 @@ var $builtinmodule = function (name) {
 		$loc.run = new Sk.builtin.func(function (self) {
 			throw new Sk.builtin.NotImplementedError("<b>[ulp].run()</b> is not yet implemented");
 		});
-	});
+	}, 'ULP', []);
 
 	return esp32;
 };

@@ -452,6 +452,37 @@ Blockly.defineBlocksWithJsonArray([
     "tooltip": "Span tag",
     "helpUrl": "https://www.w3schools.com/tags/tag_span.asp"
   },
+  // text formatting tags (strong, em...): created by the code -> blocks translation, inline in a paragraph or in body
+  {
+    "type": "textmod",
+    "message0": '<%1 %2> %3',
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "type",
+        "options": [
+          ["strong", "strong"], ["em", "em"], ["mark", "mark"], ["small", "small"], ["big", "big"], ["del", "del"],
+          ["ins", "ins"], ["sub", "sub"], ["sup", "sup"], ["code", "code"], ["q", "q"], ["cite", "cite"],
+          ["blockquote", "blockquote"], ["aside", "aside"], ["legend", "legend"]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "modifier",
+        "check": "attributes"
+      },
+      {
+        "type": "input_statement",
+        "name": "content",
+        "check": ["html", "textcontainer"]
+      }
+    ],
+    "previousStatement": ["html", "textcontainer"],
+    "nextStatement": ["html", "textcontainer"],
+    "colour": "#7ac943",
+    "tooltip": "Text formatting tag",
+    "helpUrl": "https://www.w3schools.com/html/html_formatting.asp"
+  },
   //paragraph block
   {
     "type": "paragraph",

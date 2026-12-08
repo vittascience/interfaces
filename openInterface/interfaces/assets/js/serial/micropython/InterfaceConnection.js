@@ -279,7 +279,7 @@ const InterfaceConnection = {
 			if (this.serial.isConnected) {
 				await toggleFS();
 			} else {
-				InterfaceMonitor.writeConsole(jsonPath('code.serialAPI.boardMustBeConnectedForDownload'), 'warning');
+				InterfaceMonitor.writeConsole(jsonPath('code.serialAPI.boardMustBeConnectedForFiles'), 'warning');
 			}
 		}
 	},
@@ -288,7 +288,7 @@ const InterfaceConnection = {
 		console.error(error);
 		const err = String(error);
 		const errorNotif = new VittaNotif(5);
-		if (err.match(/No port selected by the user/)) {
+		if (err.match(/No port selected|NotFoundError/)) { // port chooser closed by the user (any wording)
 			errorNotif.displayNotification(null, jsonPath('code.serialAPI.noPortSelected'), 'bg-danger');
 			this.serial.reset();
 			$("#connected-icon").remove();

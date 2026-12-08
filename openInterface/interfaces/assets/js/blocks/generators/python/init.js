@@ -191,6 +191,11 @@ Blockly.Python.finish = function (userLoop) {
   let setup = userOnStart.join("\n") + userEvents.join("\n\n");
 
   if (Blockly.Python.forEver_ !== '') {
+    // events checked in the main loop (ex: touch sensors of Buddy) without a "forever" block: loop created, else their
+    // code was written indented at the top level (SyntaxError)
+    if (!/^\s*while\b/.test(userLoop.split('\n')[0] || '')) {
+      userLoop = 'while True:\n' + userLoop.split('\n').filter((line) => line.trim()).map((line) => '  ' + line).join('\n') + '\n';
+    }
     let splitForEver = Blockly.Python.forEver_.split('\n'),
       userLoopSplit = userLoop.split('\n'),
       newCode = [];
@@ -559,4 +564,13 @@ Blockly.Python.getUsedGlobalVarInBlock = function (block, blockCode) {
     }
   }
   return globalVar;
+};
+/**
+ * A body made only of comments is not a Python statement (ex: a comment block alone in a loop): pass is added.
+ */
+Blockly.Python.statementToCode = function (block, name) {
+  const code = Object.getPrototypeOf(Blockly.Python).statementToCode.call(this, block, name);
+  // the body of "on start" is at the top level of the program: nothing to complete
+  if (['on_start', 'scratch_on_start'].includes(block.type)) return code;
+  return code && code.split('\n').every(line => !line.trim() || line.trim().startsWith('#')) ? code + Blockly.Python.PASS : code;
 };

@@ -3,7 +3,10 @@ import utils from '/openInterface/interfaces/assets/js/code2blocks/python/utils/
 utils.prototypeBlocks['M5Title'] = function (type, fields, values, mutations, statementsNode, statement) {
 	const m5stackDict = window.Python2Blocks._dictionary;
 
-	const title = statementsNode.filter((child) => child.text.match(/element_Title_/gi))[0].text;
+	// former generated code only ("element_Title_0"): the current one (M5Objects dictionary) is left to the learned translation
+	const legacy = statementsNode.filter((child) => child.text.match(/element_Title_/gi))[0];
+	if (!legacy) return null;
+	const title = legacy.text;
 	const id = title.split('_')[3];
 	const dictName = title.split('_')[0];
 
@@ -245,7 +248,10 @@ utils.prototypeBlocks['hide'] = function (method, subscriptDict, values, mutatio
 
 utils.prototypeBlocks['M5TextBox'] = function (type, fields, values, mutations, statementsNode, statement) {
     const m5stackDict = window.Python2Blocks._dictionary;
-    const title = statementsNode.filter((child) => child.text.match(/element_TextBox_/gi))[0].text;
+    // former generated code only ("element_TextBox_0"): the current one (M5Objects dictionary) is left to the learned translation
+	const legacy = statementsNode.filter((child) => child.text.match(/element_TextBox_/gi))[0];
+	if (!legacy) return null;
+	const title = legacy.text;
     const id = title.split('_')[3];
     const dictName = title.split('_')[0];
 
@@ -272,6 +278,10 @@ utils.prototypeBlocks['M5TextBox'] = function (type, fields, values, mutations, 
 utils.prototypeBlocks['setText'] = function (method, subscriptDict, values, mutations, statementsNode, statement) {
     const dictionaries = window.Python2Blocks._dictionary;
 	const obj = subscriptDict.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\[(?:"|')([^"'[\]]+)(?:"|')\]\[(?:"|')([^"'[\]]+)(?:"|')\]$/);
+
+	// other forms (ex: M5Objects["TextBox"][str('0')]): learned translation
+
+	if (!obj) return null;
 
 	let dictName = null;
 	let element = null;

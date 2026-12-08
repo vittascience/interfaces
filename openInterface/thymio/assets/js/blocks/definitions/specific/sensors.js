@@ -215,7 +215,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 "type": "field_dropdown",
                 "name": "MODE",
                 "options": [
-                    ["%{BKY_SENSORS_GET_IR_ADRESS}","adress"],
+                    ["%{BKY_SENSORS_GET_IR_ADRESS}","address"],
                     ["%{BKY_SENSORS_GET_IR_COMMAND}","command"]
                 ]
             }

@@ -113,6 +113,75 @@ Blockly.Python.io_event_receive = function (block) {
     return "";
 };
 
+// Scratch toolbox: the event hats take the blocks stacked below them as body
+
+const scratchEventBody = function (block) {
+    const code = Blockly.Python.blockToCode(block.getNextBlock());
+    return code ? Blockly.Python.prefixLines(code, Blockly.Python.INDENT) : Blockly.Python.PASS;
+};
+
+// The stack below a hat is already in its body: it must not be generated again after it
+const scrubPython = Blockly.Python.scrub_;
+Blockly.Python.scrub_ = function (block, code, opt_thisOnly) {
+    return scrubPython.call(this, block, code, opt_thisOnly || block.type.startsWith('scratch_io_event_'));
+};
+
+Blockly.Python.scratch_io_event_start = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    Blockly.Python.addImport('event', IMPORT_EVENT);
+    Blockly.Python.addEvent('on_start', "@event.start" + NEWLINE + "def on_start():" + NEWLINE + scratchEventBody(block));
+    return "";
+};
+
+Blockly.Python.scratch_io_event_is_press = function (block) {
+    const button = block.getFieldValue("BUTTON");
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    Blockly.Python.addImport('event', IMPORT_EVENT);
+    Blockly.Python.addEvent('on_button_pressed_' + button, "@event.is_press(\'" + button + "\')" + NEWLINE + "def on_button_pressed():" + NEWLINE + scratchEventBody(block));
+    return "";
+};
+
+Blockly.Python.scratch_io_event_receive = function (block) {
+    const message = block.getFieldValue("MESSAGE");
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    Blockly.Python.addImport('event', IMPORT_EVENT);
+    Blockly.Python.addEvent('on_receive_' + message.trim(), "@event.receive(\'" + message + "\')" + NEWLINE + "def on_receive():" + NEWLINE + scratchEventBody(block));
+    return "";
+};
+
+// Events of motion, thresholds and LAN broadcast: the C-shaped block and the Scratch hat share the generator
+
+const addCyberpiEvent = function (block, key, decorator, functionName) {
+    const body = block.type.startsWith('scratch_') ? scratchEventBody(block) : (Blockly.Python.statementToCode(block, "DO") || Blockly.Python.PASS);
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    Blockly.Python.addImport('event', IMPORT_EVENT);
+    Blockly.Python.addEvent(key, "@event." + decorator + NEWLINE + "def " + functionName + "():" + NEWLINE + body);
+    return "";
+};
+
+Blockly.Python.io_event_motion = Blockly.Python.scratch_io_event_motion = function (block) {
+    const motion = block.getFieldValue("MOTION");
+    return addCyberpiEvent(block, 'on_' + motion, 'is_' + motion, 'on_' + motion);
+};
+
+Blockly.Python.io_event_threshold = Blockly.Python.scratch_io_event_threshold = function (block) {
+    const source = block.getFieldValue("SOURCE");
+    const comparison = block.getFieldValue("COMPARISON");
+    const threshold = block.getFieldValue("THRESHOLD");
+    // A fixed function name for the reverse translation: the decorator registers each function
+    return addCyberpiEvent(block, 'on_' + source + '_' + comparison + '_' + threshold, comparison + "(" + threshold + ", '" + source + "')", 'on_' + comparison);
+};
+
+Blockly.Python.io_event_wifi_broadcast = Blockly.Python.scratch_io_event_wifi_broadcast = function (block) {
+    const message = block.getFieldValue("MESSAGE");
+    return addCyberpiEvent(block, 'on_wifi_broadcast_' + message.trim(), "wifi_broadcast('" + message + "')", 'on_wifi_broadcast');
+};
+
+Blockly.Python.io_cyberpi_stop = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi." + block.getFieldValue("SCRIPT") + "()" + NEWLINE;
+};
+
 // Pins
 
 Blockly.Python.io_digital_signal = function (block) {

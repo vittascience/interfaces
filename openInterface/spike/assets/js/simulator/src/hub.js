@@ -10,7 +10,7 @@ const $builtinmodule = function () {
         $loc.B = new Sk.builtin.str('B');
 
         $loc.__init__ = new Sk.builtin.func(function (self) { });
-    });
+    }, 'port', []);
 
     return hub;
 };

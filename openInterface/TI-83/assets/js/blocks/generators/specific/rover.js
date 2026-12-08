@@ -61,7 +61,7 @@ Blockly.Python.robots_rover_controlMotor = function (block) {
             }
             break;
     }
-    return "rv.motor_" + motor + "(" + dir + speed + ", " + duration + ")" + NEWLINE;
+    return "rv.motor_" + motor + "(" + dir + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")") + ", " + duration + ")" + NEWLINE;
 };
 
 Blockly.Python.robots_rover_moveToXY = function (block) {

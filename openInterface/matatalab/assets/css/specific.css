@@ -18,3 +18,21 @@
 	bottom: 0px;
 	left: 16px;
 }
+/* MatataCon module: its picture, without value nor subtitle */
+.matatalab-controller_module .module-value,
+.matatalab-controller_module .subtitle-module {
+    display: none;
+}
+
+/* the picture is centred in the room under the title */
+.matatalab-controller_module {
+    display: flex;
+    flex-direction: column;
+}
+
+.matatalab-controller_module .module-body {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+}

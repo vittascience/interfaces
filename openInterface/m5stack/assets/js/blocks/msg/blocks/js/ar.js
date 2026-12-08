@@ -20,7 +20,7 @@ Blockly.Msg["SCREEN_DRAW_M5TITLE_CONTROLDISPLAY_TITLE"] = "[الرسم - الع�
 Blockly.Msg["SCREEN_DRAW_M5TITLE_CONTROLDISPLAY_TOOLTIP"] = "يتيح لك إظهار أو إخفاء العنوان.";
 // Screen - draw - label
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_DEFINE_TITLE"] = "[الرسم - تسمية] المعرف %1 عرّف نصًا %2 عند x %3 y %4";
-Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_DEFINE_TOOLTIP"] = "يتيح لك إضافة نص على شاشة M5Stack عند x (0-250) و y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_DEFINE_TOOLTIP"] = "يتيح لك إضافة نص على شاشة M5Stack عند x (0-319) و y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_SETCOLOR_TITLE"] = "[الرسم - تسمية] المعرف %1 غيّر لون النص إلى %2";
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_SETCOLOR_TOOLTIP"] = "يتيح لك تغيير لون التسمية النصية.";
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_SETPOSITION_TITLE"] = "[الرسم - تسمية] المعرف %1 غيّر الموضع إلى x %2 y %3";
@@ -35,7 +35,7 @@ Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_CONTROLDISPLAY_TITLE"] = "[الرسم - تس�
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_CONTROLDISPLAY_TOOLTIP"] = "يتيح لك إظهار أو إخفاء التسمية النصية.";
 // Screen - draw - rectangle
 Blockly.Msg["SCREEN_DRAW_M5RECT_DEFINE_TITLE"] = "[الرسم - مستطيل] المعرف %1 عرّف مستطيلًا عند x %2 y %3";
-Blockly.Msg["SCREEN_DRAW_M5RECT_DEFINE_TOOLTIP"] = "يتيح لك إضافة مستطيل على شاشة M5Stack عند x (0-250) و y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5RECT_DEFINE_TOOLTIP"] = "يتيح لك إضافة مستطيل على شاشة M5Stack عند x (0-319) و y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5RECT_SETSIZE_TITLE"] = "[الرسم - مستطيل] المعرف %1 غيّر حجم المستطيل إلى العرض %2 والارتفاع %3";
 Blockly.Msg["SCREEN_DRAW_M5RECT_SETSIZE_TOOLTIP"] = "يتيح لك تغيير حجم المستطيل.";
 Blockly.Msg["SCREEN_DRAW_M5RECT_SETBGCOLOR_TITLE"] = "[الرسم - مستطيل] المعرف %1 غيّر لون التعبئة إلى %2";
@@ -48,7 +48,7 @@ Blockly.Msg["SCREEN_DRAW_M5RECT_CONTROLDISPLAY_TITLE"] = "[الرسم - مستط
 Blockly.Msg["SCREEN_DRAW_M5RECT_CONTROLDISPLAY_TOOLTIP"] = "يتيح لك إظهار أو إخفاء المستطيل.";
 // Screen - draw - circle
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_DEFINE_TITLE"] = "[الرسم - دائرة] المعرف %1 عرّف دائرة عند x %2 y %3";
-Blockly.Msg["SCREEN_DRAW_M5CIRCLE_DEFINE_TOOLTIP"] = "يتيح لك إضافة دائرة على شاشة M5Stack عند x (0-250) و y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5CIRCLE_DEFINE_TOOLTIP"] = "يتيح لك إضافة دائرة على شاشة M5Stack عند x (0-319) و y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_SETSIZE_TITLE"] = "[الرسم - دائرة] المعرف %1 غيّر حجم الدائرة إلى نصف القطر %2";
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_SETSIZE_TOOLTIP"] = "يتيح لك تغيير نصف قطر الدائرة.";
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_SETBGCOLOR_TITLE"] = "[الرسم - دائرة] المعرف %1 غيّر لون التعبئة إلى %2";
@@ -61,7 +61,7 @@ Blockly.Msg["SCREEN_DRAW_M5CIRCLE_CONTROLDISPLAY_TITLE"] = "[الرسم - دائ
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_CONTROLDISPLAY_TOOLTIP"] = "يتيح لك إظهار أو إخفاء الدائرة.";
 // Screen - draw - triangle
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_DEFINE_TITLE"] = "[الرسم - مثلث] المعرف %1 عرّف مثلثًا عند x1 %2 y1 %3 x2 %4 y2 %5 x3 %6 y3 %7";
-Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_DEFINE_TOOLTIP"] = "يتيح لك إضافة مثلث على شاشة M5Stack عند x (0-250) و y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_DEFINE_TOOLTIP"] = "يتيح لك إضافة مثلث على شاشة M5Stack عند x (0-319) و y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_SETSIZE_TITLE"] = "[الرسم - مثلث] المعرف %1 غيّر مواضع الزوايا إلى x1 %2 y1 %3 x2 %4 y2 %5 x3 %6 y3 %7";
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_SETSIZE_TOOLTIP"] = "يتيح لك تغيير مواضع الزوايا الثلاث للمثلث.";
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_SETBGCOLOR_TITLE"] = "[الرسم - مثلث] المعرف %1 غيّر لون التعبئة إلى %2";
@@ -72,7 +72,7 @@ Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_CONTROLDISPLAY_TITLE"] = "[الرسم - مث
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_CONTROLDISPLAY_TOOLTIP"] = "يتيح لك إظهار أو إخفاء المثلث.";
 // Screen - draw - line
 Blockly.Msg["SCREEN_DRAW_M5LINE_DEFINE_TITLE"] = "[الرسم - خط] المعرف %1 عرّف خطًا عند x1 %2 y1 %3 x2 %4 y2 %5 النوع %6";
-Blockly.Msg["SCREEN_DRAW_M5LINE_DEFINE_TOOLTIP"] = "يتيح لك إضافة خط على شاشة M5Stack عند x (0-250) و y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5LINE_DEFINE_TOOLTIP"] = "يتيح لك إضافة خط على شاشة M5Stack عند x (0-319) و y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5LINE_SETSIZE_TITLE"] = "[الرسم - خط] المعرف %1 غيّر مواضع النقاط إلى x1 %2 y1 %3 x2 %4 y2 %5";
 Blockly.Msg["SCREEN_DRAW_M5LINE_SETSIZE_TOOLTIP"] = "يتيح لك تغيير مواضع نقاط الخط.";
 Blockly.Msg["SCREEN_DRAW_M5LINE_SETCOLOR_TITLE"] = "[الرسم - خط] المعرف %1 غيّر لون الخط إلى %2";
@@ -640,3 +640,7 @@ Blockly.Msg['ACTUATORS_MUSIC_PLAY_FREQUENCY_KEYWORDS'] = 'تردد, نغمة, ج
 Blockly.Msg['ACTUATORS_MUSIC_STOP_KEYWORDS'] = 'موسيقى, إيقاف, كتم';
 Blockly.Msg['IO_READPULSEIN_KEYWORDS'] = 'نبضة, مدة, ميكروثانية';
 Blockly.Msg['DISPLAY_SETGROVELED_KEYWORDS'] = 'تحكم, مفتاح';
+
+Blockly.Msg['SCREEN_LINE_TYPE_PLINE'] = 'خط حر';
+Blockly.Msg['SCREEN_LINE_TYPE_HLINE'] = 'خط أفقي';
+Blockly.Msg['SCREEN_LINE_TYPE_VLINE'] = 'خط عمودي';

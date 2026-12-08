@@ -157,7 +157,7 @@ Blockly.Python.sensors_SCD30_forcedCalibration = function (block) {
     Blockly.Python.addImport('utime', IMPORT_UTIME);
     Blockly.Python.addInit('scd30', "scd30 = SCD30(i2c=I2C(scl=Pin(13), sda=Pin(14)))");
     Blockly.Python.addFunction('scd30_calibrateSensor', FUNCTIONS_GALAXIA.DEF_SCD30_CALIBRATE);
-    return "scd30.set_forced_recalibration(" + co2ppm + ")";
+    return "scd30.set_forced_recalibration(" + co2ppm + ")" + NEWLINE;
 }
 Blockly.Python.sensors_getMultichannelGas = function (block) {
     Blockly.Python.addImport('esp32_gas', IMPORT_ESP32_GAS);

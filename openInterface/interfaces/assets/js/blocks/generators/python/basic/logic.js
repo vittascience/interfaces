@@ -120,5 +120,6 @@ Blockly.Python.logic_ternary = function (block) {
 Blockly.Python.logic_assert = function (block) {
   const argument0 = Blockly.Python.valueToCode(block, "BOOL", Blockly.Python.ORDER_LOGICAL_NOT) || "False";
   const argument1 = Blockly.Python.valueToCode(block, "THEN", Blockly.Python.ORDER_CONDITIONAL) || "None";
-  return "assert " + argument0 + ", " + argument1;
+  // message optional: "assert x" (the message None would be shown as the error message)
+  return "assert " + argument0 + (argument1 === "None" ? "" : ", " + argument1) + NEWLINE;
 };

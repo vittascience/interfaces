@@ -95,7 +95,7 @@ const asebaTranspiler = {
 		return selectedNode;
 	},
 	checkConnection: function () {
-		return this.tdm.canRun() && this.tdm.isConnected();
+		return !!this.tdm && this.tdm.canRun() && this.tdm.isConnected();
 	},
 	connectionFailure: function () {
 		InterfaceMonitor.writeConsole('[Thymio] Connection failed - Thymio not found', 'warning');
@@ -160,6 +160,8 @@ const asebaTranspiler = {
 			if (this.checkConnection()) {
 				// console.log(code); // For debug
 				this.tdm.run(code, this.success, this.failure);
+			} else {
+				this.connectionFailure();
 			}
 		} catch (e) {
 			console.error(e);
@@ -192,8 +194,9 @@ const asebaTranspiler = {
 		if (!asebaCode.success) {
 			// console.error(asebaCode.code); // For debug
 			InterfaceMonitor.writeConsole('[Thymio] Transpilation failed', 'warning');
-			if (asebaCode.code !== undefined) {
-				InterfaceMonitor.writeConsole(asebaCode.code, 'warning');
+			const reason = asebaCode.error ?? asebaCode.code;
+			if (reason !== undefined) {
+				InterfaceMonitor.writeConsole(reason, 'warning');
 			}
 			this.err.displayNotification(null, i18next.t('notifications.asebaTranspileError'), 'bg-danger');
 			if (!this.checkConnection()) this.connectionFailure();

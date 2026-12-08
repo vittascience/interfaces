@@ -425,19 +425,7 @@ utils.prototypeBlocks['display.scroll'] = function (type, fields, values, mutati
 		statementsNode: {},
 		statements: null,
 	};
-	let textString = null;
-	if (statementsNode[0].type === 'string') {
-		textString = utils.extractString(statementsNode[0]);
-	} else if (statementsNode[0].type === 'call' && statementsNode[0].children[0].type === 'identifier') {
-		for (const child of statementsNode[0].children) {
-			if (child.type === 'argument_list') {
-				textString = utils.getArgumentList(child.children)[0];
-			}
-		}
-	} else {
-		textString = statementsNode[0];
-	}
-	showStringBlock.statementsNode.TEXT = textString;
+	showStringBlock.statementsNode.TEXT = statementsNode[0];
 
 	return showStringBlock;
 };
@@ -1082,7 +1070,12 @@ utils.prototypeBlocks['draw'] = function (node, identifier, values, mutations, s
 		return null;
 	}
 
-	const icon = checkClasses.icon ? checkClasses.icon : '01111110,01000010,01111110,00000001,00000001,01111110,01000010,01111110';
+	// draw() without set_icon() before: second line of the "clear" block (ht16k33matrix.clear() + draw()), no block
+	if (!checkClasses.icon) {
+		return 'draw';
+	}
+	const icon = checkClasses.icon;
+	checkClasses.icon = null;
 
 	utils.python2Blocks.interface_specific_end.HT16K33Matrix = LedMatrixModalManager.updateImageMono;
 

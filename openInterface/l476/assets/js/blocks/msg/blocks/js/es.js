@@ -758,3 +758,7 @@ Blockly.Msg['WIO_GET_DATA_KEYWORDS'] = 'Wio, leer';
 Blockly.Msg['WIO_GET_CLASS_DATA_BY_ID_KEYWORDS'] = 'Wio, clase, ID';
 Blockly.Msg['WIO_GET_CLASS_MAX_ID_KEYWORDS'] = 'Wio, clase, máximo, ID';
 Blockly.Msg['WIO_GET_STATUS_KEYWORDS'] = 'Wio, estado';
+
+// Robots - option "all the LEDs" of the Alphabot (4) and Donutbot (8) RGB LEDs
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "los 4 LED";
+Blockly.Msg["ROBOTS_ALL_8_LEDS"] = "los 8 LED";

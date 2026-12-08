@@ -150,7 +150,7 @@ Blockly.Msg["DISPLAY_4DIGIT_SETNUMBER_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blo
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TITLE"] = "[4-siffrig modul] visa klocka på pinnar CLK %1 DIO %2";
 Blockly.Msg["DISPLAY_4DIGIT_SETCLOCK_TOOLTIP"] = IMG_MODULE_4DIGITDISPLAY + Blockly.Tooltip.SEP + "Aktivera visning av klocka på Grove 4-siffrig display (TM1637) ansluten till digitala pinnar P0–P20. Obs: verklig tid kan endast erhållas om micro:bit är i påslaget läge.";
 Blockly.Msg["DISPLAY_4DIGIT_NUMBER"] = "nummer";
-Blockly.Msg["DISPLAY_4DIGIT_TEMPERATURE"] = Blockly.Msg["SENSORS_TEMPERATURE"];
+Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = "temperatur";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TITLE"] = "[LED Bar module] sätt nivån för %1 på pinnar DI %2 DCKI %3";
 Blockly.Msg["DISPLAY_MY9221_SET_LEVEL_TOOLTIP"] = IMG_MODULE_LED_BAR + Blockly.Tooltip.SEP + "Visar nivån för ett inmatningsvärde på Grove LED-bar (MY9221) ansluten till digitala pinnar P0–P20.";
 Blockly.Msg["DISPLAY_MY9221_REVERSE_TITLE"] = "[LED Bar Module] invertera display %1 på DI-pinnar %2 DCKI %3";
@@ -2272,3 +2272,6 @@ Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_NAME_KEYWORDS'] = 'inlärda, tilldela, e
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_OSD_KEYWORDS'] = 'anteckning';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_CLEAR_OSD_KEYWORDS'] = 'ta bort, visad, text';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_SAVE_MODEL_TO_TF_CARD_KEYWORDS'] = 'ladda, lagring';
+
+// Robots - option "all the LEDs" of the 4 RGB LEDs of the robots
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";

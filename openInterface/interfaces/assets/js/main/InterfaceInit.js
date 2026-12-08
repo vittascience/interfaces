@@ -36,7 +36,7 @@ class InterfaceInit {
     }
 
     _needPythonLibraries() {
-        return ["microbit", "esp32", "wb55", "l476", "buddy", "galaxia", "m5stack", "GalaxiaCircuitPython", "pico", "eliobot", "thymio", "winky", "niryo", "arduinoq"].includes(this._interface);
+        return ["microbit", "esp32", "wb55", "l476", "buddy", "galaxia", "m5stack", "GalaxiaCircuitPython", "pico", "eliobot", "thymio", "winky", "niryo", "arduinoq", "steami"].includes(this._interface);
     }
 
     _needCommonEsp32Libraries() {
@@ -529,19 +529,25 @@ class InterfaceInit {
     }
 
     _startShepherdTour() {
+        // Escape closes the tour; no scrolling of the toolbox (the search bar would leave the view)
         const tour = new Shepherd.Tour({
             useModalOverlay: true,
+            exitOnEsc: true,
+            keyboardNavigation: true,
             defaultStepOptions: {
-                scrollTo: true
+                scrollTo: false
             }
         });
 
+        // category hidden (code mode): bubble in the middle of the page, else its OK button would be under the overlay
+        const target = document.getElementById(this.shepherdTourContent.id);
+        const visible = target && target.getClientRects().length > 0 && getComputedStyle(target).visibility !== 'hidden';
         tour.addStep({
             text: `<img style="width: 65px;" src="../openInterface/interfaces/assets/media/icon-vittabot.jpg"/> ${this.shepherdTourContent.message}`,
-            attachTo: {
+            attachTo: visible ? {
                 element: '#' + this.shepherdTourContent.id,
                 on: 'right'
-            },
+            } : undefined,
             buttons: [
                 {
                     action() {
@@ -554,11 +560,19 @@ class InterfaceInit {
             id: 'creating'
         });
 
-        tour.on('complete', () => {
+        const removeTourParams = () => {
             history.pushState({}, '', removeParam("robot", window.location.href));
             history.pushState({}, '', removeParam("module", window.location.href));
             history.pushState({}, '', removeParam("drone", window.location.href));
-        });
+        };
+        tour.on('complete', removeTourParams);
+        tour.on('cancel', removeTourParams);
+        // Escape anywhere (Shepherd only listens on the focused bubble)
+        const escape = (event) => { if (event.key === 'Escape' && tour.isActive()) tour.cancel(); };
+        document.addEventListener('keydown', escape);
+        const removeEscape = () => document.removeEventListener('keydown', escape);
+        tour.on('complete', removeEscape);
+        tour.on('cancel', removeEscape);
 
         tour.start();
     }

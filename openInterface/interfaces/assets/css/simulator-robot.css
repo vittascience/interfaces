@@ -26,6 +26,8 @@
 #control-dropdown-container-3D {
   position: absolute;
   display: flex;
+  /* the menu comes first for the keyboard, its panels are on its left */
+  flex-direction: row-reverse;
   align-items: flex-end;
   top: -225px;
   height: 215px;
@@ -67,8 +69,9 @@
   margin: 0;
 }
 
-#control-dropdown-colors-window ul div:first-child,
-#control-dropdown-colors-window-3D ul div:first-child {
+#control-dropdown-colors-window ul .pen-swatch,
+#control-dropdown-colors-window-3D ul .pen-swatch {
+  display: inline-block;
   width: 15px;
   height: 15px;
   border-radius: 3px;
@@ -88,6 +91,24 @@
   align-items: center;
   transition: all ease-in-out 0.2s;
   color: var(--text-1);
+}
+
+#control-dropdown-colors-window ul button,
+#control-dropdown-colors-window-3D ul button {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+#control-dropdown-colors-window ul button[aria-pressed="true"],
+#control-dropdown-colors-window-3D ul button[aria-pressed="true"] {
+  font-weight: bold;
 }
 
 #control-dropdown-colors-window ul li:hover,

@@ -5,7 +5,8 @@ import '/openInterface/interfaces/assets/js/code2blocks/python/utils/rgbMatrix.j
 utils.prototypeBlocks['neopixel.NeoPixel'] = function (type, fields, values, mutations, statementsNode, statement, parent) {
 	const Python2Blocks = window.Python2Blocks;
 	const checkImport = Python2Blocks._imports.has('neopixel');
-	if (!checkImport) {
+	// LEDs of the Alphabot (npAlphabot): not the generic neopixel block, whose pin and name would be different
+	if (!checkImport || parent?.children?.[0]?.text === 'npAlphabot') {
 		return null;
 	}
 
@@ -28,6 +29,8 @@ utils.prototypeBlocks['neopixel.NeoPixel'] = function (type, fields, values, mut
 };
 
 utils.prototypeBlocks['set_neopixel'] = function (index, statementsNode, identifier) {
+	// LEDs of the Alphabot: kept as code (see neopixel.NeoPixel)
+	if (identifier === 'npAlphabot') return null;
 	const rgb = utils.getArgumentList(statementsNode.children);
 	const classVariable = utils.python2Blocks._classes[identifier];
 	const pin = classVariable.pin;

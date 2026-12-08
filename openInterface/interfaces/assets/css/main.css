@@ -1048,6 +1048,66 @@ body.buddy-app .oi-btn-simulator img {
     clip-path: inset(92.5px .5px .5px 64.5px);
 }
 
+/* Selection of several blocks (BlockMultiSelect.js) */
+/* same line as the block selected by Blockly (its colour depends on the theme) */
+/* !important: as the outline of the disabled blocks below, kept dashed */
+.blocklyDraggable.vittaMultiSelected > .blocklyPath:not(.blocklyPathSelected) {
+    stroke: var(--vitta-selected-colour) !important;
+    stroke-width: 3px;
+    stroke-opacity: 1;
+}
+.vittaMultiSelectBox {
+    position: fixed;
+    z-index: 100;
+    border: 2px dashed #ffb300;
+    background: rgba(255, 179, 0, .15);
+    pointer-events: none;
+}
+.vittaMultiSelectBar {
+    position: absolute; /* left, right and bottom: BlockMultiSelect.js */
+    z-index: 15; /* under the flyouts of Blockly (20) */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: fit-content;
+    margin: 0 auto 24px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--bg-0, #fff);
+    color: var(--text-0, #2b2b2b);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .3);
+}
+.vittaMultiSelectBar[hidden] {
+    display: none;
+}
+.vittaMultiSelectBar-through {
+    opacity: .4;
+    pointer-events: none;
+}
+.vittaMultiSelectCount {
+    margin-inline-end: 6px;
+    text-align: center;
+}
+.vittaMultiSelectBar > div {
+    display: flex;
+    min-width: 0;
+}
+.vittaMultiSelectBar button {
+    width: 40px;
+    padding: 0;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+}
+.vittaMultiSelectBar button:hover:not(:disabled),
+.vittaMultiSelectBar button:focus-visible {
+    background: var(--bg-2, #eee);
+}
+
 /* Zoom, centring and screenshot controls of Blockly: darker when hovered. The button on top of them (accessibility.js)
    catches the pointer, so the hover style is on the group. */
 .blocklyZoom > image {

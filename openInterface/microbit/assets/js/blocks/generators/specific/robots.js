@@ -1251,8 +1251,9 @@ Blockly.Python.robots_CutebotPro_setServoAngle = function (block) {
     const index = block.getFieldValue("SERVO");
     const angle = Blockly.Python.valueToCode(block, "ANGLE", Blockly.Python.ORDER_NONE) || "0";
     if (index == 'ALL') {
-        return "for servo in range(4):" + NEWLINE
-            + "  CutebotPro.controlServo(servo + 1, " + angle + ")" + NEWLINE;
+        // function: one call translated back to this block (a for loop would give a loop block around servo 1)
+        Blockly.Python.addFunction('cutebotpro_servo_all', FUNCTIONS_MICROBIT.DEF_CUTEBOTPRO_SERVO_ALL);
+        return "cutebotpro_servo_all(" + angle + ")" + NEWLINE;
     }
     return "CutebotPro.controlServo(" + index + ", " + angle + ")" + NEWLINE;
 };
@@ -1262,11 +1263,11 @@ Blockly.Python.robots_CutebotPro_setServoSpeed = function (block) {
     const index = block.getFieldValue("SERVO");
     let speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_NONE) || "0";
     if (block.getFieldValue("DIR") == 'ANTICLOCKWISE') {
-        speed = "-" + speed
+        speed = "-" + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")")
     }
     if (index == 'ALL') {
-        return "for servo in range(4):" + NEWLINE
-            + "  CutebotPro.controlContinuousServo(servo + 1, " + speed + ")" + NEWLINE;
+        Blockly.Python.addFunction('cutebotpro_continuous_servo_all', FUNCTIONS_MICROBIT.DEF_CUTEBOTPRO_CONTINUOUS_SERVO_ALL);
+        return "cutebotpro_continuous_servo_all(" + speed + ")" + NEWLINE;
     }
     return "CutebotPro.controlContinuousServo(" + index + ", " + speed + ")" + NEWLINE;
 };
@@ -1277,7 +1278,7 @@ Blockly.Python.robots_CutebotPro_setExtendedMotorSpeed = function (block) {
     Blockly.Python.ROBOTS_CUTEBOTPRO_INIT();
     let speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_NONE) || "0";
     if (block.getFieldValue("DIR") == 'ANTICLOCKWISE') {
-        speed = "-" + speed
+        speed = "-" + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")")
     }
     return "CutebotPro.controlExtendedMotor(" + speed + ")" + NEWLINE;
 };
@@ -2171,7 +2172,7 @@ Blockly.Python.robots_wukong_controlMotors = function (block) {
     const motor = block.getFieldValue("MOTOR");
     let speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_NONE) || "0";
     if (dir == "ANTICLOCKWISE") {
-        speed = "-" + speed;
+        speed = "-" + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")");
     }
     if (motor == "BOTH") {
         return "wk.set_motors(1, " + speed + ")" + NEWLINE + "wk.set_motors(2, " + speed + ")" + NEWLINE;
@@ -2268,7 +2269,7 @@ Blockly.Python.robots_buildingBit_controlMotors = function (block) {
     const motor = block.getFieldValue("MOTOR");
     let speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_NONE) || "0";
     if (dir == "ANTICLOCKWISE") {
-        speed = "-" + speed;
+        speed = "-" + (/^[\w.]+$/.test(speed) ? speed : "(" + speed + ")");
     }
     return "superbit.motor_control(superbit." + motor + ", " + speed + ", 0)" + NEWLINE;
 };

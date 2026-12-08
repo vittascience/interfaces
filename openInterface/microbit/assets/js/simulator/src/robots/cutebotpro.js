@@ -435,7 +435,7 @@ function cutebotpro_mod(cutebotpro, modules) {
             setMotorRPM('Left', rpm, direction.v == $loc.DIRECTION_ADVANCE.v ? 'forward' : 'backward');
             setMotorRPM('Right', rpm, direction.v == $loc.DIRECTION_ADVANCE.v ? 'forward' : 'backward');
             return RobotSimulator.delayOnMovement(Math.abs(movementDuration * 1000), () => {
-                RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distance.v);
+                RobotSimulator.snapToDistance(startPosition, distance.v);
             }, wait.v);
         };
 
@@ -563,12 +563,28 @@ function cutebotpro_mod(cutebotpro, modules) {
 
         $loc.controlServo = new Sk.builtin.func(CBP_controlServo);
 
+        // as the library: the speed (-100 to 100) is the angle (0 to 180) of the servo output
         $loc.controlContinuousServo = new Sk.builtin.func(function (self, servo, speed) {
-            throw new Sk.builtin.NotImplementedError("<b>CutebotPro.controlContinuousServo</b> is not yet implemented");
-            speed = $loc._map.tp$call([self, speed, -100, 100, 0, 180]).v;
-            const mod = Simulator.getModuleByKey('mb-cutebotpro-continuousServo' + servo.v);
-            Simulator.setAnimator(mod, mod.id, speed.v);
-            return Sk.builtin.none();
+            const angle = Math.max(0, Math.min(180, (Sk.ffi.remapToJs(speed) + 100) * 180 / 200));
+            const mod = Simulator.getModuleByKey('mb-cutebotpro-servo' + servo.v);
+            if (mod) Simulator.setAnimator(mod, mod.id, angle);
+            return Sk.builtin.none.none$;
+        });
+
+        // motor of the extension port (speed -100 to 100)
+        const setExtendedMotor = function (speed) {
+            $('#mb-cutebotpro-extendedMotor_value').html(speed + ' %');
+            $('#mb-cutebotpro-extendedMotor_anim').css('animation', speed == 0 ? 'none' : 'rotation-' + (speed > 0 ? 'forward' : 'backward') + ' ' + (60 / (Math.abs(speed) / 100 * 200)) + 's infinite linear');
+        };
+
+        $loc.controlExtendedMotor = new Sk.builtin.func(function (self, speed) {
+            setExtendedMotor(Math.max(-100, Math.min(100, Sk.ffi.remapToJs(speed))));
+            return Sk.builtin.none.none$;
+        });
+
+        $loc.stopExtendedMotor = new Sk.builtin.func(function (self) {
+            setExtendedMotor(0);
+            return Sk.builtin.none.none$;
         });
 
         $loc._map = new Sk.builtin.func(function (self, number, in_min, in_max, out_min, out_max) {

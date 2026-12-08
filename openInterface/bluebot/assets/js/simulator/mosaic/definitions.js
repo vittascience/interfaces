@@ -51,52 +51,32 @@ Simulator.Mosaic.addSpecificInitializations = async function () {
             const xml = Blockly.utils.xml.textToDom(xmlText);
             const newBlock = Blockly.Xml.domToBlock(xml, workspace);
 
-            // Si le targetBlock est vide (n'a pas de child blocks)
-            const statementInput = targetBlock.getInput("DO");
-            if (targetBlock.childBlocks_.length === 0) {
-                if (statementInput && statementInput.connection) {
-                    statementInput.connection.connect(newBlock.previousConnection);
-                } else {
-                    console.error("No valid input found on target block to connect to.");
-                }
-            } else {
-                // // Si le targetBlock a des enfants, connecte après le dernier
-                const statementConnection = statementInput.connection;
-                let lastBlock = statementConnection.targetBlock();
-                while (lastBlock && lastBlock.getNextBlock()) {
-                    lastBlock = lastBlock.getNextBlock();
-                }
-
-                // Parcourir jusqu'au dernier bloc
-                let currentBlock = lastBlock;
-                while (currentBlock.getNextBlock()) {
-                    currentBlock = currentBlock.getNextBlock();
-                }
-                lastBlock.nextConnection.connect(newBlock.previousConnection);
+            // statement input of on_start, next connection of the Scratch hat block (scratch_on_start has no DO input)
+            const firstConnection = targetBlock.getInput("DO")?.connection || targetBlock.nextConnection;
+            if (!firstConnection) {
+                console.error("No valid input found on target block to connect to.");
+                return;
             }
+            let lastBlock = firstConnection.targetBlock();
+            while (lastBlock && lastBlock.getNextBlock()) {
+                lastBlock = lastBlock.getNextBlock();
+            }
+            (lastBlock ? lastBlock.nextConnection : firstConnection).connect(newBlock.previousConnection);
         };
 
         const removeAllBlocks = function () {
             const workspace = Main.getWorkSpace();
-            const targetBlock = workspace.getBlockById('G[=T#8yqB70`NFgYq}GP');
+            const targetBlock = workspace.getAllBlocks().find((block) => block.type === 'on_start' || block.type === 'scratch_on_start');
 
             if (!targetBlock) {
                 console.error("Target block not found");
                 return;
             }
 
-            const statementInput = targetBlock.getInput("DO");
-            if (statementInput && statementInput.connection) {
-                let connectedBlock = statementInput.connection.targetBlock();
-
-                // Tant qu'il y a des blocs enfants, on les supprime
-                while (connectedBlock) {
-                    let nextBlock = connectedBlock.getNextBlock();  // Obtenir le bloc suivant avant suppression
-                    connectedBlock.dispose();  // Supprimer le bloc actuel
-                    connectedBlock = nextBlock;  // Passer au bloc suivant
-                }
-            } else {
-                console.error("No 'DO' input or child blocks found.");
+            // dispose() of the first block removes the whole stack below it
+            const firstBlock = targetBlock.getInput("DO") ? targetBlock.getInputTargetBlock("DO") : targetBlock.getNextBlock();
+            if (firstBlock) {
+                firstBlock.dispose();
             }
         };
 

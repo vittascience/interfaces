@@ -38,3 +38,35 @@ Blockly.Python.sensors_cyberpi_get_loudness = function () {
     Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
     return ["cyberpi.get_loudness('maximum')", Blockly.Python.ORDER_ATOMIC];
 };
+
+Blockly.Python.sensors_cyberpi_get_system_info = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return ["cyberpi." + block.getFieldValue("INFO") + "()", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+// Motion sensing
+
+Blockly.Python.sensors_cyberpi_is_motion = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return ["cyberpi.is_" + block.getFieldValue("MOTION") + "()", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+Blockly.Python.sensors_cyberpi_get_motion = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return ["cyberpi." + block.getFieldValue("DATA") + "()", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+Blockly.Python.sensors_cyberpi_get_axis = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return ["cyberpi." + block.getFieldValue("DATA") + "('" + block.getFieldValue("AXIS") + "')", Blockly.Python.ORDER_FUNCTION_CALL];
+};
+
+Blockly.Python.sensors_cyberpi_reset_rotation = function (block) {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi.reset_rotation('" + block.getFieldValue("AXIS") + "')" + NEWLINE;
+};
+
+Blockly.Python.sensors_cyberpi_reset_yaw = function () {
+    Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
+    return "cyberpi.reset_yaw()" + NEWLINE;
+};

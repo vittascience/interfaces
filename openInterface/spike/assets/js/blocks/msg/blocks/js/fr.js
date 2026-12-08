@@ -9,7 +9,7 @@ Blockly.Msg['DISPLAY_SHOW_LEDS_TOOLTIP'] = "Permet de changer la couleur des LED
 Blockly.Msg['DISPLAY_SET_PIXEL_TITLE'] = "%1 contrôler la led x %2 y %3 %4";
 Blockly.Msg['DISPLAY_SET_PIXEL_TOOLTIP'] = "Permet de changer la couleur d'une LED de la matrice 3x3.";
 Blockly.Msg['DISPLAY_SET_INTENSITY_TITLE'] = "%1 régler l'intensité %2 %";
-Blockly.Msg['DISPLAY_SET_INTENSITY_TOOLTIP'] = "Permet de changer l'intensité lumineuse des LEDqsde la matrice 3x3.";
+Blockly.Msg['DISPLAY_SET_INTENSITY_TOOLTIP'] = "Permet de changer l'intensité lumineuse des LED de la matrice 3x3.";
 
 // Actuators
 Blockly.Msg['ACTUATORS_START_MOTOR_CONTINUOUS_TITLE'] = "%1 démarrer le moteur %2 vitesse %3 % en continu";
@@ -17,7 +17,7 @@ Blockly.Msg['ACTUATORS_START_MOTOR_CONTINUOUS_TOOLTIP'] = "Démarre le moteur da
 Blockly.Msg['ACTUATORS_START_MOTOR_FOR_TIME_TITLE'] = "%1 démarrer le moteur %2 vitesse %3 % pendant %4 secondes";
 Blockly.Msg['ACTUATORS_START_MOTOR_FOR_TIME_TOOLTIP'] = "Démarre le moteur dans la direction spécifiée à la vitesse donnée pendant la durée spécifiée.";
 Blockly.Msg['ACTUATORS_MOVE_MOTOR_TO_POSITION_TITLE'] = "%1 déplacer le moteur à la position %2 ° vitesse %3 %";
-Blockly.Msg['ACTUATORS_MOVE_MOTOR_TO_POSITION_TOOLTIP'] = "Déplace le moteur à la position spécifiée à la vitesse donnés.";
+Blockly.Msg['ACTUATORS_MOVE_MOTOR_TO_POSITION_TOOLTIP'] = "Déplace le moteur à la position spécifiée à la vitesse donnée.";
 Blockly.Msg['ACTUATORS_STOP_MOTOR_TITLE'] = "%1 arrêter le moteur";
 Blockly.Msg['ACTUATORS_STOP_MOTOR_TOOLTIP'] = "Arrête le moteur.";
 Blockly.Msg['ACTUATORS_MOVE_MOTORS_BY_DEGREES_TITLE'] = "%1 déplacer le moteur %2 de %3 ° vitesse %4 %";
@@ -25,7 +25,7 @@ Blockly.Msg['ACTUATORS_MOVE_MOTORS_BY_DEGREES_TOOLTIP'] = "Déplace le moteur du
 
 // Communication
 Blockly.Msg['COMMUNICATION_SPEECH_SYNTHESIS_SAY_TITLE'] = 'dire %1 en %2';
-Blockly.Msg['COMMUNICATION_SPEECH_SYNTHESIS_SAY_TOOLTIP'] = 'Permet de faire parler le prériphérique utilisé dans la langue spécifiée.';
+Blockly.Msg['COMMUNICATION_SPEECH_SYNTHESIS_SAY_TOOLTIP'] = 'Permet de faire parler le périphérique utilisé dans la langue spécifiée.';
 Blockly.Msg['COMMUNICATION_SERIAL_WRITE_TITLE'] = 'écrire dans la console %1';
 Blockly.Msg['COMMUNICATION_SERIAL_WRITE_TOOLTIP'] = 'Permet d\'écrire des données dans le port série.';
 Blockly.Msg['COMMUNICATION_SERIAL_WRITE_WITH'] = 'avec';
@@ -43,7 +43,7 @@ Blockly.Msg['IO_WAIT_SECOND'] = 'seconde(s)';
 Blockly.Msg['IO_WAIT_MILLISECOND'] = 'milliseconde(s)';
 Blockly.Msg['IO_WAIT_MICROSECOND'] = 'microseconde(s)';
 Blockly.Msg['IO_WAIT_UNTIL_TITLE'] = 'attendre jusqu\'à %1';
-Blockly.Msg['IO_WAIT_UNTIL_TOOLTIP'] = 'Arrête l\'excution du code jusqu\'à ce que la condition soit satisfaite.';
+Blockly.Msg['IO_WAIT_UNTIL_TOOLTIP'] = 'Arrête l\'exécution du code jusqu\'à ce que la condition soit satisfaite.';
 Blockly.Msg['IO_INITCHRONOMETER_TITLE'] = 'remettre le chronomètre à 0';
 Blockly.Msg['IO_INITCHRONOMETER_TOOLTIP'] = 'Initialise un chronomètre à 0 (en secondes).';
 Blockly.Msg['IO_GETCHRONOMETER_TITLE'] = 'valeur du chronomètre en %1';

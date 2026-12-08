@@ -109,7 +109,8 @@ Simulator.Mosaic.groveRegex = {
 	"mhz19-temp": /mhz19_/gi,
 	"remote": /remoteNEC_getButton\(/gi,
 	"mpx5700": /mpx5700_readPressure\((A[0-9]{1,2})/gi,
-	"groveUV": /getUVindex\((A[0-9]{1,2})/g,
+	"groveUV": /(?:getUVindex\(|PIN_UV_SENSOR_)(A[0-9]{1,2})/g,
+	"groveEarClip": /PIN_EAR_CLIP_HEART_RATE_SENSOR_(A[0-9]{1,2})/g,
 	"i2cMotor1": /motor_speed\(1/gi,
 	"i2cMotor2": /motor_speed\(2/gi,
 	"i2cMotorStepper": /motor_StepperRun\(/gi,
@@ -944,4 +945,21 @@ Simulator.Mosaic.specific = {
 			}
 		},
 	]
+};
+/**
+ * Pins given by a name (#define CAPTEUR A0, const int BOUTON = 4, int led = 13) replaced by their value in the calls of
+ * the pin functions, to find the simulated modules (Simulator._getDetectionCode).
+ * @param {string} code
+ * @returns {string}
+ */
+Simulator.Mosaic.resolvePinConstants = function (code) {
+	const values = {};
+	for (const match of code.matchAll(/^\s*#define\s+([A-Za-z_]\w*)\s+((?:A|D)?\d{1,2})\s*$/gm)) values[match[1]] = match[2];
+	for (const match of code.matchAll(/^\s*(?:const\s+)?(?:static\s+)?(?:unsigned\s+)?(?:int|byte|uint8_t|short|long)\s+([A-Za-z_]\w*)\s*=\s*((?:A|D)?\d{1,2})\s*;/gm)) {
+		values[match[1]] = values[match[1]] || match[2];
+	}
+	const names = Object.keys(values);
+	if (!names.length) return code;
+	const pinCall = new RegExp(`\\b(digitalRead|digitalWrite|analogRead|analogWrite|pinMode|digitalPinToInterrupt|tone|noTone)\\(\\s*(${names.join('|')})\\b`, 'g');
+	return code.replace(pinCall, (all, func, name) => `${func}(${values[name]}`);
 };

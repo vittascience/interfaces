@@ -298,7 +298,11 @@ class ToolboxManager {
             if (categories !== null) {
                 for (var i = 0; i < categories.length; i++) {
                     const catContent = baseContents ? baseContents[categories[i].toolboxitemid] : null;
-                    const subCatContent = subcategories ? subcategories[categories[i].toolboxitemid] : null;
+                    // sub-categories: from the "subcategories" of the toolbox, else written in the category (contents),
+                    // which _cloneCategoryForPush empties (TI-83 code toolbox)
+                    const inlineSubCategories = Array.isArray(categories[i].contents) && categories[i].contents.some(item => item.kind === 'category')
+                        ? categories[i].contents : null;
+                    const subCatContent = (subcategories && subcategories[categories[i].toolboxitemid]) || inlineSubCategories;
                     if (ToolboxManager.hasToBeAdded(categories[i])) {
                         this._pushCategoryContent(categories[i], catContent, subCatContent);
                     } else {
@@ -433,9 +437,11 @@ class ToolboxManager {
                 this._disableBlocksAccordingToBoard(subCategoryContent, subCat.onlyBoards);
                 continue;
             }
+            // path of the sub-categories to create in the tree before the first block (_pushItem)
+            const subCatPath = subCat ? [{ parentCategoryId: category.toolboxitemid, categoryId: subCategoryId, subCat }] : [];
             if (Array.isArray(subCategoryContent)) {
                 this._pushContentItems(subCategoryContent, {
-                    category, categoryId: subCategoryId, subCat, subCatContent, state
+                    category, categoryId: subCategoryId, parentCategoryId: category.toolboxitemid, subCat, subCatContent, subCatPath, state
                 });
 
                 continue;
@@ -444,8 +450,9 @@ class ToolboxManager {
                 for (const [nestedSubCategoryId, nestedItems] of Object.entries(subCategoryContent)) {
                     if (!Array.isArray(nestedItems)) continue;
                     const nestedSubCat = this._getSubCategoryById(subCatContent, nestedSubCategoryId);
+                    const nestedPath = nestedSubCat ? [...subCatPath, { parentCategoryId: subCategoryId, categoryId: nestedSubCategoryId, subCat: nestedSubCat }] : subCatPath;
                     this._pushContentItems(nestedItems, {
-                        category, categoryId: nestedSubCategoryId, subCat: nestedSubCat, subCatContent, state
+                        category, categoryId: nestedSubCategoryId, parentCategoryId: subCategoryId, subCat: nestedSubCat, subCatContent, subCatPath: nestedPath, state
                     });
                 }
             }

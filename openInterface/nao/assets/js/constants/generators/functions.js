@@ -44,7 +44,6 @@ def game_mental_math_play(operation):
         if random_number_a < random_number_b:
             random_number_a, random_number_b = random_number_b, random_number_a
         tts.say(("Combien font {a} moins {b} ?".format(a=random_number_a, b=random_number_b)))
-        print(random_number_a, random_number_b)
         return random_number_a - random_number_b
     elif operation == "random":
         random_operation = random.choice(["add", "sub"])

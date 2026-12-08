@@ -16,7 +16,7 @@ var UserManager = (function () {
     }
 
     /**
-     * Offline (interface from the cache of /interfaces-sw.js): badge next to the project name, the actions needing an
+     * Offline (interface from the cache of /interfaces-sw.js): orange crossed-out wifi badge (fa-wifi-slash is Pro only) next to the project name, the actions needing an
      * account hidden (css: body.interface-offline)
      */
     function showOffline() {
@@ -25,7 +25,7 @@ var UserManager = (function () {
         if (name && !document.querySelector('#offline-badge')) {
             const label = typeof i18next !== 'undefined' ? i18next.t('code.topbar.label.offline') : 'Offline';
             const tooltip = typeof i18next !== 'undefined' ? i18next.t('notifications.offline') : '';
-            name.parentElement.insertAdjacentHTML('beforeend', `<span id="offline-badge" class="badge rounded-pill bg-secondary ms-1" role="img" aria-label="${label}" title="${label} : ${tooltip}"><i class="fas fa-wifi" aria-hidden="true"></i></span>`);
+            name.parentElement.insertAdjacentHTML('beforeend', `<span id="offline-badge" class="badge rounded-pill ms-1" style="background-color: var(--vitta-orange-dark, #ca7510);" role="img" aria-label="${label}" title="${label} : ${tooltip}"><span class="position-relative d-inline-block" aria-hidden="true"><i class="fas fa-wifi"></i><i class="fas fa-slash position-absolute top-50 start-50 translate-middle"></i></span></span>`);
         }
     }
     window.addEventListener('offline', showOffline);
@@ -66,6 +66,9 @@ var UserManager = (function () {
                         }
                     }
                     Manager.isLoadedUser = true;
+                    // mobile app: offline, its bridge answers this request from the saved session, so the error
+                    // branch below never runs and the badge would only show on a later 'offline' event
+                    if (!navigator.onLine) showOffline();
                     resolve("done");
                 },
                 error: function (response) {

@@ -8,14 +8,14 @@ const $builtinmodule = function () {
 
 
     const say = function (text, lang) {
-        return new Sk.misceval.promiseToSuspension(new Promise(async function (resolve) {
+        return new Sk.misceval.promiseToSuspension(new Promise(async function (resolve, reject) {
             const _text = Sk.ffi.remapToJs(text);
             const _lang = Sk.ffi.remapToJs(lang).toLowerCase();
 
             // Vérifie que le synthétiseur n'est pas déjà en train de parler
             if (speech_synthesis.synth.speaking) {
                 console.error("speechSynthesis.speaking");
-                return;
+                return resolve();
             }
 
             // Crée l'instance de SpeechSynthesisUtterance avec le texte fourni
@@ -38,8 +38,8 @@ const $builtinmodule = function () {
             );
 
             if (filteredVoices.length === 0) {
-                console.error("Aucune voix trouvée pour la langue :", _lang);
-                return;
+                // no voice in this browser: the program stops with a message instead of waiting forever
+                return reject(new Sk.builtin.RuntimeError(i18next.t('code.simulator.messages.noVoice', { lang: _lang, defaultValue: `No voice for the language "${_lang}" in this browser` })));
             }
 
             // Utilise la première voix correspondante

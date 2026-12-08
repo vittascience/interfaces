@@ -140,6 +140,8 @@ function createRegularFromSSO($legacyUser, $userData, $entityManager, $sso = nul
     $entityManager->persist($userRegular);
     $entityManager->flush();
 
+    \Shop\Affiliate::attach((int) $legacyUser->getId(), 'signup');
+
     return [
         'isUserAdded' => true,
         "userRegular" => $userRegular,

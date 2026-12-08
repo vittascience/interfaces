@@ -138,6 +138,7 @@ const $builtinmodule = function () {
         $loc.beep = fn("beep", function (self, freq, duration, volume) {
             Simulator.audioContext = Simulator.audioContext || new (window.AudioContext || window.webkitAudioContext)();
             const context = Simulator.audioContext;
+            context.resume(); // suspended by the simulator at each run
             const gain = context.createGain();
             gain.gain.value = 0.3 * js(volume) / 100 * masterVolume / 100; // full volume is too loud in a browser
             gain.connect(context.destination);

@@ -41,6 +41,7 @@ const BlockExtensions = {
     _loadedKey: null,
     _project: undefined,
     _listenedContainer: null,
+    _shownIds: new Set(),
 
     /**
      * Translate a key of code.blockExtensions (texts of the extensions panel, common to the interfaces).
@@ -471,11 +472,21 @@ const BlockExtensions = {
                 ...extensions.filter(({ ext }) => !isInRobots(ext)).map(toSubCategory),
                 ...suggestions.map(ext => subCategory('block_extensions_add_' + ext.id, ext.name, 'fa-plus'))]
         };
-        // Show the extensions in use right away.
-        if (extensions.length || suggestions.length) category.expanded = 'true';
+        // Show the extensions just added right away, the category without new extension stays as it is.
+        const shownIds = this._shownIds;
+        this._shownIds = new Set(this._extensions.map(ext => ext.id));
+        const blocklyToolbox = toolbox._workspace.getToolbox();
+        const hasToExpand = (categoryId, items) => {
+            if (!items.length) return false;
+            if (searching || items.some(({ ext }) => !shownIds.has(ext.id))) return true;
+            const item = blocklyToolbox && blocklyToolbox.getToolboxItemById(categoryId);
+            return !!item && item.isCollapsible() && item.isExpanded();
+        };
+        const robots = extensions.filter(({ ext }) => isInRobots(ext));
+        if (suggestions.length || hasToExpand('block_extensions', extensions.filter(({ ext }) => !isInRobots(ext)))) category.expanded = 'true';
         const separatorIndex = content.findIndex(item => item.kind === 'sep');
         if (category.contents.length) content.splice(separatorIndex === -1 ? content.length : separatorIndex, 0, category);
-        if (robotsCategory) this._pushRobots(toolbox, robotsCategory, extensions.filter(({ ext }) => isInRobots(ext)).map(toSubCategory), searching || restricted);
+        if (robotsCategory) this._pushRobots(toolbox, robotsCategory, robots.map(toSubCategory), searching || restricted, hasToExpand('robots', robots));
         // The blocks of the interface are added like those of its categories (shadows of the blockDB, board restrictions).
         for (const { ext, groups } of extensions) {
             for (const group of groups) {
@@ -494,8 +505,9 @@ const BlockExtensions = {
      * @param {Object} definition category of the interface
      * @param {Array<Object>} robots sub-categories
      * @param {boolean} noManage searching, or toolbox restricted: no "Manage robots" (nor category without robot)
+     * @param {boolean} expanded
      */
-    _pushRobots(toolbox, definition, robots, noManage) {
+    _pushRobots(toolbox, definition, robots, noManage, expanded) {
         const content = toolbox._getToolboxTreeContent();
         let category = content.find(item => item.toolboxitemid === 'robots');
         if (!category) {
@@ -513,7 +525,7 @@ const BlockExtensions = {
             style: definition.style, cssConfig: { icon: 'icon_blockly fas fa-plus' }, contents: []
         };
         category.contents.unshift(...(noManage ? [] : [manage]), ...robots);
-        if (robots.length) category.expanded = 'true';
+        if (expanded) category.expanded = 'true';
     },
 
     /**

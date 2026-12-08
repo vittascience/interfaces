@@ -1420,6 +1420,11 @@
     "noCodeToBlocksWarning": "Ручной код не может быть преобразован в блоки: если вы вернетесь в режим блоков, он будет заменен кодом блоков при следующем изменении. Продолжить?",
     "placeholderError": "Пожалуйста, заполните все поля ___ перед запуском программы",
     "nameError": "Проверьте правильность имени функции",
+    "pythonSyntaxError": "Синтаксическая ошибка Python: проверьте в этой строке (или в предыдущей) \":\" в конце if/for/while/def, отступы, скобки и кавычки.",
+    "webPreview": {
+        "showConsole": "Показать консоль",
+        "hideConsole": "Скрыть консоль"
+    },
     "rewriteSpecialChar": "Переименуйте переменную без специальных символов в строке ",
     "serialAPI": {
       "allowSerial": "Разрешите #enable-experimental-web-platform-features в 'chrome://flags/' для открытия последовательного порта.",
@@ -1428,6 +1433,10 @@
       "boardConnected": "Подключение к последовательному порту успешно!",
       "serialPortClosed": "Последовательный порт успешно закрыт!",
       "boardDisconnected": "Плата была отключена.",
+      "raspberrypiInvalidHostname": "[Raspberry Pi] Недопустимое имя хоста. Укажите имя хоста или IP-адрес Raspberry Pi в блоке «[Сервер Raspberry Pi] имя хоста».",
+      "raspberrypiConnecting": "[Raspberry Pi] Подключение к хосту {{host}}…",
+      "raspberrypiConnected": "[Raspberry Pi] Подключено к хосту: {{host}}",
+      "raspberrypiConnectionFailed": "[Raspberry Pi] Не удалось подключиться к хосту «{{host}}».",
       "raspberrypiDisconnected": "Raspberry Pi был отключен.",
       "boardMustBeConnectedForDownload": "Плата должна быть подключена к последовательному порту для загрузки программы.",
       "boardMustBeConnectedForREPL": "Плата должна быть подключена к последовательному порту для открытия REPL Micropython.",
@@ -1447,6 +1456,7 @@
       "checkBoardSettings": "Выберите правильную плату в настройках и параметрах платы.",
       "flashFailed": "Передача кода не удалась.",
       "boardNotResponding": "Плата не отвечает: убедитесь, что робот включён.",
+      "cyberpiOldFirmware": "Прошивка CyberPi слишком старая для блоков LAN: обновите её с помощью mBlock, затем снова загрузите программу.",
       "baudrateError": "Ошибка при чтении данных с последовательного порта. Попробуйте изменить скорость передачи (baudrate) в настройках консоли.",
       "firmwareWarning": "Внимание, чтобы использовать все функции этого интерфейса с платой STM32, обновите прошивку MicroPython до версии 1.17, следуя этому руководству: <a href=\"https://fr.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Обновление прошивки</a>",
       "compiling": "Компиляция... Это может занять несколько секунд...",
@@ -1754,6 +1764,7 @@
         "importAdacraft": "Импортировать проект с компьютера",
         "synchronizeArduino": "Синхронизировать код C++ с блоками",
         "synchronizePython": "Синхронизировать код Python с блоками",
+        "synchronizeWeb": "Синхронизировать код HTML, CSS и JavaScript с блоками",
         "disableSynchronize": "Код не отличается",
         "alreadySynchronize": "Код уже синхронизирован",
         "disableConnectBoard": "Ваш браузер не поддерживает эту функцию",
@@ -1985,6 +1996,7 @@
         "axeY": "<i class=\"fas fa-ruler-combined\"></i> Шкала по оси Y",
         "axeYShort": "Ось Y",
         "buttons": {
+          "settings": "Настройки консоли",
           "datasToShow": "<span class=\"fa fa-chart-line\"></span> Данные для отображения: ",
           "datasToShowShort": "<span class=\"fa fa-chart-line\"></span> Данные: ",
           "valuesToShow": "<span class=\"fa fa-filter\"></span> Количество значений: ",
@@ -2053,6 +2065,9 @@
           "selectBoard": "Выбрать плату",
           "boardView": "Просмотр симулированной платы",
           "describeBoard": "Описание состояния платы",
+          "boardButton": "Кнопка",
+          "boardLogo": "Сенсорный логотип",
+          "boardPin": "Контакт",
           "stateEmpty": "Выход еще не изменился: запустите программу.",
           "stateOn": "высокий",
           "stateOff": "низкий",
@@ -2103,11 +2118,14 @@
         }
       },
       "messages": {
+        "senseHatRequired": "Выберите плату «Sense HAT» в списке плат симулятора, чтобы использовать эти блоки.",
         "start": "Запуск симуляции",
         "stop": "Остановка симуляции",
         "module": "Модуль",
         "importError": "еще не реализован в симуляторе.</br>Вы всё равно можете загрузить этот код на устройство, чтобы увидеть его работу в реальности.",
         "sentData": "Отправленные данные:",
+        "niryoPoseOutOfRange": "Позиция вне досягаемости робота Niryo.",
+        "photonFollowLineRobotOnly": "Следование по линии недоступно в симуляторе: отправьте программу на робота Photon.",
         "crash": "Включён режим предотвращения сбоев: это происходит, если в вашем коде есть бесконечный цикл без вызова функции sleep(). Исправьте код и попробуйте снова.",
         "variables-panel-msg": "В этой программе нет переменных",
         "replaySimulator": "Перезапустите симулятор, чтобы отправить данные",
@@ -2640,6 +2658,7 @@
         },
         "searchPlaceholder": "Поиск проекта",
         "categories": {
+          "pendingSync": "Ожидает синхронизации",
           "public": "&nbsp;Публичные",
           "private": "&nbsp;Личные",
           "userTitle": "Мои проекты",
@@ -2766,6 +2785,7 @@
       },
       "microbitBLE": {
         "title": "Как подключить ваш Micro:bit V2?",
+        "dontShowAgain": "Больше не показывать",
         "content": "Чтобы перевести плату Micro:bit V2 в режим <strong>сопряжения</strong>, одновременно нажмите кнопки <strong>A</strong> и <strong>B</strong>. Удерживая их, нажмите и отпустите кнопку <strong>reset</strong> на <strong>обратной стороне платы</strong>, пока не загорятся все светодиоды на экране. Несколько светодиодов матрицы загораются. Появляется логотип Bluetooth, затем светодиоды образуют узор. Плата Micro:bit теперь в режиме <strong>сопряжения</strong>."
       }
     },
@@ -3673,6 +3693,7 @@
         "rgpdInfoClose": "Закрыть информацию о GDPR"
       },
       "edgeDevice": {
+        "paramTitle": "Параметры",
         "title": "Микроконтроллер",
         "deviceConnection": "Подключить плату",
         "deviceDisconnection": "Отключить плату",
@@ -3963,6 +3984,7 @@
       }
     },
     "aiTextInterface": {
+      "temperatureGauge": "Шкала температуры",
       "quickPrompts": {
         "length": 91,
         "text": [
@@ -4191,6 +4213,7 @@
         "clear": "Очистить",
         "regenerate": "Перегенерировать",
         "send": "Отправить",
+        "stop": "Остановить генерацию",
         "tuto": "Учебник",
         "report": "Пожаловаться",
         "moderation": "Модерация",
@@ -4399,7 +4422,7 @@
           "contextLength": "32k токенов",
           "availableState": "Скоро будет доступна!"
         },
-        "mistral-small-3.2-24b-instruct-2506": {
+        "mistral-small-3-2-24b-instruct-2506": {
           "description": "Компактная, быстрая модель для повседневных задач."
         },
         "mistral-medium-3-5": {
@@ -4614,6 +4637,7 @@
       }
     },
     "imageGenerate": {
+      "collapsePanel": "Свернуть панель",
       "editor": {
         "imagePrompt": "Опишите, что вы хотите видеть на изображении",
         "negativePrompt": "Опишите, чего не должно быть на изображении",
@@ -6734,6 +6758,7 @@
           }
         },
         "warning-message": "Загрузка проектов ...",
+        "offline": "Нет подключения к интернету. Открыть можно только проекты, сохранённые на этом устройстве.",
         "no-project": "Проекты не найдены.",
         "toggle-all": "Открыть/закрыть все подкатегории",
         "localSelection": {
@@ -6773,6 +6798,7 @@
           },
           "messages": {
             "saveConnect": "Чтобы сохранить проект, войдите в систему.",
+            "offline": "Нет подключения к интернету: сохранение в аккаунте станет доступно после восстановления соединения. Скрипт по-прежнему можно скачать.",
             "success": {
               "new": "Новый проект успешно создан!",
               "already": "Проект уже сохранён",
@@ -7506,7 +7532,7 @@
       "sync": {
         "content": {
           "warn": {
-            "question": "Вы уверены, что хотите синхронизировать режим Python с блоками?",
+            "question": "Вы уверены, что хотите синхронизировать код с блоками?",
             "hint": "Вы потеряете все сделанные вручную изменения."
           }
         },

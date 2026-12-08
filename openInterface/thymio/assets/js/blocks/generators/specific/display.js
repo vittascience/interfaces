@@ -14,8 +14,10 @@ Blockly.Python.display_timer_flash_led = function (block) {
     const red = Math.round(color[0]*32/255);
     const green = Math.round(color[1]*32/255);
     const blue = Math.round(color[2]*32/255);
-	const timer = Blockly.Python.valueToCode(block, "TIME", Blockly.Python.ORDER_NONE) || '0'
-	Blockly.Python.addInit('leds_flash', `nf_leds_top(${red}, ${green}, ${blue})\nnf_leds_bottom_right(${red}, ${green}, ${blue})\nnf_leds_bottom_left(${red}, ${green}, ${blue})\ntimer_period[0] = ${timer*1000}`);
+	const timer = Blockly.Python.valueToCode(block, "TIME", Blockly.Python.ORDER_MULTIPLICATIVE) || '0';
+	// literal: computed here; variable or expression: computed by the robot
+	const period = isNaN(Number(timer)) ? `${timer} * 1000` : Math.round(Number(timer) * 1000);
+	Blockly.Python.addInit('leds_flash', `nf_leds_top(${red}, ${green}, ${blue})\nnf_leds_bottom_right(${red}, ${green}, ${blue})\nnf_leds_bottom_left(${red}, ${green}, ${blue})\ntimer_period[0] = ${period}`);
 	Blockly.Python.addInit('waiting', 'waiting = 1');
 	Blockly.Python.addPowerOn(`timer0_flash_led`, `@onevent\ndef timer0():${NEWLINE}  global nf_leds_top, waiting, nf_leds_bottom_right, nf_leds_bottom_left\n  if waiting == 1:\n    nf_leds_top(0, 0, 0)\n    nf_leds_bottom_right(0, 0, 0)\n    nf_leds_bottom_left(0, 0, 0)\n    waiting = 0\n  else:\n    nf_leds_top(${red}, ${green}, ${blue})\n    nf_leds_bottom_right(${red}, ${green}, ${blue})\n    nf_leds_bottom_left(${red}, ${green}, ${blue})\n    waiting = 1`)
 	return "";

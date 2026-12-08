@@ -43,7 +43,7 @@ var $builtinmodule = function () {
 		$loc.ROT_ROLL = new Sk.builtin.int_(3);
 		$loc.ROT_PITCH = new Sk.builtin.int_(4);
 		$loc.ROT_YAW = new Sk.builtin.int_(5);
-	});
+	}, 'ShiftPose', []);
 
 	niryo.NiryoRosWrapper = new Sk.misceval.buildClass(niryo, function ($gbl, $loc) {
 		$loc.__init__ = new Sk.builtin.func(function (self) {
@@ -54,8 +54,15 @@ var $builtinmodule = function () {
 			return new Sk.builtin.none();
 		});
 
+		// breakpoint of the real robot (pauses until the user resumes): nothing to wait for in the simulator
+		$loc.break_point = new Sk.builtin.func(function (self) {
+			return new Sk.builtin.none();
+		});
+
 		$loc.move_joints = new Sk.builtin.func(function (self, j1, j2, j3, j4, j5, j6) {
-			if (niryoSimulator.isRunning) return;
+			// self + the 6 joints: a clear TypeError instead of a frozen program
+			Sk.builtin.pyCheckArgsLen('move_joints', arguments.length, 7, 7);
+			if (niryoSimulator.isRunning) return Sk.builtin.none.none$;
 			const poll = async (resolve, reject) => {
 				niryoSimulator.isRunning = true;
 				await niryoSimulator.sendTrajectory([j1.v, j2.v, j3.v, j4.v, j5.v, j6.v]);
@@ -72,7 +79,7 @@ var $builtinmodule = function () {
 		});
 
 		$loc.move_to_sleep_pose = new Sk.builtin.func(function (self) {
-			if (niryoSimulator.isRunning) return;
+			if (niryoSimulator.isRunning) return Sk.builtin.none.none$;
 			const poll = async (resolve, reject) => {
 				niryoSimulator.isRunning = true;
 				await niryoSimulator.sendTrajectory([0, 0.5, -1.249, 0, 0, 0]);
@@ -89,8 +96,14 @@ var $builtinmodule = function () {
 		});
 
 		$loc.move_pose = new Sk.builtin.func(function (self, x, y, z, roll, pitch, yaw) {
+			Sk.builtin.pyCheckArgsLen('move_pose', arguments.length, 7, 7);
 			const poll = async (resolve, reject) => {
-				const pose = await niryoSimulator.computeInverseKinematics([x.v, y.v, z.v, roll.v, pitch.v, yaw.v]);
+				let pose;
+				try {
+					pose = await niryoSimulator.computeInverseKinematics([x.v, y.v, z.v, roll.v, pitch.v, yaw.v]);
+				} catch (e) {
+					return reject(new Sk.builtin.ValueError(jsonPath('code.simulator.messages.niryoPoseOutOfRange')));
+				}
 				await niryoSimulator.sendTrajectory(pose);
 				setTimeout(() => {
 					resolve();
@@ -104,8 +117,13 @@ var $builtinmodule = function () {
 		});
 
 		$loc.move_linear_pose = new Sk.builtin.func(function (self, x, y, z, roll, pitch, yaw) {
+			Sk.builtin.pyCheckArgsLen('move_linear_pose', arguments.length, 7, 7);
 			const poll = async (resolve, reject) => {
-				await niryoSimulator.computeInverseKinematics([x.v, y.v, z.v, roll.v, pitch.v, yaw.v]);
+				try {
+					await niryoSimulator.computeInverseKinematics([x.v, y.v, z.v, roll.v, pitch.v, yaw.v]);
+				} catch (e) {
+					return reject(new Sk.builtin.ValueError(jsonPath('code.simulator.messages.niryoPoseOutOfRange')));
+				}
 				const pose = [x.v, y.v, z.v, roll.v, pitch.v, yaw.v];
 				await niryoSimulator.sendTrajectory(pose, true);
 				setTimeout(() => {
@@ -430,7 +448,7 @@ var $builtinmodule = function () {
 			Simulator.setSliderValue('conveyor', 0);
 			return new Sk.builtin.none();
 		});
-	});
+	}, 'NiryoRosWrapper', []);
 
 	
 

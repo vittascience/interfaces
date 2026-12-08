@@ -11,25 +11,26 @@ Blockly.Python.communication_setup_logs = function () {
     Blockly.Python.addInit('log_file', 'flash.set_filename("DATA", "CSV")');
 };
 
+// values of the block, evaluated on the board (sensors, variables, texts)
 Blockly.Python.communication_extract_logs_data = function (block) {
-    const labelArray = [];
-    for (let i = 1; i < block.itemCount_ + 1; i++) {
-        const label = Blockly.Python.valueToCode(block, "ADD" + (i - 1), Blockly.Python.ORDER_NONE);
-        labelArray.push(label.replaceAll("'", ""));
+    const values = [];
+    for (let i = 0; i < block.itemCount_; i++) {
+        values.push("str(" + (Blockly.Python.valueToCode(block, "ADD" + i, Blockly.Python.ORDER_NONE) || "''") + ")");
     }
-    return labelArray;
+    return values;
 };
 
 Blockly.Python.communication_log_setLabel = function (block) {
     Blockly.Python.communication_setup_logs();
-    const labels = Blockly.Python.communication_extract_logs_data(block);
-    return `flash.write_line("${labels.join(",")}")` + NEWLINE;
+    const values = Blockly.Python.communication_extract_logs_data(block);
+    return `flash.write_line(",".join([${values.join(", ")}]))` + NEWLINE;
 };
 
 Blockly.Python.communication_log_addData = Blockly.Python.communication_log_setLabel;
 
 Blockly.Python.communication_log_deleteLogs = function () {
     Blockly.Python.communication_setup_logs();
+    Blockly.Python.addImport('utime', IMPORT_UTIME);
     Blockly.Python.addFunction('log_erase', FUNCTIONS_STEAMI.DEF_LOG_ERASE);
     return 'log_erase()' + NEWLINE;
 

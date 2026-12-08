@@ -340,7 +340,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 "name": "COM",
                 "options": [
                     ["%{BKY_IO_ON_COM_RC5}", "rc5"],
-                    ["%{BKY_IO_ON_COM_IR}", "prox_com"],
+                    ["%{BKY_IO_ON_COM_IR}", "prox_comm"],
                 ]
             },
         ],

@@ -190,28 +190,16 @@ utils.prototypeBlocks['cyberpi.console.print'] = function (type, identifier, val
 };
 
 utils.prototypeBlocks['cyberpi.console.println'] = function (type, identifier, values, mutations, statementsNode, statement) {
-	let text = null;
-	let newline = 0;
-	let mutation = false;
-	const extractNewline = (node) => {
-		if (node && node.type === 'string') {
-			const stringText = utils.extractString(node);
-			const newLine = stringText.text.split('\\n').length;
-			if (newLine > 0) {
-				return newLine;
-			}
-		}
-		return 0;
-	};
-	if (statementsNode && statementsNode.length > 0) {
-		if (statementsNode[0].type === 'binary_operator') {
-			const binaryOperator = statementsNode[0].children;
-			text = binaryOperator[0];
-
-			const newlineNode = extractNewline(binaryOperator[2]);
-			if (newlineNode > 0) {
-				newline = newlineNode;
-				mutation = true;
+	let text = statementsNode && statementsNode[0];
+	// println adds a newline by itself, the block adds the others at the end of the text: println(text + "\n")
+	let newline = 1;
+	if (text && text.type === 'binary_operator') {
+		const [left, operator, right] = text.children;
+		if (operator.type === '+' && right.type === 'string') {
+			const suffix = utils.extractString(right)?.text ?? '';
+			if (/^(\\n)*$/.test(suffix)) {
+				text = left;
+				newline += suffix.length / 2;
 			}
 		}
 	}
@@ -220,7 +208,7 @@ utils.prototypeBlocks['cyberpi.console.println'] = function (type, identifier, v
 		type: 'cyberpi_console_print',
 		fields: { NEWLINES: newline },
 		values: { TEXT: null },
-		mutations: { newlines: mutation },
+		mutations: { newlines: true },
 		statementsNode: { TEXT: text || { type: 'string', text: '', children: [] } },
 		statements: null,
 	};
@@ -408,9 +396,10 @@ utils.prototypeBlocks['cyberpi.table.add'] = function (type, identifier, values,
 	const defaultY = { type: 'integer', text: '0' };
 	const defaultData = { type: 'integer', text: '0' };
 
-	const dataArg = statementsNode && statementsNode[0] ? statementsNode[0] : defaultData;
-	const xArg = statementsNode && statementsNode[1] ? statementsNode[1] : defaultX;
-	const yArg = statementsNode && statementsNode[2] ? statementsNode[2] : defaultY;
+	// cyberpi.table.add(row, column, data), as generated
+	const xArg = statementsNode && statementsNode[0] ? statementsNode[0] : defaultX;
+	const yArg = statementsNode && statementsNode[1] ? statementsNode[1] : defaultY;
+	const dataArg = statementsNode && statementsNode[2] ? statementsNode[2] : defaultData;
 
 	return {
 		type: 'cyberpi_table_add',
@@ -431,6 +420,8 @@ utils.prototypeBlocks['cyberpi.table.add'] = function (type, identifier, values,
 };
 
 utils.prototypeBlocks['map'] = function (type, identifier, values, mutations, statementsNode, statement) {
+	// Python map(function, list), not the chart block
+	if (statementsNode?.length === 2) return null;
 	const defaultValue = { type: 'integer', text: '0' };
 	const defaultMin = { type: 'integer', text: '0' };
 	const defaultMax = { type: 'integer', text: '100' };
@@ -534,3 +525,6 @@ utils.prototypeBlocks['color_picker'] = function (hexColor) {
 		statement: null,
 	};
 };
+
+// map_value(): name of the generated function (map() before, still recognized)
+utils.prototypeBlocks['map_value'] = utils.prototypeBlocks['map'];

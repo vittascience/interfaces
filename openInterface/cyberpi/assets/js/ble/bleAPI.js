@@ -38,7 +38,7 @@ async function connectBoardBLE() {
 
 async function doConnectBLE() {
 	try {
-		await WebBLEAPI.requestDevice();
+		await WebBLEAPI.requestDevice([{ namePrefix: 'Makeblock' }]);
 		if (!WebBLEAPI._bluetoothAPIDetected) {
 			return InterfaceMonitor.writeConsole(jsonPath('code.WebBluetoothAPI.noWebBluetoothAPI'), 'interrupt');
 		}
@@ -58,7 +58,7 @@ async function doConnectBLE() {
 		console.error(err);
 		const errorNotif = new VittaNotif(5);
 		if (err.match(/User cancelled the requestDevice/)) {
-			errorNotif.displayNotification(null, jsonPath('User cancelled the requestDevice()'), 'bg-danger');
+			errorNotif.displayNotification(null, jsonPath('code.WebBluetoothAPI.noDeviceSelected'), 'bg-danger');
 			WebBLEAPI.reset();
 		} else {
 			errorNotif.displayNotification(null, jsonPath('code.serialAPI.badResponse'), 'bg-danger');
@@ -153,7 +153,8 @@ async function uploadPythonBLE() {
 		if (WebBLEAPI.gattConnected()) {
 			await upload();
 		} else {
-			InterfaceMonitor.writeConsole('code.serialAPI.boardMustBeConnectedForDownload', 'warning');
+			// Bluetooth upload: the Bluetooth connection failed (not the serial port)
+			InterfaceMonitor.writeConsole('code.WebBluetoothAPI.connectFailed', 'warning');
 		}
 
 	}

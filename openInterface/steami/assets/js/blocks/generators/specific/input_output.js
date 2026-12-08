@@ -7,9 +7,9 @@ Blockly.Python.io_steami_onSwitchButtonState = function (block) {
         Blockly.Python.addImport('mcp23009e', IMPORT_MCP23009E);
         Blockly.Python.addImport('mcp23009e_const', IMPORT_MCP23009E_CONST);
         Blockly.Python.addInit('mcp', 'mcp = MCP23009E(machine.I2C(1), address=MCP23009_I2C_ADDR, reset_pin=machine.Pin("RST_EXPANDER", machine.Pin.OUT))');
-        Blockly.Python.addFunction('init_mcp23009e_buttons', FUNCTIONS_WB55.DEF_MCP23009E_INIT_BUTTONS);
+        Blockly.Python.addFunction('init_mcp23009e_buttons', FUNCTIONS_STEAMI.DEF_MCP23009E_INIT_BUTTONS);
         Blockly.Python.addPowerOn('init_mcp23009e_buttons', 'initSteamiButtons()');
-        Blockly.Python.addFunction('read_mcp23009e_buttons', FUNCTIONS_WB55.DEF_MCP23009E_READ_BUTTON);
+        Blockly.Python.addFunction('read_mcp23009e_buttons', FUNCTIONS_STEAMI.DEF_MCP23009E_READ_BUTTON);
         switch (block.getFieldValue("STATE")) {
             case "PRESSED":
                 return `if readSteamiButton('${sw}') == MCP23009_LOGIC_LOW:` + NEWLINE + branchCode;

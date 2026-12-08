@@ -295,7 +295,7 @@ let LedMatrixModalManager = {
         return new_dataset;
     },
     disp_modal: function () {
-        if (INTERFACE_NAME == 'mbot')
+        if (String(INTERFACE_NAME).toLowerCase() == 'mbot')
             LedMatrixModalManager.dark_mode_examples_imgs();
         if (LedMatrixModalManager.isRGB)
             pseudoModal.openModal('popup_matrix_LED_RGB');

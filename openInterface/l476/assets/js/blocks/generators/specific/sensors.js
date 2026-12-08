@@ -355,9 +355,11 @@ Blockly.Python.sensors_getSi1145Light = function (block) {
 };
 
 Blockly.Python.sensors_colorSensor_getData = function (block) {
+    Blockly.Python.addImport('machine', IMPORT_MACHINE);
     Blockly.Python.addImport('stm32_colorSensor', IMPORT_STM32_COLOR_SENSOR);
     Blockly.Python.addInit('color_sensor', "colorSensor = TCS34725(i2c=machine.I2C(1))");
-    return ["colorSensor.html_rgb()[" + block.getFieldValue("DATA") + "]", Blockly.Python.ORDER_ATOMIC];
+    // html_rgb() converts a raw reading (r, g, b, clear)
+    return ["colorSensor.html_rgb(colorSensor.read(True))[" + block.getFieldValue("DATA") + "]", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.sensors_getGroveUltrasonicRanger = function (block) {

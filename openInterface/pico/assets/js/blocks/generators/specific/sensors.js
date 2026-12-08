@@ -77,7 +77,7 @@ Blockly.Python.sensors_SCD30_forcedCalibration = function (block) {
     Blockly.Python.addImport('utime', IMPORT_UTIME);
     Blockly.Python.addInit('scd30', `scd30 = SCD30(i2c=${Blockly.Python.Generators.I2C(pin)})`);
     Blockly.Python.addFunction('scd30_calibrateSensor', FUNCTIONS_PICO.DEF_SCD30_CALIBRATE);
-    return "scd30_calibrateSensor(" + co2ppm + ")";
+    return "scd30_calibrateSensor(" + co2ppm + ")" + NEWLINE;
 };
 
 Blockly.Python.sensors_getAirQualityValue = function (block) {
@@ -333,7 +333,8 @@ Blockly.Python.sensors_colorSensor_getData = function (block) {
 
 Blockly.Python.sensors_getGroveSound = function (block) {
     const pinName = Blockly.Python.Generators.analog_read(block.getFieldValue("PIN"), 'Sound Sensor');
-    return [pinName + ".read()", Blockly.Python.ORDER_ATOMIC];
+    // ADC of the rp2: read_u16() only
+    return [pinName + ".read_u16()", Blockly.Python.ORDER_ATOMIC];
 };
 
 // Distance & Movement sensors

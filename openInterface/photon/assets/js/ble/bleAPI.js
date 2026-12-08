@@ -4,6 +4,8 @@ async function uploadPythonBLE() {
 	if (PhotonWebBLEAPI.device === null) {
 		await doConnectBLE();
 	}
+	// not connected: no simulator launched instead (the user would think the program is on the robot)
+	if (!PhotonWebBLEAPI.isConnected) return;
 	if ($("#simulator").is(":visible") === false) {
 		toggleSimulator();
 	} else {
@@ -14,6 +16,10 @@ async function uploadPythonBLE() {
 };
 
 async function doConnectBLE() {
+	if (!navigator.bluetooth) {
+		InterfaceMonitor.writeConsole(jsonPath('code.WebBluetoothAPI.noWebBluetoothAPI'), 'interrupt');
+		return;
+	}
 	try {
 		await PhotonWebBLEAPI.connect();
 	} catch (e) {
@@ -21,10 +27,11 @@ async function doConnectBLE() {
 		console.error(err);
 		const errorNotif = new VittaNotif(5);
 		if (err.match(/User cancelled the requestDevice/)) {
-			errorNotif.displayNotification(null, jsonPath('User cancelled the requestDevice()'), 'bg-danger');
+			errorNotif.displayNotification(null, jsonPath('code.WebBluetoothAPI.noDeviceSelected'), 'bg-danger');
 			PhotonWebBLEAPI.device = null;
 		} else {
 			errorNotif.displayNotification(null, jsonPath('code.serialAPI.badResponse'), 'bg-danger');
+			PhotonWebBLEAPI.device = null;
 		}
 	}
 };
@@ -114,6 +121,8 @@ class PhotonWebBLE {
 		} catch (error) {
 			console.error('Failed to connect', error);
 			this.unpair();
+			// reported to the user by doConnectBLE
+			throw error;
 		}
 	}
 

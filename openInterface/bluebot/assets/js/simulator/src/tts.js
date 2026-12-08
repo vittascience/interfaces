@@ -11,10 +11,11 @@ const $builtinmodule = function () {
             self.DISTANCE = 15; // cm
         });
 
+        // waits for the robot to finish the command: the program goes on after the suspension (no Simulator.play,
+        // which would start the whole program again when the simulator is not paused)
         const delayAndPlay = function (timeout) {
             return new Sk.misceval.promiseToSuspension(new Promise(async function (resolve) {
                 await sleep_ms(timeout);
-                Simulator.play();
                 return resolve(Sk.builtin.none());
             }));
         };
@@ -45,7 +46,7 @@ const $builtinmodule = function () {
             speed = distance > 0 ? speed : -speed;
             setMotors(speed, speed);
             return RobotSimulator.delayOnMovement(movementDuration * 1000, () => {
-                RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distance);
+                RobotSimulator.snapToDistance(startPosition, distance);
             }, true, 1000);
         };
 
@@ -104,7 +105,7 @@ const $builtinmodule = function () {
         const turnRight = function (self, angle) {
             const _angle = parseInt(angle.v);
             if (BluebotWebBLEAPI.isConnected) {
-                switch (angle.v) {
+                switch (_angle) {
                     case 135:
                         BluebotWebBLEAPI.turnRight135();
                         break;
@@ -127,7 +128,7 @@ const $builtinmodule = function () {
             setMotors(0, 0);
             Simulator.Mosaic.specific.isRunning = false;
         });
-    });
+    }, 'bluebot', []);
 
     return tts;
 };

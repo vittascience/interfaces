@@ -462,7 +462,7 @@ Blockly.Variables.flyoutCategoryBlocks = function (workspace) {
     }
 
     // Blocs pour définir une variable globale
-    if (Blockly.Blocks.variables_global && !['arduino', 'mbot'].includes(INTERFACE_NAME)) {
+    if (Blockly.Blocks.variables_global && !['arduino', 'mbot', 'letsstartcoding'].includes(String(INTERFACE_NAME).toLowerCase())) {
       var globalVarBlock = Blockly.utils.xml.createElement("block");
       globalVarBlock.setAttribute("type", "variables_global");
       globalVarBlock.setAttribute("gap", 12);
@@ -554,6 +554,35 @@ Blockly.StaticTyping.prototype.setBlockTypeWarning=function(a,b,c){var d=a.works
 (c=Blockly.Arduino.getArduinoType_(c),b=Blockly.Arduino.getArduinoType_(b)):(c=c.typeName,b=b.typeName),d=d.replace("%1",e),d=d.replace("%2",c),d=d.replace("%3",b),a.setWarningText(d,"varType")):a.setWarningText(null,"varType")};
 Blockly.StaticTyping.prototype.setProcedureArgs=function(a){a=a.getTopBlocks();for(var b=0,c=a.length;b<c;b++){var d=a[b].setArgsType;d&&d.call(a[b],this.varTypeDict)}};
 
+// --- Controls of the workspace (trash, backpack, zoom): a control that does not fit in the column of the corner goes
+// in the next column, instead of being bumped out of the workspace (short workspace) or over another control ---
+/**
+ * @param {!Blockly.WorkspaceSvg} workspace
+ * @param {!Blockly.MetricsManager.UiMetrics} metrics
+ * @param {!Array<!Blockly.utils.Rect>} savedPositions rectangles of the controls already placed
+ * @param {!Blockly.utils.Rect} start position in the corner
+ * @param {!Blockly.uiPosition.bumpDirection} direction
+ * @returns {!Blockly.utils.Rect} the first position fully in the workspace, or the most visible one
+ */
+Blockly.vittaPlaceControl = function (workspace, metrics, savedPositions, start, direction) {
+  var ui = Blockly.uiPosition;
+  var top = metrics.absoluteMetrics.top, bottom = top + metrics.viewMetrics.height;
+  var isLeft = ui.getCornerOppositeToolbox(workspace, metrics).horizontal === ui.horizontalPosition.LEFT;
+  var step = (start.right - start.left + 20) * (isLeft ? 1 : -1);
+  var best = null, bestVisible = -Infinity;
+  for (var column = 0; column < 4; column++) {
+    var rect = new Blockly.utils.Rect(start.top, start.bottom, start.left + column * step, start.right + column * step);
+    rect = ui.bumpPositionRect(rect, 20, direction, savedPositions);
+    var visible = Math.min(bottom, rect.bottom) - Math.max(top, rect.top);
+    if (visible >= rect.bottom - rect.top) return rect;
+    if (visible > bestVisible) {
+      best = rect;
+      bestVisible = visible;
+    }
+  }
+  return best;
+};
+
 // --- Zoom controls: screenshot button (enabled by the zoom "screenshot" option) ---
 // Internals of the zoom controls: "workspace", "svgGroup"..., and since Blockly 13 each button
 // is a control object ("zoomOutControl"...) whose SVG group is getGroup().
@@ -593,6 +622,51 @@ Blockly.ZoomControls.prototype.SCREENSHOT_HEIGHT_ = 32;
       y = this.vittaGet_("SMALL_SPACING") + this.vittaGet_("HEIGHT") + (this.vittaGet_("zoomResetGroup") ? this.vittaGet_("LARGE_SPACING") + this.vittaGet_("HEIGHT") : 0) + this.vittaGet_("LARGE_SPACING") + this.SCREENSHOT_HEIGHT_;
       this.screenshotGroup_.setAttribute("transform", "translate(0, " + y + ")");
     }
+    // placed with the screenshot button (above the zoom buttons at the bottom, under them at the top)
+    var ui = Blockly.uiPosition;
+    var workspace = this.vittaGet_("workspace");
+    var corner = ui.getCornerOppositeToolbox(workspace, metrics);
+    var rect = this.getBoundingRectangle();
+    var start = ui.getStartPositionRect(corner, new Blockly.utils.Size(rect.right - rect.left, rect.bottom - rect.top),
+      this.vittaGet_("MARGIN_HORIZONTAL"), this.vittaGet_("MARGIN_VERTICAL"), metrics, workspace);
+    var isBottom = corner.vertical === ui.verticalPosition.BOTTOM;
+    rect = Blockly.vittaPlaceControl(workspace, metrics, savedPositions, start, isBottom ? ui.bumpDirection.UP : ui.bumpDirection.DOWN);
+    if (rect.left !== start.left) {
+      // Not in the corner: the zoom goes there, the controls it would cover (trash, backpack) beside it, workspace side
+      rect = start;
+      var isLeft = corner.horizontal === ui.horizontalPosition.LEFT;
+      var controls = workspace.getComponentManager().getComponents(Blockly.ComponentManager.Capability.POSITIONABLE, true);
+      savedPositions.length = 0;
+      for (var i = 0; controls[i] !== this; i++) {
+        var other = controls[i].getBoundingRectangle();
+        if (other && other.intersects(rect)) {
+          var dx = isLeft ? rect.right + 20 - other.left : rect.left - 20 - other.right;
+          var field = "left_" in controls[i] ? "_" : "";
+          controls[i]["left" + field] += dx;
+          var group = controls[i]["svgGroup" + field];
+          if (group) group.setAttribute("transform", "translate(" + controls[i]["left" + field] + "," + controls[i]["top" + field] + ")");
+          other = controls[i].getBoundingRectangle();
+        }
+        if (other) savedPositions.push(other);
+      }
+    }
+    this.top = rect.top + (isBottom ? this.vittaScreenshotSpace_() : 0);
+    this.left = rect.left;
+    this.vittaGet_("svgGroup").setAttribute("transform", "translate(" + this.left + "," + this.top + ")");
+  };
+  // Room of the screenshot button, out of the rectangle of the zoom buttons
+  proto.vittaScreenshotSpace_ = function () {
+    return this.screenshotGroup_ ? this.vittaGet_("LARGE_SPACING") + this.SCREENSHOT_HEIGHT_ : 0;
+  };
+  var getBoundingRectangle = proto.getBoundingRectangle;
+  proto.getBoundingRectangle = function () {
+    var rect = getBoundingRectangle.call(this);
+    var workspace = this.vittaGet_("workspace");
+    var isBottom = Blockly.uiPosition.getCornerOppositeToolbox(workspace, workspace.getMetricsManager().getUiMetrics()).vertical
+      === Blockly.uiPosition.verticalPosition.BOTTOM;
+    var space = this.vittaScreenshotSpace_();
+    return isBottom ? new Blockly.utils.Rect(rect.top - space, rect.bottom, rect.left, rect.right)
+      : new Blockly.utils.Rect(rect.top, rect.bottom + space, rect.left, rect.right);
   };
   var dispose = proto.dispose;
   proto.dispose = function () {

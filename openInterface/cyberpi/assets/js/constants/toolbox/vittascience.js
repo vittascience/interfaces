@@ -41,6 +41,16 @@ const TOOLBOX_VITTASCIENCE_CATEGORIES = [
     },
     {
         "kind": "category",
+        "toolboxitemid": "camera",
+        "name": "%{BKY_CATEGORY_CAMERA}",
+        "style": "camera_category",
+        "cssConfig": {
+            "icon": "icon_blockly fas fa-camera"
+        },
+        "contents": []
+    },
+    {
+        "kind": "category",
         "toolboxitemid": "actuators",
         "name": "%{BKY_CATEGORY_ACTUATORS}",
         "style": "actuators_category",
@@ -55,7 +65,7 @@ const TOOLBOX_VITTASCIENCE_CATEGORIES = [
         "name": "%{BKY_CATEGORY_ROBOTS}",
         "style": "robots_category",
         "cssConfig": {
-            "icon": "icon_blockly fas fa-robot"
+            "icon": "icon_blockly svgIcon"
         },
         "contents": []
     },
@@ -259,7 +269,7 @@ const TOOLBOX_VITTASCIENCE_SUBCATEGORIES = {
             "name": "%{BKY_SUBCATEGORY_MOTORS}",
             "style": "robots_category",
             "cssConfig": {
-                "icon": "icon_blockly fas fa-robot"
+                "icon": "icon_blockly fas fa-gears"
             },
             "contents": []
         },
@@ -269,7 +279,7 @@ const TOOLBOX_VITTASCIENCE_SUBCATEGORIES = {
             "name": "%{BKY_SUBCATEGORY_SENSORS}",
             "style": "robots_category",
             "cssConfig": {
-                "icon": "icon_blockly fas fa-robot"
+                "icon": "icon_blockly fas fa-plug"
             },
             "contents": []
         },
@@ -407,8 +417,41 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'cyberpi_led_off',
                         'cyberpi_led_play',
                         'cyberpi_led_move',
+                        'cyberpi_led_show',
                         'cyberpi_led_set_brightness',
+                        'cyberpi_led_add_brightness',
                         'cyberpi_led_get_brightness'
+                    ]
+                },
+                {
+                    "label": "%{BKY_CYBERPI_LABEL_LED_STRIPS}",
+                    "blocks": [
+                        'mbot2_ledstrip_on',
+                        'mbot2_ledstrip_show',
+                        'mbot2_ledstrip_move',
+                        'mbot2_ledstrip_off',
+                        'mbot2_ledstrip_set_brightness',
+                        'mbot2_ledstrip_add_brightness',
+                        'mbot2_ledstrip_get_brightness',
+                        'mbuild_rgb_led_on',
+                        'mbuild_rgb_led_off',
+                        'mbuild_rgb_led_set',
+                        'mbuild_rgb_led_get',
+                        'mbuild_led_driver_on',
+                        'mbuild_led_driver_show',
+                        'mbuild_led_driver_off',
+                        'mbuild_led_driver_set',
+                        'mbuild_led_driver_set_mode'
+                    ]
+                },
+                {
+                    "label": "%{BKY_MBUILD_MODULE_LED_MATRIX}",
+                    "blocks": [
+                        'mbuild_led_matrix_show',
+                        'mbuild_led_matrix_print',
+                        'mbuild_led_matrix_print_at',
+                        'mbuild_led_matrix_set_pixel',
+                        'mbuild_led_matrix_clear'
                     ]
                 }
             ]
@@ -432,7 +475,9 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                     "blocks": [
                             'cyberpi_display_show_label',
                             'cyberpi_display_show_label_xy',
-                            'cyberpi_display_clear'
+                            'cyberpi_display_clear',
+                            'cyberpi_display_rotate_to',
+                            'cyberpi_display_off'
                         ]
                     },
                 {
@@ -446,7 +491,48 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                             'cyberpi_table_add',
                             'cyberpi_chart_map',
                         ]
-                    }
+                    },
+                {
+                    "label": "Sprites",
+                    "blocks": [
+                        'variables_set-sprite',
+                        'cyberpi_sprite_new',
+                        'cyberpi_sprite_draw',
+                        'cyberpi_sprite_draw_sketch',
+                        'cyberpi_sprite_move',
+                        'cyberpi_sprite_move_to',
+                        'cyberpi_sprite_move_random',
+                        'cyberpi_sprite_rotate',
+                        'cyberpi_sprite_set_size',
+                        'cyberpi_sprite_set_align',
+                        'cyberpi_sprite_set_color',
+                        'cyberpi_sprite_close_color',
+                        'cyberpi_sprite_mirror',
+                        'cyberpi_sprite_visibility',
+                        'cyberpi_sprite_layer',
+                        'cyberpi_sprite_get',
+                        'cyberpi_sprite_is_touch',
+                        'cyberpi_sprite_is_touch_edge',
+                        'cyberpi_screen_background',
+                        'cyberpi_screen_render',
+                        'cyberpi_screen_autorender',
+                        'cyberpi_screen_get_color'
+                    ]
+                },
+                {
+                    "label": "%{BKY_SUBCATEGORY_CYBERPI_SKETCH}",
+                    "blocks": [
+                        'cyberpi_sketch_pen',
+                        'cyberpi_sketch_move',
+                        'cyberpi_sketch_move_to',
+                        'cyberpi_sketch_turn',
+                        'cyberpi_sketch_circle',
+                        'cyberpi_sketch_set_color',
+                        'cyberpi_sketch_set',
+                        'cyberpi_sketch_get',
+                        'cyberpi_sketch_is_start'
+                    ]
+                }
             ]
         }
     ],
@@ -474,6 +560,22 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'io_controller_get_count',
                         'io_controller_reset_count'
                     ]
+                },
+                {
+                    "label": "%{BKY_CYBERPI_LABEL_CONTROLS}",
+                    "blocks": [
+                        'mbuild_button_is_press',
+                        'mbuild_get_count',
+                        'mbuild_reset_count',
+                        'mbuild_joystick_get',
+                        'mbuild_joystick_is',
+                        'mbuild_multi_touch_is_touch',
+                        'mbuild_multi_touch_reset',
+                        'mbuild_angle_sensor_get',
+                        'mbuild_angle_sensor_is',
+                        'mbuild_angle_sensor_reset',
+                        'mbuild_sensor_get-slider'
+                    ]
                 }
             ]
         },
@@ -485,7 +587,11 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'io_event_start',
                         'io_event_is_press',
                         'io_cyberpi_broadcast',
-                        'io_event_receive'
+                        'io_event_receive',
+                        'io_event_motion',
+                        'io_event_threshold',
+                        'io_event_wifi_broadcast',
+                        'io_cyberpi_stop'
                     ]
                 }
             ]
@@ -505,6 +611,15 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'io_stopPwm',
                         'io_getVoltage'
                     ]
+                },
+                {
+                    "label": "%{BKY_SUBCATEGORY_PINS} S1 / S2",
+                    "blocks": [
+                        'mbot2_pin_write_digital',
+                        'mbot2_pin_read_digital',
+                        'mbot2_pin_set_pwm',
+                        'mbot2_pin_read_analog'
+                    ]
                 }
             ]
         }
@@ -519,6 +634,15 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                 'communication_playComputerFrequency',
                 'communication_stopComputerMusic'
             ]
+        },
+        {
+            "label": "%{BKY_MBUILD_MODULE_IR}",
+            "blocks": [
+                'mbuild_ir_send',
+                'mbuild_ir_receive',
+                'mbuild_ir_is_receive',
+                'mbuild_ir_send_record'
+            ]
         }
     ],
     "sensors": [
@@ -528,9 +652,116 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                 'sensors_esp32_raw_temperature',
                 'sensors_esp32_hall_sensor',
                 'sensors_cyberpi_get_bri',
-                'sensors_cyberpi_get_loudness'
+                'sensors_cyberpi_get_loudness',
+                'sensors_cyberpi_get_system_info'
             ]
         },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_MOTION}",
+            "blocks": [
+                'sensors_cyberpi_is_motion',
+                'sensors_cyberpi_get_motion',
+                'sensors_cyberpi_get_axis',
+                'sensors_cyberpi_reset_rotation',
+                'sensors_cyberpi_reset_yaw',
+                'mbuild_motion_sensor_is',
+                'mbuild_motion_sensor_get',
+                'mbuild_motion_sensor_get_axis',
+                'mbuild_motion_sensor_reset_rotation',
+                'mbuild_science_get-compass',
+                'mbuild_science_compass_get',
+                'mbuild_science_is-compass',
+                'mbuild_science_compass_calibrate'
+            ]
+        },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_DISTANCE}",
+            "blocks": [
+                'mbuild_sensor_get-ultrasonic',
+                'mbuild_sensor_get-ranging',
+                'mbuild_detect_is-pir',
+                'mbuild_science_is-pir',
+                'mbuild_detect_is-magnetic'
+            ]
+        },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_LIGHT_SOUND}",
+            "blocks": [
+                'mbuild_sensor_get-light',
+                'mbuild_dual_rgb_is_color',
+                'mbuild_dual_rgb_get',
+                'mbuild_dual_rgb_set_led',
+                'mbuild_dual_rgb_off_led',
+                'mbuild_sensor_get-sound'
+            ]
+        },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_WEATHER}",
+            "blocks": [
+                'mbuild_sensor_get-temp',
+                'mbuild_humiture_get-temp',
+                'mbuild_humiture_get-humidity',
+                'mbuild_science_get-temp',
+                'mbuild_science_get-humidity',
+                'mbuild_science_get-atmos',
+                'mbuild_science_get-altitude'
+            ]
+        },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_SOIL}",
+            "blocks": [
+                'mbuild_sensor_get-soil',
+                'mbuild_science_get-soil',
+                'mbuild_science_get-soil_resistance',
+                'mbuild_science_is-soil'
+            ]
+        },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_GAS_FLAME}",
+            "blocks": [
+                'mbuild_sensor_get-mq2',
+                'mbuild_mq2_is_detect',
+                'mbuild_science_get-mq2',
+                'mbuild_science_is-mq2',
+                'mbuild_science_mq2_on',
+                'mbuild_science_mq2_off',
+                'mbuild_sensor_get-flame',
+                'mbuild_detect_is-flame',
+                'mbuild_science_get-flame',
+                'mbuild_science_is-flame'
+            ]
+        },
+        {
+            "label": "%{BKY_CYBERPI_LABEL_TOUCH}",
+            "blocks": [
+                'mbuild_science_get-touch',
+                'mbuild_science_is-touch'
+            ]
+        }
+    ],
+    "camera": [
+        {
+            "label": "%{BKY_MBUILD_MODULE_SMART_CAMERA}",
+            "blocks": [
+                'mbuild_camera_set_mode',
+                'mbuild_camera_learn',
+                'mbuild_camera_detect_sign',
+                'mbuild_camera_detect_sign_location',
+                'mbuild_camera_get_sign',
+                'mbuild_camera_detect_label',
+                'mbuild_camera_get_label',
+                'mbuild_camera_set_line',
+                'mbuild_camera_detect_cross',
+                'mbuild_camera_get_line',
+                'mbuild_camera_get_cross_angle',
+                'mbuild_camera_set_vector_angle',
+                'mbuild_camera_set_kp',
+                'mbuild_camera_get_diff_speed',
+                'mbuild_camera_is_lock',
+                'mbuild_camera_light',
+                'mbuild_camera_reset'
+            ]
+        }
     ],
     "actuators": [
         {
@@ -539,12 +770,14 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                 {
                     "blocks": [
                         'actuators_audio_play',
+                        'actuators_audio_play_until',
                         'actuators_audio_play_tone',
                         'actuators_audio_play_note',
                         'actuators_audio_play_drum',
                         'actuators_audio_start_recording',
                         'actuators_audio_stop_recording',
                         'actuators_audio_play_recording',
+                        'actuators_audio_play_recording_until',
                         'actuators_audio_add_tempo',
                         'actuators_audio_set_tempo',
                         'actuators_audio_get_tempo',
@@ -553,6 +786,17 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'actuators_audio_get_volume',
                         'actuators_audio_stop'
                     ]
+                },
+                {
+                    "label": "%{BKY_MBUILD_MODULE_SPEAKER}",
+                    "blocks": [
+                        'mbuild_speaker_play_tone',
+                        'mbuild_speaker_play_music',
+                        'mbuild_speaker_mute',
+                        'mbuild_speaker_volume',
+                        'mbuild_speaker_get_vol',
+                        'mbuild_speaker_is_play'
+                    ]
                 }
             ]
         },
@@ -560,12 +804,16 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
             "subCategoryId": "actuators_motors",
             "contents": [
                 {
-                    "label": "%{BKY_SUBCATEGORY_MOTORS_M1_M2}",
+                    "label": "%{BKY_CYBERPI_LABEL_MOTORS}",
                     "blocks": [
                         'mbot2_motors_set_power',
                         'mbot2_motors_add_power',
                         'mbot2_motors_get_power',
-                        'mbot2_motors_stop'
+                        'mbot2_motors_stop',
+                        'mbuild_motor_driver_power',
+                        'mbuild_motor_driver_stop',
+                        'mbuild_driver_get-motor',
+                        'mbuild_driver_get-motor_load'
                     ]
                 },
                 {
@@ -575,7 +823,19 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'mbot2_servos_add_angle',
                         'mbot2_servos_get_angle',
                         'mbot2_servos_reset',
-                        // 'mbot2_servos_release'
+                        'mbot2_servos_release',
+                        'mbuild_servo_driver_angle',
+                        'mbuild_servo_driver_release',
+                        'mbuild_driver_get-servo',
+                        'mbuild_driver_get-servo_load',
+                        'mbuild_smart_servo_turn',
+                        'mbuild_smart_servo_run',
+                        'mbuild_smart_servo_action-stop',
+                        'mbuild_smart_servo_action-release',
+                        'mbuild_smart_servo_action-lock',
+                        'mbuild_smart_servo_action-reset',
+                        'mbuild_smart_servo_get-angle',
+                        'mbuild_smart_servo_get-speed'
                     ]
                 }
             ]
@@ -591,6 +851,7 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'robots_mbot2_move',
                         'robots_mbot2_move_by',
                         'robots_mbot2_turn',
+                        'robots_mbot2_drive',
                         'robots_mbot2_control_motor',
                         'robots_mbot2_turn_motor',
                         'robots_mbot2_stop_motor',

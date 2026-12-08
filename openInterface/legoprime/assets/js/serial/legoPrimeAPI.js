@@ -14,7 +14,14 @@ function legoPrimeNotify(key) {
 // the console writes HTML: the text of the hub (print) must not be interpreted
 const legoPrimeEscape = text => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const legoPrimeWrite = text => InterfaceMonitor.writeConsole(legoPrimeEscape(text), undefined, true);
+function legoPrimeWrite(text) {
+    InterfaceMonitor.writeConsole(legoPrimeEscape(text), undefined, true);
+    // graph and music modes of the console, as with the other boards
+    const value = parseFloat(text);
+    const graph = !isNaN(value) ? '@Graph:Console:' + value + '|' : /^@Graph:/.test(text) ? text : null;
+    if (graph !== null) InterfaceMonitor.sendDataToChart(graph);
+    InterfaceMonitor.playMusicMessage(text);
+}
 
 // Hub messages: 0x21 console text, 0x20 program flow ([0x20, 0] started, [0x20, 1] ended)
 function legoPrimeOnMessage(message) {

@@ -114,7 +114,7 @@ Blockly.Python.backpack_sensor_hcsr04_getDistance = function () {
     Blockly.Python.addImport('digitalio', IMPORT_DIGITALIO);
     Blockly.Python.addImport('time', IMPORT_TIME);
     Blockly.Python.addImport('pulseio', IMPORT_PULSEIO);
-    Blockly.Python.addInit('define_trigger', `trigger = digitalio.DigitalInOut(board.IO15)` + NEWLINE + `trigger.direction = Direction.OUTPUT` + NEWLINE + `trigger.value = False`);
+    Blockly.Python.addInit('define_trigger', `trigger = digitalio.DigitalInOut(board.IO15)` + NEWLINE + `trigger.direction = digitalio.Direction.OUTPUT` + NEWLINE + `trigger.value = False`);
     Blockly.Python.addInit('define_echo', `echo = pulseio.PulseIn(board.IO16)` + NEWLINE + `echo.pause()` + NEWLINE + `echo.clear()`);
     Blockly.Python.addInit('define_distance_function', FUNCTIONS_ELIOBOT.DEF_MEASURE_DISTANCE);
     return [`measure_distance()`, Blockly.Python.ORDER_ATOMIC];
@@ -218,8 +218,8 @@ Blockly.Python.backpack_actuators_grove_buzzer = function (block) {
     Blockly.Python.addImport('pwmio', IMPORT_PWMIO);
     const pin = block.getFieldValue('PIN');
     Blockly.Python.addInit(`define_buzzer_${pin}`, `grove_buzzer_${pin} = pwmio.PWMOut(board.IO${pin}, frequency=440, duty_cycle=0)`);
-    let volume = Blockly.Python.valueToCode(block, 'VOLUME', Blockly.Python.ORDER_ATOMIC);
-    let frequency = Blockly.Python.valueToCode(block, 'FREQUENCY', Blockly.Python.ORDER_ATOMIC);
+    let volume = Blockly.Python.valueToCode(block, 'VOLUME', Blockly.Python.ORDER_ATOMIC) || '0';
+    let frequency = Blockly.Python.valueToCode(block, 'FREQUENCY', Blockly.Python.ORDER_ATOMIC) || '440';
     volume = `min(100, max(0, ${volume}))`;
     const duty_cycle = `(int(65535 * (${volume} / 100)))`;
     let code = `grove_buzzer_${pin}.frequency = ${frequency}` + NEWLINE;

@@ -1420,6 +1420,11 @@
     "noCodeToBlocksWarning": "لا يمكن تحويل الكود المكتوب يدوياً إلى كتل: إذا قمت بالتبديل مرة أخرى إلى وضع الكتل، فسيتم استبداله بكود الكتل في التغيير التالي. متابعة؟",
     "placeholderError": "يرجى ملء جميع الحقول ___ قبل تشغيل البرنامج",
     "nameError": "يرجى التأكد من صحة اسم الدالة",
+    "pythonSyntaxError": "خطأ في صياغة بايثون: تحقق في هذا السطر (أو السابق) من \":\" في نهاية if/for/while/def، والإزاحة، والأقواس، وعلامات الاقتباس.",
+    "webPreview": {
+        "showConsole": "إظهار وحدة التحكم",
+        "hideConsole": "إخفاء وحدة التحكم"
+    },
     "rewriteSpecialChar": "يرجى إعادة تسمية المتغير بدون أحرف خاصة في السطر ",
     "serialAPI": {
       "allowSerial": "فعّل #enable-experimental-web-platform-features في 'chrome://flags/' لفتح منفذ تسلسلي.",
@@ -1428,6 +1433,10 @@
       "boardConnected": "تم الاتصال بالمنفذ التسلسلي بنجاح!",
       "serialPortClosed": "تم إغلاق المنفذ التسلسلي بنجاح!",
       "boardDisconnected": "تم فصل اللوحة.",
+      "raspberrypiInvalidHostname": "[Raspberry Pi] اسم المضيف غير صالح. أدخل اسم المضيف أو عنوان IP للـ Raspberry Pi في الكتلة «[خادم Raspberry Pi] اسم المضيف».",
+      "raspberrypiConnecting": "[Raspberry Pi] جارٍ الاتصال بالمضيف {{host}}…",
+      "raspberrypiConnected": "[Raspberry Pi] تم الاتصال بالمضيف: {{host}}",
+      "raspberrypiConnectionFailed": "[Raspberry Pi] فشل الاتصال بالمضيف «{{host}}».",
       "raspberrypiDisconnected": "تم فصل الراسبيري باي.",
       "boardMustBeConnectedForDownload": "يجب توصيل اللوحة بالمنفذ التسلسلي لتحميل البرنامج.",
       "boardMustBeConnectedForREPL": "يجب توصيل اللوحة بالمنفذ التسلسلي لفتح REPL Micropython.",
@@ -1447,6 +1456,7 @@
       "checkBoardSettings": "اختر اللوحة الصحيحة في الإعدادات، ثم خيارات اللوحة.",
       "flashFailed": "فشل نقل الكود.",
       "boardNotResponding": "اللوحة لا تستجيب: تحقق من أن الروبوت قيد التشغيل.",
+      "cyberpiOldFirmware": "البرنامج الثابت للوحة CyberPi قديم جدًا بالنسبة إلى كتل LAN: حدّثه باستخدام mBlock ثم حمّل البرنامج مرة أخرى.",
       "baudrateError": "حدث خطأ أثناء قراءة البيانات من المنفذ التسلسلي. حاول تغيير معدل البود في إعدادات الكونسول.",
       "firmwareWarning": "تنبيه، للاستفادة من جميع ميزات هذه الواجهة مع لوحة STM32، يرجى تحديث إصدار MicroPython إلى 1.17 باتباع هذا الدليل: <a href=\"https://fr.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">تحديث البرنامج الثابت</a>",
       "compiling": "جارٍ التجميع. قد يستغرق الأمر بضع ثوانٍ...",
@@ -1754,6 +1764,7 @@
         "importAdacraft": "استيراد مشروع من جهازك",
         "synchronizeArduino": "مزامنة كود C++ مع البلوكات",
         "synchronizePython": "مزامنة كود بايثون مع البلوكات",
+        "synchronizeWeb": "مزامنة كود HTML وCSS وJavaScript مع البلوكات",
         "disableSynchronize": "لا يوجد اختلاف في الكود",
         "alreadySynchronize": "الكود متزامن بالفعل",
         "disableConnectBoard": "متصفحك لا يدعم هذه الميزة",
@@ -1985,6 +1996,7 @@
         "axeY": "<i class=\"fas fa-ruler-combined\"></i> مقياس المحور الرأسي Y",
         "axeYShort": "المحور Y",
         "buttons": {
+          "settings": "إعدادات وحدة التحكم",
           "datasToShow": "<span class=\"fa fa-chart-line\"></span> البيانات للعرض: ",
           "datasToShowShort": "<span class=\"fa fa-chart-line\"></span> البيانات: ",
           "valuesToShow": "<span class=\"fa fa-filter\"></span> عدد القيم: ",
@@ -2053,6 +2065,9 @@
           "selectBoard": "اختر البطاقة",
           "boardView": "عرض البطاقة المحاكاة",
           "describeBoard": "وصف حالة البطاقة",
+          "boardButton": "زر",
+          "boardLogo": "الشعار اللمسي",
+          "boardPin": "منفذ",
           "stateEmpty": "لم تتغير أي مخرجات بعد: قم بتشغيل البرنامج.",
           "stateOn": "عالي",
           "stateOff": "منخفض",
@@ -2103,11 +2118,14 @@
         }
       },
       "messages": {
+        "senseHatRequired": "اختر لوحة «Sense HAT» في محدد اللوحات في المحاكي لاستخدام هذه الكتل.",
         "start": "بدء المحاكاة",
         "stop": "إيقاف المحاكاة",
         "module": "الوحدة",
         "importError": "لم تُدمج بعد في المحاكي.</br>يمكنك مع ذلك تحميل هذا الكود على جهازك لرؤية التشغيل الحقيقي.",
         "sentData": "البيانات المرسلة:",
+        "niryoPoseOutOfRange": "الموضع خارج نطاق روبوت Niryo.",
+        "photonFollowLineRobotOnly": "تتبع الخط غير متاح في المحاكي: أرسل البرنامج إلى روبوت Photon.",
         "crash": "وضع منع الأعطال مفعل: يحدث هذا عندما يحتوي كودك على حلقة لا نهائية بدون استدعاء دالة sleep(). صحح الكود قبل المحاولة مجددًا.",
         "variables-panel-msg": "هذا البرنامج لا يحتوي على متغيرات",
         "replaySimulator": "أعد تشغيل المحاكي لإرسال البيانات",
@@ -2640,6 +2658,7 @@
         },
         "searchPlaceholder": "ابحث عن مشروع",
         "categories": {
+          "pendingSync": "في انتظار المزامنة",
           "public": "&nbsp;عام",
           "private": "&nbsp;خاص",
           "userTitle": "مشاريعي",
@@ -2766,6 +2785,7 @@
       },
       "microbitBLE": {
         "title": "كيف تربط Micro:bit V2 الخاص بك؟",
+        "dontShowAgain": "عدم الإظهار مرة أخرى",
         "content": "لوضع لوحة Micro:bit V2 في وضع <strong>الإقران</strong>، اضغط <strong>معًا</strong> على زري <strong>A</strong> و <strong>B</strong> في نفس الوقت. مع الاستمرار في الضغط على الزرين A و B، اضغط وحرر زر <strong>إعادة التعيين</strong> الموجود على <strong>ظهر اللوحة</strong> حتى تضيء جميع مصابيح LED على الشاشة. تضيء عدة مصابيح في المصفوفة. يظهر شعار البلوتوث مؤقتًا، ثم تشكل المصابيح نمطًا. اللوحة الآن في وضع <strong>الإقران</strong>."
       }
     },
@@ -3673,6 +3693,7 @@
         "rgpdInfoClose": "إغلاق معلومات GDPR"
       },
       "edgeDevice": {
+        "paramTitle": "الإعدادات",
         "title": "الميكروكنترولر",
         "deviceConnection": "توصيل لوحة",
         "deviceDisconnection": "فصل اللوحة",
@@ -3963,6 +3984,7 @@
       }
     },
     "aiTextInterface": {
+      "temperatureGauge": "مقياس درجة الحرارة",
       "quickPrompts": {
         "length": 91,
         "text": [
@@ -4191,6 +4213,7 @@
         "clear": "مسح",
         "regenerate": "إعادة التوليد",
         "send": "إرسال",
+        "stop": "إيقاف التوليد",
         "tuto": "درس تعليمي",
         "report": "الإبلاغ",
         "moderation": "التحكم",
@@ -4399,7 +4422,7 @@
           "contextLength": "32 ألف رمز",
           "availableState": "قريبًا متاح!"
         },
-        "mistral-small-3.2-24b-instruct-2506": {
+        "mistral-small-3-2-24b-instruct-2506": {
           "description": "نموذج مدمج وسريع للمهام اليومية."
         },
         "mistral-medium-3-5": {
@@ -4614,6 +4637,7 @@
       }
     },
     "imageGenerate": {
+      "collapsePanel": "طي اللوحة",
       "editor": {
         "imagePrompt": "وصف ما تريد على الصورة",
         "negativePrompt": "وصف ما لا تريده على الصورة",
@@ -6734,6 +6758,7 @@
           }
         },
         "warning-message": "جارٍ تحميل المشاريع ...",
+        "offline": "لا يوجد اتصال بالإنترنت. يمكن فتح المشاريع المحفوظة على هذا الجهاز فقط.",
         "no-project": "لم يتم العثور على مشاريع.",
         "toggle-all": "فتح/إغلاق كل الفئات الفرعية",
         "localSelection": {
@@ -6773,6 +6798,7 @@
           },
           "messages": {
             "saveConnect": "لحفظ مشروعك، يرجى تسجيل الدخول.",
+            "offline": "لا يوجد اتصال بالإنترنت: سيكون الحفظ في الحساب ممكنًا بعد استعادة الاتصال. لا يزال من الممكن تنزيل البرنامج.",
             "success": {
               "new": "تم إنشاء مشروع جديد بنجاح!",
               "already": "المشروع محفوظ بالفعل",
@@ -7506,7 +7532,7 @@
       "sync": {
         "content": {
           "warn": {
-            "question": "هل أنت متأكد من رغبتك في مزامنة وضع بايثون مع الكتل؟",
+            "question": "هل أنت متأكد من رغبتك في مزامنة الكود مع الكتل؟",
             "hint": "ستفقد التقدم الذي أُنجز يدويًا."
           }
         },

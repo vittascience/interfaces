@@ -230,8 +230,13 @@ const dropdownHeader = `
 `;
 
 
+// Mobile app (vitta-mobile, not the Windows app): no fullscreen button (the app is already fullscreen)
+// and no language option (the language is chosen in the app's own settings)
+const isMobileApp = Boolean(window.VittaContext?.isCapacitor && !window.VittaContext.isDesktop);
+
 $('.ide-btn-group-settings').append(dropdownHeader);
 $.each(settingsOptions, (value, button) => {
+    if (isMobileApp && value === 'i18n') return;
     $('.ide-btn-group-settings').append(Button(button))
 });
 // Available in every interface, so not part of each settingsOptions
@@ -261,13 +266,33 @@ $('.ide-btn-group-settings').append(Button({
 /** Guided tour of the interface (main/InterfaceTour.js and Shepherd, loaded at the first use). */
 async function startInterfaceTour() {
     if (typeof InterfaceTour === 'undefined') {
-        await VittaInterface.loadResources([`${CDN_PATH}/openInterface/interfaces/assets/js/main/InterfaceTour.js`], VittaInterface.loadScript);
+        await loadTourResource(`${CDN_PATH}/openInterface/interfaces/assets/js/main/InterfaceTour.js`);
     }
     return InterfaceTour.start();
 }
 
+/**
+ * Load a script or a stylesheet of the guided tour. Does not use VittaInterface (events/load.js), which some pages
+ * (adacraft) do not load.
+ */
+function loadTourResource(src) {
+    return new Promise((resolve, reject) => {
+        const isCSS = src.endsWith('.css');
+        const element = document.createElement(isCSS ? 'link' : 'script');
+        if (isCSS) {
+            element.rel = 'stylesheet';
+            element.href = src;
+        } else {
+            element.src = src;
+        }
+        element.onload = () => resolve(src);
+        element.onerror = () => reject(new Error(`Impossible de charger : ${src}`));
+        document.head.appendChild(element);
+    });
+}
+
 // check if we have fullscreen permissions before adding the buttons
-if (document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled) {
+if (!isMobileApp && (document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled)) {
     $.each(fullscreenButtons, (value, button) => {
         $('.fullscreen-btn-panel').append(Button(button))
     });
@@ -385,7 +410,7 @@ if (INTERFACE_NAME !== "adacraft") {
               type="button"
               class="btn-close ms-2"
               data-i18n="[aria-label]navbar.items.community.dropdown.close"
-              onclick="(() => { document.querySelector('#download-options').click()})()"
+              onclick="(() => { const toggle = document.querySelector('#download-options .ide-btn-toggle'); toggle.click(); toggle.focus(); })()"
             ></button>
         </div>
     `;
@@ -420,6 +445,7 @@ if (INTERFACE_NAME !== "adacraft") {
                 }
             });
             elem.toggleClass('hidden');
+            syncDropdownTogglesExpanded();
         });
     }
 
@@ -791,22 +817,26 @@ const INTERFACE_SHORTCUTS = {
     ],
     // Blockly's arrow navigation has no message, the other blocks shortcuts are read from Blockly
     blocks: [
-        { action: 'navigateBlocks', keys: [['Up'], ['Down'], ['Left'], ['Right']] }
+        { action: 'navigateBlocks', keys: [['Up'], ['Down'], ['Left'], ['Right']] },
+        { action: 'selectBlock', keys: [['Shift', 'Enter'], ['Shift', 'click']] },
+        { action: 'selectBox', keys: [['Shift', 'drag']] }
     ]
 };
 
 const SHORTCUT_KEY_CODES = { 8: 'Backspace', 9: 'Tab', 13: 'Enter', 27: 'Esc', 32: 'Space', 33: 'PageUp', 34: 'PageDown', 35: 'End', 36: 'Home', 37: 'Left', 38: 'Up', 39: 'Right', 40: 'Down', 46: 'Delete', 93: 'ContextMenu', 188: ',', 190: '.', 191: '/', 219: '[', 221: ']' };
 const SHORTCUT_KEY_MESSAGES = { Ctrl: SHORTCUTS_IS_MAC ? 'COMMAND_KEY' : 'CONTROL_KEY', Control: 'CONTROL_KEY', Meta: 'COMMAND_KEY', Alt: SHORTCUTS_IS_MAC ? 'OPTION_KEY' : 'ALT_KEY', Shift: 'SHIFT_KEY', Enter: 'ENTER_KEY', Esc: 'ESCAPE', Tab: 'TAB_KEY', Space: 'SPACE_KEY', ContextMenu: 'CONTEXT_MENU_KEY', Backspace: 'BACKSPACE_KEY', Delete: 'DELETE_KEY', Home: 'HOME_KEY', End: 'END_KEY', PageUp: 'PAGE_UP_KEY', PageDown: 'PAGE_DOWN_KEY' };
+const SHORTCUT_GESTURES = ['click', 'drag'];
 const SHORTCUT_ARROWS = { Up: '↑', Down: '↓', Left: '←', Right: '→' };
 
 /**
- * @param {string} key - a key of INTERFACE_SHORTCUTS, or a Blockly modifier name / key code
+ * @param {string} key - a key or gesture of INTERFACE_SHORTCUTS, or a Blockly modifier name / key code
  * @returns {string} the translated key name
  */
 function shortcutKeyLabel(key) {
     if (/^\d+$/.test(key)) {
         key = SHORTCUT_KEY_CODES[key] || (key >= 112 && key <= 123 ? `F${key - 111}` : String.fromCharCode(key));
     }
+    if (SHORTCUT_GESTURES.includes(key)) return jsonPath(`modals.standard.shortcuts.gestures.${key}`);
     const msg = typeof Blockly !== 'undefined' ? Blockly.Msg : {};
     return SHORTCUT_ARROWS[key] || msg[SHORTCUT_KEY_MESSAGES[key]] || key;
 }
@@ -906,8 +936,9 @@ function saveDefaultProjectToComputer(downloadingProject) {
     let description = "";
     const user = UserManager.getUser();
     if (user !== null && downloadingProject) {
-        name = document.getElementById('save-name').value.replaceAll('.', '_');
-        description = document.getElementById('save-description').value;
+        // the fields of the save window are empty for a reopened project: name of the project shown instead
+        name = (document.getElementById('save-name').value || $('#project-name').text()).replaceAll('.', '_');
+        description = document.getElementById('save-description').value || projectManager.getCurrentProject().description;
     } else {
         name = $('#project-name').text().replaceAll('.', '_');
         description = projectManager.getCurrentProject().description;
@@ -1057,8 +1088,9 @@ function saveWebProjectToComputer(downloadingProject = false, saveForLTI = false
         let name = "";
         let description = "";
         if (UserManager.getUser() !== null && downloadingProject) {
-            name = document.getElementById('save-name').value;
-            description = document.getElementById('save-description').value;
+            // the fields of the save window are empty for a reopened project: name of the project shown instead
+            name = document.getElementById('save-name').value || $('#project-name').text();
+            description = document.getElementById('save-description').value || projectManager.getCurrentProject().description;
         } else {
             name = $('#project-name').text();
             description = projectManager.getCurrentProject().description;
@@ -1076,12 +1108,18 @@ function saveWebProjectToComputer(downloadingProject = false, saveForLTI = false
         htmlCode = htmlCode.replace(/<!DOCTYPE html>/, '');
 
         if (separateFiles) {
-            const htmlStart = htmlCode.match(/([\s\S]*?<\/head>)/)[1].replace('</head>', '');
-            const htmlEnd = htmlCode.match(/(<\/head>[\s\S]*)/)[1];
-            htmlCode = `${htmlStart}
+            const links = `
             <link rel="stylesheet" href="style.css">
             <script src="script.js"></script>
-            ${htmlEnd}`;
+            `;
+            // links to style.css and script.js in the head, created when the code has none
+            if (/<\/head>/i.test(htmlCode)) {
+                htmlCode = htmlCode.replace(/<\/head>/i, links + '</head>');
+            } else if (/<body[^>]*>/i.test(htmlCode)) {
+                htmlCode = htmlCode.replace(/<body[^>]*>/i, (body) => '<head>' + links + '</head>\n' + body);
+            } else {
+                htmlCode = '<head>' + links + '</head>\n' + htmlCode;
+            }
 
             if (downloadingProject) {
                 const header = generateWebFileHeader(name, description);
@@ -1111,7 +1149,13 @@ function saveWebProjectToComputer(downloadingProject = false, saveForLTI = false
                 reject(error);
             }
         } else {
-
+            // one file: the page as written, with its <style> and its script (kept apart in aceCode.js), opened as
+            // is in a browser
+            htmlCode = aceCode.html.replace(/<script>[\s\S]*?<\/script>/i, '');
+            if (aceCode.js && aceCode.js.trim()) {
+                const script = '<script>\n' + aceCode.js + '\n</script>\n';
+                htmlCode = /<\/body>/i.test(htmlCode) ? htmlCode.replace(/<\/body>/i, script + '</body>') : htmlCode + script;
+            }
             if (downloadingProject) {
                 const header = generateWebFileHeader(name, description);
                 htmlCode = header + html_beautify(htmlCode);
@@ -1603,6 +1647,7 @@ async function switchCodeOnlyStyle(flag = true) {
         $('#block_mode, #mixed_mode').hide();
         $('#code_mode').removeClass('ide-btn-right');
         $('#code_mode').addClass('ide-btn-alone mode-selected');
+        $('#code_mode').attr('aria-pressed', 'true');
         $('#code_mode').css('cursor', 'help');
         $('#code_mode').attr('onclick', 'openCodeOnlyLockedModal()');
         $('#codeOnly_mode').css({ 'top': '0', 'cursor': 'not-allowed', 'pointer-events': 'none' });
@@ -2272,6 +2317,8 @@ async function toggleSimulator() {
         if (typeof WEB_BLE !== 'undefined' && WEB_BLE.currentDevice !== null) {
             await WEB_BLE.unpair();
         }
+        // before the program starts (update() runs it): its first outputs come after this message
+        InterfaceMonitor.writeConsole('code.simulator.messages.start', 'neutral');
         if (typeof Simulator !== 'undefined') {
             if (Simulator.TYPE == 'Skulpt') Simulator.loadSkulpt().catch(() => { }); // preload, errors are handled by play()
             await Simulator.update(true);
@@ -2307,7 +2354,6 @@ async function toggleSimulator() {
             }
         }
 
-        InterfaceMonitor.writeConsole('code.simulator.messages.start', 'neutral');
         $("#run_simulator").addClass("mode-selected").attr("aria-pressed", "true");
         let ideSimulatorWidth = '100%';
         const multiIframeElt = document.querySelector('#multi-iframe-wrapper');

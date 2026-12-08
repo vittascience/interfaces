@@ -13,14 +13,15 @@ var $builtinmodule = function () {
         'FeetLeds': ['nao_logo_foot_left', 'nao_logo_foot_right'],
     }
 
+    // intensities in % like the r, g, b arguments of fadeRGB
     const mapColorNameToRGB = {
-        "white": { r: 1, g: 1, b: 1 },
-        "red": { r: 1, g: 0, b: 0 },
-        "green": { r: 0, g: 1, b: 0 },
-        "blue": { r: 0, g: 0, b: 1 },
-        "yellow": { r: 1, g: 1, b: 0 },
-        "magenta": { r: 1, g: 0, b: 1 },
-        "cyan": { r: 0, g: 1, b: 1 },
+        "white": { r: 100, g: 100, b: 100 },
+        "red": { r: 100, g: 0, b: 0 },
+        "green": { r: 0, g: 100, b: 0 },
+        "blue": { r: 0, g: 0, b: 100 },
+        "yellow": { r: 100, g: 100, b: 0 },
+        "magenta": { r: 100, g: 0, b: 100 },
+        "cyan": { r: 0, g: 100, b: 100 },
     };
 
 	const checkReady = async () => {
@@ -76,7 +77,7 @@ var $builtinmodule = function () {
        }
 
         // display_fadeRGB_colorName block
-        if(_b === null && _duration === null) {
+        if (_b == null && _duration == null) {
             _duration = _g;
             const value = mapColorNameToRGB[_r];
             if(value) {

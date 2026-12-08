@@ -1,3 +1,17 @@
+/**
+ * decodeURI that never throws: some project names/descriptions are stored unencoded
+ * (e.g. "vitesse 100%."), which would raise "URIError: URI malformed".
+ * @param {string} value
+ * @returns {string} the decoded value, or the raw value if it isn't valid URI-encoded text
+ */
+function safeDecodeURI(value) {
+    try {
+        return decodeURI(value);
+    } catch (e) {
+        return value;
+    }
+}
+
 //initiate modals
 function initPrivateModal() {
     // list of modal IDs that shouldn't be draggable
@@ -277,8 +291,8 @@ function updateLocalProject(project) {
             : Blockly.Python.workspaceToCode(ws));
     CodeManager.getSharedInstance().codeWasManuallyModified = codeBlock.replace(/\s+/g, '') !== project.codeText.replace(/\s+/g, '');
     projectManager.localStorageManager.setLocalProject(project);
-    $("#project-name").html(CodeManager.getProjectDisplayName(decodeURI(project.name)));
-    $("#project-name").attr('data-bs-title', '<span class="tooltip-title">' + CodeManager.getProjectDisplayName(decodeURI(project.name)) + '</span><span class="tooltip-author">' + (project.user ? project.user.firstname + ' ' + project.user.surname : i18next.t('code.tooltip.anonymousAuthor')) + '</span><span class="tooltip-description">' + CodeManager.getProjectDisplayDescription(decodeURI(project.description)) + '</span>');
+    $("#project-name").html(CodeManager.getProjectDisplayName(safeDecodeURI(project.name)));
+    $("#project-name").attr('data-bs-title', '<span class="tooltip-title">' + CodeManager.getProjectDisplayName(safeDecodeURI(project.name)) + '</span><span class="tooltip-author">' + (project.user ? project.user.firstname + ' ' + project.user.surname : i18next.t('code.tooltip.anonymousAuthor')) + '</span><span class="tooltip-description">' + CodeManager.getProjectDisplayDescription(safeDecodeURI(project.description)) + '</span>');
     projectManager.updateUrl();
     projectManager.projectsFinder_updateProject();
     updateToolbox(project.options.toolbox);
@@ -1317,8 +1331,10 @@ function shareProjectButton() {
  * Save a project into local storage
  */
 async function saveProjectbtn() {
+    // Mobile app offline: the modal still opens, its download button works without a connection
+    const appOffline = Boolean(window.VittaContext?.isCapacitor && !window.VittaContext.isDesktop && UserManager.isOffline());
     // offline (/interfaces-sw.js): no account, but the project is already kept in the browser (Open > My local projects)
-    if (UserManager.isOffline()) {
+    if (UserManager.isOffline() && !appOffline) {
         new VittaNotif().displayNotification(null, i18next.t('notifications.offlineSave'), 'bg-info');
         return;
     }
@@ -1329,15 +1345,15 @@ async function saveProjectbtn() {
             pseudoModal.openModal('modal-downloadproject-info');
         });
         if (project.name && project.name !== "no name" && project.name !== "no%20name") {
-            $("#save-name").val(decodeURI(project.name));
+            $("#save-name").val(safeDecodeURI(project.name));
             let inputEvent = new Event('input');
             document.querySelector('#save-name').dispatchEvent(inputEvent); // Dispatching input event to trigger the VittaformValidator
         }
         if (project.description) {
             if (project.description.match(/<span class="tooltip-title">/)) {
-                $("#save-description").val(decodeURI(project.description.split('<span class="tooltip-title">')[0]));
+                $("#save-description").val(safeDecodeURI(project.description.split('<span class="tooltip-title">')[0]));
             } else {
-                $("#save-description").val(decodeURI(project.description));
+                $("#save-description").val(safeDecodeURI(project.description));
             }
         };
         $('.modal-message-noUser').remove();
@@ -1345,8 +1361,9 @@ async function saveProjectbtn() {
             $("#check_box_hint").hide();
             $("#check_box_div").hide();
             $("#content-login").remove();
-            let msgmodalNotConnected =
-                `
+            let msgmodalNotConnected = appOffline
+                ? `<div class="modal-message-noUser"><p data-i18n="modals.standard.save.content.messages.offline">Pas de connexion internet : l'enregistrement dans le compte sera possible une fois la connexion rétablie. Le script reste téléchargeable.</p></div>`
+                : `
                 <div class="modal-message-noUser">
                     <span>
                         <p data-i18n="modals.standard.save.content.messages.saveConnect">
@@ -1403,7 +1420,7 @@ async function saveProjectbtn() {
                     }
                     setButton("modal-save-btn-confirm", true);
                 }
-                $("#save-name").val(decodeURI(project.name));
+                $("#save-name").val(safeDecodeURI(project.name));
                 let inputEvent = new Event('input');
                 document.querySelector('#save-name').dispatchEvent(inputEvent); // Dispatching input event to trigger the VittaformValidator
                 setButton("modal-save-btn-copy", true);
@@ -1591,6 +1608,14 @@ async function updateAfterSaving() {
  */
 async function openProjectBtn() {
     pseudoModal.openModal('modal-openproject');
+    // Mobile app offline: only "My projects" (the app keeps just the ones openable offline, with a local copy,
+    // including those not synced yet) and the "from your device" import tab, with a message
+    const appOffline = Boolean(window.VittaContext?.isCapacitor && !window.VittaContext.isDesktop && UserManager.isOffline());
+    const openProjectModal = document.getElementById('modal-openproject');
+    const wasOffline = openProjectModal?.classList.contains('openproject-offline');
+    openProjectModal?.classList.toggle('openproject-offline', appOffline);
+    // the other tabs are hidden offline: back on "My projects"
+    if (appOffline !== wasOffline) activateProjectTab('my-projects-list');
     const isNoCloud = (typeof $_GET !== 'undefined' && $_GET('nocloud') == 1);
     // Clear any search left over from a previous time the panel was opened, so it always reopens on a fresh, unfiltered view.
     const searchProjectInputEl = document.querySelector('#search-project-input');
@@ -1849,7 +1874,7 @@ function populateLocalStorageProjects() {
  */
 function _generateLocalStorageProjectDiv(entry) {
     const project = entry.project || {};
-    const name = project.name ? decodeURI(project.name) : i18next.t('code.popups.openProject.categories.projectsList.description');
+    const name = project.name ? safeDecodeURI(project.name) : i18next.t('code.popups.openProject.categories.projectsList.description');
     const dateText = entry.lastUpdated ? new Date(entry.lastUpdated).toLocaleString() : '';
     const normalizedId = String(entry.id);
     const isSelected = localStorageProjectSelection.has(normalizedId);
@@ -1998,7 +2023,7 @@ async function offerRecentLocalProject() {
     const boardSelectorOpen = !!document.getElementById(boardSelectorId)?.hasAttribute('style');
     let opening = false;
 
-    $('#modal-recentlocalproject-name').text(recent.project.name ? decodeURI(recent.project.name) : i18next.t('code.popups.openProject.categories.projectsList.description'));
+    $('#modal-recentlocalproject-name').text(recent.project.name ? safeDecodeURI(recent.project.name) : i18next.t('code.popups.openProject.categories.projectsList.description'));
     $('#modal-recentlocalproject-date').text(recent.lastUpdated
         ? i18next.t('modals.standard.recentLocal.modified').replace('%date%', new Date(recent.lastUpdated).toLocaleString(i18next.language, { dateStyle: 'long', timeStyle: 'short' }))
         : '');
@@ -2015,7 +2040,7 @@ async function offerRecentLocalProject() {
     });
     $('#modal-recentlocalproject-btn-new').off('click').on('click', () => pseudoModal.closeModal('modal-recentlocalproject'));
     let description = recent.project.description || '';
-    try { description = decodeURI(description); } catch (e) { /* not encoded */ }
+    description = safeDecodeURI(description);
     $('#modal-recentlocalproject-description').text(description).prop('hidden', !description.trim());
     let preview = null;
     // Escape, close button, click outside or "new project": back to the usual start
@@ -2125,8 +2150,8 @@ async function deleteLocalStorageProject(id) {
  */
 function _generateProjectDiv(project, parentDivId) {
     if (typeof parentDivId === 'object') parentDivId = parentDivId[0].id;
-    const name = decodeURI(project.name);
-    let description = decodeURI(project.description);
+    const name = safeDecodeURI(project.name);
+    let description = safeDecodeURI(project.description);
     // The purpose of the block below is to convert the html entities to be correctly displayed in the tooltip
     if (description.length > 0) {
         const textarea = document.createElement("textarea");
@@ -2157,6 +2182,10 @@ function _generateProjectDiv(project, parentDivId) {
             badgeHtml += (project.public === true) ?
                 "<span class='project-badge' data-i18n='[html]code.popups.openProject.categories.public'><i class='fa fa-globe' aria-hidden='true'></i>&nbsp;Public</span>" :
                 "<span class='project-badge' data-i18n='[html]code.popups.openProject.categories.private'><i class='fa fa-lock' aria-hidden='true'></i>&nbsp;Privée</span>";
+        }
+        // mobile app: saved on the device, not in the cloud yet (set by vitta-mobile project-sync)
+        if (project.pendingSync === true) {
+            badgeHtml += `<span class='project-badge project-badge-pending' title="${i18next.t('code.topbar.tooltips.pendingSync')}"><i class='fas fa-cloud-arrow-up' aria-hidden='true'></i>&nbsp;${i18next.t('code.popups.openProject.categories.pendingSync')}</span>`;
         }
     } else {
         let authorFullname;
@@ -2439,6 +2468,10 @@ $('body').on('click', '#modal-new-btn-create, #readOnlyCopyBtn', async function 
             });
         } else {
             if (INTERFACE_NAME !== 'ai') {
+                // new empty project: the code typed in the previous one is not kept (the editor shows the code of the blocks)
+                if (typeof CodeManager !== 'undefined' && CodeManager.getSharedInstance()) {
+                    CodeManager.getSharedInstance().codeWasManuallyModified = false;
+                }
                 // By default, when a program is created, we put the interface in mixed mode
                 switchMixedMode();
             }
@@ -2469,6 +2502,12 @@ $('body').on('click', '#modal-new-btn-create, #readOnlyCopyBtn', async function 
         history.pushState({}, '', removeParam("link", window.location.href));
         const status = await projectManager.newProject(project);
         if (status) {
+            // empty project (no code given): the editor shows the code of its blocks, not the code of the previous project
+            if (!project.codeText && INTERFACE_NAME !== 'ai' && INTERFACE_NAME !== 'adacraft' && typeof Main !== 'undefined'
+                && typeof Main.synchronizeCode === 'function') {
+                CodeManager.getSharedInstance().setGeneratedCode();
+                Main.synchronizeCode();
+            }
             if (projectManager._exerciseStatement && projectManager._exerciseStatement._statementContentElt) {
                 projectManager._exerciseStatement.updateStatementContent('');
                 projectManager._exerciseStatement.displayStatement();

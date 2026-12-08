@@ -76,7 +76,7 @@ Blockly.Msg['DISPLAY_4DIGIT_SETNUMBER_TOOLTIP'] = IMG_MODULE_4DIGITDISPLAY + Blo
 Blockly.Msg['DISPLAY_4DIGIT_SETCLOCK_TITLE'] = '[4-stelliges Display] Uhr an Pins CLK %1 DIO %2';
 Blockly.Msg['DISPLAY_4DIGIT_SETCLOCK_TOOLTIP'] = IMG_MODULE_4DIGITDISPLAY + Blockly.Tooltip.SEP + 'Ermöglicht die Anzeige der Uhrzeit auf dem Grove 4-stelligen TM1637 Display an digitalen Pins P0 bis P20. Die tatsächliche Uhrzeit wird nur angezeigt, solange die micro:bit eingeschaltet ist.';
 Blockly.Msg['DISPLAY_4DIGIT_NUMBER'] = 'Ganzzahl';
-Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = Blockly.Msg['SENSORS_TEMPERATURE'];
+Blockly.Msg['DISPLAY_4DIGIT_TEMPERATURE'] = 'Temperatur';
 Blockly.Msg['DISPLAY_MY9221_SET_LEVEL_TITLE'] = '[LED Bar Modul] Pegel von %1 anzeigen an Pins DI %2 DCKI %3';
 Blockly.Msg['DISPLAY_MY9221_SET_LEVEL_TOOLTIP'] = IMG_MODULE_LED_BAR + Blockly.Tooltip.SEP + 'Zeigt den Pegel des Eingangswerts auf dem LED Bar Modul (MY9221) an den digitalen Pins P0 bis P20 an.';
 Blockly.Msg['DISPLAY_MY9221_REVERSE_TITLE'] = '[LED Bar Modul] Anzeige umkehren %1 an Pins DI %2 DCKI %3';
@@ -2208,3 +2208,6 @@ Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_NAME_KEYWORDS'] = 'Gelernt, Zuweisen, La
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_WRITE_OSD_KEYWORDS'] = 'Annotation';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_CLEAR_OSD_KEYWORDS'] = 'Entfernen, angezeigter, Text';
 Blockly.Msg['CAMERAS_HUSKYLENS_V2_SAVE_MODEL_TO_TF_CARD_KEYWORDS'] = 'Laden, Speicher';
+
+// Robots - option "all the LEDs" of the 4 RGB LEDs of the robots
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "alle 4 LEDs";

@@ -61,8 +61,9 @@ Blockly.Python.io_onButtonPressed = function (block) {
 };
 
 Blockly.Python.io_button_state = function (block) {
+    Blockly.Python.addImport('codey', IMPORT_CODEY);
     const button = block.getFieldValue("BUTTON");
-    return "button_" + button + ".is_pressed()" + NEWLINE;
+    return ["button_" + button + ".is_pressed()", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.io_potentiometer_get_value = function () {

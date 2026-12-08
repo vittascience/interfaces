@@ -29,7 +29,7 @@ var $builtinmodule = function () {
 			dht.dht_readinto(self.pin, buf);
 		});
 
-	});
+	}, 'DHTBase', []);
 
 	return dht;
 };

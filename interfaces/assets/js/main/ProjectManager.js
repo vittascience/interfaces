@@ -55,9 +55,25 @@ class ProjectManager {
     constructor() {
         $(".ide-btn-pythtest").hide(); // hiding the validate button (the one in python interface)
         this.localStorageManager = new LocalStorageManager();
-        // Mobile app: the save status changes when an offline save finally reaches the cloud
-        window.addEventListener('vitta-project-sync-changed', () => {
+        // Mobile app: the save status and "My projects" (waiting-to-sync badges, local-* links replaced by the
+        // real ones) change when an offline save is queued or finally reaches the cloud
+        const reloadMyProjects = async () => {
+            if (!this.myProjectsLoaded) return;
+            await this._setMyProjects(this);
+            this.populateAllProjects();
+        };
+        window.addEventListener('vitta-project-sync-changed', async () => {
             if (this._currentProject) this._refreshProjectStatus();
+            await reloadMyProjects();
+        });
+        // Mobile app: offline, the lists only hold what can be opened offline; back online, the full lists
+        // (the shared and example ones are reloaded at the next opening of the modal)
+        // (checked at event time: the app's bridge may define it after this constructor runs)
+        window.addEventListener('online', () => {
+            if (!window.VittaProjectSync) return;
+            this.publicProjectsLoaded = false;
+            this.exampleProjectsLoaded = false;
+            void reloadMyProjects();
         });
         this.setInterface();
         this._currentProject = {};
@@ -228,8 +244,13 @@ class ProjectManager {
                     this._allPublicProjects = this._allPublicProjects.concat(projects);
                     this._publicProjectsOffset += projects.length;
                     this._publicProjectsHasMore = !!(response && response.hasMore);
-                    this.populateAllProjects();
-                    resolve();
+                    // A rendering error must not leave the promise pending (the loading blocker would never close).
+                    try {
+                        this.populateAllProjects();
+                        resolve();
+                    } catch (error) {
+                        reject(error);
+                    }
                 },
                 error: (error) => {
                     new VittaControllerNotif().manageError(error, this);
@@ -758,7 +779,8 @@ class ProjectManager {
     async projectLoader_loadAdacraft(projectLink = null, userLoad = true) {
         if (userLoad === false) {
             const state = adacraft.appStateStore.getState();
-            state.scratchGui.vm.loadProject(this._currentProject.code);
+            state.scratchGui.vm.loadProject(this._currentProject.code)
+                .catch((error) => console.warn('[adacraft] project not loaded (empty or invalid)', error));
             this._refreshProjectStatus();
             this.updateUrl();
             return true;
@@ -1304,7 +1326,8 @@ class ProjectManager {
         if (this._interface === 'adacraft') {
             this.localStorageManager.setLocalProject(this._currentProject);
             window.localStorage["adacraftCurrentCode"] = this._currentProject.code;
-            adacraft.appStateStore.getState().scratchGui.vm.loadProject(this._currentProject.code);
+            adacraft.appStateStore.getState().scratchGui.vm.loadProject(this._currentProject.code)
+                .catch((error) => console.warn('[adacraft] project not loaded (empty or invalid)', error));
         } else {
             CodeManager.getSharedInstance().codeWasManuallyModified = false;
             CodeManager.getSharedInstance().setTextCode(this._currentProject.codeText);
@@ -1317,12 +1340,12 @@ class ProjectManager {
             }
             this._clearSimulatorObstacles();
         }
-        $('#project-name').html(CodeManager.getProjectDisplayName(decodeURI(this._currentProject.name)));
+        $('#project-name').html(CodeManager.getProjectDisplayName(ProjectManager.safeDecodeURI(this._currentProject.name)));
         let userInformations = '';
         if (UserManager.getUser() !== null) {
             userInformations = `<span class="tooltip-author">${UserManager.getUser().firstname} ${UserManager.getUser().surname}</span>`;
         }
-        $('#project-name').attr("data-bs-title", `<span class="tooltip-title">${decodeURI(this._currentProject.name)}</span>${userInformations}<span class="tooltip-description">${CodeManager.getProjectDisplayDescription(decodeURI(this._currentProject.description))}</span>`);
+        $('#project-name').attr("data-bs-title", `<span class="tooltip-title">${ProjectManager.safeDecodeURI(this._currentProject.name)}</span>${userInformations}<span class="tooltip-description">${CodeManager.getProjectDisplayDescription(ProjectManager.safeDecodeURI(this._currentProject.description))}</span>`);
         this._exercises_populateStatement();
         this.updateUrl();
         await this.projectsFinder_updateProject();
@@ -1560,8 +1583,8 @@ class ProjectManager {
             const currentProjectAuthor = typeof this._currentProject.user !== 'undefined' && this._currentProject.user !== null ? (this._currentProject.user.firstname + " " + this._currentProject.user.surname) : i18next.t('code.tooltip.anonymousAuthor');
             const currentProjectDescription = typeof this._currentProject.description != 'undefined' ? this.decodeSanitizedString(this._currentProject.description) : '';
 
-            $("#project-name").text(decodeURI(currentProjectName));
-            $('#project-name').attr('data-bs-title', `<span class="tooltip-title">${decodeURI(currentProjectName)}</span><span class="tooltip-author">${currentProjectAuthor}</span><span class="tooltip-description">${CodeManager.getProjectDisplayDescription(decodeURI(currentProjectDescription))}</span>`);
+            $("#project-name").text(ProjectManager.safeDecodeURI(currentProjectName));
+            $('#project-name').attr('data-bs-title', `<span class="tooltip-title">${ProjectManager.safeDecodeURI(currentProjectName)}</span><span class="tooltip-author">${currentProjectAuthor}</span><span class="tooltip-description">${CodeManager.getProjectDisplayDescription(ProjectManager.safeDecodeURI(currentProjectDescription))}</span>`);
 
             const isUpToDate = this._isUpToDate();
             this._updateLocalDraftState(isUpToDate && !this._saveFailureStatus);
@@ -1735,7 +1758,7 @@ class ProjectManager {
      * @return {string} The current project Name
      */
     getCurrentProjectName() {
-        return decodeURI(this._currentProject.name);
+        return ProjectManager.safeDecodeURI(this._currentProject.name);
     };
 
     /**
@@ -2313,8 +2336,8 @@ class ProjectManager {
             ? new Date(this._currentProject.dateUpdated.date)
             : this._currentProject.dateUpdated;
         const readableUpdatedDate = updatedDate.toLocaleDateString(currentLang, dateOptions);
-        projectNameElt.innerHTML = decodeURI(this._currentProject.name);
-        projectNameElt.setAttribute('data-bs-title', `Titre : ` + this._currentProject.name + `\n${i18next.t('code.topbar.tooltips.description')} ${decodeURI(this._currentProject.description)}`);
+        projectNameElt.innerHTML = ProjectManager.safeDecodeURI(this._currentProject.name);
+        projectNameElt.setAttribute('data-bs-title', `Titre : ` + this._currentProject.name + `\n${i18next.t('code.topbar.tooltips.description')} ${ProjectManager.safeDecodeURI(this._currentProject.description)}`);
         document.querySelector("#project-is-saved").setAttribute('data-bs-title', `${i18next.t('code.topbar.tooltips.lastSaveOn')}${readableUpdatedDate}`);
     };
 
@@ -2761,8 +2784,17 @@ class ProjectManager {
 
     _setupTiRPC() {
         if (INTERFACE_NAME == "TI-83") {
+            // display settings sent by the page embedding the interface; the other messages (Skulpt setImmediate
+            // polyfill posted by the page itself, other frames) are ignored
             window.addEventListener("message", (event) => {
-                const data = JSON.parse(event.data);
+                if (event.source === window || typeof event.data !== 'string') return;
+                let data;
+                try {
+                    data = JSON.parse(event.data);
+                } catch (e) {
+                    return;
+                }
+                if (!data || typeof data !== 'object' || !('theme' in data || 'contrast' in data || 'font' in data)) return;
                 window.localStorage.setItem("theme", data.theme);
                 window.localStorage.setItem("contrast", data.contrast);
                 window.localStorage.setItem("font", data.font);
@@ -2892,7 +2924,7 @@ class ProjectManager {
                 this._createNewAiProject();
                 const interfaceType = aiMain._model.getAiInterfaceType();
                 if (['text', 'image-generate', 'tts'].includes(interfaceType)) {
-                    aiMain._model._loadProjetFromLocalStorage();
+                    if (typeof isEmbedded === 'undefined' || !isEmbedded) aiMain._model._loadProjetFromLocalStorage();
                 } else {
                     aiMain._model._tensorFlow.loadModelFromLocalDb();
                 }
@@ -2945,7 +2977,8 @@ class ProjectManager {
         if (this._interface === 'adacraft') {
             this._currentProject.code = window.localStorage["adacraftCurrentCode"];
             const state = adacraft.appStateStore.getState();
-            state.scratchGui.vm.loadProject(this._currentProject.code);
+            state.scratchGui.vm.loadProject(this._currentProject.code)
+                .catch((error) => console.warn('[adacraft] project not loaded (empty or invalid)', error));
         }
         this._exercises_populateStatement();
         this.updateUrl();
@@ -3650,6 +3683,21 @@ class ProjectManager {
     };
 
     /**
+     * decodeURI that never throws: some project names/descriptions are stored unencoded
+     * (e.g. "vitesse 100%."), which would raise "URIError: URI malformed".
+     * @public
+     * @param {string} value
+     * @returns {string} the decoded value, or the raw value if it isn't valid URI-encoded text
+     */
+    static safeDecodeURI(value) {
+        try {
+            return decodeURI(value);
+        } catch (e) {
+            return value;
+        }
+    };
+
+    /**
      * Convert the html entities into human readable characters
      * @public
      * @param {string} sanitizedString 
@@ -3786,8 +3834,10 @@ class ProjectManager {
         container.replaceChild(newIframe, oldIframe);
         newIframe.srcdoc = `<html>${code.html}\n${this._scriptConsole()}\n<script>${code.js}</script>\n</html>`;
 
-        // fake url field (change to vannilla js)
-        $("#fake-url-field").val($("#hcjPreview").contents().find("title").html());
+        // fake url field: title of the page, read in the code (the sandboxed iframe can't be read from here)
+        const title = (code.html || '').match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        const fakeUrlField = document.getElementById('fake-url-field');
+        if (fakeUrlField) fakeUrlField.value = title ? title[1].trim() : '';
     }
 
     /**
@@ -3796,12 +3846,15 @@ class ProjectManager {
      * @returns {String} The code to be insterted in preview iframe to display the preview console
      */
     _scriptConsole() {
+        // texts of the page console, in the language of the interface
+        const showText = JSON.stringify(jsonPath('code.webPreview.showConsole'));
+        const hideText = JSON.stringify(jsonPath('code.webPreview.hideConsole'));
         const newConsole = `
             <script>
             // Création du bouton
             const button = document.createElement('button');
             button.id = 'consoleButton';
-            button.innerHTML = 'Afficher la console';
+            button.innerText = ${showText};
             button.style.position = 'fixed';
             button.style.bottom = '15px';
             button.style.right = '10px';
@@ -3846,21 +3899,34 @@ class ProjectManager {
             // Affiche/cache la console au clic
             button.addEventListener('click', function() {
                 logDiv.style.display = logDiv.style.display === 'none' ? 'block' : 'none';
-                document.getElementById('consoleButton').innerText = logDiv.style.display === 'none' ? 'Afficher la console' : 'Cacher la console';
+                document.getElementById('consoleButton').innerText = logDiv.style.display === 'none' ? ${showText} : ${hideText};
             });
 
-            // Interception de console.log
-            const originalConsoleLog = console.log;
-            console.log = function(...args) {
-                // Utilisez la console log originale
-                originalConsoleLog.apply(console, args);
-                
-                // Ajoutez le message à la div logDiv
-                logDiv.innerHTML += "&gt;&nbsp;" + args.join(' ') + '<br>';
-
-                // Faites défiler la div pour afficher le dernier message
+            // console.log, warn and error, and the uncaught errors, written in the console of the page (text escaped,
+            // objects as JSON)
+            const format = (arg) => {
+                if (arg instanceof Error) return arg.name + ': ' + arg.message;
+                if (arg !== null && typeof arg === 'object') {
+                    try { return JSON.stringify(arg); } catch (e) { return String(arg); }
+                }
+                return String(arg);
+            };
+            const write = (args, color) => {
+                const line = document.createElement('div');
+                line.style.color = color;
+                line.textContent = '> ' + args.map(format).join(' ');
+                logDiv.appendChild(line);
                 logDiv.scrollTop = logDiv.scrollHeight;
             };
+            for (const [method, color] of [['log', '#000'], ['warn', '#b36b00'], ['error', '#d00']]) {
+                const original = console[method];
+                console[method] = function(...args) {
+                    original.apply(console, args);
+                    write(args, color);
+                };
+            }
+            window.addEventListener('error', (event) => write([event.error || event.message], '#d00'));
+            window.addEventListener('unhandledrejection', (event) => write([event.reason], '#d00'));
             </script>
         `
         return newConsole;
@@ -3967,8 +4033,13 @@ class ProjectManager {
         // update local storage after code change
         const lStorageProject = this.localStorageManager.getLocalProjectContent();
         const updatedCode = Main.getCodeEditor().container.getValue();
-        lStorageProject.code = updatedCode;
-        this.localStorageManager.setLocalProject(lStorageProject);
+        if (lStorageProject) {
+            lStorageProject.code = updatedCode;
+            this.localStorageManager.setLocalProject(lStorageProject);
+        } else {
+            // no local copy yet (new project): created with the name and description of the page
+            CodeManager.getSharedInstance()._saveLocalProjectState(updatedCode);
+        }
         CodeManager.getSharedInstance().setGeneratedCode();
         CodeManager.getSharedInstance().setXml(CodeManager.getSharedInstance().getCode());
         this._refreshProjectStatus();

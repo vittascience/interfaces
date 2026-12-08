@@ -239,6 +239,17 @@ utils.prototypeBlocks['read_analog'] = function (type, pin, statementsNode, pare
 utils.prototypeBlocks['write_analog'] = function (type, pin, statementsNode, parent) {
 	// check Comments
 	const blockCodeFlag = utils.checkCodeFlag(pin);
+	// "# LED Module on pin" + write_analog: LED intensity block (write_digital is the on/off LED block)
+	if (blockCodeFlag === '#LEDModuleon') {
+		return {
+			type: 'display_setLEDintensity',
+			fields: { PIN: pin },
+			values: { VALUE: null },
+			mutations: null,
+			statementsNode: { VALUE: statementsNode[0] || { type: 'integer', text: '0' } },
+			statements: null,
+		};
+	}
 	if (blockCodeFlag && utils.prototypeBlocks[blockCodeFlag]) {
 		return utils.prototypeBlocks[blockCodeFlag](pin, statementsNode, parent);
 	}

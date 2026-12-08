@@ -134,9 +134,11 @@ class PicaxeMachine {
                 this.pc = this.stack.pop();
                 break;
             case 'next': {
-                const v = (this.get(i.v) + this.get(i.step)) & (i.v.word ? 0xffff : 0xff);
+                // step -n: counting down, stops below the limit (and below 0)
+                const next = this.get(i.v) + (i.down ? -this.get(i.step) : this.get(i.step));
+                const v = next & (i.v.word ? 0xffff : 0xff);
                 this.set(i.v, v);
-                if (v <= this.get(i.limit)) this.pc = i.target;
+                if (i.down ? next >= 0 && v >= this.get(i.limit) : v <= this.get(i.limit)) this.pc = i.target;
                 break;
             }
             case 'end': this.ended = true; break;

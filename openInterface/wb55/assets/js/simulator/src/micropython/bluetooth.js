@@ -131,7 +131,7 @@ var $builtinmodule = function () {
 			throw new Sk.builtin.NotImplementedError("BLE.gattc_exchange_mtu() is not yet implemented");
 		});
 
-	});
+	}, 'BLE', []);
 
     bluetooth.UUID = new Sk.misceval.buildClass(bluetooth, function ($gbl, $loc) {
 
@@ -146,7 +146,7 @@ var $builtinmodule = function () {
 
 		$loc.__init__ = new Sk.builtin.func(UUID__init__);
 
-	});
+	}, 'UUID', []);
 
 	return bluetooth;
 };

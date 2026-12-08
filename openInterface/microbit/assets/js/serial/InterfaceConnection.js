@@ -186,7 +186,10 @@ const InterfaceConnection = {
 				[uploadLabel.className, bleLabel.className] = [bleLabel.className, uploadLabel.className];
 			}
 		}
-		for (const id of ['upload-python', 'upload-python-opt', 'download-firmware', 'download-firmware-opt', 'disconnect-opt']) {
+		// Nothing useful left in the dropdown (the script is downloaded from the save modal): no arrow,
+		// and the Bluetooth button gets the rounded corners of a standalone button
+		uploadPythonBLEOptButton?.classList.replace('ide-btn-left', 'ide-btn-alone');
+		for (const id of ['download-options', 'upload-python', 'upload-python-opt', 'download-firmware', 'download-firmware-opt', 'disconnect-opt']) {
 			document.getElementById(id)?.style.setProperty('display', 'none', 'important');
 		}
 	},

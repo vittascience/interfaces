@@ -18,6 +18,7 @@ Simulator.Mosaic.externalLibraries = {
     'src/lib/analogio.js': Simulator.PATH_LIB + 'circuitpython/analogio.js',
     'src/lib/pulseio.js': Simulator.PATH_LIB + 'circuitpython/pulseio.js',
     'src/lib/busio.js': Simulator.PATH_LIB + 'circuitpython/busio.js',
+    'src/lib/time.js': Simulator.PATH_LIB + 'circuitpython/time.js',
     // Eliobot
     'src/lib/elio.js': Simulator.PATH_LIB + 'elio.js',
     'src/lib/adafruit_ssd1306.js': Simulator.PATH_LIB + 'adafruit_ssd1306.js',

@@ -29,7 +29,21 @@ const EXAMPLE_PROJECT_LINKS = ['6179123b047c9', '617913b27de64', '61791c04546a9'
 const READ_ANALOG_MAX_VALUE = 4095;
 const PWM_MAX_DUTY = 255;
 //libraries
-const LIBRARIES_PATH = {};
+const LIBRARIES_PATH = {
+    'stm32_donutbot': "/donutbot",
+    'donutbot_robot': "/donutbot",
+    'donutbot_colors': "/donutbot",
+    'donutbot_compat': "/donutbot",
+    'donutbot_errors': "/donutbot",
+    'donutbot_grove': "/donutbot",
+    'donutbot_lights': "/donutbot",
+    'donutbot_link': "/donutbot",
+    'donutbot_motors': "/donutbot",
+    'donutbot_protocol': "/donutbot",
+    'donutbot_sensors': "/donutbot",
+    'donutbot_display': "/donutbot",
+    'donutbot_face': "/donutbot"
+};
 //boards
 const INTERFACE_BOARDS = {
     [BOARD_STEAMI]: {

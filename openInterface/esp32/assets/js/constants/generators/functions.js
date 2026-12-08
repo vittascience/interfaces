@@ -427,7 +427,8 @@ DEF_ESP32_CAM_INITIALIZE:
     cam.set_vflip(cam_vflip)
     cam.set_hmirror(cam_hmirror)
   except NameError:
-    pass  # orientation block not used
+    # orientation block not used: some boards (e.g. AI Thinker) give an upside-down image by default
+    print("[ESP32-CAM] Image upside down? Use the block '[ESP32-CAM] flip image' at startup.")
   except AttributeError:
     print('Image orientation is not supported by this camera firmware')`,
 
@@ -449,6 +450,12 @@ DEF_ESP32_CAM_CAPTURE:
     ESP32CAM_initialize(CAM_FRAMESIZE)
   except:
     ESP32CAM_initialize(DISPLAY_RESOLUTIONS.index([i for i in DISPLAY_RESOLUTIONS if 'VGA' in i][0]))
+  # The driver keeps a frame in its buffer: the first capture returns an old image, drop it.
+  try:
+    if cam.capture() is not None:
+      cam.free_buffer()
+  except Exception:
+    pass
   for i in range(3):
     try:
       data = bytes(cam.capture())

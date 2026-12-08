@@ -175,7 +175,7 @@ const $builtinmodule = function () {
             setMotors(direction * speed, direction * speed, 'rpm');
 
             return RobotSimulator.delayOnMovement(movementDuration * 1000, () => {
-                RobotSimulator.robot.rotationCenter = RobotSimulator.getPositionByDistance(startPosition, distanceMeters * 100); // Convertir en cm pour la fonction
+                RobotSimulator.snapToDistance(startPosition, distanceMeters * 100); // Convertir en cm pour la fonction
             }, true);
         };
 

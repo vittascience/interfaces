@@ -48,8 +48,12 @@ const FUNCTIONS = {
 
   /****** MATH CATEGORY ******/
 
-  // Python - map
+  // Python - map: map_value, so that the built-in map() of Python stays usable
   DEF_PYTHON_MAP:
+`def map_value(value, from_min, from_max, to_min, to_max):
+  return round((value-from_min) * (to_max-to_min) / (from_max-from_min) + to_min, 3)`,
+  // former name, kept so that the code2blocks translation still recognizes it in the existing projects
+  DEF_PYTHON_MAP_LEGACY:
 `def map (value, from_min, from_max, to_min, to_max):
   return round((value-from_min) * (to_max-to_min) / (from_max-from_min) + to_min, 3)`,
 

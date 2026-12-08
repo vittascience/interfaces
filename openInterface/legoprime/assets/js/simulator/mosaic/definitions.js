@@ -24,7 +24,7 @@ Simulator.Mosaic.specific = {
     createSliders: function () {
         const sliders = (selector, min, max, value) => $(selector).slider({ min, max, value });
         for (const port of "ABCDEF") {
-            sliders(`#spike-distance-port${port}_slider`, -1, 2000, -1);
+            sliders(`#spike-distance-port${port}_slider`, -1, 500, 100);
             sliders(`#spike-force-port${port}_slider`, 0, 100, 0);
         }
         sliders('#spike-motion_slider_yaw, #spike-motion_slider_pitch, #spike-motion_slider_roll', -180, 180, 0);
@@ -73,8 +73,15 @@ Simulator.Mosaic.specific = {
             get title() { return i18next.t('code.simulator.modules.distanceSensor') },
             pin: `Port ${port}`,
             type: 'input',
-            listeners: [{ default: -1, unit: 'mm', color: "#2D82E1", title: "", suffix: "" }],
-            ...LEGO_PRIME_SENSOR
+            listeners: [{ default: 100, unit: 'mm', color: "#2D82E1", title: "", suffix: "" }],
+            class: 'ultrasonic',
+            picture: "Ultrason.png",
+            pictureAnimation: "Ultrason-animation.png",
+            // more waves as the obstacle gets closer, none at -1 (nothing detected)
+            animate: Animator => {
+                Animator.opacity(500, 0);
+                if (Animator.value < 0) $(Animator.animId).css('opacity', 0);
+            }
         },
         {
             regex: new RegExp(`force_sensor\\.\\w+\\(port\\.${port}\\b`),

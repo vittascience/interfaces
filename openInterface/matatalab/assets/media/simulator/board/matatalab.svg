@@ -1,30 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-  <style>.off{fill:#d5dbe3;stroke:#9aa7b8;stroke-width:1.5}.eye{fill:#141414}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206.79 223.23">
   <defs>
-    <radialGradient id="dome" cx="50%" cy="72%" r="75%"><stop offset="0" stop-color="#ffd05a"/><stop offset=".6" stop-color="#f7a52c"/><stop offset="1" stop-color="#f39a1f"/></radialGradient>
-    <linearGradient id="body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e6e8ec"/><stop offset=".12" stop-color="#fbfbfd"/><stop offset=".88" stop-color="#fbfbfd"/><stop offset="1" stop-color="#e6e8ec"/></linearGradient>
+    <style>
+      .cls-1 { fill: #fcdcad; opacity: .52; }
+      .cls-2 { fill: #e07d20; }
+      .cls-3 { fill: #d97118; }
+      .cls-4 { fill: #363636; }
+      .cls-5 { fill: #f8a732; }
+      .cls-6 { fill: #fff; stroke: #b6b6b6; stroke-miterlimit: 10; }
+      .cls-7 { fill: #1b1b1b; stroke: #363636; stroke-width: 2px; stroke-miterlimit: 10; }
+      .cls-8 { fill: #484848; }
+      .cls-9 { fill: #fccb82; }
+      .cls-10 { fill: #772111; }
+      /* the simulator colours the eyes (style.fill) and makes them glow */
+      [id^="eye-"][style*="fill"] { filter: url(#glow-eye); }
+    </style>
+    <filter id="glow-eye" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/><feMerge><feMergeNode/><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <path d="M60 284h40v8a6 6 0 0 1-6 6H66a6 6 0 0 1-6-6zM200 284h40v8a6 6 0 0 1-6 6h-28a6 6 0 0 1-6-6z" fill="#3c4654"/>
-  <path d="M18 144h264l4 130a14 14 0 0 1-14 14H28a14 14 0 0 1-14-14z" fill="url(#body)" stroke="#c9ced6" stroke-width="2"/>
-  <path d="M20 138C20 62 78 4 150 4s130 58 130 134z" fill="url(#dome)" stroke="#f8bf56" stroke-width="6"/>
-  <g fill="#e0851f">
-    <path d="M122 100h56l18 34h-92z"/>
-    <circle cx="112" cy="112" r="9"/><circle cx="188" cy="112" r="9"/>
-    <rect x="95" y="44" width="18" height="40" rx="9"/><rect x="187" y="44" width="18" height="40" rx="9"/>
-    <circle cx="150" cy="64" r="44" fill="#e8902a"/>
+  <g id="cap">
+    <path class="cls-5" d="M103.1,139.38c-48.69,0-97.97-13.54-97.97-39.41,0-54.02,43.95-97.97,97.97-97.97s97.97,43.95,97.97,97.97C201.07,125.84,151.78,139.38,103.1,139.38Z"/>
+    <path class="cls-9" d="M103.1,4c52.92,0,95.97,43.05,95.97,95.97,0,13.86-15.57,22.49-28.62,27.3-17.7,6.52-41.62,10.11-67.35,10.11s-49.65-3.59-67.35-10.11c-13.06-4.81-28.62-13.44-28.62-27.3C7.13,47.05,50.18,4,103.1,4H103.1ZM103.1,0C47.89,0,3.13,44.76,3.13,99.97c0,27.61,49.98,41.41,99.97,41.41s99.97-13.8,99.97-41.41C203.07,44.76,158.31,0,103.1,0H103.1Z"/>
   </g>
-  <circle cx="136" cy="66" r="5.5" fill="#8a2f12"/><circle cx="166" cy="66" r="5.5" fill="#8a2f12"/>
-  <path d="M62 96c8-26 24-44 50-56 14 16 22 32 24 48-12 10-22 24-28 40-20-8-34-20-46-32z" fill="#fff" opacity=".22"/>
-  <path d="M166 92c12-14 26-24 44-32 20 16 32 40 34 74h-58c-2-16-8-30-20-42z" fill="#fff" opacity=".18"/>
-  <rect x="14" y="134" width="272" height="11" rx="5" fill="#fff" stroke="#c9ced6" stroke-width="2"/>
-  <circle cx="92" cy="216" r="21" fill="#2a2a2a"/><circle id="eye-left" class="eye" cx="92" cy="216" r="18"/>
-  <circle cx="208" cy="216" r="21" fill="#2a2a2a"/><circle id="eye-right" class="eye" cx="208" cy="216" r="18"/>
-  <rect x="130" y="212" width="40" height="7" rx="3.5" fill="#2a2a2a"/>
-  <g id="controller" style="display:none">
-    <circle cx="400" cy="190" r="78" fill="#ffffff" stroke="#c9ced6" stroke-width="3"/>
-    <circle cx="400" cy="190" r="64" fill="#f3f4f7"/>
-    <circle id="led-1" class="off" cx="425.0" cy="146.7" r="7.5"/><circle id="led-2" class="off" cx="443.3" cy="165.0" r="7.5"/><circle id="led-3" class="off" cx="450.0" cy="190.0" r="7.5"/><circle id="led-4" class="off" cx="443.3" cy="215.0" r="7.5"/><circle id="led-5" class="off" cx="425.0" cy="233.3" r="7.5"/><circle id="led-6" class="off" cx="400.0" cy="240.0" r="7.5"/><circle id="led-7" class="off" cx="375.0" cy="233.3" r="7.5"/><circle id="led-8" class="off" cx="356.7" cy="215.0" r="7.5"/><circle id="led-9" class="off" cx="350.0" cy="190.0" r="7.5"/><circle id="led-10" class="off" cx="356.7" cy="165.0" r="7.5"/><circle id="led-11" class="off" cx="375.0" cy="146.7" r="7.5"/><circle id="led-12" class="off" cx="400.0" cy="140.0" r="7.5"/>
-    <circle cx="400" cy="190" r="26" fill="#f7a52c"/><path d="M392 177l22 13-22 13z" fill="#fff"/>
+  <g id="mascot">
+    <path class="cls-3" d="M134.76,101.9c0-22.01-13.82-39.86-30.85-39.86s-30.86,17.85-30.86,39.86S134.76,123.9,134.76,101.9Z"/>
+    <circle class="cls-3" cx="75.57" cy="83.67" r="7.11"/>
+    <circle class="cls-3" cx="132.24" cy="83.67" r="7.11"/>
+    <rect class="cls-3" x="62.96" y="31.82" width="13.04" height="30.22" rx="6" ry="6"/>
+    <rect class="cls-3" x="131.81" y="31.82" width="13.04" height="30.22" rx="6" ry="6"/>
+    <circle class="cls-2" cx="103.91" cy="46.93" r="32.93"/>
+    <circle class="cls-10" cx="92.31" cy="48.41" r="4.15"/>
+    <circle class="cls-10" cx="115.5" cy="48.41" r="4.15"/>
   </g>
+  <g id="body">
+    <rect class="cls-8" x="34.65" y="208.71" width="31.41" height="14.52" rx="4" ry="4"/>
+    <rect class="cls-8" x="140.73" y="208.71" width="31.41" height="14.52" rx="4" ry="4"/>
+    <path class="cls-6" d="M202.65,104.12H4.14L.51,205.61c-.21,5.66,4.33,10.36,9.99,10.36h185.79c5.66,0,10.2-4.7,9.99-10.36L202.65,104.12Z"/>
+    <rect class="cls-6" x=".5" y="99.97" width="205.79" height="7.7" rx="3.85" ry="3.85"/>
+    <rect class="cls-4" x="87.84" y="158.75" width="31.11" height="6.22" rx="3.11" ry="3.11"/>
+    <!-- seen from the front: the right eye of the robot is on the left of the picture -->
+    <circle id="eye-right" class="cls-7" cx="59.69" cy="161.86" r="15"/>
+    <circle id="eye-left" class="cls-7" cx="147.1" cy="161.86" r="15"/>
+  </g>
+  <path id="light" class="cls-1" d="M157.7,52.53c-13.9-10.41-24.56-15.31-32.73-17.14-.11-.03,2.64-22.27,2.75-22.25,9.5,1.89,26.23,9.63,32.73,17.15C160.48,30.33,157.7,52.53,157.7,52.53Z"/>
 </svg>

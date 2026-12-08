@@ -7,7 +7,6 @@ export function initMicrobitDropdownAccessibility() {
         closeButtonSelector: ".btn-close",
         filterFocusable: function (el) {
             return getComputedStyle(el).display !== 'none';
-        },
-        debugLogs: true
+        }
     });
 }

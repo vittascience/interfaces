@@ -8,6 +8,14 @@ var $builtinmodule = function (name) {
     WOM_Sensor_Kit.WOM_temp_C = new Sk.builtin.str("WOM_temp_C");
     WOM_Sensor_Kit.WOM_humidity = new Sk.builtin.str("WOM_humidity");
 
+    // color sensor: channel read on the sliders of its module
+    WOM_Sensor_Kit.WOM_red = new Sk.builtin.str("r");
+    WOM_Sensor_Kit.WOM_green = new Sk.builtin.str("g");
+    WOM_Sensor_Kit.WOM_blue = new Sk.builtin.str("b");
+    WOM_Sensor_Kit.WOM_color = new Sk.builtin.func(function (channel) {
+        return new Sk.builtin.int_(Simulator.getSliderValue('mb-yahboom-color', '_' + Sk.ffi.remapToJs(channel)));
+    });
+
     WOM_Sensor_Kit.WOM_up = new Sk.builtin.str("up");
     WOM_Sensor_Kit.WOM_down = new Sk.builtin.str("down");
     WOM_Sensor_Kit.WOM_right = new Sk.builtin.str("right");

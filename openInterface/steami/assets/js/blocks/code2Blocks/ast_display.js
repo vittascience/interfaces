@@ -16,6 +16,8 @@ utils.prototypeBlocks['neopixel.NeoPixel'] = function (type, fields, values, mut
 	classVariable.ledCount = statementsNode[1].text;
 	// LED count: number field of the block, written or in a constant (ex: NP_LED_COUNT_D0 = 20)
 	const ledCount = [statementsNode[1]?.text, utils._variables[statementsNode[1]?.text]?.variable?.text].find((count) => /^[0-9]+$/.test(count));
+	// its initializations (ex: "NP_LED_COUNT_0 = 20") are written again by the block
+	utils.python2Blocks.learned?.recognize('display_defineNeopixel', { PIN: pin, ...(ledCount && { N: ledCount }) });
 	return {
 		type: 'display_defineNeopixel',
 		fields: { PIN: pin, ...(ledCount && { N: ledCount }) },

@@ -9,6 +9,50 @@ const mBot_getPin = function (port) {
 };
 
 const LIBRARIES_H = {
+    // copied from the Arduino interface: the Makeblock servo uses Servo.h (unknown library before)
+    "Servo.h": {
+        load: function (rt) {
+
+            const Servo = rt.newClass("Servo", [{
+                type: rt.unsignedcharTypeLiteral,
+                name: "pin"
+            }]);
+
+            rt.regFunc(function (rt, _this, pin) {
+                _this.v.members.pin.v = pin.v;
+            }, Servo, "attach", [rt.intTypeLiteral], rt.voidTypeLiteral);
+
+            rt.regFunc(function (rt, _this, angle) {
+                if (angle.v > 180 || angle.v < 0) {
+                    UIManager.showErrorMessage('error-message', 'L\'angle du servomoteur doit être compris entre 0 et 180');
+                } else {
+                    const analog_pins = { 14: 'A0', 15: 'A1', 16: 'A2', 17: 'A3', 18: 'A4', 19: 'A5' }
+                    const module = Simulator.pinList.find(module => (module.pin == _this.v.members.pin.v || module.pin == analog_pins[_this.v.members.pin.v]));
+                    if (module) {
+                        if (/continuousServo/.test(module.id)) {
+                            const mod = Simulator.getModuleByKey('continuousServo')
+                            Simulator.setAnimator(mod, module.id, angle.v);
+                        } else {
+                            const mod = Simulator.getModuleByKey('servo')
+                            Simulator.setAnimator(mod, module.id, angle.v);
+                        }
+                    }
+
+                }
+            }, Servo, "write", [rt.doubleTypeLiteral], rt.voidTypeLiteral);
+
+            rt.regFunc(function (rt, _this) {
+                const module = Simulator.pinList.find(module => module.pin === _this.v.members.pin.v);
+                if (module) {
+                    $('#' + module.id + '_value').html("0");
+                    $('#' + module.id + '_anim').css('animation', 'rotation-forward 0s infinite linear');
+                    $('#' + module.id + '_anim').css('transform', 'rotate(0deg)');
+                }
+            }, Servo, "detach", [], rt.voidTypeLiteral);
+
+        }
+    },
+
     "Wire.h": {
         load: function (rt) { }
     },

@@ -203,7 +203,7 @@ Blockly.Python.math_map = function (block) {
   const max1 = Blockly.Python.valueToCode(block, "MAX1", Blockly.Python.ORDER_ADDITIVE) || "0";
   const min2 = Blockly.Python.valueToCode(block, "MIN2", Blockly.Python.ORDER_ADDITIVE) || "0";
   const max2 = Blockly.Python.valueToCode(block, "MAX2", Blockly.Python.ORDER_ADDITIVE) || "0";
-  return ["map(" + value + ", " + min1 + ", " + max1 + ", " + min2 + ", " + max2 + ")", Blockly.Python.ORDER_ATOMIC];
+  return ["map_value(" + value + ", " + min1 + ", " + max1 + ", " + min2 + ", " + max2 + ")", Blockly.Python.ORDER_ATOMIC];
 };
 
 Blockly.Python.math_modulo = function (block) {
@@ -324,11 +324,12 @@ Blockly.Python.math_RSA_generate_keys = function (block) {
 
 Blockly.Python.math_RSA_cipher_message = function (block) {
   Blockly.Python.addImport('math', IMPORT_MATH);
-  Blockly.Python.addFunction('mod_pow', FUNCTIONS.DEF_MATH_MOD_POW);
+  Blockly.Python.addFunction('math_mod_pow', FUNCTIONS.DEF_MATH_MOD_POW);
   Blockly.Python.addFunction('RSA_cipher_message', FUNCTIONS.DEF_MATH_RSA_CIPHER_MESSAGE);
   const message = Blockly.Python.valueToCode(block, "MESSAGE", Blockly.Python.ORDER_NONE);
   const key = Blockly.Python.valueToCode(block, "KEY", Blockly.Python.ORDER_NONE);
-  const code = "math_RSA_cipher_message(" + message + ", " + key + ")";
+  // empty inputs: the call stays valid Python (example key n = 3233, e = 17)
+  const code = "math_RSA_cipher_message(" + (message || "''") + ", " + (key || "(3233, 17)") + ")";
   return [code, Blockly.Python.ORDER_FUNCTION_CALL];
 }
 
@@ -338,6 +339,6 @@ Blockly.Python.math_RSA_decipher_message = function (block) {
   Blockly.Python.addFunction('RSA_decipher_message', FUNCTIONS.DEF_MATH_RSA_DECIPHER_MESSAGE);
   const message = Blockly.Python.valueToCode(block, "MESSAGE", Blockly.Python.ORDER_NONE);
   const key = Blockly.Python.valueToCode(block, "KEY", Blockly.Python.ORDER_NONE);
-  const code = "math_RSA_decipher_message(" + message + ", " + key + ")";
+  const code = "math_RSA_decipher_message(" + (message || "''") + ", " + (key || "(3233, 2753)") + ")";
   return [code, Blockly.Python.ORDER_FUNCTION_CALL];
 }

@@ -345,7 +345,7 @@ Blockly.Msg["TEXT_TRIM_OPERATOR_LEFT"] = "du côté gauche";
 Blockly.Msg["TEXT_TRIM_OPERATOR_RIGHT"] = "du côté droit";
 Blockly.Msg["TEXT_TRIM_TOOLTIP"] = "Renvoyer une copie du texte avec les espaces supprimés d’un bout ou des deux.";
 Blockly.Msg["TEXT_COUNT_HELPURL"] = "https://github.com/google/blockly/wiki/Text#counting-substrings";
-Blockly.Msg["TEXT_COUNT_TITLE"] = "compter occurences de %1 dans %2";
+Blockly.Msg["TEXT_COUNT_TITLE"] = "compter les occurrences de %1 dans %2";
 Blockly.Msg["TEXT_COUNT_TOOLTIP"] = "Compter combien de fois un texte donné apparait dans un autre.";
 Blockly.Msg["TEXT_REPLACE_HELPURL"] = "https://github.com/google/blockly/wiki/Text#replacing-substrings";
 Blockly.Msg["TEXT_REPLACE_TITLE"] = "remplacer %1 par %2 dans %3";
@@ -550,9 +550,9 @@ Blockly.Msg["PROCEDURES_FUNCTION_REFERENCE_TITLE"] = "Fonction: %1";
 Blockly.Msg["PROCEDURES_FUNCTION_REFERENCE_TOOLTIP"] = "Obtenir la référence de la fonction pour la passer en argument dans une autre fonction.";
 
 // Dict blocks
-Blockly.Msg["DICTIONARIES_CREATE_EMPTY_TITLE"] = "créer un dictionaire vide";
+Blockly.Msg["DICTIONARIES_CREATE_EMPTY_TITLE"] = "créer un dictionnaire vide";
 Blockly.Msg["DICTIONARIES_CREATE_EMPTY_TOOLTIP"] = "Initialise un dictionnaire vide.";
-Blockly.Msg["DICTIONARIES_CREATE_WITH_TITLE"] = "créer un dictionaire avec";
+Blockly.Msg["DICTIONARIES_CREATE_WITH_TITLE"] = "créer un dictionnaire avec";
 Blockly.Msg["DICTIONARIES_CREATE_WITH_TOOLTIP"] = "Initialise un dictionnaire avec les valeurs.";
 Blockly.Msg["DICTIONARIES_FROM_LIST_TITLE"] = "Créer un dictionnaire à partir de %1";
 Blockly.Msg["DICTIONARIES_FROM_LIST_TOOLTIP"] = "Permet de créer un dictionnaire à partir d'une liste";

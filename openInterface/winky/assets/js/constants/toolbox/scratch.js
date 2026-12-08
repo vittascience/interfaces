@@ -146,17 +146,43 @@ const TOOLBOX_SCRATCH_CONTENT = {
                 'display_pattern',
                 'display_presetEachEye',
                 'display_number',
-                'display_text'
+                'display_text',
+                'display_clearEyes'
             ]
         }
     ],
-    "time": [
+    "control": [
         {
+            "label": "%{BKY_SUBCATEGORY_TIME}",
             "blocks": [
                 'io_pause',
                 'io_waitUntil',
                 'io_initChronometer',
                 'io_getChronometer'
+            ]
+        },
+        {
+            "label": "%{BKY_SUBCATEGORY_LOOPS}",
+            "blocks": [
+                'forever',
+                'controls_repeat',
+                'controls_whileUntil',
+                'controls_for',
+                'controls_forEach',
+                'controls_flow_statements'
+            ]
+        },
+        {
+            "label": "%{BKY_SUBCATEGORY_LOGIC}",
+            "blocks": [
+                'controls_if',
+                'controls_if-else',
+                'logic_compare-eq',
+                'logic_operation-and',
+                'logic_negate',
+                'logic_boolean',
+                'logic_null',
+                'logic_ternary'
             ]
         }
     ],
@@ -193,33 +219,12 @@ const TOOLBOX_SCRATCH_CONTENT = {
             "blocks": [
                 'actuators_setNeckPosition',
                 'actuators_setNeckRotate',
-                'actuators_setEarsPosition'
+                'actuators_setEarsPosition',
+                'actuators_setEarsRear',
+                'actuators_setEarsDown',
+                'actuators_setEarsStanding'
             ]
         }
-    ],
-    "logic": [{
-        "blocks": [
-            'controls_if',
-            'controls_if-else',
-            'logic_compare-eq',
-            'logic_operation-and',
-            'logic_negate',
-            'logic_boolean',
-            'logic_null',
-            'logic_ternary'
-        ]
-    }
-    ],
-    "loops": [{
-        "blocks": [
-            'forever',
-            'controls_repeat',
-            'controls_whileUntil',
-            'controls_for',
-            'controls_forEach',
-            'controls_flow_statements'
-        ]
-    }
     ],
     "math": [{
         "blocks": [

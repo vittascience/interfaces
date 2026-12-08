@@ -21,7 +21,7 @@ const IloBLE = {
 
 	async connect() {
 		this.ble = new WebBLE([ILO_SERVICE_UUID], () => { }, () => this._onDisconnect());
-		await this.ble.requestDevice();
+		await this.ble.requestDevice([{ namePrefix: 'ilo_' }]); // same filter as the ilo app
 		if (!this.ble._bleDevice) return;
 		await this.ble.getServiceCharacteristics();
 		const characs = (this.ble._characteristics[ILO_SERVICE_UUID] || []).filter((c) => !/c0de/.test(c.uuid)); // c0de = OTA

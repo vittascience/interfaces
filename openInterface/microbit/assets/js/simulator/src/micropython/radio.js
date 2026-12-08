@@ -114,5 +114,14 @@ var $builtinmodule = function () {
         }
 	});
 
+    // (message, rssi, timestamp) of the next message, None if there is none. The message starts with the 3 bytes of
+    // the header of the micro:bit radio packets (as on the board)
+    radio.receive_full = new Sk.builtin.func(function () {
+        const message = Sk.misceval.callsimArray(radio.receive, []);
+        if (message === Sk.builtin.none.none$ || message === undefined || message instanceof Sk.builtin.none) return Sk.builtin.none.none$;
+        const bytes = [1, 0, 1, ...[...message.v].map((c) => c.charCodeAt(0) & 0xff)];
+        return new Sk.builtin.tuple([new Sk.builtin.bytes(bytes), new Sk.builtin.int_(-50), new Sk.builtin.int_((Date.now() - Simulator.startTime) * 1000)]);
+    });
+
 	return radio;
 };

@@ -1,16 +1,26 @@
 import utils from '/openInterface/interfaces/assets/js/code2blocks/python/utils/utils.js';
 
+/**
+ * Distance of the blocks (cm) from the argument of the robot (mm): literal / 10, "x * 10" -> x.
+ * @returns {Object|null} node of the distance, null when no argument
+ */
+const distanceFromMm = function (node) {
+    if (!node) return null;
+    if (node.type === 'integer' || node.type === 'float') {
+        return { type: 'integer', text: String(Number(node.text) / 10) };
+    }
+    if (node.type === 'binary_operator' && node.children[1]?.text === '*' && node.children[2]?.text === '10') {
+        return node.children[0];
+    }
+    return node;
+};
+
 utils.prototypeBlocks['moveForward'] = function(type, fields, values, mutations, statementsNode, statement, parent){
     let distance = {type: "integer", text: "10"}
     const speedType = ["SLOW", "MEDIUM", "FAST"]
     let speed = "FAST"
     if (statementsNode.length >= 1){
-        if (statementsNode[0].type === "integer"){
-            distance = statementsNode[0]
-            distance.text = Number(distance.text)/10
-        } else if (statementsNode[0].type === "identifier"){
-            distance = statementsNode[0]
-        }
+        distance = distanceFromMm(statementsNode[0])
         if (statementsNode.length >= 2 && statementsNode[1].type === "string"){
             speed = speedType.includes(utils.extractString(statementsNode[1]).text) ? utils.extractString(statementsNode[1]).text : "FAST"
         }
@@ -36,12 +46,7 @@ utils.prototypeBlocks['moveBackward'] = function(type, fields, values, mutations
     const speedType = ["SLOW", "MEDIUM", "FAST"]
     let speed = "FAST"
     if (statementsNode.length >= 1){
-        if (statementsNode[0].type === "integer"){
-            distance = statementsNode[0]
-            distance.text = Number(distance.text)/10
-        } else if (statementsNode[0].type === "identifier"){
-            distance = statementsNode[0]
-        }
+        distance = distanceFromMm(statementsNode[0])
         if (statementsNode.length >= 2 && statementsNode[1].type === "string"){
             speed = speedType.includes(utils.extractString(statementsNode[1]).text) ? utils.extractString(statementsNode[1]).text : "FAST"
         }
@@ -127,13 +132,7 @@ utils.prototypeBlocks['drawSquare'] = function(type, fields, values, mutations, 
     let side = {type: "integer", text: "10"}
     
     if (statementsNode.length > 0){
-        if (statementsNode[0].type === "integer"){
-            side = statementsNode[0]
-            side.text = Number(side.text)/10
-        } else {
-            side = statementsNode[0]
-        }
-        side = statementsNode[0]
+        side = distanceFromMm(statementsNode[0])
 
     }
 

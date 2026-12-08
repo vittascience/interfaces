@@ -10,7 +10,7 @@ var $builtinmodule = function () {
 	// prevent the simulator from running when the shield is not connected
 	const initSenseHat = () => {
 		if (Simulator.Mosaic.specific.senseHatEvent.senseHat === null) {
-			UIManager.showErrorMessage('error-message', 'SheildError' + ': ' + 'Invalid shield');
+			UIManager.showErrorMessage('error-message', jsonPath('code.simulator.messages.senseHatRequired'));
 			Simulator.pause();
 		}
 	};
@@ -347,7 +347,7 @@ var $builtinmodule = function () {
 			
 		});
 
-	});
+	}, 'SenseHat', []);
 
 	return sense_hat;
 };

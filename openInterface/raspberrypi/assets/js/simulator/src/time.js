@@ -161,6 +161,16 @@ var $builtinmodule = function (name) {
         };
     };
 
+    // struct_time((year, month, mday, hour, min, sec, wday, yday, isdst)): used by the datetime module (strftime...)
+    time.struct_time = new Sk.builtin.func(function (sequence) {
+        const v = toJs(sequence) || [];
+        if (v.length < 9) throw new Sk.builtin.TypeError("time.struct_time() takes a 9-sequence");
+        return makeStructTime({
+            tm_year: v[0], tm_mon: v[1], tm_mday: v[2], tm_hour: v[3], tm_min: v[4], tm_sec: v[5],
+            tm_wday: v[6], tm_yday: v[7], tm_isdst: v[8]
+        });
+    });
+
     const defaultLocalStructTime = function () {
         return buildStructTime(new Date(nowMs()), false);
     };

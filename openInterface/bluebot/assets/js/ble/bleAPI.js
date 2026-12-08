@@ -23,7 +23,7 @@ async function doConnectBLE() {
 		console.error(err);
 		const errorNotif = new VittaNotif(5);
 		if (err.match(/User cancelled the requestDevice/)) {
-			errorNotif.displayNotification(null, jsonPath('User cancelled the requestDevice()'), 'bg-danger');
+			errorNotif.displayNotification(null, jsonPath('code.WebBluetoothAPI.noDeviceSelected'), 'bg-danger');
 			BluebotWebBLEAPI.device = null;
 		} else {
 			errorNotif.displayNotification(null, jsonPath('code.serialAPI.badResponse'), 'bg-danger');
@@ -129,14 +129,12 @@ class BluebotWebBLE {
 
 	// Method to send BLE command
 	async sendCommand(characteristic, command) {
-		Simulator.pause();
 		if (!characteristic) {
 			console.error('Characteristic not available');
 			return;
 		}
 
 		try {
-			Simulator.pause();
 			console.log('Sending command:', command);
 			await characteristic.writeValue(command);
 			console.log('Command sent successfully');

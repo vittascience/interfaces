@@ -68,8 +68,8 @@ class ProjectManagerUser extends ProjectManager {
                 type: "POST",
                 url: "/routing/Routing.php?controller=project&action=add",
                 data: {
-                    'name': decodeURI(project.name),
-                    'description': decodeURI(project.description),
+                    'name': ProjectManager.safeDecodeURI(project.name),
+                    'description': ProjectManager.safeDecodeURI(project.description),
                     'code': project.code,
                     'dateUpdated': new Date(),
                     'codeText': project.codeText,

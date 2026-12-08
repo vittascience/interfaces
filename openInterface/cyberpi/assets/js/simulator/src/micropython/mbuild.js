@@ -62,32 +62,25 @@ const $builtinmodule = function (name) {
 	const quad_rgb_sensor = new Sk.misceval.buildClass(mbuild, function ($gbl, $loc) {
 
 
+		const PROBE_IDS = { L1: 'left1', R1: 'right1', L2: 'left2', R2: 'right2' };
+
+		// 'any' (mBlock "random" probe) is true as soon as one of the 4 probes matches
+		const someProbe = function (sensor, test) {
+			return new Sk.builtin.bool((sensor == 'any' ? Object.keys(PROBE_IDS) : [sensor]).some(test));
+		};
+
+		const onLine = (probe, index) => Simulator.getSliderValue(`mbuildFinder-${PROBE_IDS[probe]}_PORT${index}`, '_v');
+
 		const is_line = function (self, sensor, index) {
 			const index_ = Sk.ffi.remapToJs(index);
-			const sensor_ = Sk.ffi.remapToJs(sensor);
-			const left1 = Simulator.getSliderValue(`mbuildFinder-left1_PORT${index_}`, '_v');
-			const right1 = Simulator.getSliderValue(`mbuildFinder-right1_PORT${index_}`, '_v');
-			const left2 = Simulator.getSliderValue(`mbuildFinder-left2_PORT${index_}`, '_v');
-			const right2 = Simulator.getSliderValue(`mbuildFinder-right2_PORT${index_}`, '_v');
-			if (sensor_ == 'L1') {
-				return new Sk.builtin.bool(left1);
-			}
-			if (sensor_ == 'R1') {
-				return new Sk.builtin.bool(right1);
-			}
-			if (sensor_ == 'L2') {
-				return new Sk.builtin.bool(left2);
-			}
-			if (sensor_ == 'R2') {
-				return new Sk.builtin.bool(right2);
-			}
+			return someProbe(Sk.ffi.remapToJs(sensor), (p) => onLine(p, index_));
 		}
 		is_line.co_varnames = ['self', 'sensor', 'index'];
 		is_line.$defaults = [new Sk.builtin.str('L1'), new Sk.builtin.int_(1)];
 		$loc.is_line = new Sk.builtin.func(is_line);
 
 		const get_rgb_from_sensor = function (sensor, index, color) {
-			const id = { L1: 'left1', R1: 'right1', L2: 'left2', R2: 'right2' }[sensor];
+			const id = PROBE_IDS[sensor];
 			const polygon = document.querySelector(`#mbuildFinder-${id}_PORT${index} > div.module-body.body-input > div.module-img-group > svg > polygon`);
 			const fill = polygon ? polygon.style.fill.match(/\d+/g) : null;
 			// The colour under the probe is only known on a track of the robot simulator:
@@ -155,27 +148,16 @@ const $builtinmodule = function (name) {
 
 		const is_color = function (self, color, sensor, index) {
 			const color_ = Sk.ffi.remapToJs(color);
-			const sensor_ = Sk.ffi.remapToJs(sensor);
 			const index_ = Sk.ffi.remapToJs(index);
-			const r = get_rgb_from_sensor(sensor_, index_, 'r');
-			const g = get_rgb_from_sensor(sensor_, index_, 'g');
-			const b = get_rgb_from_sensor(sensor_, index_, 'b');
-			const colorCode = getColorCode([r, g, b]);
-			if (colorCode) {
-				return new Sk.builtin.bool(colorCode === color_);
-			} else {
-				return new Sk.builtin.bool(false);
-			}
+			return someProbe(Sk.ffi.remapToJs(sensor), (p) => getColorCode(['r', 'g', 'b'].map((c) => get_rgb_from_sensor(p, index_, c))) === color_);
 		}
 		is_color.co_varnames = ['self', 'color', 'sensor', 'index'];
 		is_color.$defaults = [new Sk.builtin.str('red'), new Sk.builtin.str('left1'), new Sk.builtin.int_(1)];
 		$loc.is_color = new Sk.builtin.func(is_color);
 
 		const is_background = function (self, sensor, index) {
-			const sensor_ = Sk.ffi.remapToJs(sensor);
 			const index_ = Sk.ffi.remapToJs(index);
-			const id = { L1: 'left1', R1: 'right1', L2: 'left2', R2: 'right2' }[sensor_];
-			return new Sk.builtin.bool(!Simulator.getSliderValue(`mbuildFinder-${id}_PORT${index_}`, '_v'));
+			return someProbe(Sk.ffi.remapToJs(sensor), (p) => !onLine(p, index_));
 		};
 		is_background.co_varnames = ['self', 'sensor', 'index'];
 		is_background.$defaults = [new Sk.builtin.str('L1'), new Sk.builtin.int_(1)];

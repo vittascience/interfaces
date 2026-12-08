@@ -8,13 +8,14 @@ const $builtinmodule = function () {
 
     pwmio.PWMOut = new Sk.misceval.buildClass(pwmio, function ($gbl, $loc) {
         $loc.frequency = new Sk.builtin.int_('50');
-        PWMOut__init__ = function (self, pin, variable_frequency, frequency) {
+        // duty_cycle: initial value of CircuitPython PWMOut (keyword of the servomotor and buzzer blocks), unused by the simulator
+        PWMOut__init__ = function (self, pin, variable_frequency, frequency, duty_cycle) {
             self.pin = Sk.ffi.remapToJs(pin);
             self.variable_frequency = Sk.ffi.remapToJs(variable_frequency);
             $loc.frequency = frequency;
         };
-        PWMOut__init__.co_varnames = ['self', 'pin', 'variable_frequency', 'frequency'];
-        PWMOut__init__.$defaults = [new Sk.builtin.str('IO33'), new Sk.builtin.bool(false), new Sk.builtin.int_('50')];
+        PWMOut__init__.co_varnames = ['self', 'pin', 'variable_frequency', 'frequency', 'duty_cycle'];
+        PWMOut__init__.$defaults = [new Sk.builtin.str('IO33'), new Sk.builtin.bool(false), new Sk.builtin.int_('50'), new Sk.builtin.int_(0)];
 
         $loc.__init__ = new Sk.builtin.func(PWMOut__init__);
 

@@ -656,10 +656,13 @@ const PythonRun = {
         } else {
             if (/NameError: name '(_{1,10})'/.test(error)) {
                 error = error.replace(/NameError: name '(_{1,10})' is not defined on line ([0-9]{1,3})/, jsonPath('code.placeholderError'))
-                error += '<br>' + jsonPath('code.nameError')
+                error += '\n' + jsonPath('code.nameError')
             } else if (/SyntaxError: bad token T_OP/.test(error)) {
                 error = error.replace(/SyntaxError: bad token T_OP on line ([0-9]{1,3})/, jsonPath('code.rewriteSpecialChar') + '$1')
-                error += '<br>' + jsonPath('code.rewriteSpecialChar')
+                error += '\n' + jsonPath('code.rewriteSpecialChar')
+            } else if (/SyntaxError|IndentationError/.test(error)) {
+                // raw Skulpt message ("bad input", "EOF in multi-line statement"): explained under it
+                error += '\n' + jsonPath('code.pythonSyntaxError');
             }
             let color = 'red';
             if (/KeyboardInterrupt/.test(error)) {
@@ -1000,8 +1003,9 @@ const PythonDebugger = {
     /**
      * Parses variables from code and add them to variables panel.
      */
-    updateVariablesPanel: function () {
-        if (this.isPythonRunning && $('#monitor-show-vars').hasClass('activated')) {
+    updateVariablesPanel: function (force = false) {
+        // force: panel opened after the execution, variables of the last run
+        if ((this.isPythonRunning || force) && Sk.globals && $('#monitor-show-vars').hasClass('activated')) {
             this.emptyVariablesPanel();
             for (let entryName in Sk.globals) {
                 const entry = Sk.globals[entryName];
@@ -1039,6 +1043,7 @@ const PythonDebugger = {
             $("#monitor-show-vars").addClass('activated');
             $(".variable-btn-icon").css("filter", "invert(0%)");
             $("#variables-panel").css('display', 'block');
+            this.updateVariablesPanel(true);
         } else {
             $("#monitor-show-vars").removeClass('activated');
             $("#variables-panel").css('display', 'none');

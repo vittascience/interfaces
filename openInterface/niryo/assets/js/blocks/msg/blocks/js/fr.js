@@ -18,9 +18,9 @@ Blockly.Msg['NIRYO_MOVE_JOINTS_VALUES_TOOLTIP'] = 'Permet de contrôler l\'angle
 Blockly.Msg['NIRYO_SLEEP_POSE_TITLE'] = '[Niryo] position d\'origine';
 Blockly.Msg['NIRYO_SLEEP_POSE_TOOLTIP'] = 'Permet de déplacer le robot Niryo Ned2 dans sa position d\'origine.';
 Blockly.Msg['NIRYO_POSE_TITLE'] = 'pose x%1 y%2 z%3 roulis%4 tangage%5 lacet%6';
-Blockly.Msg['NIRYO_POSE_TOOLTIP'] = 'Permet de déplacer le robot Niryo Ned2 dans une position donnée (coordonnées x, y et z en mètre). En mode standard, le mouvement est le plus direct. en mode linéaire, le robot suit une trajectoire linéaire.';
+Blockly.Msg['NIRYO_POSE_TOOLTIP'] = 'Permet de déplacer le robot Niryo Ned2 dans une position donnée (coordonnées x, y et z en mètre). En mode standard, le mouvement est le plus direct. En mode linéaire, le robot suit une trajectoire linéaire.';
 Blockly.Msg['NIRYO_MOVE_POSE_TITLE'] = '[Niryo] %1 positionnement %2';
-Blockly.Msg['NIRYO_MOVE_POSE_TOOLTIP'] = 'Permet de déplacer le robot Niryo Ned2 dans une position donnée (coordonnées x, y et z en mètre). En mode standard, le mouvement est le plus direct. en mode linéaire, le robot suit une trajectoire linéaire.';
+Blockly.Msg['NIRYO_MOVE_POSE_TOOLTIP'] = 'Permet de déplacer le robot Niryo Ned2 dans une position donnée (coordonnées x, y et z en mètre). En mode standard, le mouvement est le plus direct. En mode linéaire, le robot suit une trajectoire linéaire.';
 
 Blockly.Msg['NIRYO_SHIFT_POSE_TITLE'] = '[Niryo] %1 Décaler la pose sur l\'axe %2 de %3';
 Blockly.Msg['NIRYO_SHIFT_POSE_TOOLTIP'] = 'Permet de décaler la pose du robot Niryo Ned2 sur un axe donné (coordonnées x, y et z en mètre).';
@@ -86,17 +86,17 @@ Blockly.Msg['NETWORK_GET_PI_NAME_TOOLTIP'] = "Permet de récupérer l'adresse IP
 
 
 Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_TITLE'] = '[Niryo] convoyeur n° %1';
-Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_TOOLTIP'] = "Permet d\'activer le convoyeur du robot Niryo Ned2. Attention, il est impératif de brancher le câble d'alimentation du sur le convoyeur en premier avant de le brancher sur le robot.";
+Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_TOOLTIP'] = "Permet d\'activer le convoyeur du robot Niryo Ned2. Attention, il est impératif de brancher le câble d'alimentation sur le convoyeur en premier avant de le brancher sur le robot.";
 Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_1'] = '1';
 Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_2'] = '2';
 
-Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_SPEED_TITLE'] = '[Niryo] Controler le convoyeur %1 à la vitesse (%) %2 direction %3';
-Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_SPEED_TOOLTIP'] = "Permet de contrôler la vitesse du convoyeur du robot Niryo Ned2. Attention, il est impératif de brancher le câble d'alimentation du sur le convoyeur en premier avant de le brancher sur le robot.";
+Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_SPEED_TITLE'] = '[Niryo] contrôler le convoyeur %1 à la vitesse (%) %2 direction %3';
+Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_SPEED_TOOLTIP'] = "Permet de contrôler la vitesse du convoyeur du robot Niryo Ned2. Attention, il est impératif de brancher le câble d'alimentation sur le convoyeur en premier avant de le brancher sur le robot.";
 Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_SPEED_DIRECTION_FORWARD'] = 'avant';
 Blockly.Msg['NIRYO_ACTUATOR_SET_CONVEYOR_SPEED_DIRECTION_BACKWARD'] = 'arrière';
 Blockly.Msg['NIRYO_ACTUATOR_STOP_CONVEYOR_TITLE'] = '[Niryo] Arrêter le convoyeur %1';
 Blockly.Msg['NIRYO_ACTUATOR_STOP_CONVEYOR_TOOLTIP'] = "Permet d'arrêter le convoyeur du robot Niryo Ned2.";
-Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_IR_SENSOR_TITLE'] = '[Niryo] capteur infrarouge detecte %1';
+Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_IR_SENSOR_TITLE'] = '[Niryo] capteur infrarouge détecte %1';
 Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_IR_SENSOR_LOW'] = 'quelque chose';
 Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_IR_SENSOR_HIGH'] = 'rien';
 Blockly.Msg['NIRYO_ACTUATOR_CONVEYOR_IR_SENSOR_TOOLTIP'] = "Permet de savoir si le capteur infrarouge du convoyeur du robot Niryo Ned2 détecte quelque chose ou non.";

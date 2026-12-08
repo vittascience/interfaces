@@ -294,7 +294,7 @@ Blockly.Msg['ROBOTS_GO_BACKWARD'] = 'reculer';
 Blockly.Msg['ROBOTS_YAHBOOM_GETULTRASONIC_TITLE'] = '[Yahboom G1 - Ultrasonic] %1';
 Blockly.Msg['ROBOTS_YAHBOOM_GETULTRASONIC_TOOLTIP'] = IMG_ROBOT_YAHBOOM_G1TANK + Blockly.Tooltip.SEP + 'Mesure la distance (en cm) ou la durée de l\'aller-retour de l\'onde (en µs) devant le robot G1 Tank de Yahboom avec le capteur à ultrasons.';
 Blockly.Msg['ROBOTS_YAHBOOM_GET_LINE_FINDER_STATE_TITLE'] = '[Yahboom G1 - ligne noire] état du capteur %1';
-Blockly.Msg['ROBOTS_YAHBOOM_GET_LINE_FINDER_STATE_TOOLTIP'] = IMG_ROBOT_YAHBOOM_G1TANK + Blockly.Tooltip.SEP + 'Renvoie l\'état d\'un des 4 capteurs de ligne noire infrarouges (0 si détecté sinon 1) situés sous le robot G1 Tank de Yahboom. Les noms P1, P2, P3 ou P3 sont inscrits sous le robot. Utilisez les potentiomètres physiques pour régler la détection des capteurs selon les conditions du circuit.';
+Blockly.Msg['ROBOTS_YAHBOOM_GET_LINE_FINDER_STATE_TOOLTIP'] = IMG_ROBOT_YAHBOOM_G1TANK + Blockly.Tooltip.SEP + 'Renvoie l\'état d\'un des 4 capteurs de ligne noire infrarouges (0 si détecté sinon 1) situés sous le robot G1 Tank de Yahboom. Les noms P1, P2, P3 ou P4 sont inscrits sous le robot. Utilisez les potentiomètres physiques pour régler la détection des capteurs selon les conditions du circuit.';
 // Robots - Yahboom GATank - Control
 Blockly.Msg['ROBOTS_YAHBOOM_SET_LED_COLOR_TITLE'] = '[Yahboom G1] contrôler les LED avant %1 à %2';
 Blockly.Msg['ROBOTS_YAHBOOM_SET_LED_COLOR_TOOLTIP'] = IMG_ROBOT_YAHBOOM_G1TANK + Blockly.Tooltip.SEP + 'Permet de piloter les deux LED à l\'avant du robot G1 Tank de Yahboom en activant/désactivant le rouge, vert ou bleu.';

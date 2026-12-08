@@ -98,7 +98,7 @@ Blockly.defineBlocksWithJsonArray([
   //removeEventListener block
   /*   {
       "type": "removeeventlistener",
-      "message0": 'supprimer l\'evenement %1 de l\'element %2',
+      "message0": 'supprimer l\'événement %1 de l\'élément %2',
       "args0": [
         {
           "type": "field_dropdown",
@@ -905,7 +905,7 @@ Blockly.defineBlocksWithJsonArray([
       {
         "type": "field_input",
         "name": "name",
-        "text": "nom"
+        "text": "myFunction"
       },
       {
         "type": "field_input",
@@ -937,14 +937,14 @@ Blockly.defineBlocksWithJsonArray([
         "type": "field_dropdown",
         "name": "function_type",
         "options": [
-          ["function", "function"],
-          ["generator", "function*"]
+          ["function", "function "],
+          ["generator", "function* "]
         ]
       },
       {
         "type": "field_input",
         "name": "name",
-        "text": "nom"
+        "text": "myFunction"
       },
       {
         "type": "field_input",
@@ -958,10 +958,9 @@ Blockly.defineBlocksWithJsonArray([
       'name': 'chain',
       'check': null
     }],
-    // "output": true,
+    // function expression (anonymous function, callback): a value, like the other *_return blocks
+    "output": null,
     "inputsInline": true,
-    "previousStatement": null,
-    "nextStatement": null,
     "colour": 290,
     "tooltip": "",
     "helpUrl": "http://www.example.com/",

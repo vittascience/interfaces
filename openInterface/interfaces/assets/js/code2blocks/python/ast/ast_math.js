@@ -31,6 +31,8 @@ utils.prototypeBlocks['math.pow'] = function (type, fields, values, mutations, s
 };
 
 utils.prototypeBlocks['map'] = function (type, fields, values, mutations, statementsNode, statement) {
+	// Python map(function, list)
+	if (statementsNode.length !== 5) return null;
 	return {
 		type: 'math_map',
 		fields: {},
@@ -168,10 +170,27 @@ utils.prototypeBlocks['sqrt'] = function (type, fields, values, mutations, state
 	};
 };
 
+// trigonometry block in degrees: math.sin(x / 180.0 * math.pi) gives back the angle x
+const trigDegrees = function (op, argument) {
+	const product = argument?.type === 'binary_operator' && /^.+\/\s*180\.0\s*\*\s*math\.pi$/s.test(argument.text) ? argument.children[0] : null;
+	const angle = product?.type === 'binary_operator' ? product.children[0] : null;
+	if (!angle) return null;
+	return {
+		type: 'math_trig',
+		fields: { OP: op },
+		values: { NUM: null },
+		mutations: null,
+		statementsNode: { NUM: angle },
+		statement: null,
+	};
+};
+
 utils.prototypeBlocks['math.sin'] = function (type, fields, values, mutations, statementsNode, statement) {
 	const checkType = ['integer', 'float', 'identifier', 'binary_operator', 'unary_operator', 'call', 'parenthesized_expression'];
 	let angle = '45';
 	
+	const degrees = trigDegrees('SIN', statementsNode[0]);
+	if (degrees) return degrees;
 	return {
 		type: 'math_trig_rad',
 		fields: { OP: 'SIN' },
@@ -186,6 +205,8 @@ utils.prototypeBlocks['math.sin'] = function (type, fields, values, mutations, s
 
 utils.prototypeBlocks['math.cos'] = function (type, fields, values, mutations, statementsNode, statement) {
 	
+	const degrees = trigDegrees('COS', statementsNode[0]);
+	if (degrees) return degrees;
 	return {
 		type: 'math_trig_rad',
 		fields: { OP: 'COS' },
@@ -200,6 +221,8 @@ utils.prototypeBlocks['math.cos'] = function (type, fields, values, mutations, s
 
 utils.prototypeBlocks['math.tan'] = function (type, fields, values, mutations, statementsNode, statement) {
 	
+	const degrees = trigDegrees('TAN', statementsNode[0]);
+	if (degrees) return degrees;
 	return {
 		type: 'math_trig_rad',
 		fields: { OP: 'TAN' },
@@ -379,3 +402,5 @@ utils.prototypeBlocks['math_RSA_decipher_message'] = function (type, fields, val
 		statement: null,
 	};
 }
+// map_value(): name of the generated function (map() before, still recognized)
+utils.prototypeBlocks['map_value'] = utils.prototypeBlocks['map'];

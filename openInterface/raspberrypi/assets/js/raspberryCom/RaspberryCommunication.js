@@ -38,14 +38,15 @@ const RaspberryCommunication = {
 		let hostname = "";
 		const code = CodeManager.getSharedInstance().getCode();
 		const hostname_line = code.split('\n').find(line => /VITTA_API_HOSTNAME/.test(line));
-		const match = hostname_line.match(/^\s*VITTA_API_HOSTNAME\s*=\s*["']([^"]*)["']\s*$/);
+		// line missing (code edited): invalid hostname message below
+		const match = hostname_line?.match(/^\s*VITTA_API_HOSTNAME\s*=\s*["']([^"]*)["']\s*$/);
 		if (match) {
 			hostname = match[1];
 		}
 
 		if (!hostname) {
-			hostname = 'raspberrypi';
-			return InterfaceMonitor.writeConsole("[Raspberry Pi] Le nom d'hôte est invalide. Renseignez le nom d'hôte ou l'adresse IP de la Raspberry Pi dans le bloc <i>'[Serveur Raspberry Pi] nom d'hôte ...'</i>", 'warning');
+			InterfaceMonitor.writeConsole(i18next.t('code.serialAPI.raspberrypiInvalidHostname'), 'warning');
+			return null;
 		}
 		if (hostname.match(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/)) {
 			hostname = hostname.replaceAll(/'/g, '');
@@ -112,12 +113,12 @@ const RaspberryCommunication = {
 			this.socket.on('connection', (data) => {
 				if (data === 'connected') {
 					this.connected = true;
-					InterfaceMonitor.writeConsole(`[Raspberry Pi] Connexion établie avec l'hôte:  ${hostname}`, 'success', true, true);
+					InterfaceMonitor.writeConsole(i18next.t('code.serialAPI.raspberrypiConnected', { host: hostname }), 'success', true, true);
 					$("#execution-buttons-panel").append('<i id="connected-icon" class="fab fa-usb"></i>');
 					$('#disconnect-opt').show();
 					resolve(true);
 				} else {
-					InterfaceMonitor.writeConsole(`[Raspberry Pi] La connexion avec l'hôte '${hostname}' n'a pas abouti.`, 'warning', true, true);
+					InterfaceMonitor.writeConsole(i18next.t('code.serialAPI.raspberrypiConnectionFailed', { host: hostname }), 'warning', true, true);
 					this.connected = false;
 					reject(false);
 				}
@@ -133,6 +134,8 @@ const RaspberryCommunication = {
 	 * Method called from disconnect button (only available if connected).
 	 **/
 	socketIOdisconnect: async function () {
+		// message only when a connection existed (the simulator calls this method at each start)
+		const wasConnected = Boolean(this.socket) || this.connected;
 		if (this.socket) {
 			this.socket.disconnect();
 			this.socket.removeAllListeners();
@@ -142,7 +145,7 @@ const RaspberryCommunication = {
 		this.socket = null;
 		$('#disconnect-opt').hide();
 		$('#connected-icon').remove();
-		InterfaceMonitor.writeConsole('Raspberry Pi Disconnected', 'warning');
+		if (wasConnected) InterfaceMonitor.writeConsole('code.serialAPI.raspberrypiDisconnected', 'warning');
 	},
 
 	/**
@@ -150,9 +153,17 @@ const RaspberryCommunication = {
 	 **/
 	uploadPython: async function () {
 		const hostname = this.getPiHostName();
+		if (!hostname) return;
 		if (!this.connected || this.piHostname !== hostname) {
 			this.piHostname = hostname;
-			await this.socketIOConnect(hostname);
+			// feedback during the connection attempt (it can take about 20 s)
+			InterfaceMonitor.writeConsole(i18next.t('code.serialAPI.raspberrypiConnecting', { host: hostname }), 'neutral', true);
+			try {
+				await this.socketIOConnect(hostname);
+			} catch (error) {
+				console.warn('[Raspberry Pi] connection failed', error);
+				return;
+			}
 		}
 		if (this.connected) {
 			const response = await this.terminate_process();

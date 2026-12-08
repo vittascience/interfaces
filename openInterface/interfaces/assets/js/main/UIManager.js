@@ -36,6 +36,8 @@ var UIManager = (function () {
     UI.cssSwitchingButtons = function (codingMode) {
         for (let [mode, button] of Object.entries(UI.switchingButtons)) {
             $(button).attr('class', (codingMode == mode) ? "mode-selected " + UI.switchingButtonsClasses[button] : UI.switchingButtonsClasses[button]);
+            // the current mode for the screen readers, not only by its colour
+            $(button).attr('aria-pressed', String(codingMode == mode));
         }
     };
     UI.enableNeededSwitchingButtons = function (codingMode) {

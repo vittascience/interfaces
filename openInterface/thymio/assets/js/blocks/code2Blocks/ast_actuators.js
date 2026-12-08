@@ -198,6 +198,10 @@ utils.prototypeBlocks['motor_right_target'] = function (speedValue) {
 utils.prototypeBlocks['nf_sound_system'] = function (type, identifier, values, mutations, statementsNode, statement) {
     let sound = 0;
 
+    // nf_sound_system(-1) stops the sound
+    if (statementsNode.length === 1 && statementsNode[0].text.replace(/\s/g, '') === '-1') {
+        return { type: 'sound_stop_sound_system', fields: null, values: null, mutation: null, statementsNode: null };
+    }
     if (statementsNode.length === 1) {
         if (statementsNode[0].type === 'integer') {
             sound = Number(statementsNode[0].text);

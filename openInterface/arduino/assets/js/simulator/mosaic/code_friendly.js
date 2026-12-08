@@ -311,6 +311,8 @@ float getBPM(uint8_t pin) {
 	return bpm;
 }`;
 	code = code.replace(FUNCTIONS_ARDUINO.DEF_PULSE_SENSOR_GET_BPM, pulseSensorBpmSimu);
+	// ear clip heart rate sensor: its module gives the heart rate (bpm) directly
+	code = code.replace(/int getBPM\(uint8_t pin\) \{[\s\S]*?\n\}/, 'int getBPM(uint8_t pin) {\n  return analogRead(pin);\n}');
 	return code;
 };
 

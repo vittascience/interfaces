@@ -108,7 +108,8 @@ Blockly.Python.io_writePwm = function (block) {
     Blockly.Python.addImport('pyb', IMPORT_PYB);
     const pin = block.getFieldValue("PIN");
     var value = Blockly.Python.valueToCode(block, "VALUE", Blockly.Python.ORDER_NONE) || "0";
-    const pinName = Blockly.Python.Generators.pwm(pin);
+    // 500 Hz, value 0-255 as a duty cycle (pulse_width of pyb is in timer ticks, not 0-255)
+    const pinName = Blockly.Python.Generators.pwm(pin, undefined, 500);
     if (value < 0) {
         value = 0;
     }
@@ -116,7 +117,7 @@ Blockly.Python.io_writePwm = function (block) {
         value = 255;
     }
     return NEWLINE
-        + 'pwm_' + pinName + '.pulse_width(int(' + value + '))' + NEWLINE;
+        + 'pwm_' + pinName + '.pulse_width_percent(' + value + ' * 100 / 255)' + NEWLINE;
 };
 
 // Blockly.Python.io_writeAnalogPin = function (block) {
@@ -133,22 +134,15 @@ Blockly.Python.io_setPwm = function (block) {
     const pinName = Blockly.Python.Generators.pwm(pin);
     return NEWLINE
         + 'tim_' + pinName + ".freq(" + freq + ")" + NEWLINE
-        + 'pwm_' + pinName + ".pulse_width(128)" + NEWLINE;
+        + 'pwm_' + pinName + ".pulse_width_percent(50)" + NEWLINE;
 };
 
 Blockly.Python.io_stopPwm = function (block) {
     Blockly.Python.addImport('pyb', IMPORT_PYB);
     const pin = block.getFieldValue("PIN") || Blockly.Constants.Pins.PWM[Blockly.Constants.getSelectedBoard()][0][1];
-    let pinTable = Blockly.Constants.Pins.PWM[Blockly.Constants.getSelectedBoard()];
-    let pinName = "";
-    for (let elt in Blockly.Constants.Pins.PWM[Blockly.Constants.getSelectedBoard()]) {
-        if (pinTable[elt].includes(pin)) {
-            pinName = pinTable[elt] + ""
-            pinName = pinName.split(',')[0]
-            break;
-        }
-    }
-    return "pwm_" + pinName.toLowerCase() + ".pulse_width_percent(0)" + NEWLINE;
+    // initialization of the PWM of the pin (alone, the block would use an undefined pwm_xx)
+    const pinName = Blockly.Python.Generators.pwm(pin, undefined, 500);
+    return "pwm_" + pinName + ".pulse_width_percent(0)" + NEWLINE;
 };
 
 Blockly.Python.io_readPulseIn = function (block) {

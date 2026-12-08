@@ -297,7 +297,7 @@ Blockly.Msg["SENSORS_ACCELEROMETER_INTEGRATED_LSM6DSO_TITLE"] = "[Accelerometer 
 Blockly.Msg["SENSORS_ACCELEROMETER_INTEGRATED_LSM6DSO_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "Returnerar acceleration längs X-, Y- eller Z-axeln (i mg).";
 Blockly.Msg["SENSORS_GYROSCOPE_INTEGRATED_LSM6DSO_TITLE"] = "[Gyroscope LSM6DSO] vinkelhastighet kring %1-axeln";
 Blockly.Msg["SENSORS_GYROSCOPE_INTEGRATED_LSM6DSO_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "Returnerar vinkelhastigheten kring X-, Y- eller Z-axeln (i rad/s).";
-Blockly.Msg["SENSORS_MAGNETOSCOPE_INTEGRATED_LIS2MDL_TITLE"] = "[Magnetoscope LIS2MDL] magnetfält längs %1-axeln";
+Blockly.Msg["SENSORS_MAGNETOSCOPE_INTEGRATED_LIS2MDL_TITLE"] = "[Magnetometer LIS2MDL] magnetfält längs %1-axeln";
 Blockly.Msg["SENSORS_MAGNETOSCOPE_INTEGRATED_LIS2MDL_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "Returnerar magnetfältet längs X-, Y- eller Z-axeln (i gauss).";
 Blockly.Msg["SENSORS_THERMOMETER_INTEGRATED_LPS22HH_TITLE"] = "[Thermometer LPS22HH] temperatur";
 Blockly.Msg["SENSORS_THERMOMETER_INTEGRATED_LPS22HH_TOOLTIP"] = IMG_X_NUCLEO_IKS01A3 + Blockly.Tooltip.SEP + "Returnerar temperatur (°C).";
@@ -675,3 +675,7 @@ Blockly.Msg['ROBOTS_ALPHABOT_NEOPIXEL_SETPALETTECOLOR_KEYWORDS'] = 'remsa, adres
 Blockly.Msg['ROBOTS_ALPHABOT_NEOPIXEL_SETRAINBOW_KEYWORDS'] = 'regnbåge, adresserbar';
 Blockly.Msg['ROBOTS_ALPHABOT_BUZZER_CONTROLSTATE_KEYWORDS'] = 'signal, ljud, aktivera';
 Blockly.Msg['ROBOTS_ALPHABOT_JOYSTICK_ONCOMMANDRECEIVED_KEYWORDS'] = 'kontroll, kommando';
+
+// Robots - option "all the LEDs" of the Alphabot (4) and Donutbot (8) RGB LEDs
+Blockly.Msg["ROBOTS_ALL_4_LEDS"] = "all 4 LEDs";
+Blockly.Msg["ROBOTS_ALL_8_LEDS"] = "all 8 LEDs";

@@ -23,16 +23,28 @@ Blockly.Python.actuators_setMotorPower = function (block) {
     return pinName + ".duty(int(" + value + "))" + NEWLINE;
 };
 
+/**
+ * On / off of a digital output (or of a PWM pin with duty): fixed state (0, 1, True, False) written as is, other value
+ * (variable, boolean block, expression) tested at run time (it always gave "off").
+ */
+Blockly.Python.m5OnOffCode = function (pinName, state) {
+    const fixed = { '1': true, 'True': true, '0': false, 'False': false }[String(state).trim()];
+    if (fixed !== undefined) {
+        return 'try:' + NEWLINE + '  ' + pinName + (fixed ? ".on()" : ".off()") + NEWLINE + 'except:' + NEWLINE + '  ' + pinName + (fixed ? ".duty(1023)" : ".duty(0)") + NEWLINE;
+    }
+    return 'try:' + NEWLINE + '  ' + pinName + ".value(1 if " + state + " else 0)" + NEWLINE + 'except:' + NEWLINE + '  ' + pinName + ".duty(1023 if " + state + " else 0)" + NEWLINE;
+};
+
 Blockly.Python.actuators_setVibrationMotorState = function (block) {
     const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
     const pinName = Blockly.Python.Generators.digital_write(block.getFieldValue("PIN"), 'Vibration Motor');
-    return 'try:' + NEWLINE + '  ' + (state == '1' ? pinName + ".on()" : pinName + ".off()") + NEWLINE + 'except:' + NEWLINE + '  ' + (state == '1' ? pinName + ".duty(1023)" : pinName + ".duty(0)") + NEWLINE;
+    return Blockly.Python.m5OnOffCode(pinName, state);
 };
 
 Blockly.Python.actuators_setGroveRelayState = function (block) {
     const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
     const pinName = Blockly.Python.Generators.digital_write(block.getFieldValue("PIN"), 'Grove Relay');
-    return 'try:' + NEWLINE + '  ' + (state == '1' ? pinName + ".on()" : pinName + ".off()") + NEWLINE + 'except:' + NEWLINE + '  ' + (state == '1' ? pinName + ".duty(1023)" : pinName + ".duty(0)") + NEWLINE;
+    return Blockly.Python.m5OnOffCode(pinName, state);
 };
 
 Blockly.Python.actuators_playMusicGroveBuzzer = function (block) {

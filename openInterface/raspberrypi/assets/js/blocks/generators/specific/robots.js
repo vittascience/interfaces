@@ -130,6 +130,9 @@ Blockly.Python.robots_yahboom_g1tank_setGo = function (block) {
 
 Blockly.Python.robots_yahboom_g1tank_stop = function (block) {
     Blockly.Python.ROBOT_YAHBOOM_MOTORS_SETUP_GENERATOR();
+    // g1tank_stop() calls the motor functions: defined here too (the block alone gave a NameError)
+    Blockly.Python.addFunction('g1tank_control_motorLeft', FUNCTIONS_RASPBERRY.DEF_G1TANK_CONTROL_MOTOR_LEFT);
+    Blockly.Python.addFunction('g1tank_control_motorRight', FUNCTIONS_RASPBERRY.DEF_G1TANK_CONTROL_MOTOR_RIGHT);
     Blockly.Python.addFunction('g1tank_stop', FUNCTIONS_RASPBERRY.DEF_G1TANK_STOP);
     return "g1tank_stop()" + NEWLINE;
 };

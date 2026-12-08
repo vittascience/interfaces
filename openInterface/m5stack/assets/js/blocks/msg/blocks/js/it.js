@@ -20,7 +20,7 @@ Blockly.Msg['SCREEN_DRAW_M5TITLE_CONTROLDISPLAY_TITLE'] = '[Drawing - title] id 
 Blockly.Msg["SCREEN_DRAW_M5TITLE_CONTROLDISPLAY_TOOLTIP"] = "Consente di mostrare o nascondere il titolo.";
 // Screen - draw - label
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_DEFINE_TITLE"] = "[Disegno - etichetta] id %1 definire testo %2 a x %3 y %4";
-Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_DEFINE_TOOLTIP"] = "Consente di aggiungere un testo sullo schermo di M5Stack con coordinate x (0-250) y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_DEFINE_TOOLTIP"] = "Consente di aggiungere un testo sullo schermo di M5Stack con coordinate x (0-319) y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_SETCOLOR_TITLE"] = "[Disegno - etichetta] id %1 cambiare il colore del testo in %2";
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_SETCOLOR_TOOLTIP"] = "Consente di cambiare il colore del testo dell'etichetta.";
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_SETPOSITION_TITLE"] = "[Disegno - etichetta] id %1 cambiare posizione in x %2 y %3";
@@ -35,7 +35,7 @@ Blockly.Msg['SCREEN_DRAW_M5TEXTBOX_CONTROLDISPLAY_TITLE'] = '[Drawing - label] i
 Blockly.Msg["SCREEN_DRAW_M5TEXTBOX_CONTROLDISPLAY_TOOLTIP"] = "Consente di mostrare o nascondere l'etichetta di testo.";
 // Screen - draw - rectangle
 Blockly.Msg["SCREEN_DRAW_M5RECT_DEFINE_TITLE"] = "[Disegno - rettangolo] id %1 definire rettangolo a x %2 y %3";
-Blockly.Msg["SCREEN_DRAW_M5RECT_DEFINE_TOOLTIP"] = "Consente di aggiungere un rettangolo sullo schermo di M5Stack con coordinate x (0-250) y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5RECT_DEFINE_TOOLTIP"] = "Consente di aggiungere un rettangolo sullo schermo di M5Stack con coordinate x (0-319) y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5RECT_SETSIZE_TITLE"] = "[Disegno - rettangolo] id %1 cambiare le dimensioni del rettangolo in larghezza %2 altezza %3";
 Blockly.Msg["SCREEN_DRAW_M5RECT_SETSIZE_TOOLTIP"] = "Consente di cambiare le dimensioni del rettangolo.";
 Blockly.Msg["SCREEN_DRAW_M5RECT_SETBGCOLOR_TITLE"] = "[Disegno - rettangolo] id %1 cambiare colore di riempimento in %2";
@@ -48,7 +48,7 @@ Blockly.Msg["SCREEN_DRAW_M5RECT_CONTROLDISPLAY_TITLE"] = "[Disegno - rettangolo]
 Blockly.Msg["SCREEN_DRAW_M5RECT_CONTROLDISPLAY_TOOLTIP"] = "Consente di mostrare o nascondere il rettangolo.";
 // Screen - draw - circle
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_DEFINE_TITLE"] = "[Disegno - cerchio] id %1 definire cerchio a x %2 y %3";
-Blockly.Msg["SCREEN_DRAW_M5CIRCLE_DEFINE_TOOLTIP"] = "Consente di aggiungere un cerchio sullo schermo di M5Stack con coordinate x (0-250) y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5CIRCLE_DEFINE_TOOLTIP"] = "Consente di aggiungere un cerchio sullo schermo di M5Stack con coordinate x (0-319) y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_SETSIZE_TITLE"] = "[Disegno - cerchio] id %1 cambiare dimensione del cerchio a raggio %2";
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_SETSIZE_TOOLTIP"] = "Consente di modificare il raggio del cerchio.";
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_SETBGCOLOR_TITLE"] = "[Disegno - cerchio] id %1 cambiare colore di riempimento in %2";
@@ -61,7 +61,7 @@ Blockly.Msg["SCREEN_DRAW_M5CIRCLE_CONTROLDISPLAY_TITLE"] = "[Disegno - cerchio] 
 Blockly.Msg["SCREEN_DRAW_M5CIRCLE_CONTROLDISPLAY_TOOLTIP"] = "Consente di mostrare o nascondere il cerchio.";
 // Screen - draw - triangle
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_DEFINE_TITLE"] = "[Disegno - triangolo] id %1 definire triangolo a x1 %2 y1 %3 x2 %4 y2 %5 x3 %6 y3 %7";
-Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_DEFINE_TOOLTIP"] = "Consente di aggiungere un triangolo sullo schermo di M5Stack con coordinate x (0-250) y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_DEFINE_TOOLTIP"] = "Consente di aggiungere un triangolo sullo schermo di M5Stack con coordinate x (0-319) y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_SETSIZE_TITLE"] = "[Disegno - triangolo] id %1 cambiare posizione degli angoli a x1 %2 y1 %3 x2 %4 y2 %5 x3 %6 y3 %7";
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_SETSIZE_TOOLTIP"] = "Consente di modificare le tre posizioni degli angoli del triangolo.";
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_SETBGCOLOR_TITLE"] = "[Disegno - triangolo] id %1 cambiare colore di riempimento in %2";
@@ -72,7 +72,7 @@ Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_CONTROLDISPLAY_TITLE"] = "[Disegno - triango
 Blockly.Msg["SCREEN_DRAW_M5TRIANGLE_CONTROLDISPLAY_TOOLTIP"] = "Consente di mostrare o nascondere il triangolo.";
 // Screen - draw - line
 Blockly.Msg["SCREEN_DRAW_M5LINE_DEFINE_TITLE"] = "[Disegno - linea] id %1 definire linea a x1 %2 y1 %3 x2 %4 y2 %5 tipo %6";
-Blockly.Msg["SCREEN_DRAW_M5LINE_DEFINE_TOOLTIP"] = "Consente di aggiungere una linea sullo schermo di M5Stack con coordinate x (0-250) y (0-300).";
+Blockly.Msg["SCREEN_DRAW_M5LINE_DEFINE_TOOLTIP"] = "Consente di aggiungere una linea sullo schermo di M5Stack con coordinate x (0-319) y (0-239).";
 Blockly.Msg["SCREEN_DRAW_M5LINE_SETSIZE_TITLE"] = "[Disegno - linea] id %1 cambiare posizione dei punti a x1 %2 y1 %3 x2 %4 y2 %5";
 Blockly.Msg["SCREEN_DRAW_M5LINE_SETSIZE_TOOLTIP"] = "Consente di modificare le posizioni dei punti della linea.";
 Blockly.Msg["SCREEN_DRAW_M5LINE_SETCOLOR_TITLE"] = "[Disegno - linea] id %1 cambiare colore della linea in %2";
@@ -640,3 +640,7 @@ Blockly.Msg['ACTUATORS_MUSIC_PLAY_FREQUENCY_KEYWORDS'] = 'frequenza, tono, suono
 Blockly.Msg['ACTUATORS_MUSIC_STOP_KEYWORDS'] = 'musica, fermare, arrestare';
 Blockly.Msg['IO_READPULSEIN_KEYWORDS'] = 'impulso, durata, microsecondi';
 Blockly.Msg['DISPLAY_SETGROVELED_KEYWORDS'] = 'controllo, interruttore';
+
+Blockly.Msg['SCREEN_LINE_TYPE_PLINE'] = 'linea libera';
+Blockly.Msg['SCREEN_LINE_TYPE_HLINE'] = 'linea orizzontale';
+Blockly.Msg['SCREEN_LINE_TYPE_VLINE'] = 'linea verticale';

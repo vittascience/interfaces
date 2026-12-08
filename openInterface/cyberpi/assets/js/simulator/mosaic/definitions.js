@@ -117,6 +117,41 @@ Simulator.Mosaic.groveRegex = {
     "pwm": /(machine.|)PWM\((machine.|)Pin\([0-9]{1,2}/gi,
 };
 
+/**
+ * mBuild modules used by the program (cyberpi.<module>.): inputs with their sliders
+ * [suffix, min, max, default, unit, label] and outputs showing what the module does.
+ * ponytail: one module of each type, the index of the mBuild chain is not simulated.
+ */
+const MBUILD_SIM_INPUTS = {
+    button: [['_v', 0, 1, 0, '', '']],
+    pir: [['_v', 0, 1, 0, '', '']],
+    magnetic_sensor: [['_v', 0, 1, 0, '', '']],
+    light_sensor: [['', 0, 100, 50, '%', '']],
+    sound_sensor: [['', 0, 100, 30, '%', '']],
+    slider: [['', 0, 100, 50, '%', '']],
+    ultrasonic: [['', 3, 300, 50, 'cm', '']],
+    ranging_sensor: [['', 2, 200, 50, 'cm', '']],
+    soil_sensor: [['', 0, 100, 50, '%', '']],
+    temp_sensor: [['', -20, 100, 20, '°C', '']],
+    flame_sensor: [['', 0, 100, 0, '%', '']],
+    mq2: [['', 0, 100, 0, '%', '']],
+    humiture: [['_temp', -20, 60, 20, '°C', '°C'], ['_humidity', 0, 100, 50, '%', '%']],
+    angle_sensor: [['_angle', -720, 720, 0, '°', '°'], ['_speed', -500, 500, 0, '°/s', '°/s']],
+    joystick: [['_x', -100, 100, 0, '', 'x'], ['_y', -100, 100, 0, '', 'y']],
+    multi_touch: [['_v', 0, 8, 0, '', '1-8']],
+    dual_rgb_sensor: ['r1', 'g1', 'b1', 'r2', 'g2', 'b2'].map((c) => ['_' + c, 0, 255, 255, '', c.toUpperCase()]),
+    motion_sensor: [['_roll', -180, 180, 0, '°', 'roll'], ['_pitch', -90, 90, 0, '°', 'pitch'], ['_yaw', -180, 180, 0, '°', 'yaw'], ['_shake', 0, 100, 0, '', 'shake']],
+    science: [['_temp', -20, 60, 20, '°C', '°C'], ['_humidity', 0, 100, 50, '%', 'H %'], ['_soil', 0, 100, 0, '', 'soil'], ['_gas', 0, 100, 0, '', 'gas'],
+        ['_flame', 0, 100, 0, '', 'flame'], ['_pressure', 300, 1100, 1013, 'hPa', 'hPa'], ['_angle', 0, 359, 0, '°', 'compass'],
+        ['_pir', 0, 1, 0, '', 'PIR'], ['_magnet', 0, 1, 0, '', 'magnet'], ['_touch', 0, 1, 0, '', 'touch']],
+    smart_camera: [['_sign', 0, 7, 0, '', 'sign'], ['_label', 0, 15, 0, '', 'label'], ['_x', 0, 319, 160, '', 'x'], ['_y', 0, 239, 120, '', 'y'],
+        ['_w', 0, 319, 50, '', 'w'], ['_h', 0, 239, 50, '', 'h'], ['_cross', 0, 4, 0, '', 'cross']]
+};
+const MBUILD_SIM_OUTPUTS = ['led_matrix', 'rgb_led', 'led_driver', 'speaker', 'motor_driver', 'servo_driver', 'smart_servo', 'ir'];
+// ids of the mosaic modules can not contain '_'
+const mbuildId = (name) => 'mbuild-' + name.replace(/_/g, '-');
+const mbuildTitle = (name) => Blockly.Msg['MBUILD_MODULE_' + name.toUpperCase()] || name;
+
 Simulator.Mosaic.specific = {
 
     SERVER_REGEXP: /(import vitta_server|from vitta_server import (\*|SERVER))/,
@@ -158,6 +193,19 @@ Simulator.Mosaic.specific = {
             value: 50,
             step: 1
         });
+        // Motion sensing of the CyberPi
+        const set = (id, min, max, value = 0, step = 1) => $('#cyberpi-' + id).slider({ min, max, value, step });
+        set('motion_slider_roll', -179, 180);
+        set('motion_slider_pitch', -90, 90);
+        set('motion_slider_yaw', -180, 180);
+        set('shake_slider', 0, 100);
+        set('wave_slider_angle', -179, 180);
+        set('wave_slider_speed', 0, 100);
+        set('freefall_slider_v', 0, 1);
+        for (const axis of ['x', 'y', 'z']) {
+            set('gyro_slider_' + axis, -500, 500);
+            set('acc_slider_' + axis, -20, 20, axis == 'z' ? -9.8 : 0, 0.1);
+        }
         $('.mod_mbuild-ultrasonic_t,' +
             '.mod_mbuild-ultrasonic_d').slider({
                 min: 88,
@@ -165,6 +213,15 @@ Simulator.Mosaic.specific = {
                 value: 1166,
                 step: 0.1
             });
+        for (const port of ['S1', 'S2']) {
+            $('#mbot2-pins_slider_d' + port).slider({ min: 0, max: 1, value: 0 });
+            $('#mbot2-pins_slider_a' + port).slider({ min: 0, max: 5, value: 0, step: 0.1 });
+        }
+        for (const [name, listeners] of Object.entries(MBUILD_SIM_INPUTS)) {
+            for (const [suffix, min, max, value] of listeners) {
+                $('#' + mbuildId(name) + '_slider' + suffix).slider({ min, max, value, step: max - min > 10 ? 1 : 0.1 });
+            }
+        }
         $('.mod_mbuildFinder-left1_v,' +
             '.mod_mbuildFinder-right1_v,' +
             '.mod_mbuildFinder-left2_v,' +
@@ -178,7 +235,7 @@ Simulator.Mosaic.specific = {
     definitions: [
         /* Esp32 modules */
         {
-            regex: /(cyberpi\.|)led\.(on|off|play|move|set_bri|get_bri|clear|breathe)/,
+            regex: /(cyberpi\.|)led\.(on|off|play|move|set_bri|get_bri|add_bri|show|clear|breathe)/,
             id: "cyberpi-builtin-led",
             get title() { return i18next.t('code.simulator.modules.RGBLed') },
             pin: 'CyberPi',
@@ -238,7 +295,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /cyberpi\.get_bri\(\)/,
+            regex: /cyberpi\.get_bri\(\)|'light_sensor'/,
             id: "cyberpi-lightsensor",
             get title() { return i18next.t('code.simulator.modules.groveLight') },
             pin: 'CyberPi',
@@ -257,7 +314,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /(cyberpi\.|)get_loudness\(/,
+            regex: /(cyberpi\.|)get_loudness\(|'microphone'/,
             id: "cyberpi-loudness",
             get title() { return i18next.t('code.simulator.modules.groveSound') },
             pin: 'CyberPi',
@@ -272,6 +329,145 @@ Simulator.Mosaic.specific = {
             pictureAnimation: "Capteur de son-animation.png",
             animate: function (Animator) {
                 Animator.opacity(0, 100);
+            }
+        },
+        /* mBuild modules */
+        ...Object.entries(MBUILD_SIM_INPUTS).map(([name, listeners]) => ({
+            regex: new RegExp('cyberpi\\.' + name + '\\.'),
+            id: mbuildId(name),
+            get title() { return mbuildTitle(name) },
+            pin: 'mBuild',
+            type: 'input',
+            listeners: listeners.map(([suffix, min, max, value, unit, label]) => ({ suffix, default: value, unit, color: "#f9d142", title: label || undefined })),
+            picture: "Transparent.png",
+            animate: function (Animator) {
+                $(Animator.valueId).text(Animator.value);
+            }
+        })),
+        ...MBUILD_SIM_OUTPUTS.map((name) => ({
+            regex: new RegExp('cyberpi\\.' + name + '\\.'),
+            id: mbuildId(name),
+            get title() { return mbuildTitle(name) },
+            pin: 'mBuild',
+            type: 'output',
+            value: ""
+        })),
+        /* CyberPi motion sensing */
+        {
+            regex: /cyberpi\.(is_(tilt\w*|face\w*|stand|handstand)|get_(pitch|roll|yaw)|reset_yaw)\(|event\.is_(tilt|face)/,
+            id: "cyberpi-motion",
+            get title() { return i18next.t('code.simulator.modules.groveTilt') },
+            pin: 'CyberPi',
+            type: 'input',
+            listeners: ['roll', 'pitch', 'yaw'].map((angle) => ({
+                suffix: '_' + angle,
+                default: 0,
+                unit: '°',
+                color: "#f9d142",
+                get title() { return i18next.t('code.simulator.modules.' + angle) }
+            })),
+            picture: "gyroscope.png",
+            animate: function (Animator) {
+                $(Animator.valueId).text(Animator.value);
+            }
+        },
+        {
+            regex: /cyberpi\.(is_shake|get_shakeval)\(|event\.is_shake|'shake_val'/,
+            id: "cyberpi-shake",
+            get title() { return i18next.t('code.simulator.modules.shake') },
+            pin: 'CyberPi',
+            type: 'input',
+            listeners: [{
+                default: 0,
+                unit: '',
+                color: "#f9d142",
+                suffix: ""
+            }],
+            picture: "Accélerateur.png",
+            pictureAnimation: "Accelérateur-animation.png",
+            animate: function (Animator) {
+                Animator.rotate(0, 100);
+            }
+        },
+        {
+            regex: /cyberpi\.(is_wave\w+|get_wave_\w+)\(|event\.is_wave/,
+            id: "cyberpi-wave",
+            get title() { return i18next.t('code.simulator.modules.motionDetection') },
+            pin: 'CyberPi',
+            type: 'input',
+            listeners: [{
+                suffix: "_angle",
+                default: 0,
+                unit: '°',
+                color: "#f9d142",
+                get title() { return i18next.t('code.simulator.modules.direction') }
+            }, {
+                suffix: "_speed",
+                default: 0,
+                unit: '',
+                color: "#f9d142",
+                title: "0-100"
+            }],
+            picture: "Accélerateur.png",
+            animate: function (Animator) {
+                $(Animator.valueId).text(Animator.value);
+            }
+        },
+        {
+            regex: /is_freefall/,
+            id: "cyberpi-freefall",
+            get title() { return i18next.t('code.simulator.modules.freeFall') },
+            pin: 'CyberPi',
+            type: 'input',
+            listeners: [{
+                default: "OFF",
+                unit: '',
+                color: "#000000",
+                suffix: "_v"
+            }],
+            releaser: true,
+            class: "button",
+            picture: "Accélerateur.png",
+            pictureAnimation: "Accelérateur-animation.png",
+            animate: function (Animator) {
+                Animator.rotate(0, 1, Animator.value ? "ON" : "OFF");
+            }
+        },
+        {
+            regex: /cyberpi\.(get_gyro|get_rotation|reset_rotation|is_(anti)?clockwise)\(|event\.is_(anti)?clockwise/,
+            id: "cyberpi-gyro",
+            get title() { return i18next.t('code.simulator.modules.gyroscopeDps') },
+            pin: 'CyberPi',
+            type: 'input',
+            listeners: ['x', 'y', 'z'].map((axis) => ({
+                suffix: '_' + axis,
+                default: 0,
+                unit: '°/s',
+                color: "#f9d142",
+                get title() { return i18next.t('code.simulator.modules.axis', { axis }) }
+            })),
+            picture: "gyroscope.png",
+            animate: function (Animator) {
+                $(Animator.valueId).text(Animator.value);
+            }
+        },
+        {
+            regex: /cyberpi\.get_acc\(/,
+            id: "cyberpi-acc",
+            get title() { return i18next.t('code.simulator.modules.accelerometer') },
+            pin: 'CyberPi',
+            type: 'input',
+            listeners: ['x', 'y', 'z'].map((axis) => ({
+                suffix: '_' + axis,
+                default: axis == 'z' ? -9.8 : 0,
+                unit: 'm/s²',
+                color: "#f9d142",
+                get title() { return i18next.t('code.simulator.modules.axis', { axis }) }
+            })),
+            picture: "Accélerateur.png",
+            pictureAnimation: "Accelérateur-animation.png",
+            animate: function (Animator) {
+                Animator.rotate(-20, 20);
             }
         },
         {
@@ -293,6 +489,37 @@ Simulator.Mosaic.specific = {
             value: 0,
             picture: "Roue.png",
             pictureAnimation: "Roue-animation.png"
+        },
+        {
+            regex: /mbot2\.led_\w+\(/,
+            id: "mbot2-ledstrip",
+            get title() { return i18next.t('code.simulator.modules.neopixel') },
+            pin: 'S1 / S2',
+            type: 'output',
+            value: ""
+        },
+        {
+            regex: /mbot2\.read_(digital|analog)\(/,
+            id: "mbot2-pins",
+            get title() { return i18next.t('code.simulator.modules.digitalRead') + ' / ' + i18next.t('code.simulator.modules.analogRead') },
+            pin: 'S1 / S2',
+            type: 'input',
+            listeners: [
+                ...['S1', 'S2'].map((port) => ({ suffix: '_d' + port, default: 0, unit: '', color: "#000000", title: port + ' (0/1)' })),
+                ...['S1', 'S2'].map((port) => ({ suffix: '_a' + port, default: 0, unit: 'V', color: "#f9d142", title: port + ' (V)' }))
+            ],
+            picture: "Transparent.png",
+            animate: function (Animator) {
+                $(Animator.valueId).text(Animator.value);
+            }
+        },
+        {
+            regex: /mbot2\.(write_digital|set_pwm)\(/,
+            id: "mbot2-pinsOut",
+            get title() { return i18next.t('code.simulator.modules.digitalWrite') },
+            pin: 'S1 / S2',
+            type: 'output',
+            value: ""
         },
         {
             regex: /Servo on S([0-4]{1,1})/,

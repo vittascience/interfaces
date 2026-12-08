@@ -48,13 +48,13 @@ const $builtinmodule = function () {
         $loc.pink = 10;            // pink = 10
         $loc.white = 11;          // white = 11
         $loc.black = 12;          // black = 12
-    });
+    }, 'Color', []);
 
     photonrobot.ColorMode = new Sk.misceval.buildClass(photonrobot, function ($gbl, $loc) {
         $loc.eyes = 1; // eyes
         $loc.ears = 2; // ears
         $loc.both = 3; // both
-    });
+    }, 'ColorMode', []);
 
     photonrobot.Sound = new Sk.misceval.buildClass(photonrobot, function ($gbl, $loc) {
         $loc.cow = 36;
@@ -101,7 +101,7 @@ const $builtinmodule = function () {
         $loc.siren_ambulance = 50;
         $loc.siren_fire_brigade = 51;
         $loc.siren_police = 52;
-    });
+    }, 'Sound', []);
 
     photonrobot.SpecialBehaviors = new Sk.misceval.buildClass(photonrobot, function ($gbl, $loc) {
         $loc.boo = 1;
@@ -110,7 +110,7 @@ const $builtinmodule = function () {
         $loc.fart = 4;
         $loc.hic = 5;
         $loc.sneeze = 6;
-    });
+    }, 'SpecialBehaviors', []);
 
     photonrobot.photon = new Sk.misceval.buildClass(photonrobot, function ($gbl, $loc) {
 
@@ -227,6 +227,42 @@ const $builtinmodule = function () {
             return 99 - (speed / 100) * 99;
         };
 
+        /**
+         * Waits until the robot has moved the distance, then stops the motors.
+         * Also stops when the robot cannot move (speed 0, blocked by a wall or an obstacle) or when the simulator stops.
+         */
+        const waitForDistance = function (_distance, _speed) {
+            return new Sk.misceval.promiseToSuspension(new Promise((resolve) => {
+                const getPos = () => {
+                    const robotPos = RobotSimulator.getCurrentRobotPosition();
+                    return {
+                        x: robotPos.x * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT),
+                        y: robotPos.y * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT),
+                    };
+                };
+                const start = getPos();
+                // blocked: no progress towards the distance for 2 s (a robot against a wall moves back and forth a little)
+                let progress = 0;
+                let checksWithoutProgress = 0;
+                const interval = setInterval(() => {
+                    const pos = getPos();
+                    const moved = Math.max(Math.abs(pos.x - start.x), Math.abs(pos.y - start.y));
+                    if (moved > progress + 0.2) {
+                        progress = moved;
+                        checksWithoutProgress = 0;
+                    } else {
+                        checksWithoutProgress++;
+                    }
+                    const reached = moved >= _distance;
+                    if (reached || _speed <= 0 || checksWithoutProgress >= 20 || Simulator.stop_flag) {
+                        setMotors(0, 'stop', 0, 'stop');
+                        clearInterval(interval);
+                        resolve(Sk.builtin.none.none$);
+                    }
+                }, 100);
+            }));
+        };
+
         const go_forward = function (distance, speed) {
             const _distance = Sk.ffi.remapToJs(distance);
             let _speed = Sk.ffi.remapToJs(speed);
@@ -237,26 +273,7 @@ const $builtinmodule = function () {
                 PhotonWebBLEAPI.go(_distance, _speed + 100); // speed (0-99 backward, 100 - stop, 101-200 forward)
             } else {
                 setMotors(_speed, 'forward', _speed, 'forward');
-                return new Sk.misceval.promiseToSuspension(new Promise((resolve) => {
-                    let robotPos = RobotSimulator.getCurrentRobotPosition();
-                    let x_pos = roundFloat(robotPos.x * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                    let y_pos = roundFloat(robotPos.y * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                    const targetPos = {
-                        x1: parseInt(x_pos) + _distance,
-                        y1: parseInt(y_pos) + _distance,
-                        x2: parseInt(x_pos) - _distance,
-                        y2: parseInt(y_pos) - _distance
-                    };
-                    const go_forward_interval = setInterval(() => {
-                        robotPos = RobotSimulator.getCurrentRobotPosition();
-                        x_pos = roundFloat(robotPos.x * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                        y_pos = roundFloat(robotPos.y * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                        if (x_pos >= targetPos.x1 || y_pos >= targetPos.y1 || x_pos <= targetPos.x2 || y_pos <= targetPos.y2) {
-                            setMotors(0, 'stop', 0, 'stop');
-                            resolve(clearInterval(go_forward_interval))
-                        }
-                    }, 100);
-                }));
+                return waitForDistance(_distance, _speed);
             }
         };
         $loc.go_forward = new Sk.builtin.func(go_forward);
@@ -268,26 +285,7 @@ const $builtinmodule = function () {
                 PhotonWebBLEAPI.go(_distance, convertSpeed(_speed));
             } else {
                 setMotors(_speed, 'backward', _speed, 'backward');
-                return new Sk.misceval.promiseToSuspension(new Promise((resolve) => {
-                    let robotPos = RobotSimulator.getCurrentRobotPosition();
-                    let x_pos = roundFloat(robotPos.x * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                    let y_pos = roundFloat(robotPos.y * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                    const targetPos = {
-                        x1: parseInt(x_pos) + _distance,
-                        y1: parseInt(y_pos) + _distance,
-                        x2: parseInt(x_pos) - _distance,
-                        y2: parseInt(y_pos) - _distance
-                    };
-                    const go_forward_interval = setInterval(() => {
-                        robotPos = RobotSimulator.getCurrentRobotPosition();
-                        x_pos = roundFloat(robotPos.x * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                        y_pos = roundFloat(robotPos.y * CanvasUtils.getScaleFactor(RobotSimulator.robot.AXIS_UNIT)).toFixed(2);
-                        if (x_pos >= targetPos.x1 || y_pos >= targetPos.y1 || x_pos <= targetPos.x2 || y_pos <= targetPos.y2) {
-                            setMotors(0, 'stop', 0, 'stop');
-                            resolve(clearInterval(go_forward_interval))
-                        }
-                    }, 100);
-                }));
+                return waitForDistance(_distance, _speed);
             }
         };
         $loc.go_backward = new Sk.builtin.func(go_backward);
@@ -394,7 +392,7 @@ const $builtinmodule = function () {
             if (PhotonWebBLEAPI.isConnected) {
                 PhotonWebBLEAPI.startLineFollower();
             } else {
-                throw new Sk.builtin.ImportError('photon.follow_line() is not implemented yet');
+                throw new Sk.builtin.NotImplementedError(jsonPath('code.simulator.messages.photonFollowLineRobotOnly'));
             }
         };
         $loc.follow_line = new Sk.builtin.func(follow_line);
@@ -458,7 +456,7 @@ const $builtinmodule = function () {
             return new Sk.builtin.list([lineFR, lineFC, lineFL, lineR]);
         };
         $loc.get_line_sensors = new Sk.builtin.func(get_line_sensors);
-    });
+    }, 'photon', []);
 
     return photonrobot;
 };

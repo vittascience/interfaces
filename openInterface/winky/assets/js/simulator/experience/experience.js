@@ -667,6 +667,10 @@ export default class Simulator3d {
     set_display_preset(firstPreset, secondPreset, option) {
         this.resetLEDS();
         this.isBusy = true;
+        // 3: both eyes, left eye or right eye, drawn at random
+        if (option === 3) {
+            option = Math.floor(Math.random() * 3);
+        }
         return new Promise((resolve, reject) => {
             switch (option) {
                 case 0:
@@ -680,10 +684,6 @@ export default class Simulator3d {
                 case 2:
                     this.setLEDS(firstPreset[1]);
                     this.setLEDS(this.savedPattern[1]);
-                    break;
-                case 3:
-                    const options = [0, 1, 2];
-                    this.setLEDS(firstPreset, secondPreset, options[Math.floor(Math.random() * options.length)]);
                     break;
                 case 4:
                     const copy_firstPreset = [...firstPreset]; // to not modify the original array

@@ -581,7 +581,8 @@ function extractPinValue(pin, statementsNode) {
 	}
 
 
-	const validPins = ['pin0', 'pin1', 'pin2', 'pin8', 'pin9', 'pin12', 'pin13', 'pin14', 'pin15', 'pin16', 'pin19', 'pin20', 'pin_speaker'];
+	// every micro:bit pin of the dropdowns (pin0..pin20, speaker, logo): the field keeps the one of the code
+	const validPins = [...Array(21).keys()].map((n) => 'pin' + n).concat(['pin_speaker', 'pin_logo']);
 	if (!validPins.includes(pinValue)) {
 		pinValue = 'pin0';
 	}

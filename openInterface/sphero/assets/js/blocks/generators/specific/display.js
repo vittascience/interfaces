@@ -14,8 +14,12 @@ Blockly.Python.display_set_main_LED_RGB = function (block) {
 Blockly.Python.display_set_main_LED_RGB_palette = function (block) {
     Blockly.Python.addImport('sphero', IMPORT_SPHERO);
     Blockly.Python.addInit('sphero_mini_init', 'sm = sphero_mini()');
-    const colour = Blockly.Python.valueToCode(block, "COLOUR", Blockly.Python.ORDER_NONE).substr(1).split(")")[0].split(",");
-    return `sm.setLEDColor(${colour[0]},${colour[1]},${colour[2]})` + NEWLINE;
+    const value = Blockly.Python.valueToCode(block, "COLOUR", Blockly.Python.ORDER_NONE) || '(0, 0, 0)';
+    const colour = value.match(/^\((.*)\)$/);
+    // literal (r, g, b) of the palette, else a tuple (variable, expression) unpacked
+    if (!colour) return `sm.setLEDColor(*${value})` + NEWLINE;
+    const rgb = colour[1].split(",");
+    return `sm.setLEDColor(${rgb[0]},${rgb[1]},${rgb[2]})` + NEWLINE;
 };
 
 Blockly.Python.display_set_main_LED_RGB_fade = function (block) {
