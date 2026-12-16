@@ -1,4 +1,6 @@
 var projectManager = null;
+// true once loadingPrivate has ended, with or without a project manager (Code.renderContent waits until then)
+var privateLoadingDone = false;
 var rtcManager = null;
 var VittaInterface = null;
 var SerialAPI = null;
@@ -237,7 +239,11 @@ async function loadInterface(interfaceName) {
         $("#index-loader").fadeOut(200);
         $("html").css("overflow-y", "visible");
     }
-    await loadingPrivate(interfaceName);
+    try {
+        await loadingPrivate(interfaceName);
+    } finally {
+        privateLoadingDone = true;
+    }
     preloadOnDemandLibraries();
     if (VittaInterface.hasShepherdTour()) {
         if (typeof IS_CAPYTALE_CONTEXT !== 'undefined') {
