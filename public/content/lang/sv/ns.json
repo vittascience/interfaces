@@ -4453,6 +4453,8 @@
       "codeExecution": "Kör 'main.py'-koden",
       "commandError": "Ett fel uppstod vid sändning av kommandot.",
       "libCollectingEnd": "Insamling av bibliotek från kortet slutförd.",
+      "uploadPreparationError": "Uppladdningen avbröts: kortet rapporterade ett fel under förberedelsen (%1). Ladda upp igen; om felet kommer tillbaka, tryck på Reset och försök igen.",
+      "uploadPreparationSilent": "Uppladdningen avbröts: kortet slutade svara under förberedelsen. Tryck på Reset och försök igen.",
       "consoleGraphData": "Programmet skickar grafiska data till konsolen.",
       "help": {
         "jsFileError": "[HELP] Ett fel uppstod vid uppladdning av filen 'script.js'. Kontrollera att ID:na som används i [html]-blocken är textfält.",
