@@ -293,8 +293,8 @@ class MicropythonRepl {
         // sent through the normal REPL, which drops every byte from 0x80: the
         // message goes as an ASCII literal (see _asciiPythonString)
         const memoryCmds = [
-            this._MPY_CMD.import_library('gc') + '; ' + this._MPY_CMD.getFreeMemory(),
-            this._MPY_CMD.import_library('os') + `; s = os.statvfs('${this.defaultFsPath}'); total_bytes = s[1] * s[2]; used_bytes = total_bytes - s[1] * s[3]; print("[HELP] Contenu du stockage de fichiers: " + str(os.listdir())); print(${this._asciiPythonString(`[HELP] L'espace de stockage est utilisé à {} % (soit {} KiB). La carte ${this.boardName} a un total de {} KiB.`)}.format(round(100*used_bytes / total_bytes), round(used_bytes/1024), round(total_bytes/1024)))`
+            this._MPY_CMD.import_library('gc') + `; print("[HELP] " + str(${this._MPY_CMD.getFreeMemory()}))`,
+            this._MPY_CMD.import_library('os') + `; s = os.statvfs('${this.defaultFsPath}'); total_bytes = s[1] * s[2]; used_bytes = total_bytes - s[1] * s[3]; print("[HELP] Contenu du stockage de fichiers: " + str(os.listdir())); print(${this._asciiPythonString(`[HELP] L'espace de stockage est utilisé à {} % (soit {} KiB). La carte ${this.boardName} a un total de {} KiB.`)}.format(round(100*used_bytes / total_bytes), round(used_bytes/1024), round(total_bytes/1024))); del s, total_bytes, used_bytes`
         ];
         this.enqueueCommandList(memoryCmds);
     };
@@ -682,7 +682,7 @@ class MicropythonRepl {
                 }
             }
         }
-        commands.push("f.close()");
+        commands.push("f.close(); del f");
         return commands;
     };
     /**
@@ -1244,6 +1244,9 @@ def base64_decode(data):
      * @memberof MicropythonRepl
      */
     _manageGraphData(line) {
+        if (this.serial && this.serial.isDownloading) {
+            return;
+        }
         const value = parseFloat(line);
         let graph = null;
         if (!isNaN(value)) {

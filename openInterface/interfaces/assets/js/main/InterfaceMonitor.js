@@ -528,6 +528,9 @@ const InterfaceMonitor = {
 
     clear: function () {
         this.console.html("");
+        if (typeof chart !== 'undefined' && typeof reset_traceur === 'function') {
+            reset_traceur();
+        }
         VittaInterface.displayWelcome();
         if (Repl && $('#repl-control').hasClass("activated")) {
             this.writeConsole('>>> ');
