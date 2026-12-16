@@ -191,10 +191,6 @@ class MicropythonRepl {
      * @memberof MicropythonRepl
      */
     async write(cmd) {
-        for (var i = 128; i < 256; i++) {
-            const hex = '\\\\x' + i.toString(16);
-            cmd = cmd.replace(new RegExp(String.fromCharCode(i), 'g'), hex);
-        }
         return await this.serial.write(new TextEncoder('utf-8').encode(cmd));
     };
     /**
@@ -285,9 +281,11 @@ class MicropythonRepl {
         // Upload main.py
         const commands = this._scriptUploaderCommands(this.MAIN_FILENAME, this._code);
         this.enqueueCommandList(commands);
+        // sent through the normal REPL, which drops every byte from 0x80: the
+        // message goes as an ASCII literal (see _asciiPythonString)
         const memoryCmds = [
             this._MPY_CMD.import_library('gc') + '; ' + this._MPY_CMD.getFreeMemory(),
-            this._MPY_CMD.import_library('os') + `; s = os.statvfs('${this.defaultFsPath}'); total_bytes = s[1] * s[2]; used_bytes = total_bytes - s[1] * s[3]; print("[HELP] Contenu du stockage de fichiers: " + str(os.listdir())); print("[HELP] L'espace de stockage est utilisé à {} % (soit {} KiB). La carte ${this.boardName} a un total de {} KiB.".format(round(100*used_bytes / total_bytes), round(used_bytes/1024), round(total_bytes/1024)))`
+            this._MPY_CMD.import_library('os') + `; s = os.statvfs('${this.defaultFsPath}'); total_bytes = s[1] * s[2]; used_bytes = total_bytes - s[1] * s[3]; print("[HELP] Contenu du stockage de fichiers: " + str(os.listdir())); print(${this._asciiPythonString(`[HELP] L'espace de stockage est utilisé à {} % (soit {} KiB). La carte ${this.boardName} a un total de {} KiB.`)}.format(round(100*used_bytes / total_bytes), round(used_bytes/1024), round(total_bytes/1024)))`
         ];
         this.enqueueCommandList(memoryCmds);
     };
@@ -518,6 +516,68 @@ class MicropythonRepl {
         }
     };
     /**
+     * Python string literal of a text, in ASCII only.
+     * The commands are typed in the normal REPL, whose line editor drops every
+     * byte from 0x80 and reads DEL (0x7f) as Backspace: each such character
+     * is sent as a \x, \u or \U escape, which MicroPython turns back into the
+     * character (f.write then stores it in UTF-8). JSON.stringify already
+     * escapes the control characters below 0x20.
+     * @private
+     * @param {string} text
+     * @returns {string} literal
+     * @memberof MicropythonRepl
+     */
+    _asciiPythonString(text) {
+        return JSON.stringify(text).replace(/[^\x20-\x7e]/gu, (char) => {
+            const code = char.codePointAt(0);
+            if (code <= 0xff) return '\\x' + code.toString(16).padStart(2, '0');
+            if (code <= 0xffff) return '\\u' + code.toString(16).padStart(4, '0');
+            return '\\U' + code.toString(16).padStart(8, '0');
+        });
+    };
+    /**
+     * Length of a character once escaped by _asciiPythonString. Characters
+     * below 0x7f count for one, as before escaping was introduced.
+     * @private
+     * @param {string} char one code point
+     * @returns {number} length
+     * @memberof MicropythonRepl
+     */
+    _escapedCharLength(char) {
+        const code = char.codePointAt(0);
+        if (code < 0x7f) return 1;
+        if (code <= 0xff) return 4;
+        if (code <= 0xffff) return 6;
+        return 10;
+    };
+    /**
+     * Split a text so that each part, once escaped by _asciiPythonString,
+     * stays within size: an escape sequence or a surrogate pair is never cut.
+     * @private
+     * @param {string} str
+     * @param {number} size
+     * @returns {Array<string>} chunks
+     * @memberof MicropythonRepl
+     */
+    _chunkEscaped(str, size) {
+        size = Math.max(1, Math.floor(size) || 1);
+        const chunks = [];
+        let chunk = '';
+        let length = 0;
+        for (const char of str) {
+            const charLength = this._escapedCharLength(char);
+            if (chunk && length + charLength > size) {
+                chunks.push(chunk);
+                chunk = '';
+                length = 0;
+            }
+            chunk += char;
+            length += charLength;
+        }
+        if (chunk) chunks.push(chunk);
+        return chunks;
+    };
+    /**
      * Get commands for uploading a script into board FS.
      * @private
      * @param {string} filename
@@ -528,12 +588,12 @@ class MicropythonRepl {
     _scriptUploaderCommands(filename, code) {
         const chunkLength = Math.round(this.writeChunkSize * this.BLOCK_BYTE);
         const commands = [];
-        commands.push(`f = open(${JSON.stringify(filename)}, "w")`);
+        commands.push(`f = open(${this._asciiPythonString(filename)}, "w")`);
         if (code && code.length > 0) {
-            const chunks = this._chunk(code, chunkLength);
+            const chunks = this._chunkEscaped(code, chunkLength);
             if (chunks && chunks.length > 0) {
                 for (let i = 0; i < chunks.length; i++) {
-                    commands.push(`f.write(${JSON.stringify(chunks[i])})`);
+                    commands.push(`f.write(${this._asciiPythonString(chunks[i])})`);
                 }
             }
         }
@@ -1136,11 +1196,13 @@ def base64_decode(data):
             this._currentLibName = currentLib[0];
             this._currentLibLength = parseInt(currentLib[1], 10) || 0;
             this._currentLibRead = 0;
+            this._chunkBuffer = '';
 
             if (this._singleLibCollecting) {
                 this._singleLibContent = '';
             } else {
                 this.internalLibraries[this._currentLibName] = '';
+                this._currentLibBytes = [];
                 InterfaceMonitor.writeConsole("Collecting '" + this._currentLibName + "' : " + (this._currentLibLength / this.BLOCK_BYTE).toFixed(1) + ' KiB', 'neutral');
             }
             return;
@@ -1165,10 +1227,14 @@ def base64_decode(data):
                 this._FSlibrarySingleDownloadResolve = null;
                 this._singleLibContent = '';
                 this._singleLibBytes = [];
+            } else if (this._currentLibName && this._currentLibBytes?.length) {
+                this.internalLibraries[this._currentLibName] = new TextDecoder('utf-8').decode(new Uint8Array(this._currentLibBytes));
             }
+            this._currentLibBytes = [];
             this._currentLibName = null;
             this._currentLibLength = 0;
             this._currentLibRead = 0;
+            this._chunkBuffer = '';
             return;
         }
 
@@ -1206,9 +1272,11 @@ def base64_decode(data):
                 }
                 this._currentLibRead += fullHex.length / 2;
             } else {
-                const content = this._decodeHexChunk(fullHex);
-                this.internalLibraries[this._currentLibName] += content;
-                this._currentLibRead += content.length;
+                this._currentLibBytes = this._currentLibBytes || [];
+                for (let i = 0; i < fullHex.length; i += 2) {
+                    this._currentLibBytes.push(parseInt(fullHex.slice(i, i + 2), 16));
+                }
+                this._currentLibRead += fullHex.length / 2;
             }
 
             this._updateLibProgress();
@@ -1288,7 +1356,6 @@ def base64_decode(data):
             //     return;
             // }
         }
-        response = this._decodeConsoleEscapes(response);
         const stream = this._getStreamStyle(response);
         if (this.isCommand && !this.isPasteMode && !this.isRawOpen && !this.readingStatus.isError) {
             let html = this.ansi_up.ansi_to_html(stream.data);
@@ -1441,12 +1508,13 @@ def base64_decode(data):
     /**
      * Normalize python code for comparing different sources (online or board FS)
      * @private
-     * @param {string} source
+     * @param {string|Uint8Array} source
      * @returns {string} python
      * @memberof MicropythonRepl
      */
     _normalizePythonSource(source) {
-        return this._decodeConsoleEscapes(source)
+        const text = ArrayBuffer.isView(source) ? new TextDecoder('utf-8').decode(source) : String(source ?? '');
+        return text
             .replace(/\r\n?/g, '\n')
             .replace(/^[ \t]+$/gm, '')      // lignes "vides" avec espaces -> vide
             .replace(/[ \t]+$/gm, '')       // espaces en fin de ligne
@@ -1454,7 +1522,7 @@ def base64_decode(data):
             .trim();
     };
     /**
-    * Split large string in chunks.
+    * Split large string in chunks without splitting UTF-16 surrogate pairs.
     * @private
     * @param {string} str
     * @param {int} size
@@ -1462,41 +1530,34 @@ def base64_decode(data):
     * @memberof MicropythonRepl
     */
     _chunk(str, size) {
-        const numChunks = Math.ceil(str.length / size);
-        const chunks = new Array(numChunks);
-        for (var i = 0, o = 0; i < numChunks; ++i, o += size) {
-            chunks[i] = str.substr(o, size);
+        size = Math.max(1, Math.floor(size) || 1);
+        const chunks = [];
+        for (let o = 0; o < str.length;) {
+            let end = Math.min(o + size, str.length);
+            if (end < str.length) {
+                const code = str.charCodeAt(end - 1);
+                if (code >= 0xD800 && code <= 0xDBFF) {
+                    end += 1;
+                }
+            }
+            chunks.push(str.slice(o, end));
+            o = end;
         }
         return chunks;
     };
     /**
-    * Decode hex string in base64 from serial port.
+    * Decode UTF-8 hex string from serial port.
     * @private
-    * @param {string} value (base64)
+    * @param {string} value (hex)
     * @return {string} result
     * @memberof MicropythonRepl
     */
     _decodeHexChunk(value) {
-        let result = '';
-        for (let i = 0; i < value.length; i += 2) {
-            result += String.fromCharCode(parseInt(value.substr(i, 2), 16));
+        const bytes = new Uint8Array(Math.floor(value.length / 2));
+        for (let i = 0; i < bytes.length; i++) {
+            bytes[i] = parseInt(value.substr(i * 2, 2), 16);
         }
-        return result;
-    };
-    /**
-    * Decode encoded characters from serial port.
-    * @private
-    * @param {string} value
-    * @return {string} result
-    * @memberof MicropythonRepl
-    */
-    _decodeConsoleEscapes(value) {
-        if (typeof value !== 'string') {
-            return value;
-        }
-        return value.replace(/\\x([0-9a-fA-F]{2})/g, (_, hex) =>
-            String.fromCharCode(parseInt(hex, 16))
-        );
+        return new TextDecoder('utf-8').decode(bytes);
     };
 }
 
