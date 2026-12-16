@@ -176,7 +176,7 @@ const helpers = `window.__blocksTest = {
     });
   },
   // as a user who types a program in code mode, then goes back to mixed mode
-  // (the opening of a wiki program on the dev site does the same)
+  // (ProgramFromAddress.js does the same with a program given in the address)
   async openProgram(program) {
     switchCodeMode(false);
     Main.importCode(program);

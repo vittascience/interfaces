@@ -512,6 +512,8 @@
  <script src="/openInterface/steami/assets/js/simulator/experience/experience.js" type="module"></script>
 <!-- loader -->
 <script src="/openInterface/interfaces/assets/js/events/load.js"></script>
+<!-- program given in the address by the STeaMi wiki (#code=, #files=) -->
+<script src="/openInterface/steami/assets/js/main/ProgramFromAddress.js"></script>
 <!-- check browser compatibility -->
 <script src="/openInterface/interfaces/assets/js/main/compatibilityBrowserCheck.js"></script>
 
@@ -521,6 +523,7 @@
     window.checkNavigatorVersionForPurpose('interfaces');
     $(document).ready(async () => {
         await loadInterface(INTERFACE_NAME);
+        ProgramFromAddress.open();
     });
 </script>
 

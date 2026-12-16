@@ -19,6 +19,8 @@ on:
       - ".github/scripts/test-steami-code2blocks.mjs"
       - ".github/scripts/test-steami-simulator.mjs"
       - ".github/scripts/test-blocks-to-python.mjs"
+      - ".github/scripts/test-program-from-address.mjs"
+      - ".github/scripts/test-wiki-annexes.mjs"
       - ".github/scripts/with-steami-browser.sh"
       - ".github/workflows/check-steami.yml"
   workflow_dispatch:
@@ -56,7 +58,8 @@ jobs:
             openInterface/steami/assets/js/serial/SteamiFirmwareVersion.test.js \
             openInterface/steami/assets/js/serial/SteamiUsbFlasher.test.js \
             openInterface/steami/assets/js/serial/SteamiInterfaceConnection.test.js \
-            openInterface/interfaces/assets/js/serial/micropython/MicropythonRepl.test.js
+            openInterface/interfaces/assets/js/serial/micropython/MicropythonRepl.test.js \
+            .github/scripts/test-wiki-annexes.mjs
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -162,6 +165,11 @@ jobs:
         run: |
           bash interfaces/.github/scripts/with-steami-browser.sh interfaces \
             node interfaces/.github/scripts/test-blocks-to-python.mjs --checkout
+
+      - name: Test the opening of a program given in the address (#code=, #files=)
+        run: |
+          bash interfaces/.github/scripts/with-steami-browser.sh interfaces \
+            node interfaces/.github/scripts/test-program-from-address.mjs
 
       - name: Upload the simulator report and screenshots
         if: always()

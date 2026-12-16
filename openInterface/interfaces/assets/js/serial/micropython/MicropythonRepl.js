@@ -159,6 +159,8 @@ class MicropythonRepl {
         };
         this.MAIN_FILENAME = 'main.py';
         this.VG_FILENAME = 'variables_getter.py';
+        // STeaMi: annex modules of a program opened from the address (#files=)
+        this.WIKI_ANNEX_MANIFEST = '.vitta-wiki-annexes';
         return this;
     };
     /**
@@ -351,20 +353,36 @@ class MicropythonRepl {
                 delete this.internalLibraries[libName];
             }
         }
-        const requestedNames = requestedLibs.map(lib => lib.filename);
+        const requestedFiles = new Set(requestedLibs.map(lib => lib.filename));
         const unusedLibs = Object.keys(VittaInterface.externalLibraries).map(lib => lib + '.py')
-            .filter(lib => !requestedNames.includes(lib) && lib !== this.VG_FILENAME);
+            .filter(lib => !requestedFiles.has(lib) && lib !== this.VG_FILENAME);
         // Decided here from the files the collection listed: the board no
         // longer gets every known library name (about 800 bytes on one line
         // for the 43 STM32 libraries) to compare each of its files with.
         const toRemove = this._filesInFS.filter(name => scripts.includes(name) || unusedLibs.includes(name));
+        // STeaMi: modules sent with a program opened from the address (#files=)
+        // are tracked on the board, and removed once no program uses them. Only
+        // when there are some: other uploads keep the short script.
+        const annexCleanup = INTERFACE_NAME === 'steami'
+            ? this._wikiAnnexCleanupCommands(requestedLibs, requestedFiles)
+            : null;
+        const removal = annexCleanup ? [
+            "  remove = " + this._asciiPythonList(toRemove),
+            ...annexCleanup.prepare,
+            "  for i in remove:",
+            "    print('Removing ' + i)",
+            "    os.remove(i)",
+            ...annexCleanup.save,
+        ] : [
+            "  for i in (" + toRemove.map(name => this._asciiPythonString(name) + ",").join("") + "):",
+            "    print('Removing ' + i)",
+            "    os.remove(i)",
+        ];
         const commands = [
             "import os",
             "def mpy_removeLibrariesFromFS():",
             "  print(os.uname())",
-            "  for i in (" + toRemove.map(name => this._asciiPythonString(name) + ",").join("") + "):",
-            "    print('Removing ' + i)",
-            "    os.remove(i)",
+            ...removal,
             "  print(os.listdir())",
             "mpy_removeLibrariesFromFS()",
             `print('${this.CMDS.FS_LIB_REMOVED}')`
@@ -450,6 +468,90 @@ class MicropythonRepl {
             InterfaceMonitor.writeConsole('>>> ');
         }
     };
+    /**
+     * STeaMi: commands that keep track, on the board, of the annex modules sent
+     * with a program opened from the address (#files=, see ProgramFromAddress.js)
+     * in a manifest file, and remove those that neither the program nor the
+     * modules it keeps import any more. `prepare` adds them to `remove`, `save`
+     * writes the manifest again.
+     * @private
+     * @param {Array} requestedLibs libraries sent with the program
+     * @param {Set<string>} requestedFiles their file names
+     * @returns {?{prepare: string[], save: string[]}} lines of mpy_removeLibrariesFromFS,
+     * null when the program has no annex module and the board no manifest
+     * @memberof MicropythonRepl
+     */
+    _wikiAnnexCleanupCommands(requestedLibs, requestedFiles) {
+        const annexFiles = (VittaInterface.wikiAnnexFiles || []).filter(name => requestedFiles.has(name));
+        if (annexFiles.length === 0 && !this._filesInFS.includes(this.WIKI_ANNEX_MANIFEST)) return null;
+        // Keep tracked modules that the program or one of its libraries may still reference.
+        const sources = [this._code, ...requestedLibs.map(lib => lib.code)].filter(source => typeof source === 'string');
+        const referencedFiles = new Set();
+        for (const source of sources) {
+            for (const statement of source.matchAll(/\b(?:from|import)[ \t]+([^;#\r\n]+)/g)) {
+                for (const clause of statement[1].split(',')) {
+                    const module = clause.trimStart().match(/^[A-Za-z_][A-Za-z0-9_]*/);
+                    if (module) referencedFiles.add(module[0] + '.py');
+                }
+            }
+        }
+        const keepFiles = [...new Set([...requestedFiles, ...referencedFiles])];
+        const prepare = [
+            "  manifest = " + this._asciiPythonString(this.WIKI_ANNEX_MANIFEST),
+            "  tracked = []",
+            "  if manifest in os.listdir():",
+            "    with open(manifest, 'r') as f:",
+            "      tracked = f.read().splitlines()",
+            "  annexes = " + this._asciiPythonList(annexFiles),
+            "  keep = " + this._asciiPythonList(keepFiles),
+            // A kept module may import other tracked modules that only exist on the board
+            // (after a reload, the annexes are no longer known here): follow the imports of
+            // the kept tracked modules that are not sent again, as the scan above does.
+            "  files = os.listdir()",
+            "  sent = " + this._asciiPythonList([...requestedFiles]),
+            "  first = '_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'",
+            "  pending = [name for name in keep if name in tracked and name not in sent]",
+            "  while pending:",
+            "    name = pending.pop()",
+            "    if name not in files:",
+            "      continue",
+            "    with open(name, 'r') as f:",
+            "      for line in f:",
+            "        for statement in line.split('#')[0].split(';'):",
+            "          words = statement.split()",
+            "          for i in range(len(words)):",
+            "            if words[i] in ('from', 'import'):",
+            "              for clause in ' '.join(words[i + 1:]).split(','):",
+            "                clause = clause.strip()",
+            "                n = 0",
+            "                while n < len(clause) and (clause[n] in first or (n and clause[n] in '0123456789')):",
+            "                  n += 1",
+            "                module = clause[:n] + '.py'",
+            "                if n and module not in keep:",
+            "                  keep.append(module)",
+            "                  if module in tracked and module not in sent:",
+            "                    pending.append(module)",
+            "              break",
+            "  for name in os.listdir():",
+            "    if name not in tracked or not name.endswith('.py') or name in ['main.py', 'boot.py', 'variables_getter.py']:",
+            "      continue",
+            "    if name in keep:",
+            "      if name not in annexes:",
+            "        annexes.append(name)",
+            "    else:",
+            "      if name not in remove:",
+            "        remove.append(name)"
+        ];
+        const save = [
+            "  if annexes:",
+            "    if annexes != tracked:",
+            "      with open(manifest, 'w') as f:",
+            "        f.write('\\n'.join(annexes))",
+            "  elif manifest in os.listdir():",
+            "    os.remove(manifest)"
+        ];
+        return { prepare, save };
+    }
     /**
      * Get library downloader commands.
      * @private
@@ -624,6 +726,16 @@ class MicropythonRepl {
             if (code <= 0xffff) return '\\u' + code.toString(16).padStart(4, '0');
             return '\\U' + code.toString(16).padStart(8, '0');
         });
+    };
+    /**
+     * Python list literal of file names, in ASCII only (see _asciiPythonString).
+     * @private
+     * @param {string[]} names
+     * @returns {string} literal
+     * @memberof MicropythonRepl
+     */
+    _asciiPythonList(names) {
+        return "[" + names.map(name => this._asciiPythonString(name)).join(",") + "]";
     };
     /**
      * Length of a character once escaped by _asciiPythonString. Characters
