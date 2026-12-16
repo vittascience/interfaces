@@ -116,6 +116,7 @@ Blockly.Msg["EXCEPTION_TRY_TOOLTIP"] = "ينفذ كتلة من الرموز وي
 Blockly.Msg["EXCEPTION_RAISE_TITLE"] = "إطلاق";
 Blockly.Msg["EXCEPTION_TRY_TITLE"] = "محاولة";
 Blockly.Msg["EXCEPTION_EXCEPT_TITLE"] = "عند الاستثناء";
+Blockly.Msg["EXCEPTION_FINALLY_TITLE"] = "في جميع الأحوال";
 
 // Logic blocks.
 Blockly.Msg["CONTROLS_IF_HELPURL"] = "https://github.com/google/blockly/wiki/IfElse";

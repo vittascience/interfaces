@@ -119,6 +119,7 @@ Blockly.Msg["EXCEPTION_TRY_TOOLTIP"] = "Executes a block of code and allows a bl
 Blockly.Msg["EXCEPTION_RAISE_TITLE"] = "raise";
 Blockly.Msg["EXCEPTION_TRY_TITLE"] = "try";
 Blockly.Msg["EXCEPTION_EXCEPT_TITLE"] = "except";
+Blockly.Msg["EXCEPTION_FINALLY_TITLE"] = "finally";
 
 // Logic blocks.
 Blockly.Msg["CONTROLS_IF_HELPURL"] = "https://github.com/google/blockly/wiki/IfElse";
