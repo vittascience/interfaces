@@ -227,7 +227,7 @@
                                 <div id="serial-input-group" class="input-group">
                                     <input type="text" id="serial-input" name="serial_message" class="serial-controls form-control ide-btn-left" autocomplete="one-time-code" data-i18n="[placeholder]code.monitor.controls.text.send;[aria-label]code.monitor.controls.text.send"/>
                                     <div id="serial-input-btn" class="input-group-append">
-                                        <button id="serial-send" class="ide-btn serial-controls ide-btn-right" onclick="InterfaceConnection.sendSerialCommand()" data-placement="top" data-toggle="tooltip" data-i18n="[title]code.monitor.controls.tooltips.send">
+                                        <button id="serial-send" class="ide-btn serial-controls ide-btn-right" data-placement="top" data-toggle="tooltip" data-i18n="[title]code.monitor.controls.tooltips.send;[aria-label]code.monitor.controls.tooltips.send" aria-label="Envoyer">
                                             <i class="fa fa-paper-plane" aria-hidden="true"></i>
                                         </button>
                                     </div>
@@ -383,7 +383,7 @@
 <script src="/openInterface/steami/assets/js/constants/toolbox/scratch.js"></script>
 <script src="/openInterface/steami/assets/js/constants/toolbox/styles.js"></script>
 <script src="/openInterface/interfaces/assets/js/constants/toolbox/toolboxes.js"></script>
-<script src="/openInterface/wb55/assets/js/constants/main/buttons.js"></script>
+<script src="/openInterface/steami/assets/js/constants/main/buttons.js"></script>
 <script src="/openInterface/interfaces/assets/js/constants/main/interface.js"></script>
 <script src="/openInterface/wb55/assets/js/constants/main/interface.js"></script>
 <!-- endbuild -->
@@ -397,6 +397,7 @@
 <script src="/openInterface/interfaces/assets/js/constants/tooltip/image.js"></script>
 <script src="/openInterface/interfaces/assets/js/constants/modals/buttons.js"></script>
 <script src="/openInterface/interfaces/assets/js/constants/modals/options.js"></script>
+<script src="/openInterface/steami/assets/js/constants/modals/specificModals.js"></script>
 <script src="/openInterface/interfaces/assets/js/constants/modals/generalModals.js"></script>
 <script src="/openInterface/interfaces/assets/js/constants/modals/LedMatrixModalManager.js"></script>
 <!-- endbuild -->
@@ -479,6 +480,7 @@
 <script src="/openInterface/wb55/assets/js/blocks/generators/specific/communication.js"></script>
 <script src="/openInterface/wb55/assets/js/blocks/generators/specific/sensors.js"></script>
 <script src="/openInterface/wb55/assets/js/blocks/generators/specific/actuators.js"></script>
+<script src="/openInterface/steami/assets/js/blocks/generators/specific/actuators.js"></script>
 <script src="/openInterface/steami/assets/js/blocks/generators/specific/display.js"></script>
 <script src="/openInterface/steami/assets/js/blocks/generators/specific/sensors.js"></script>
 <script src="/openInterface/steami/assets/js/blocks/generators/specific/communication.js"></script>
@@ -502,6 +504,10 @@
 <script src="/openInterface/interfaces/assets/js/serial/micropython/MicropythonRepl.js"></script>
 <script src="/openInterface/interfaces/assets/js/serial/micropython/MicropythonFS.js"></script>
 <script src="/openInterface/interfaces/assets/js/serial/micropython/InterfaceConnection.js"></script>
+<script src="/openInterface/microbit/assets/js/daplink/dap.umd.js"></script>
+<script src="/openInterface/steami/assets/js/serial/SteamiFirmwareVersion.js"></script>
+<script src="/openInterface/steami/assets/js/serial/SteamiUsbFlasher.js"></script>
+<script src="/openInterface/steami/assets/js/serial/SteamiInterfaceConnection.js"></script>
 <!-- endbuild -->
  <script src="/openInterface/steami/assets/js/simulator/experience/experience.js" type="module"></script>
 <!-- loader -->

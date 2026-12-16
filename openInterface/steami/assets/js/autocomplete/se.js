@@ -5,7 +5,6 @@
 'use strict';
 
 // ssd1327
-// hts221
 // mcp23009e
 
 ACMsg.SSD1327_CLASS_SSD1327 = "SSD1327 OLED-displaydrivrutin, basklass (4-bitars gråskala). Tillhandahåller en FrameBuffer för ritning och högre nivåfunktioner för displayen.";
@@ -55,50 +54,6 @@ ACMsg.SSD1327_SPI_WRITE_DATA = "Skicka en databuffert över SPI.";
 ACMsg.SSD1327_TEXT = "Skriv text vid (x, y) med en gråskalenyans (standard 15).";
 ACMsg.SSD1327_WRITE_CMD = "Låg nivå: skriv en enstaka kommandobyte till displayen (implementeras av subklasser).";
 ACMsg.SSD1327_WRITE_DATA = "Låg nivå: skriv en databuffert till displayen (implementeras av subklasser).";
-ACMsg.HTS221_MODULE = "Drivrutin för HTS221 fukt- och temperatursensor (I2C). Tillhandahåller kalibrering och hjälpfunktioner för att läsa relativ fuktighet och temperatur.";
-ACMsg.HTS221_CLASS = "HTS221 sensordrivrutin (fukt + temperatur). Initierar kalibreringsdata och konfigurerar sensorn för kontinuerliga mätningar.";
-ACMsg.HTS221_CONSTRUCTOR = "Skapa en HTS221-drivrutinsinstans på angiven I2C-buss. Sensorsadressen är standard 0x5f.";
-ACMsg.HTS221_INT16 = "Konvertera ett osignerat 16-bitarsvärde till ett signerat heltal (tvåkomplementsform).";
-ACMsg.HTS221_CALIBRATE_TEMPERATURE = "Läs och beräkna temperaturkalibreringskoefficienter från sensorns kalibreringsregister. Anropas automatiskt vid initiering.";
-ACMsg.HTS221_CALIBRATE_HUMIDITY = "Läs och beräkna fuktkalibreringskoefficienter från sensorns kalibreringsregister. Anropas automatiskt vid initiering.";
-ACMsg.HTS221_SETREG = "Skriv en byte (dat) till angivet register (reg) med I2C minnesskrivning.";
-ACMsg.HTS221_GETREG = "Läs en byte från angivet register (reg).";
-ACMsg.HTS221_GET2REG = "Läs ett 16-bitars little-endian-värde från två på varandra följande register med start vid reg.";
-ACMsg.HTS221_WHOAMI = "Läs WHO_AM_I-registervärdet (enhetsidentifiering).";
-ACMsg.HTS221_STATUS = "Läs STATUS-registret (dataredo-flaggor för fukt/temperatur).";
-ACMsg.HTS221_POWEROFF = "Stäng av sensorn genom att nollställa PD-biten i CTRL_REG1.";
-ACMsg.HTS221_POWERON = "Sätt på sensorn genom att sätta PD-biten i CTRL_REG1.";
-ACMsg.HTS221_GETODR = "Hämta utdatafrekvensen (ODR)-fältet från CTRL_REG1.";
-ACMsg.HTS221_SETODR = "Ställ in utdatafrekvensen (ODR)-fältet i CTRL_REG1.";
-ACMsg.HTS221_GETAV = "Hämta medelvärdeskonfigurationen från AV_CONF.";
-ACMsg.HTS221_SETAV = "Ställ in medelvärdeskonfigurationen i AV_CONF (upplösning för fukt/temperatur).";
-ACMsg.HTS221_TEMPERATURE = "Beräkna och returnera temperaturen i grader Celsius med hjälp av kalibreringsvärden.";
-ACMsg.HTS221_HUMIDITY = "Beräkna och returnera relativ fuktighet i procent med hjälp av kalibreringsvärden.";
-ACMsg.HTS221_GET = "Returnera en lista [humidity, temperature] med de senaste beräknade värdena.";
-ACMsg.HTS221_HTS_I2C_ADDR = "Register/konstant: HTS_I2C_ADDR.";
-ACMsg.HTS221_HTS221_WHO_AM_I = "Register/konstant: HTS221_WHO_AM_I.";
-ACMsg.HTS221_HTS221_AV_CONF = "Register/konstant: HTS221_AV_CONF.";
-ACMsg.HTS221_HTS221_CTRL_REG1 = "Register/konstant: HTS221_CTRL_REG1.";
-ACMsg.HTS221_HTS221_CTRL_REG2 = "Register/konstant: HTS221_CTRL_REG2.";
-ACMsg.HTS221_HTS221_CTRL_REG3 = "Register/konstant: HTS221_CTRL_REG3.";
-ACMsg.HTS221_HTS221_STATUS_REG = "Register/konstant: HTS221_STATUS_REG.";
-ACMsg.HTS221_HTS221_HUMIDITY_OUT_L = "Register/konstant: HTS221_HUMIDITY_OUT_L.";
-ACMsg.HTS221_HTS221_HUMIDITY_OUT_H = "Register/konstant: HTS221_HUMIDITY_OUT_H.";
-ACMsg.HTS221_HTS221_TEMP_OUT_L = "Register/konstant: HTS221_TEMP_OUT_L.";
-ACMsg.HTS221_HTS221_TEMP_OUT_H = "Register/konstant: HTS221_TEMP_OUT_H.";
-ACMsg.HTS221_HTS221_H0_rH_x2 = "Register/konstant: HTS221_H0_rH_x2.";
-ACMsg.HTS221_HTS221_H1_rH_x2 = "Register/konstant: HTS221_H1_rH_x2.";
-ACMsg.HTS221_HTS221_T0_degC_x8 = "Register/konstant: HTS221_T0_degC_x8.";
-ACMsg.HTS221_HTS221_T1_degC_x8 = "Register/konstant: HTS221_T1_degC_x8.";
-ACMsg.HTS221_HTS221_T1T0_msb = "Register/konstant: HTS221_T1T0_msb.";
-ACMsg.HTS221_HTS221_H0_T0_OUT_L = "Register/konstant: HTS221_H0_T0_OUT_L.";
-ACMsg.HTS221_HTS221_H0_T0_OUT_H = "Register/konstant: HTS221_H0_T0_OUT_H.";
-ACMsg.HTS221_HTS221_H1_T0_OUT_L = "Register/konstant: HTS221_H1_T0_OUT_L.";
-ACMsg.HTS221_HTS221_H1_T0_OUT_H = "Register/konstant: HTS221_H1_T0_OUT_H.";
-ACMsg.HTS221_HTS221_T0_OUT_L = "Register/konstant: HTS221_T0_OUT_L.";
-ACMsg.HTS221_HTS221_T0_OUT_H = "Register/konstant: HTS221_T0_OUT_H.";
-ACMsg.HTS221_HTS221_T1_OUT_L = "Register/konstant: HTS221_T1_OUT_L.";
-ACMsg.HTS221_HTS221_T1_OUT_H = "Register/konstant: HTS221_T1_OUT_H.";
 ACMsg.MCP23009E_MODULE = "I2C-drivrutin för MCP23009E 8-bitars I/O-expander. Tillhandahåller registerhjälpfunktioner, GPIO-konfiguration och verktyg för avbrottshantering.";
 ACMsg.MCP23009E_SUBMODULE_CONST = "Delmodul med registeradresser och bitkonstanter. Använd: from mcp23009e.const import *";
 ACMsg.MCP23009E_DEVICE_MODULE = "Enhetsdrivrutinsmodul för MCP23009E.";

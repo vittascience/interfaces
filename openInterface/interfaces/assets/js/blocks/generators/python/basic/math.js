@@ -52,7 +52,10 @@ Blockly.Python.math_single = function (block) {
     code = Blockly.Python.valueToCode(block, "NUM", Blockly.Python.ORDER_UNARY_SIGN) || "0";
     return ["-" + code, Blockly.Python.ORDER_UNARY_SIGN];
   }
-  Blockly.Python.addImport('math', IMPORT_MATH);
+  // round() is a builtin: on STeaMi it does not import math.
+  if (!(INTERFACE_NAME === 'steami' && operator == "ROUND")) {
+    Blockly.Python.addImport('math', IMPORT_MATH);
+  }
   if (operator == "SIN" || operator == "COS" || operator == "TAN") {
     arg = Blockly.Python.valueToCode(block, "NUM", Blockly.Python.ORDER_MULTIPLICATIVE) || "0";
   } else {

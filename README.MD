@@ -31,6 +31,34 @@ python3 -m http.server 8000
 
 Assurez-vous que la **racine du serveur** pointe vers le **répertoire du dépôt cloné**.
 
+
+### Vérifier le simulateur STeaMi dans Chrome
+
+Avec Node.js 22+, Python 3 et Google Chrome installés, lancer le scénario interactif
+depuis le dépôt `interfaces` :
+
+```bash
+bash .github/scripts/with-steami-browser.sh . \
+  node .github/scripts/test-steami-simulator.mjs /tmp/steami-e2e
+```
+
+Pour parcourir les exemples du wiki, préparer sa copie avec `npm ci` et
+`bash scripts/fetch-examples.sh`, puis ajouter `--wiki /chemin/vers/wiki_steami`.
+Les options `--filter` (sous-chaînes de pages ou de sources séparées par des
+virgules), `--revision V1c`, `--observe-ms 3500` et `--jobs 3` permettent de
+cibler ou de répartir une campagne. Les modes génèrent un fichier `index.html`,
+les captures PNG et les résultats JSON dans le dossier fourni. Le rapport du
+wiki indique si le programme s’est terminé, a produit une sortie ou a signalé
+une erreur. Les valeurs de sortie et les fréquences audio observées sont
+consignées avec le résultat. Les extraits qui réclament des fichiers annexes sont signalés dans
+le rapport. Une sortie observée pendant la fenêtre de test ne valide pas les
+interactions ou les mesures attendues de l’exemple.
+
+Pour rejouer les cas dont le démarrage n’a pas été observé, ajouter
+`--retry-startup /chemin/vers/le/rapport/resultats.json` avec `--wiki`.
+Utiliser un dossier de sortie distinct pour conserver les captures du premier
+passage.
+
 ---
 
 ## 🇬🇧 Installation (EN)

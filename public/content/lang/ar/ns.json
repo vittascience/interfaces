@@ -1814,7 +1814,8 @@
         "runningCode": "تشغيل الكود... يرجى الانتظار.",
         "runningCodeStopButton": "إيقاف",
         "i18n": "تغيير اللغة",
-        "settingsMenu": "قائمة الإعدادات"
+        "settingsMenu": "قائمة الإعدادات",
+        "installFirmware": "Install or reinstall the MicroPython firmware on the STeaMi (WebUSB)"
       },
       "label": {
         "boardWifi": "Wi-Fi اللوحة",
@@ -1886,7 +1887,8 @@
         "advanced": "متقدم",
         "i18n": "اللغة",
         "compile": "ترجمة",
-        "boardSelect": "اختر اللوحة"
+        "boardSelect": "اختر اللوحة",
+        "installFirmware": "Install MicroPython"
       },
       "menuTitles": {
         "downloadMenu": "التنزيل",
@@ -5201,6 +5203,8 @@
       "codeExecution": "تشغيل الكود 'main.py'",
       "commandError": "حدث خطأ أثناء إرسال الأمر.",
       "libCollectingEnd": "اكتمل جمع المكتبات من اللوحة.",
+      "uploadPreparationError": "توقف الرفع: أبلغت اللوحة عن خطأ أثناء تحضيرها (%1). أعد الرفع؛ وإذا تكرر الخطأ، اضغط على Reset ثم أعد المحاولة.",
+      "uploadPreparationSilent": "توقف الرفع: توقفت اللوحة عن الاستجابة أثناء تحضيرها. اضغط على Reset ثم أعد المحاولة.",
       "consoleGraphData": "يرسل البرنامج بيانات رسومية إلى وحدة التحكم.",
       "help": {
         "jsFileError": "[HELP] حدث خطأ أثناء رفع الملف 'script.js'. تحقق من أن المعرفات المستخدمة في كتل [html] هي حقول نصية.",
@@ -8188,6 +8192,43 @@
         "buttonUnderstand": "فهمت",
         "accessInterface": "الدخول إلى الواجهة <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>",
         "followTutorial": "اتباع الدليل <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>"
+      }
+    },
+    "steamiFirmware": {
+      "title": "البرنامج الثابت MicroPython للوحة STeaMi",
+      "warning": "تنبيه: يؤدي تثبيت البرنامج الثابت إلى مسح جميع الملفات المحفوظة على اللوحة. احفظ نسخة منها قبل المتابعة.",
+      "duration": "يستغرق التثبيت أقل من دقيقة: لا تفصل اللوحة ولا تغلق هذه الصفحة.",
+      "noWebUsb": "WebUSB غير متاح في هذا المتصفح (استخدم Chrome أو Edge). يمكنك تنزيل البرنامج الثابت أدناه وسحبه إلى محرك الأقراص STEAMI.",
+      "progress": "جارٍ تثبيت البرنامج الثابت MicroPython {{version}}...",
+      "messages": {
+        "absent": "يبدو أن MicroPython غير مثبت على لوحة STeaMi هذه. هل تريد تثبيت MicroPython {{version}} لرفع برنامجك؟",
+        "outdated": "يتوفر برنامج ثابت MicroPython أحدث ({{version}}) للوحة STeaMi هذه.",
+        "outdatedWithVersion": "تعمل لوحة STeaMi هذه بالإصدار {{currentVersion}} من MicroPython، بينما يُوصى بالإصدار {{version}}.",
+        "manual": "تثبيت أو إعادة تثبيت البرنامج الثابت MicroPython {{version}} على لوحة STeaMi عبر USB."
+      },
+      "buttons": {
+        "install": "تثبيت MicroPython",
+        "installVersion": "تثبيت MicroPython {{version}}",
+        "download": "تنزيل البرنامج الثابت",
+        "later": "لاحقًا",
+        "cancel": "إلغاء"
+      },
+      "console": {
+        "flashing": "جارٍ تثبيت MicroPython {{version}} عبر WebUSB (لا تفصل اللوحة)...",
+        "flashSuccess": "تم تثبيت MicroPython {{version}} بنجاح! في انتظار إعادة تشغيل اللوحة...",
+        "postFlashNoReply": "لم يستجب MicroPython بعد التثبيت: اضغط على زر Reset في STeaMi ثم أعد المحاولة.",
+        "boardBusy": "لوحة STeaMi لا تستجيب: ربما تشغلها أداة أخرى أو برنامج قيد التشغيل. اضغط على Reset ثم أعد المحاولة.",
+        "uploadFsError": "تعذّرت كتابة البرنامج في المجلد /flash على لوحة STeaMi ({{error}}). اضغط على Reset ثم أعد المحاولة."
+      },
+      "errors": {
+        "noDevice": "لم يتم تحديد أي لوحة STeaMi.",
+        "accessDenied": "رفض النظام الوصول إلى USB (على Linux، تحقق من قاعدة udev الخاصة بـ STeaMi) أو أن اللوحة مستخدمة بالفعل في علامة تبويب أخرى.",
+        "claimed": "لوحة STeaMi مستخدمة بالفعل في علامة تبويب أو برنامج آخر. أغلقه ثم أعد المحاولة.",
+        "disconnected": "انفصلت لوحة STeaMi أثناء التثبيت. أعد توصيلها ثم أعد المحاولة.",
+        "webusbUnavailable": "WebUSB غير متاح في هذا المتصفح. نزّل البرنامج الثابت يدويًا وانسخه إلى محرك الأقراص STEAMI.",
+        "fetchFailed": "تعذّر تنزيل ملف البرنامج الثابت MicroPython. تحقق من اتصالك بالإنترنت.",
+        "notSteami": "جهاز USB المحدد ليس لوحة STeaMi. اختر من القائمة الجهاز المسمى «STeaMi» (يشترك micro:bit في نفس معرف USB).",
+        "generic": "فشل تثبيت البرنامج الثابت MicroPython. اضغط على Reset (أو افصل اللوحة ثم أعد توصيلها) ثم أعد المحاولة."
       }
     }
   },

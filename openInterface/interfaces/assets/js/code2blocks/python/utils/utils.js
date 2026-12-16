@@ -89,6 +89,20 @@ class Utils {
 		this.binaryInterceptors = {};
 		// functions (ifBlock, node) => block | null, tried on every if statement (ex: blocks generating if/elif chains)
 		this.ifStatementInterceptors = [];
+		// Extension points registered by an interface from its own code2Blocks files: functions returning a block (or a
+		// node kept as code), or null to let the generic translation go on.
+		// (node, parent, python2Blocks) => block | null, tried on every call before its arguments are filtered
+		this.callInterceptors = [];
+		// (node, parent, python2Blocks) => block | null, tried on every attribute read (ex: "screen.width")
+		this.attributeInterceptors = [];
+		// (node, python2Blocks) => block | null, tried on every binary, boolean or comparison operation
+		this.binaryExpressionInterceptors = [];
+		// (node, python2Blocks) => block | null, tried on every assignment
+		this.assignmentInterceptors = [];
+		// node types also taken out of their parentheses as operands of a binary operation (ex: 'comparison_operator')
+		this.binaryOperandTypes = [];
+		// true: "finally:" clauses are translated into the finally option of the try block (otherwise kept as code)
+		this.translateFinallyClause = false;
 		// worst practice ever => need to find a better way to access the python2Blocks object
 		this.python2Blocks = null;
 

@@ -200,7 +200,11 @@ utils.prototypeBlocks['list_built_in'] = function (type, list, statementsNode, p
 	if (statementsNode?.length > maxArguments[type]) return null;
 
 	let standAlone = false;
-	if (parent.type === 'block' || parent.type === 'statement') {
+	if (
+		parent.type === 'block' ||
+		parent.type === 'statement' ||
+		(parent.type === 'expression_statement' && parent.children?.[0]?.type === 'call')
+	) {
 		standAlone = true;
 	}
 

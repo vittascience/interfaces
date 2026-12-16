@@ -228,7 +228,8 @@ var $builtinmodule = function () {
 					if (['SW1', 'SW2', 'SW3'].includes(self.pin)) {
 						self.value = 0 + !$('#stm32-' + self.pin.toLowerCase() + '_slider').slider('option', 'value');
 					} else if (['A_BUTTON', 'B_BUTTON', 'MENU_BUTTON'].includes(self.pin)) {
-						self.value = 0 + !$('#steami-' + self.pin.replace('_', '-') + '_slider').slider('option', 'value');
+						const slider = $('#steami-' + self.pin.toLowerCase().replace('_', '-') + '_slider');
+                        self.value = Number(!slider.hasClass('ui-slider') || !slider.slider('value'));
 					} else {
 						self.value = $('#' + self.id + '_slider').slider('option', 'value');
 					}
@@ -414,8 +415,13 @@ var $builtinmodule = function () {
 
 		ADC__init__ = function (self, pin) {
 			Sk.builtin.pyCheckArgsLen("__init__", arguments.length, 2, 3);
-			Sk.builtin.pyCheckType("pin", "integer", Sk.builtin.checkInt(pin));
-			self.pin = pin.v;
+			if (pin instanceof machine.Pin) {
+				self.pin = pin.pin;
+			} else {
+				Sk.builtin.pyCheckType("pin", "integer or string",
+					Sk.builtin.checkInt(pin) || Sk.builtin.checkString(pin));
+				self.pin = pin.v;
+			}
 			const ADCpins = Board.Pins.STM32_ADC_PINS;
 			if (ADCpins[Object.keys(ADCpins).find(key => ADCpins[key][0] === self.pin)]) {
 				const component = Simulator.pinList.find((component) => component.pin == self.pin);

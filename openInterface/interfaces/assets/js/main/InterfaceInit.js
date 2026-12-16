@@ -48,7 +48,7 @@ class InterfaceInit {
     }
 
     _needMultiEditorLS() {
-        return ["arduino", "microbit", "esp32", "galaxia", "m5stack", "TI-83", "GalaxiaCircuitPython", "cyberpi", "pico"].includes(this._interface);
+        return ["arduino", "microbit", "esp32", "wb55", "steami", "galaxia", "m5stack", "TI-83", "GalaxiaCircuitPython", "cyberpi", "pico"].includes(this._interface);
     }
 
     _needSerialAPI() {

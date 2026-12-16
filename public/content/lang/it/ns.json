@@ -1814,7 +1814,8 @@
         "runningCode": "Esecuzione del codice in corso... Attendere prego.",
         "runningCodeStopButton": "Ferma",
         "i18n": "Cambia lingua",
-        "settingsMenu": "Menu Impostazioni"
+        "settingsMenu": "Menu Impostazioni",
+        "installFirmware": "Install or reinstall the MicroPython firmware on the STeaMi (WebUSB)"
       },
       "label": {
         "boardWifi": "Wi-Fi della scheda",
@@ -1886,7 +1887,8 @@
         "advanced": "Avanzato",
         "i18n": "Tradurre il testo",
         "compile": "Compilare",
-        "boardSelect": "Scegliere la scheda"
+        "boardSelect": "Scegliere la scheda",
+        "installFirmware": "Install MicroPython"
       },
       "menuTitles": {
         "downloadMenu": "Scaricare",
@@ -5201,6 +5203,8 @@
       "codeExecution": "Codice in esecuzione 'main.py'",
       "commandError": "Si è verificato un errore durante l'invio del comando.",
       "libCollectingEnd": "Raccolta delle librerie dalla scheda completata.",
+      "uploadPreparationError": "Caricamento interrotto: la scheda ha segnalato un errore durante la preparazione (%1). Caricare di nuovo; se l'errore si ripresenta, premere Reset e riprovare.",
+      "uploadPreparationSilent": "Caricamento interrotto: la scheda non risponde più durante la preparazione. Premere Reset e riprovare.",
       "consoleGraphData": "Il programma invia dati grafici alla console.",
       "help": {
         "jsFileError": "[HELP] Si è verificato un errore durante il caricamento del file 'script.js'. Verifica che gli ID usati nei blocchi [html] siano campi di testo.",
@@ -8188,6 +8192,43 @@
         "buttonUnderstand": "Ho capito",
         "accessInterface": "Accedi all'interfaccia <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>",
         "followTutorial": "Segui il tutorial <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>"
+      }
+    },
+    "steamiFirmware": {
+      "title": "Firmware MicroPython STeaMi",
+      "warning": "Attenzione: l'installazione del firmware cancella tutti i file salvati sulla scheda. Farne una copia prima di continuare.",
+      "duration": "L'installazione richiede meno di un minuto: non scollegare la scheda e non chiudere questa pagina.",
+      "noWebUsb": "WebUSB non è disponibile in questo browser (usare Chrome o Edge). È possibile scaricare il firmware qui sotto e trascinarlo sull'unità STEAMI.",
+      "progress": "Installazione del firmware MicroPython {{version}}...",
+      "messages": {
+        "absent": "MicroPython non sembra installato su questa scheda STeaMi. Installare MicroPython {{version}} per caricare il programma?",
+        "outdated": "È disponibile un firmware MicroPython più recente ({{version}}) per questa scheda STeaMi.",
+        "outdatedWithVersion": "Questa scheda STeaMi usa MicroPython {{currentVersion}}, mentre è consigliata la versione {{version}}.",
+        "manual": "Installare o reinstallare il firmware MicroPython {{version}} sulla scheda STeaMi tramite USB."
+      },
+      "buttons": {
+        "install": "Installa MicroPython",
+        "installVersion": "Installa MicroPython {{version}}",
+        "download": "Scarica il firmware",
+        "later": "Più tardi",
+        "cancel": "Annulla"
+      },
+      "console": {
+        "flashing": "Installazione di MicroPython {{version}} tramite WebUSB (non scollegare la scheda)...",
+        "flashSuccess": "MicroPython {{version}} installato correttamente! In attesa del riavvio della scheda...",
+        "postFlashNoReply": "MicroPython non risponde dopo l'installazione: premere il pulsante Reset della STeaMi e riprovare.",
+        "boardBusy": "La scheda STeaMi non risponde: potrebbe essere occupata da un altro strumento o da un programma in esecuzione. Premere Reset e riprovare.",
+        "uploadFsError": "Impossibile scrivere il programma nella cartella /flash della scheda STeaMi ({{error}}). Premere Reset e riprovare."
+      },
+      "errors": {
+        "noDevice": "Nessuna scheda STeaMi selezionata.",
+        "accessDenied": "Accesso USB negato dal sistema (su Linux, verificare la regola udev della STeaMi) oppure la scheda è già in uso in un'altra scheda del browser.",
+        "claimed": "La scheda STeaMi è già usata da un'altra scheda del browser o da un altro programma. Chiuderlo e riprovare.",
+        "disconnected": "La scheda STeaMi è stata scollegata durante l'installazione. Ricollegarla e riprovare.",
+        "webusbUnavailable": "WebUSB non è disponibile in questo browser. Scaricare il firmware manualmente e copiarlo sull'unità STEAMI.",
+        "fetchFailed": "Impossibile scaricare il file del firmware MicroPython. Verificare la connessione a Internet.",
+        "notSteami": "Il dispositivo USB selezionato non è una scheda STeaMi. Nell'elenco scegliere il dispositivo denominato «STeaMi» (micro:bit condivide lo stesso identificatore USB).",
+        "generic": "Installazione del firmware MicroPython non riuscita. Premere Reset (o scollegare e ricollegare la scheda) e riprovare."
       }
     }
   },

@@ -3,127 +3,167 @@ function getSpecificCompleterTrees() {
     const typeTree = {};
     const decorators = {};
 
+    // Every module, class and signature below follows micropython-steami-lib:
+    // .github/scripts/check-steami-autocomplete.py compares them with its sources.
+
+    // Split "a, b=(1, 2), *c" at its top-level commas.
+    function splitParams(params) {
+        const out = [];
+        let depth = 0;
+        let current = "";
+        for (const ch of params) {
+            if ("([{".includes(ch)) depth++;
+            if (")]}".includes(ch)) depth--;
+            if (ch === "," && depth === 0) {
+                out.push(current.trim());
+                current = "";
+            } else {
+                current += ch;
+            }
+        }
+        if (current.trim()) out.push(current.trim());
+        return out;
+    }
+
+    // A function or method from its signature as the library writes it: the
+    // snippet asks for the required parameters, by name ("*lines" as "lines").
+    function fn(signature, returns, description) {
+        const name = signature.slice(0, signature.indexOf("("));
+        const required = splitParams(signature.slice(name.length + 1, -1))
+            .filter((param) => !param.includes("=") && param !== "*" && !param.startsWith("**"))
+            .map((param) => param.replace(/^\*/, ""));
+        const placeholders = required.map((param, index) => "${" + (index + 1) + ":" + param + "}");
+        const item = {
+            value: name,
+            meta: "-- <function>",
+            title: signature,
+            snippet: name + "(" + placeholders.join(", ") + ")"
+        };
+        if (returns) item.returns = returns;
+        if (description) item.description = description;
+        return item;
+    }
+
+    // The class entry and its constructor entry. options: description (of
+    // the class), constructorDescription (defaults to that of the class),
+    // parents (the classes it extends, nearest first).
+    function cls(signature, meta, options = {}) {
+        const name = signature.slice(0, signature.indexOf("("));
+        const item = { value: name, meta, kind: "class" };
+        const constructor = {
+            ...fn(signature, name, options.constructorDescription || options.description),
+            value: name + "()",
+            meta: "constructor"
+        };
+        if (options.description) item.description = options.description;
+        if (options.parents) {
+            item.extends = options.parents;
+            constructor.extends = options.parents;
+        }
+        return [item, constructor];
+    }
+
+    // A constant or an attribute.
+    function attr(value, returns, meta, description) {
+        const item = { value, meta: meta || "constant" };
+        if (returns) item.returns = returns;
+        if (description) item.description = description;
+        return item;
+    }
+
+    // ----------------------------------------------------------------------
+    // ssd1327
+    // ----------------------------------------------------------------------
+
     tree.ssd1327 = [
-        { value: "SET_COL_ADDR", description: "SSD1327_SET_COL_ADDR", returns: "int" },
-        { value: "SET_SCROLL_DEACTIVATE", description: "SSD1327_SET_SCROLL_DEACTIVATE", returns: "int" },
-        { value: "SET_ROW_ADDR", description: "SSD1327_SET_ROW_ADDR", returns: "int" },
-        { value: "SET_CONTRAST", description: "SSD1327_SET_CONTRAST", returns: "int" },
-        { value: "SET_SEG_REMAP", description: "SSD1327_SET_SEG_REMAP", returns: "int" },
-        { value: "SET_DISP_START_LINE", description: "SSD1327_SET_DISP_START_LINE", returns: "int" },
-        { value: "SET_DISP_OFFSET", description: "SSD1327_SET_DISP_OFFSET", returns: "int" },
-        { value: "SET_DISP_MODE", description: "SSD1327_SET_DISP_MODE", returns: "int" },
-        { value: "SET_MUX_RATIO", description: "SSD1327_SET_MUX_RATIO", returns: "int" },
-        { value: "SET_FN_SELECT_A", description: "SSD1327_SET_FN_SELECT_A", returns: "int" },
-        { value: "SET_DISP", description: "SSD1327_SET_DISP", returns: "int" },
-        { value: "SET_PHASE_LEN", description: "SSD1327_SET_PHASE_LEN", returns: "int" },
-        { value: "SET_DISP_CLK_DIV", description: "SSD1327_SET_DISP_CLK_DIV", returns: "int" },
-        { value: "SET_SECOND_PRECHARGE", description: "SSD1327_SET_SECOND_PRECHARGE", returns: "int" },
-        { value: "SET_GRAYSCALE_TABLE", description: "SSD1327_SET_GRAYSCALE_TABLE", returns: "int" },
-        { value: "SET_GRAYSCALE_LINEAR", description: "SSD1327_SET_GRAYSCALE_LINEAR", returns: "int" },
-        { value: "SET_PRECHARGE", description: "SSD1327_SET_PRECHARGE", returns: "int" },
-        { value: "SET_VCOM_DESEL", description: "SSD1327_SET_VCOM_DESEL", returns: "int" },
-        { value: "SET_FN_SELECT_B", description: "SSD1327_SET_FN_SELECT_B", returns: "int" },
-        { value: "SET_COMMAND_LOCK", description: "SSD1327_SET_COMMAND_LOCK", returns: "int" },
-        { value: "REG_CMD", description: "SSD1327_REG_CMD", returns: "int" },
-        { value: "REG_DATA", description: "SSD1327_REG_DATA", returns: "int" },
-        { value: "SSD1327", meta: "ssd1327", description: "SSD1327_CLASS_SSD1327", kind: "class" },
-        { value: "SSD1327()", meta: "constructor", title: "SSD1327(width=128, height=128)", snippet: "SSD1327(${1:})", description: "SSD1327_CLASS_SSD1327", returns: "SSD1327" },
-        { value: "SSD1327_I2C", meta: "ssd1327", description: "SSD1327_CLASS_SSD1327_I2C", kind: "class", extends: "SSD1327" },
-        { value: "SSD1327_I2C()", meta: "constructor", title: "SSD1327_I2C(width, height, i2c, addr=0x3C)", snippet: "SSD1327_I2C(${1:})", description: "SSD1327_CLASS_SSD1327_I2C", returns: "SSD1327_I2C", extends: "SSD1327" },
-        { value: "SSD1327_SPI", meta: "ssd1327", description: "SSD1327_CLASS_SSD1327_SPI", kind: "class", extends: "SSD1327" },
-        { value: "SSD1327_SPI()", meta: "constructor", title: "SSD1327_SPI(width, height, spi, dc, res, cs)", snippet: "SSD1327_SPI(${1:})", description: "SSD1327_CLASS_SSD1327_SPI", returns: "SSD1327_SPI", extends: "SSD1327" },
-        { value: "WS_OLED_128X128_I2C", meta: "ssd1327", description: "SSD1327_CLASS_WS_OLED_128X128_I2C", kind: "class", extends: "SSD1327_I2C" },
-        { value: "WS_OLED_128X128_I2C()", meta: "constructor", title: "WS_OLED_128X128_I2C(i2c, addr=0x3C)", snippet: "WS_OLED_128X128_I2C(${1:})", description: "SSD1327_CLASS_WS_OLED_128X128_I2C", returns: "WS_OLED_128X128_I2C", extends: "SSD1327_I2C" },
-        { value: "WS_OLED_128X128_SPI", meta: "ssd1327", description: "SSD1327_CLASS_WS_OLED_128X128_SPI", kind: "class", extends: "SSD1327_SPI" },
-        { value: "WS_OLED_128X128_SPI()", meta: "constructor", title: "WS_OLED_128X128_SPI(spi, dc, res, cs)", snippet: "WS_OLED_128X128_SPI(${1:})", description: "SSD1327_CLASS_WS_OLED_128X128_SPI", returns: "WS_OLED_128X128_SPI", extends: "SSD1327_SPI" }
+        attr("SET_DISP_OFFSET", "int", "ssd1327", "SSD1327_SET_DISP_OFFSET"),
+        attr("SET_SEG_REMAP", "int", "ssd1327", "SSD1327_SET_SEG_REMAP"),
+        ...cls("SSD1327(width=128, height=128)", "ssd1327", { description: "SSD1327_CLASS_SSD1327" }),
+        ...cls("SSD1327_I2C(width, height, i2c, address=0x3C)", "ssd1327", {
+            description: "SSD1327_CLASS_SSD1327_I2C", parents: "SSD1327"
+        }),
+        // SSD1327_SPI is in ssd1327.device only: its members come through typeTree.
+        ...cls("WS_OLED_128X128_I2C(i2c, address=0x3C)", "ssd1327", {
+            description: "SSD1327_CLASS_WS_OLED_128X128_I2C", parents: ["SSD1327_I2C", "SSD1327"]
+        }),
+        ...cls("WS_OLED_128X128_SPI(spi, dc, res, cs)", "ssd1327", {
+            description: "SSD1327_CLASS_WS_OLED_128X128_SPI", parents: ["SSD1327_SPI", "SSD1327"]
+        }),
+        {
+            value: "const", meta: "ssd1327", kind: "submodule", content: [
+                { value: "SET_COL_ADDR", description: "SSD1327_SET_COL_ADDR", returns: "int" },
+                { value: "SET_SCROLL_DEACTIVATE", description: "SSD1327_SET_SCROLL_DEACTIVATE", returns: "int" },
+                { value: "SET_ROW_ADDR", description: "SSD1327_SET_ROW_ADDR", returns: "int" },
+                { value: "SET_CONTRAST", description: "SSD1327_SET_CONTRAST", returns: "int" },
+                { value: "SET_SEG_REMAP", description: "SSD1327_SET_SEG_REMAP", returns: "int" },
+                { value: "SET_DISP_START_LINE", description: "SSD1327_SET_DISP_START_LINE", returns: "int" },
+                { value: "SET_DISP_OFFSET", description: "SSD1327_SET_DISP_OFFSET", returns: "int" },
+                { value: "SET_DISP_MODE", description: "SSD1327_SET_DISP_MODE", returns: "int" },
+                { value: "SET_MUX_RATIO", description: "SSD1327_SET_MUX_RATIO", returns: "int" },
+                { value: "SET_FN_SELECT_A", description: "SSD1327_SET_FN_SELECT_A", returns: "int" },
+                { value: "SET_DISP", description: "SSD1327_SET_DISP", returns: "int" },
+                { value: "SET_PHASE_LEN", description: "SSD1327_SET_PHASE_LEN", returns: "int" },
+                { value: "SET_DISP_CLK_DIV", description: "SSD1327_SET_DISP_CLK_DIV", returns: "int" },
+                { value: "SET_SECOND_PRECHARGE", description: "SSD1327_SET_SECOND_PRECHARGE", returns: "int" },
+                { value: "SET_GRAYSCALE_TABLE", description: "SSD1327_SET_GRAYSCALE_TABLE", returns: "int" },
+                { value: "SET_GRAYSCALE_LINEAR", description: "SSD1327_SET_GRAYSCALE_LINEAR", returns: "int" },
+                { value: "SET_PRECHARGE", description: "SSD1327_SET_PRECHARGE", returns: "int" },
+                { value: "SET_VCOM_DESEL", description: "SSD1327_SET_VCOM_DESEL", returns: "int" },
+                { value: "SET_FN_SELECT_B", description: "SSD1327_SET_FN_SELECT_B", returns: "int" },
+                { value: "SET_COMMAND_LOCK", description: "SSD1327_SET_COMMAND_LOCK", returns: "int" },
+                { value: "REG_CMD", description: "SSD1327_REG_CMD", returns: "int" },
+                { value: "REG_DATA", description: "SSD1327_REG_DATA", returns: "int" }
+            ]
+        }
     ];
 
-    // types
     typeTree.SSD1327 = [
-        { value: "init_display()", meta: "-- <function>", title: "init_display()", snippet: "init_display()", description: "SSD1327_INIT_DISPLAY" },
-        { value: "poweroff()", meta: "-- <function>", title: "poweroff()", snippet: "poweroff()", description: "SSD1327_POWEROFF" },
-        { value: "poweron()", meta: "-- <function>", title: "poweron()", snippet: "poweron()", description: "SSD1327_POWERON" },
-        { value: "contrast()", meta: "-- <function>", title: "contrast(contrast)", snippet: "contrast(${1:})", description: "SSD1327_CONTRAST" },
-        { value: "rotate()", meta: "-- <function>", title: "rotate(rotate)", snippet: "rotate(${1:})", description: "SSD1327_ROTATE" },
-        { value: "invert()", meta: "-- <function>", title: "invert(invert)", snippet: "invert(${1:})", description: "SSD1327_INVERT" },
-        { value: "show()", meta: "-- <function>", title: "show()", snippet: "show()", description: "SSD1327_SHOW" },
-        { value: "lookup()", meta: "-- <function>", title: "lookup(data)", snippet: "lookup(${1:})", description: "SSD1327_LOOKUP" },
-        { value: "fill()", meta: "-- <function>", title: "fill(col)", snippet: "fill(${1:})", description: "SSD1327_FILL" },
-        { value: "pixel()", meta: "-- <function>", title: "pixel(x, y, col)", snippet: "pixel(${1:})", description: "SSD1327_PIXEL" },
-        { value: "line()", meta: "-- <function>", title: "line(x1, y1, x2, y2, col)", snippet: "line(${1:})", description: "SSD1327_LINE" },
-        { value: "scroll()", meta: "-- <function>", title: "scroll(dx, dy)", snippet: "scroll(${1:})", description: "SSD1327_SCROLL" },
-        { value: "text()", meta: "-- <function>", title: "text(string, x, y, col=15)", snippet: "text(${1:})", description: "SSD1327_TEXT" },
-        { value: "write_cmd()", meta: "-- <function>", title: "write_cmd()", snippet: "write_cmd()", description: "SSD1327_WRITE_CMD" },
-        { value: "write_data()", meta: "-- <function>", title: "write_data()", snippet: "write_data()", description: "SSD1327_WRITE_DATA" }
+        fn("init_display()", null, "SSD1327_INIT_DISPLAY"),
+        fn("power_off()", null, "SSD1327_POWEROFF"),
+        fn("power_on()", null, "SSD1327_POWERON"),
+        fn("contrast(contrast)", null, "SSD1327_CONTRAST"),
+        fn("rotate(rotate)", null, "SSD1327_ROTATE"),
+        fn("invert(invert)", null, "SSD1327_INVERT"),
+        fn("show()", null, "SSD1327_SHOW"),
+        fn("show_rows(y, h)", null),
+        fn("lookup(data)", null, "SSD1327_LOOKUP"),
+        fn("linear_lookup()", null),
+        fn("fill(col)", null, "SSD1327_FILL"),
+        fn("pixel(x, y, col)", null, "SSD1327_PIXEL"),
+        fn("line(x1, y1, x2, y2, col)", null, "SSD1327_LINE"),
+        fn("scroll(dx, dy)", null, "SSD1327_SCROLL"),
+        fn("text(string, x, y, col=15)", null, "SSD1327_TEXT"),
+        fn("fill_rect(x, y, w, h, col)", null),
+        fn("write_cmd()", null, "SSD1327_WRITE_CMD"),
+        fn("write_data()", null, "SSD1327_WRITE_DATA")
     ];
     typeTree.SSD1327_I2C = [
-        { value: "write_cmd()", meta: "-- <function>", title: "write_cmd(cmd)", snippet: "write_cmd(${1:})", description: "SSD1327_I2C_WRITE_CMD" },
-        { value: "write_data()", meta: "-- <function>", title: "write_data(data_buf)", snippet: "write_data(${1:})", description: "SSD1327_I2C_WRITE_DATA" }
+        fn("write_cmd(cmd)", null, "SSD1327_I2C_WRITE_CMD"),
+        fn("write_data(data_buf)", null, "SSD1327_I2C_WRITE_DATA")
     ];
     typeTree.SSD1327_SPI = [
-        { value: "reset()", meta: "-- <function>", title: "reset()", snippet: "reset()", description: "SSD1327_SPI_RESET" },
-        { value: "write_cmd()", meta: "-- <function>", title: "write_cmd(cmd)", snippet: "write_cmd(${1:})", description: "SSD1327_SPI_WRITE_CMD" },
-        { value: "write_data()", meta: "-- <function>", title: "write_data(buf)", snippet: "write_data(${1:})", description: "SSD1327_SPI_WRITE_DATA" }
+        fn("reset()", null, "SSD1327_SPI_RESET"),
+        fn("write_cmd(cmd)", null, "SSD1327_SPI_WRITE_CMD"),
+        fn("write_data(buf)", null, "SSD1327_SPI_WRITE_DATA")
     ];
 
-    tree.hts221 = [
-        { value: "HTS221", meta: "hts221", description: "HTS221_CLASS", kind: "class" },
-        { value: "HTS221()", title: "HTS221(i2c, address=0x5F)", meta: "constructor", snippet: "HTS221(${1:})", description: "HTS221_CONSTRUCTOR", returns: "HTS221" },
-        { title: "int16(d)", value: "int16", meta: "-- <function>", snippet: "int16(${1:})", description: "HTS221_INT16", returns: "int" },
-        { value: "HTS_I2C_ADDR", description: "HTS221_HTS_I2C_ADDR", returns: "int" },
-        { value: "HTS221_WHO_AM_I", description: "HTS221_HTS221_WHO_AM_I", returns: "int" },
-        { value: "HTS221_AV_CONF", description: "HTS221_HTS221_AV_CONF", returns: "int" },
-        { value: "HTS221_CTRL_REG1", description: "HTS221_HTS221_CTRL_REG1", returns: "int" },
-        { value: "HTS221_CTRL_REG2", description: "HTS221_HTS221_CTRL_REG2", returns: "int" },
-        { value: "HTS221_CTRL_REG3", description: "HTS221_HTS221_CTRL_REG3", returns: "int" },
-        { value: "HTS221_STATUS_REG", description: "HTS221_HTS221_STATUS_REG", returns: "int" },
-        { value: "HTS221_HUMIDITY_OUT_L", description: "HTS221_HTS221_HUMIDITY_OUT_L", returns: "int" },
-        { value: "HTS221_HUMIDITY_OUT_H", description: "HTS221_HTS221_HUMIDITY_OUT_H", returns: "int" },
-        { value: "HTS221_TEMP_OUT_L", description: "HTS221_HTS221_TEMP_OUT_L", returns: "int" },
-        { value: "HTS221_TEMP_OUT_H", description: "HTS221_HTS221_TEMP_OUT_H", returns: "int" },
-        { value: "HTS221_H0_rH_x2", description: "HTS221_HTS221_H0_rH_x2", returns: "int" },
-        { value: "HTS221_H1_rH_x2", description: "HTS221_HTS221_H1_rH_x2", returns: "int" },
-        { value: "HTS221_T0_degC_x8", description: "HTS221_HTS221_T0_degC_x8", returns: "int" },
-        { value: "HTS221_T1_degC_x8", description: "HTS221_HTS221_T1_degC_x8", returns: "int" },
-        { value: "HTS221_T1T0_msb", description: "HTS221_HTS221_T1T0_msb", returns: "int" },
-        { value: "HTS221_H0_T0_OUT_L", description: "HTS221_HTS221_H0_T0_OUT_L", returns: "int" },
-        { value: "HTS221_H0_T0_OUT_H", description: "HTS221_HTS221_H0_T0_OUT_H", returns: "int" },
-        { value: "HTS221_H1_T0_OUT_L", description: "HTS221_HTS221_H1_T0_OUT_L", returns: "int" },
-        { value: "HTS221_H1_T0_OUT_H", description: "HTS221_HTS221_H1_T0_OUT_H", returns: "int" },
-        { value: "HTS221_T0_OUT_L", description: "HTS221_HTS221_T0_OUT_L", returns: "int" },
-        { value: "HTS221_T0_OUT_H", description: "HTS221_HTS221_T0_OUT_H", returns: "int" },
-        { value: "HTS221_T1_OUT_L", description: "HTS221_HTS221_T1_OUT_L", returns: "int" },
-        { value: "HTS221_T1_OUT_H", description: "HTS221_HTS221_T1_OUT_H", returns: "int" },
-        { value: "__name__", meta: "hts221", description: "HTS221_MODULE" }
-    ];
-    typeTree.HTS221 = [
-        { title: "calibrate_temperature()", value: "calibrate_temperature", meta: "-- <function>", snippet: "calibrate_temperature()", description: "HTS221_CALIBRATE_TEMPERATURE" },
-        { title: "calibrate_humidity()", value: "calibrate_humidity", meta: "-- <function>", snippet: "calibrate_humidity()", description: "HTS221_CALIBRATE_HUMIDITY" },
-        { title: "setReg(dat, reg)", value: "setReg", meta: "-- <function>", snippet: "setReg(${1:})", description: "HTS221_SETREG" },
-        { title: "getReg(reg)", value: "getReg", meta: "-- <function>", snippet: "getReg(${1:})", description: "HTS221_GETREG", returns: "int" },
-        { title: "get2Reg(reg)", value: "get2Reg", meta: "-- <function>", snippet: "get2Reg(${1:})", description: "HTS221_GET2REG", returns: "int" },
-        { title: "whoAmI()", value: "whoAmI", meta: "-- <function>", snippet: "whoAmI()", description: "HTS221_WHOAMI", returns: "int" },
-        { title: "status()", value: "status", meta: "-- <function>", snippet: "status()", description: "HTS221_STATUS", returns: "int" },
-        { title: "poweroff()", value: "poweroff", meta: "-- <function>", snippet: "poweroff()", description: "HTS221_POWEROFF" },
-        { title: "poweron()", value: "poweron", meta: "-- <function>", snippet: "poweron()", description: "HTS221_POWERON" },
-        { title: "getODR()", value: "getODR", meta: "-- <function>", snippet: "getODR()", description: "HTS221_GETODR", returns: "int" },
-        { title: "setODR(odr=0)", value: "setODR", meta: "-- <function>", snippet: "setODR(${1:})", description: "HTS221_SETODR" },
-        { title: "getAv()", value: "getAv", meta: "-- <function>", snippet: "getAv()", description: "HTS221_GETAV", returns: "int" },
-        { title: "setAv(av=0)", value: "setAv", meta: "-- <function>", snippet: "setAv(${1:})", description: "HTS221_SETAV" },
-        { title: "temperature()", value: "temperature", meta: "-- <function>", snippet: "temperature()", description: "HTS221_TEMPERATURE", returns: "float" },
-        { title: "humidity()", value: "humidity", meta: "-- <function>", snippet: "humidity()", description: "HTS221_HUMIDITY", returns: "float" },
-        { title: "get()", value: "get", meta: "-- <function>", snippet: "get()", description: "HTS221_GET", returns: "list" },
-    ];
+    // ----------------------------------------------------------------------
+    // mcp23009e
+    // ----------------------------------------------------------------------
 
     tree.mcp23009e = [
-        { value: "MCP23009E", meta: "mcp23009e", description: "MCP23009E_CLASS_MCP23009E", kind: "class" },
-        { value: "MCP23009E()", meta: "constructor", title: "MCP23009E(i2c, address, reset_pin, interrupt_pin=None)", snippet: "MCP23009E(${1:})", description: "MCP23009E_CONSTRUCTOR", returns: "MCP23009E" },
-        { value: "MCP23009Pin", meta: "mcp23009e", description: "MCP23009E_CLASS_MCP23009PIN", kind: "class" },
-        { value: "MCP23009Pin()", meta: "constructor", title: "MCP23009Pin(mcp, pin_number, mode=-1, pull=-1, value=None)", snippet: "MCP23009Pin(${1:})", description: "MCP23009PIN_CONSTRUCTOR", returns: "MCP23009Pin" },
-        { value: "MCP23009ActiveLowPin", meta: "mcp23009e", description: "MCP23009E_CLASS_MCP23009ACTIVELOWPIN", kind: "class" },
-        { value: "MCP23009ActiveLowPin()", meta: "constructor", title: "MCP23009ActiveLowPin(mcp, pin_number, mode=None, pull=-1, value=None)", snippet: "MCP23009ActiveLowPin(${1:})", description: "MCP23009ACTIVELOWPIN_CONSTRUCTOR", returns: "MCP23009ActiveLowPin" },
+        ...cls("MCP23009E(i2c, address, reset_pin, interrupt_pin=None)", "mcp23009e", {
+            description: "MCP23009E_CLASS_MCP23009E", constructorDescription: "MCP23009E_CONSTRUCTOR"
+        }),
+        ...cls("MCP23009Pin(mcp, pin_number, mode=-1, pull=-1, value=None)", "mcp23009e", {
+            description: "MCP23009E_CLASS_MCP23009PIN", constructorDescription: "MCP23009PIN_CONSTRUCTOR"
+        }),
+        ...cls("MCP23009ActiveLowPin(mcp, pin_number, mode=None, pull=-1, value=None)", "mcp23009e", {
+            description: "MCP23009E_CLASS_MCP23009ACTIVELOWPIN", constructorDescription: "MCP23009ACTIVELOWPIN_CONSTRUCTOR"
+        }),
         {
             value: "const", meta: "mcp23009e", description: "MCP23009E_SUBMODULE_CONST", kind: "submodule", content: [
+                ...cls("MCP23009Config(reg=0x00)", "mcp23009e.const"),
                 { value: "MCP23009_BTN_DOWN", description: "MCP23009E_CONST_MCP23009_BTN_DOWN", returns: "int" },
                 { value: "MCP23009_BTN_LEFT", description: "MCP23009E_CONST_MCP23009_BTN_LEFT", returns: "int" },
                 { value: "MCP23009_BTN_RIGHT", description: "MCP23009E_CONST_MCP23009_BTN_RIGHT", returns: "int" },
@@ -153,6 +193,7 @@ function getSpecificCompleterTrees() {
                 { value: "MCP23009_INTF", description: "MCP23009E_CONST_MCP23009_INTF", returns: "int" },
                 { value: "MCP23009_IOCON", description: "MCP23009E_CONST_MCP23009_IOCON", returns: "int" },
                 { value: "MCP23009_IOCON_DISSLW", description: "MCP23009E_CONST_MCP23009_IOCON_DISSLW", returns: "int" },
+                { value: "MCP23009_IOCON_INTCC", returns: "int" },
                 { value: "MCP23009_IOCON_INTPOL", description: "MCP23009E_CONST_MCP23009_IOCON_INTPOL", returns: "int" },
                 { value: "MCP23009_IOCON_ODR", description: "MCP23009E_CONST_MCP23009_IOCON_ODR", returns: "int" },
                 { value: "MCP23009_IOCON_SEQOP", description: "MCP23009E_CONST_MCP23009_IOCON_SEQOP", returns: "int" },
@@ -170,60 +211,235 @@ function getSpecificCompleterTrees() {
         },
         { value: "__name__", meta: "mcp23009e", description: "MCP23009E_MODULE" }
     ];
+
     typeTree.MCP23009E = [
-        { title: "reset()", value: "reset", meta: "-- <function>", snippet: "reset()", description: "MCP23009E_RESET" },
-        { title: "setup(gpx, direction, pullup=MCP23009_NO_PULLUP, polarity=MCP23009_POL_SAME)", value: "setup", meta: "-- <function>", snippet: "setup(${1:})", description: "MCP23009E_SETUP" },
-        { title: "set_level(gpx, level)", value: "set_level", meta: "-- <function>", snippet: "set_level(${1:})", description: "MCP23009E_SET_LEVEL" },
-        { title: "get_level(gpx)", value: "get_level", meta: "-- <function>", snippet: "get_level(${1:})", description: "MCP23009E_GET_LEVEL", returns: "int" },
-        { title: "set_iodir(value)", value: "set_iodir", meta: "-- <function>", snippet: "set_iodir(${1:})", description: "MCP23009E_SET_IODIR" },
-        { title: "get_iodir()", value: "get_iodir", meta: "-- <function>", snippet: "get_iodir()", description: "MCP23009E_GET_IODIR", returns: "int" },
-        { title: "set_ipol(value)", value: "set_ipol", meta: "-- <function>", snippet: "set_ipol(${1:})", description: "MCP23009E_SET_IPOL" },
-        { title: "get_ipol()", value: "get_ipol", meta: "-- <function>", snippet: "get_ipol()", description: "MCP23009E_GET_IPOL", returns: "int" },
-        { title: "set_gpinten(value)", value: "set_gpinten", meta: "-- <function>", snippet: "set_gpinten(${1:})", description: "MCP23009E_SET_GPINTEN" },
-        { title: "get_gpinten()", value: "get_gpinten", meta: "-- <function>", snippet: "get_gpinten()", description: "MCP23009E_GET_GPINTEN", returns: "int" },
-        { title: "set_defval(value)", value: "set_defval", meta: "-- <function>", snippet: "set_defval(${1:})", description: "MCP23009E_SET_DEFVAL" },
-        { title: "get_defval()", value: "get_defval", meta: "-- <function>", snippet: "get_defval()", description: "MCP23009E_GET_DEFVAL", returns: "int" },
-        { title: "set_intcon(value)", value: "set_intcon", meta: "-- <function>", snippet: "set_intcon(${1:})", description: "MCP23009E_SET_INTCON" },
-        { title: "get_intcon()", value: "get_intcon", meta: "-- <function>", snippet: "get_intcon()", description: "MCP23009E_GET_INTCON", returns: "int" },
-        { title: "set_iocon(config)", value: "set_iocon", meta: "-- <function>", snippet: "set_iocon(${1:})", description: "MCP23009E_SET_IOCON" },
-        { title: "get_iocon()", value: "get_iocon", meta: "-- <function>", snippet: "get_iocon()", description: "MCP23009E_GET_IOCON", returns: "int" },
-        { title: "set_gppu(value)", value: "set_gppu", meta: "-- <function>", snippet: "set_gppu(${1:})", description: "MCP23009E_SET_GPPU" },
-        { title: "get_gppu()", value: "get_gppu", meta: "-- <function>", snippet: "get_gppu()", description: "MCP23009E_GET_GPPU", returns: "int" },
-        { title: "get_intf()", value: "get_intf", meta: "-- <function>", snippet: "get_intf()", description: "MCP23009E_GET_INTF", returns: "int" },
-        { title: "get_intcap()", value: "get_intcap", meta: "-- <function>", snippet: "get_intcap()", description: "MCP23009E_GET_INTCAP", returns: "int" },
-        { title: "set_gpio(value)", value: "set_gpio", meta: "-- <function>", snippet: "set_gpio(${1:})", description: "MCP23009E_SET_GPIO" },
-        { title: "get_gpio()", value: "get_gpio", meta: "-- <function>", snippet: "get_gpio()", description: "MCP23009E_GET_GPIO", returns: "int" },
-        { title: "set_olat(value)", value: "set_olat", meta: "-- <function>", snippet: "set_olat(${1:})", description: "MCP23009E_SET_OLAT" },
-        { title: "get_olat()", value: "get_olat", meta: "-- <function>", snippet: "get_olat()", description: "MCP23009E_GET_OLAT", returns: "int" },
-        { title: "interrupt_on_change(gpx, callback)", value: "interrupt_on_change", meta: "-- <function>", snippet: "interrupt_on_change(${1:})", description: "MCP23009E_INTERRUPT_ON_CHANGE" },
-        { title: "interrupt_on_falling(gpx, callback)", value: "interrupt_on_falling", meta: "-- <function>", snippet: "interrupt_on_falling(${1:})", description: "MCP23009E_INTERRUPT_ON_FALLING" },
-        { title: "interrupt_on_raising(gpx, callback)", value: "interrupt_on_raising", meta: "-- <function>", snippet: "interrupt_on_raising(${1:})", description: "MCP23009E_INTERRUPT_ON_RAISING" },
-        { title: "disable_interrupt(gpx)", value: "disable_interrupt", meta: "-- <function>", snippet: "disable_interrupt(${1:})", description: "MCP23009E_DISABLE_INTERRUPT" },
-        { title: "interrupt_event()", value: "interrupt_event", meta: "-- <function>", snippet: "interrupt_event()", description: "MCP23009E_INTERRUPT_EVENT" },
+        fn("reset()", null, "MCP23009E_RESET"),
+        fn("power_off()", null),
+        fn("power_on()", null),
+        fn("setup(gpx, direction, pullup=MCP23009_NO_PULLUP, polarity=MCP23009_POL_SAME)", null, "MCP23009E_SETUP"),
+        fn("set_level(gpx, level)", null, "MCP23009E_SET_LEVEL"),
+        fn("get_level(gpx)", "int", "MCP23009E_GET_LEVEL"),
+        fn("set_iodir(value)", null, "MCP23009E_SET_IODIR"),
+        fn("get_iodir()", "int", "MCP23009E_GET_IODIR"),
+        fn("set_ipol(value)", null, "MCP23009E_SET_IPOL"),
+        fn("get_ipol()", "int", "MCP23009E_GET_IPOL"),
+        fn("set_gpinten(value)", null, "MCP23009E_SET_GPINTEN"),
+        fn("get_gpinten()", "int", "MCP23009E_GET_GPINTEN"),
+        fn("set_defval(value)", null, "MCP23009E_SET_DEFVAL"),
+        fn("get_defval()", "int", "MCP23009E_GET_DEFVAL"),
+        fn("set_intcon(value)", null, "MCP23009E_SET_INTCON"),
+        fn("get_intcon()", "int", "MCP23009E_GET_INTCON"),
+        fn("set_iocon(config)", null, "MCP23009E_SET_IOCON"),
+        fn("get_iocon()", "int", "MCP23009E_GET_IOCON"),
+        fn("set_gppu(value)", null, "MCP23009E_SET_GPPU"),
+        fn("get_gppu()", "int", "MCP23009E_GET_GPPU"),
+        fn("get_intf()", "int", "MCP23009E_GET_INTF"),
+        fn("get_intcap()", "int", "MCP23009E_GET_INTCAP"),
+        fn("set_gpio(value)", null, "MCP23009E_SET_GPIO"),
+        fn("get_gpio()", "int", "MCP23009E_GET_GPIO"),
+        fn("set_olat(value)", null, "MCP23009E_SET_OLAT"),
+        fn("get_olat()", "int", "MCP23009E_GET_OLAT"),
+        fn("interrupt_on_change(gpx, callback)", null, "MCP23009E_INTERRUPT_ON_CHANGE"),
+        fn("interrupt_on_falling(gpx, callback)", null, "MCP23009E_INTERRUPT_ON_FALLING"),
+        fn("interrupt_on_rising(gpx, callback)", null, "MCP23009E_INTERRUPT_ON_RAISING"),
+        fn("interrupt_on_raising(gpx, callback)", null, "MCP23009E_INTERRUPT_ON_RAISING"),
+        fn("disable_interrupt(gpx)", null, "MCP23009E_DISABLE_INTERRUPT"),
+        fn("watch_changes(mask, callback)", null),
+        fn("watched()", "int"),
+        fn("interrupt_event()", null, "MCP23009E_INTERRUPT_EVENT")
     ];
 
+    const pinConstants = ["IN", "OUT", "PULL_UP", "IRQ_FALLING", "IRQ_RISING"].map((name) => attr(name, "int"));
+
     typeTree.MCP23009Pin = [
-        { title: "init(mode=-1, pull=-1, value=None)", value: "init", meta: "-- <function>", snippet: "init(${1:})", description: "MCP23009PIN_INIT" },
-        { title: "value(x=None)", value: "value", meta: "-- <function>", snippet: "value(${1:})", description: "MCP23009PIN_VALUE", returns: "int" },
-        { title: "on()", value: "on", meta: "-- <function>", snippet: "on()", description: "MCP23009PIN_ON" },
-        { title: "off()", value: "off", meta: "-- <function>", snippet: "off()", description: "MCP23009PIN_OFF" },
-        { title: "toggle()", value: "toggle", meta: "-- <function>", snippet: "toggle()", description: "MCP23009PIN_TOGGLE" },
-        { title: "irq(handler=None, trigger=IRQ_FALLING | IRQ_RISING, hard=False)", value: "irq", meta: "-- <function>", snippet: "irq(${1:})", description: "MCP23009PIN_IRQ" },
-        { title: "mode(mode=None)", value: "mode", meta: "-- <function>", snippet: "mode(${1:})", description: "MCP23009PIN_MODE", returns: "int" },
-        { title: "pull(pull=None)", value: "pull", meta: "-- <function>", snippet: "pull(${1:})", description: "MCP23009PIN_PULL", returns: "int" },
+        ...pinConstants,
+        attr("IRQ_LOW_LEVEL", "int"),
+        attr("IRQ_HIGH_LEVEL", "int"),
+        fn("init(mode=-1, pull=-1, value=None)", null, "MCP23009PIN_INIT"),
+        fn("value(x=None)", "int", "MCP23009PIN_VALUE"),
+        fn("on()", null, "MCP23009PIN_ON"),
+        fn("off()", null, "MCP23009PIN_OFF"),
+        fn("toggle()", null, "MCP23009PIN_TOGGLE"),
+        fn("irq(handler=None, trigger=IRQ_FALLING | IRQ_RISING, hard=False)", null, "MCP23009PIN_IRQ"),
+        fn("irq_level()", "int"),
+        fn("mode(mode=None)", "int", "MCP23009PIN_MODE"),
+        fn("pull(pull=None)", "int", "MCP23009PIN_PULL")
     ];
 
     typeTree.MCP23009ActiveLowPin = [
-        { title: "init(mode=-1, pull=-1, value=None)", value: "init", meta: "-- <function>", snippet: "init(${1:})", description: "MCP23009ACTIVELOWPIN_INIT" },
-        { title: "value(x=None)", value: "value", meta: "-- <function>", snippet: "value(${1:})", description: "MCP23009ACTIVELOWPIN_VALUE", returns: "int" },
-        { title: "on()", value: "on", meta: "-- <function>", snippet: "on()", description: "MCP23009ACTIVELOWPIN_ON" },
-        { title: "off()", value: "off", meta: "-- <function>", snippet: "off()", description: "MCP23009ACTIVELOWPIN_OFF" },
-        { title: "toggle()", value: "toggle", meta: "-- <function>", snippet: "toggle()", description: "MCP23009ACTIVELOWPIN_TOGGLE" },
-        { title: "irq(handler=None, trigger=None, hard=False)", value: "irq", meta: "-- <function>", snippet: "irq(${1:})", description: "MCP23009ACTIVELOWPIN_IRQ" },
-        { title: "mode(mode=None)", value: "mode", meta: "-- <function>", snippet: "mode(${1:})", description: "MCP23009ACTIVELOWPIN_MODE", returns: "int" },
-        { title: "pull(pull=None)", value: "pull", meta: "-- <function>", snippet: "pull(${1:})", description: "MCP23009ACTIVELOWPIN_PULL", returns: "int" },
-        { title: "pin_number()", value: "pin_number", meta: "-- <function>", snippet: "pin_number()", description: "MCP23009ACTIVELOWPIN_PIN_NUMBER", returns: "int" },
+        ...pinConstants,
+        fn("init(mode=-1, pull=-1, value=None)", null, "MCP23009ACTIVELOWPIN_INIT"),
+        fn("value(x=None)", "int", "MCP23009ACTIVELOWPIN_VALUE"),
+        fn("on()", null, "MCP23009ACTIVELOWPIN_ON"),
+        fn("off()", null, "MCP23009ACTIVELOWPIN_OFF"),
+        fn("toggle()", null, "MCP23009ACTIVELOWPIN_TOGGLE"),
+        fn("irq(handler=None, trigger=IRQ_FALLING | IRQ_RISING, hard=False)", null, "MCP23009ACTIVELOWPIN_IRQ"),
+        fn("irq_level()", "int"),
+        fn("mode(mode=None)", "int", "MCP23009ACTIVELOWPIN_MODE"),
+        fn("pull(pull=None)", "int", "MCP23009ACTIVELOWPIN_PULL"),
+        attr("pin_number", "int", "property", "MCP23009ACTIVELOWPIN_PIN_NUMBER")
     ];
+
+    typeTree.MCP23009Config = [
+        fn("set_seqop()", null), fn("clear_seqop()", null), fn("has_seqop()", "bool"),
+        fn("set_odr()", null), fn("clear_odr()", null), fn("has_odr()", "bool"),
+        fn("set_intpol()", null), fn("clear_intpol()", null), fn("has_intpol()", "bool"),
+        fn("set_intcc()", null), fn("clear_intcc()", null), fn("has_intcc()", "bool"),
+        fn("get_register_value()", "int")
+    ];
+
+    // ----------------------------------------------------------------------
+    // vl53l1x
+    // ----------------------------------------------------------------------
+
+    tree.vl53l1x = [
+        ...cls("VL53L1X(i2c, address=VL53L1X_I2C_DEFAULT_ADDR)", "vl53l1x")
+    ];
+
+    typeTree.VL53L1X = [
+        fn("device_id()", "int"), fn("reset()", null), fn("power_off()", null), fn("power_on()", null),
+        fn("start_ranging()", null), fn("stop_ranging()", null), fn("data_ready()", "bool"),
+        // 0 when the measure is not valid; range_status() then tells why (0 = valid).
+        fn("distance_mm()", "int"), fn("range_status()", "int"), fn("read()", "int")
+    ];
+
+    // ----------------------------------------------------------------------
+    // steami
+    // ----------------------------------------------------------------------
+
+    // Methods of steami.handle.Handle, shared by every function class.
+    const handleMethods = {
+        "begin()": "bool", "is_available()": "bool", "status()": "str", "error()": "str", "chip()": "str"
+    };
+    // Function classes: constructor, then methods (signature: return type).
+    const steamiFunctions = {
+        "Temperature()": { "read()": "float", "set_offset(offset_c)": null },
+        "Humidity()": { "read()": "float", "dew_point()": "float" },
+        "Pressure()": { "read()": "float", "altitude(sea_level_hpa=1013.25)": "float" },
+        "Distance()": { "read()": "int", "cm()": "float" },
+        "Battery()": {
+            "percent()": "int", "capacity()": "int", "full_capacity()": "int", "voltage()": "float",
+            "current()": "int", "is_charging()": "bool", "health()": "int", "temperature()": "float",
+            "minutes_left()": "int"
+        },
+        "Accelerometer()": {
+            "read()": "Vector", "x()": "float", "y()": "float", "z()": "float", "strength()": "float",
+            "is_shaken(threshold_g=2)": "bool", "is_falling(threshold_g=0.3)": "bool", "orientation()": "str"
+        },
+        "Gyroscope()": { "read()": "Vector", "x()": "float", "y()": "float", "z()": "float" },
+        "Magnetometer()": {
+            "read()": "Vector", "x()": "float", "y()": "float", "z()": "float", "strength()": "float",
+            "calibrate(seconds=12, save=False)": "bool"
+        },
+        "Compass()": {
+            "heading()": "float", "heading_tilt_compensated()": "float", "direction()": "str",
+            "calibrate(seconds=12, save=False)": "bool", "set_declination(deg)": null
+        },
+        "Light()": { "read()": "int" },
+        "Proximity()": { "read()": "int", "is_near(threshold_mm=100)": "bool" },
+        "Color()": { "read()": "tuple", "red()": "int", "green()": "int", "blue()": "int", "rgb()": "tuple" },
+        "Gesture()": { "read(timeout_ms=0)": "str", "name(direction)": "str" },
+        "Buttons()": {
+            "is_pressed(name)": "bool", "was_pressed(name)": "bool", "was_released(name)": "bool",
+            "get_presses(name)": "int", "wait_for_press(timeout_ms=None)": "str"
+        },
+        "Pad(pad)": { "set_input(pullup=True)": null, "set_output()": null, "read()": "int", "write(value)": null },
+        "UsbFile()": { "set_name(name, ext=\"CSV\")": "bool", "write_line(text)": "bool", "is_empty()": "bool", "clear()": "bool" },
+        "Microphone()": {
+            "end()": null, "read()": "float", "dbfs()": "float", "peak()": "int", "is_loud(threshold_db=70)": "bool",
+            "level_ready()": "bool", "set_window(ms)": null, "window()": "int", "set_offset(db)": null,
+            "offset()": "float", "set_volume(v)": "bool", "volume()": "int", "frequency(min_db=50)": "float",
+            "readinto(buf)": "int"
+        },
+        "Radio()": {
+            "name()": "str", "advertise(name=None, value=None, size=2)": null, "set_interval(ms=_INTERVAL_MS)": null,
+            "stop_advertising()": null, "set_group(group)": null, "send(text)": null,
+            "send_value(name, value)": null, "show_activity(screen, on=True)": null, "sending()": "bool",
+            "receive()": "tuple", "listen(on=True)": null, "scan(duration_ms)": "int",
+            "devices(prefix=\"\")": "list", "rssi(name)": "int", "value(name)": null, "received(name)": "bool",
+            "set_max_age(ms=_MAX_AGE_MS)": null, "end()": null
+        },
+        "Screen()": {
+            "text_height(scale=1)": "int", "text_width(text, scale=1)": "int", "u(v)": "int",
+            "title(text, color=GRAY)": null,
+            "value(val, unit=None, at=\"CENTER\", label=None, color=WHITE, scale=2, y_offset=0)": null,
+            "subtitle(*lines, color=DARK)": null, "bar(val, max_val=100, y_offset=0, color=LIGHT)": null,
+            "gauge(val, min_val=0, max_val=100, color=LIGHT, arc_width=None)": null,
+            "graph(data, min_val=0, max_val=100, color=LIGHT)": null, "menu(items, selected=0, color=WHITE)": null,
+            "compass(heading, color=LIGHT)": null, "watch(hours, minutes, seconds=0, color=LIGHT)": null,
+            "face(expression, compact=False, color=(255, 255, 0))": null, "text(text, at=\"CENTER\", color=WHITE, scale=1)": null,
+            "line(x1, y1, x2, y2, color=WHITE)": null, "circle(x, y, r, color=WHITE, fill=False)": null,
+            "rect(x, y, w, h, color=WHITE, fill=False)": null,
+            "triangle(x0, y0, x1, y1, x2, y2, color=WHITE, fill=False)": null,
+            "arc(cx, cy, r, start_deg, sweep_deg, color=WHITE, width=1)": null, "pixel(x, y, color=WHITE)": null,
+            "clear(color=BLACK)": null, "show()": null,
+            "scroll(text, delay_ms=80, color=None)": null
+        }
+    };
+    // Constants and properties of the function classes (name: type).
+    const steamiAttributes = {
+        Gesture: { NONE: "str", LEFT: "str", RIGHT: "str", UP: "str", DOWN: "str", NEAR: "str", FAR: "str" },
+        Screen: {
+            CHAR_W: "int", CHAR_H: "int", width: "int", height: "int", center: "tuple", radius: "int",
+            max_chars: "int", k: "int"
+        }
+    };
+    // Classes of constants (steami.const), whose values are texts.
+    const steamiConstants = {
+        Release: ["UNKNOWN", "V1A", "V1B", "V1C", "V1AB"],
+        Chip: [
+            "BME280", "WSEN_HIDS", "WSEN_PADS", "APDS9960", "VL53L1X", "ISM330DL", "LIS2MDL", "BQ27441",
+            "MCP23009E", "SSD1327", "GC9A01", "IMP34DT05", "DAPLINK"
+        ],
+        Function: [
+            "TEMPERATURE", "HUMIDITY", "PRESSURE", "DISTANCE", "ACCELEROMETER", "GYROSCOPE", "MAGNETOMETER",
+            "COMPASS", "LIGHT", "PROXIMITY", "COLOR", "GESTURE", "BATTERY", "BUTTONS", "PADS", "USB_FILE",
+            "SCREEN", "MICROPHONE"
+        ],
+        Status: ["OK", "NOT_STARTED", "NOT_RESPONDING", "NOT_ON_THIS_BOARD", "UNKNOWN_BOARD", "NO_MEMORY"],
+        Origin: ["NONE", "FORCED", "CONFIG", "PROBE"]
+    };
+    // The shared board instance Steami (steami.board._Board).
+    const boardMethods = {
+        "begin(release=None)": "str", "end()": null, "release()": "str", "release_name()": "str",
+        "origin()": "str", "revision()": "int", "is_prototype()": "bool", "schematic_index()": "int",
+        "is_v1c()": "bool", "is_v1ab()": "bool", "has(function)": "bool", "print_info()": null,
+        "set_logger(fn)": null, "last_error()": "str", "report(who, code, detail)": null,
+        "i2c()": "I2C@machine", "config()": null, "claim(chip)": "str", "calibrated(chip)": "bool",
+        "calibrate(chip)": "bool", "display()": null, "bme280()": null, "wsen_hids()": null,
+        "wsen_pads()": null, "apds9960()": null, "vl53l1x()": null, "ism330dl()": null, "lis2mdl()": null,
+        "bq27441()": null, "mcp23009e()": null, "daplink_bridge()": null, "daplink_flash()": null,
+        "imp34dt05()": null
+    };
+
+    tree.steami = [
+        fn("tone(frequency, duration_ms=0)", null),
+        fn("no_tone()", null),
+        fn("key_from_text(text)", "tuple"),
+        { value: "Steami", meta: "steami", returns: "Steami" },
+        ...["P24", "P25", "P28", "P29"].map((pad) => attr("PAD_" + pad, "int")),
+        ...cls("Vector(x, y, z)", "steami"),
+        ...cls("Led()", "steami")
+    ];
+    typeTree.Steami = Object.entries(boardMethods).map(([signature, returns]) => fn(signature, returns));
+    typeTree.Vector = ["x", "y", "z"].map((name) => attr(name, "float", "property"));
+    typeTree.Led = [
+        ...["RED", "GREEN", "BLUE"].map((name) => attr(name, "str")),
+        fn("on(color)", null), fn("off(color=None)", null), fn("toggle(color)", null)
+    ];
+    for (const [constructor, methods] of Object.entries(steamiFunctions)) {
+        const name = constructor.slice(0, constructor.indexOf("("));
+        tree.steami.push(...cls(constructor, "steami"));
+        typeTree[name] = [
+            ...Object.entries(steamiAttributes[name] || {}).map(([value, returns]) => attr(value, returns)),
+            ...Object.entries({ ...handleMethods, ...methods }).map(([signature, returns]) => fn(signature, returns))
+        ];
+    }
+    for (const [name, values] of Object.entries(steamiConstants)) {
+        // No constructor entry: "returns" lets the editor complete "Release.".
+        tree.steami.push({ value: name, meta: "steami", kind: "class", returns: name });
+        typeTree[name] = values.map((value) => attr(value, "str"));
+    }
 
     return { tree, typeTree, decorators };
 };

@@ -226,7 +226,7 @@ Blockly.Python['call_expression'] = function (block) {
 
 Blockly.Python['call_expression_editable'] = function (block) {
 	var text_name = block.getFieldValue('NAME');
-	var value_chain = Blockly.Python.valueToCode(block, 'chain', Blockly.Python.ORDER_NONE);
+	var value_chain = block.getInput('chain') ? Blockly.Python.valueToCode(block, 'chain', Blockly.Python.ORDER_NONE) : '';
 	var codeArr = new Array(block.itemCount_);
 	for (var n = 0; n < block.itemCount_; n++) {
 		codeArr[n] = Blockly.Python.valueToCode(block, 'items' + n, Blockly.Python.ORDER_NONE) || 'None';
@@ -241,7 +241,7 @@ Blockly.Python['call_expression_editable'] = function (block) {
 
 Blockly.Python['call_expression_editable_return'] = function (block) {
 	var text_name = block.getFieldValue('NAME');
-	var value_chain = Blockly.Python.valueToCode(block, 'chain', Blockly.Python.ORDER_NONE);
+	var value_chain = block.getInput('chain') ? Blockly.Python.valueToCode(block, 'chain', Blockly.Python.ORDER_NONE) : '';
 	var codeArr = new Array(block.itemCount_); // block.itemCount_);
 	for (var n = 0; n < block.itemCount_; n++) {
 		codeArr[n] = Blockly.Python.valueToCode(block, 'items' + n, Blockly.Python.ORDER_NONE) || 'None';

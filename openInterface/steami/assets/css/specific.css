@@ -2,16 +2,54 @@
 @import url('/openInterface/interfaces/assets/css/simulator-robot.css');
 
 #board-viewer {
-	height: 294px;
+	height: 320px;
 }
 
 .canvas-steami-screen {
-	width: 128px;
-	height: 128px;
+	border-radius: 50%;
+	width: var(--steami-screen-size, 141px);
+	height: var(--steami-screen-size, 141px);
 	position: absolute;
-	top: 44px;
-	left: 86.5px;
+	top: var(--steami-screen-top, 46px);
+	left: var(--steami-screen-center, 50%);
+	transform: translateX(-50%);
 	z-index: 100;
+	pointer-events: none;
+}
+
+.steami-release-control {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	margin: 0.25rem auto;
+}
+
+.steami-release-control select {
+	width: auto;
+}
+
+.steami-optics-unavailable {
+	display: none;
+}
+
+#simulator[data-steami-release="V1c"] [id^="steami-optical-"] .steami-optics-unavailable {
+	display: block;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+	padding: 0.125rem 0.25rem;
+	background: var(--bg-1);
+	color: var(--vitta-red);
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-align: center;
+}
+
+#simulator[data-steami-release="V1c"] [id^="steami-optical-"] .module-value span {
+	visibility: hidden;
 }
 
 .stm32-led1 {

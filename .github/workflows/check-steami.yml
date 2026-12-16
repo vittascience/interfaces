@@ -1,0 +1,176 @@
+name: Check STeaMi
+
+on:
+  pull_request:
+    paths:
+      - "steami/**"
+      - "openInterface/steami/**"
+      - "openInterface/interfaces/**"
+      - "openInterface/wb55/**"
+      - "public/content/lang/**"
+      - ".github/scripts/check-steami.py"
+      - ".github/scripts/check-steami-autocomplete.py"
+      - ".github/scripts/extract-steami-blocks.sh"
+      - ".github/scripts/py2vitta.py"
+      - ".github/scripts/render-blocks.mjs"
+      - ".github/scripts/fixtures/**"
+      - ".github/scripts/test_py2vitta_normalize.py"
+      - ".github/scripts/test_caesar_helpers.py"
+      - ".github/scripts/test-steami-code2blocks.mjs"
+      - ".github/scripts/test-steami-simulator.mjs"
+      - ".github/scripts/test-blocks-to-python.mjs"
+      - ".github/scripts/with-steami-browser.sh"
+      - ".github/workflows/check-steami.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  steami:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: interfaces
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+
+      - name: Check both STeaMi entry points and source files
+        working-directory: interfaces
+        run: python3 .github/scripts/check-steami.py
+
+      - name: Test firmware selection, WebUSB, connection flows and REPL upload with mocks
+        working-directory: interfaces
+        run: |
+          node --test \
+            openInterface/steami/assets/js/serial/SteamiFirmwareVersion.test.js \
+            openInterface/steami/assets/js/serial/SteamiUsbFlasher.test.js \
+            openInterface/steami/assets/js/serial/SteamiInterfaceConnection.test.js \
+            openInterface/interfaces/assets/js/serial/micropython/MicropythonRepl.test.js
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: steamicc/micropython-steami-lib
+          ref: 65f118583cbc3da54d7324e4574aa0aa3143d90c # lib v0.71.0 (the bundled firmware, UsbFile.is_empty)
+          path: validator
+          persist-credentials: false
+
+      - name: Install validator dependencies
+        working-directory: validator
+        run: python3 -m pip install --no-cache-dir -e ".[test]"
+
+      - name: Generate Blockly programs in Chrome
+        id: extract
+        run: |
+          bash interfaces/.github/scripts/extract-steami-blocks.sh interfaces validator \
+            > "$RUNNER_TEMP/vittascience-steami-blocks.json"
+          cp "$RUNNER_TEMP/vittascience-steami-blocks.json" validator/tests/golden/
+
+      - name: Run generated programs against V1a, V1b and V1c mocks
+        working-directory: validator
+        run: python3 -m pytest -q tests/test_vittascience_blocks_mock.py
+
+      - name: Upload the generated Python fixture
+        if: always() && steps.extract.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: vittascience-steami-blocks
+          path: ${{ runner.temp }}/vittascience-steami-blocks.json
+
+      - name: Test Python-to-blocks translation of synthetic programs and library examples
+        run: |
+          bash interfaces/.github/scripts/with-steami-browser.sh interfaces \
+            node interfaces/.github/scripts/test-steami-code2blocks.mjs validator
+
+      - name: Test the py2vitta normalizer
+        working-directory: interfaces
+        run: python3 .github/scripts/test_py2vitta_normalize.py
+
+      - name: Test that the STeaMi Caesar cipher helpers give what the common helpers give
+        working-directory: interfaces
+        run: python3 -I .github/scripts/test_caesar_helpers.py
+
+      - name: Convert library examples into Vittascience projects with py2vitta
+        working-directory: interfaces
+        # No --require-equal yet: these upstream examples are not written the way
+        # the blocks regenerate them (import order, variable names), so the
+        # report only records `equal` for them.
+        run: |
+          python3 -B .github/scripts/py2vitta.py --strict \
+            --report "$RUNNER_TEMP/py2vitta-report.json" \
+            --out-dir "$RUNNER_TEMP/py2vitta-projects" \
+            ../validator/lib/steami/examples/temperature.py \
+            ../validator/lib/steami/examples/distance.py \
+            ../validator/lib/steami/examples/led.py
+
+      - name: Check that py2vitta regenerates the fixture programs exactly, byte for byte
+        working-directory: interfaces
+        run: |
+          for run in 1 2; do
+            python3 -B .github/scripts/py2vitta.py --strict --require-equal \
+              --out-dir "$RUNNER_TEMP/py2vitta-equal-$run" \
+              .github/scripts/fixtures/py2vitta-equal/*.py
+            python3 -B .github/scripts/py2vitta.py --strict \
+              --out-dir "$RUNNER_TEMP/py2vitta-stable-$run" \
+              .github/scripts/fixtures/py2vitta-stable/*.py
+          done
+          diff -r "$RUNNER_TEMP/py2vitta-equal-1" "$RUNNER_TEMP/py2vitta-equal-2"
+          diff -r "$RUNNER_TEMP/py2vitta-stable-1" "$RUNNER_TEMP/py2vitta-stable-2"
+
+      - name: Render the fixture projects as SVG and check that two renders are identical
+        working-directory: interfaces
+        run: |
+          for run in 1 2; do
+            for kind in equal stable; do
+              mkdir -p "$RUNNER_TEMP/render-$kind-projects"
+              python3 -B .github/scripts/py2vitta.py --strict \
+                --out-dir "$RUNNER_TEMP/render-$kind-projects" \
+                .github/scripts/fixtures/py2vitta-$kind/*.py
+              bash .github/scripts/with-steami-browser.sh . \
+                node .github/scripts/render-blocks.mjs \
+                --out-dir "$RUNNER_TEMP/render-$kind-$run" \
+                "$RUNNER_TEMP/render-$kind-projects"/*_vitta.py
+            done
+          done
+          diff -r "$RUNNER_TEMP/render-equal-1" "$RUNNER_TEMP/render-equal-2"
+          diff -r "$RUNNER_TEMP/render-stable-1" "$RUNNER_TEMP/render-stable-2"
+
+      - name: Upload the converted Vittascience projects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: py2vitta-projects
+          path: ${{ runner.temp }}/py2vitta-projects
+          if-no-files-found: ignore
+
+      - name: Test the simulator through the interface
+        run: |
+          bash interfaces/.github/scripts/with-steami-browser.sh interfaces \
+            node interfaces/.github/scripts/test-steami-simulator.mjs "$RUNNER_TEMP/steami-e2e-report"
+
+      - name: Test that editing the blocks updates the Python editor, with or without a project manager
+        run: |
+          bash interfaces/.github/scripts/with-steami-browser.sh interfaces \
+            node interfaces/.github/scripts/test-blocks-to-python.mjs --checkout
+
+      - name: Upload the simulator report and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: steami-simulator-e2e
+          path: ${{ runner.temp }}/steami-e2e-report
+          if-no-files-found: ignore
+
+      - name: Check the autocompletion tree against the library API
+        working-directory: interfaces
+        run: python3 .github/scripts/check-steami-autocomplete.py ../validator

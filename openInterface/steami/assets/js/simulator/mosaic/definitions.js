@@ -1,6 +1,48 @@
 Simulator.Mosaic.BOARD_HEADER =
     `<object id="board-viewer" type="image/svg+xml" role="img" aria-labelledby="title-board"></object>
-<canvas class="canvas-steami-screen" width='128' height='128'></canvas>`;
+<canvas class="canvas-steami-screen" width="128" height="128"></canvas>`;
+
+const steamiReleaseControl = `<label class="steami-release-control">
+    <span id="steami-release-label">STeaMi</span>
+    <select id="steami-simulator-release" class="form-select form-select-sm">
+        <option>V1a</option><option>V1b</option><option>V1c</option>
+    </select>
+</label>`;
+
+Simulator.Mosaic.steamiRelease = "V1c";
+Simulator.Mosaic.steamiGestures = ["NONE", "LEFT", "RIGHT", "UP", "DOWN", "NEAR", "FAR"];
+Simulator.Mosaic.pendingSteamiGesture = "NONE";
+Simulator.Mosaic.updateSteamiRelease = function (release) {
+    if (release !== this.steamiRelease) this.pendingSteamiGesture = "NONE";
+    this.steamiRelease = release;
+    document.getElementById("simulator").dataset.steamiRelease = release;
+    setSteamiOpticsAvailability();
+};
+
+function steamiOpticsUnavailableText() {
+    return Blockly.Msg.STEAMI_SIMULATOR_OPTICS_UNAVAILABLE
+        || (i18next.language?.startsWith("fr")
+            ? "Capteur absent sur cette révision"
+            : "Sensor unavailable on this revision");
+}
+
+function setSteamiOpticsAvailability() {
+    const unavailable = Simulator.Mosaic.steamiRelease === "V1c";
+    $("[id^='steami-optical-'] .ui-slider").each(function () {
+        $(this).slider("option", "disabled", unavailable);
+        const handle = this.querySelector(".ui-slider-handle");
+        if (handle) {
+            handle.tabIndex = unavailable ? -1 : 0;
+            handle.setAttribute("aria-disabled", String(unavailable));
+        }
+    });
+}
+
+Simulator.Mosaic.takeSteamiGesture = function () {
+    const gesture = this.pendingSteamiGesture;
+    this.pendingSteamiGesture = "NONE";
+    return this.steamiRelease === "V1c" ? "NONE" : gesture;
+};
 
 Simulator.Mosaic.pin_regex = /P[0-9]{1,2}/;
 
@@ -13,21 +55,28 @@ Simulator.Mosaic.getPinDef = (pin, mod) => {
 
 Simulator.Mosaic.externalLibraries = {
     // python common libraries
+    'src/lib/_framebuf_accel.js': Simulator.PATH_LIB + 'steami/framebuf_accel.js',
     'src/lib/framebuf.py': Simulator.PATH_LIB_COMMON + 'micropython/framebuf.py',
     // js common libraries
-    'src/lib/os.js': Simulator.PATH_LIB_COMMON + 'micropython/os.js',
-    'src/lib/uos.js': Simulator.PATH_LIB_COMMON + 'micropython/os.js',
+    'src/builtin/sys.js': Simulator.PATH_LIB + 'steami/sys.js',
+    'src/lib/os.js': Simulator.PATH_LIB + 'steami/os.js',
+    'src/lib/uos.js': Simulator.PATH_LIB + 'steami/os.js',
+    'src/lib/_steami_os_base.js': Simulator.PATH_LIB_COMMON + 'micropython/os.js',
     'src/lib/time.js': Simulator.PATH_LIB_COMMON + 'micropython/time.js',
     'src/lib/utime.js': Simulator.PATH_LIB_COMMON + 'micropython/time.js',
     'src/lib/neopixel.js': Simulator.PATH_LIB_COMMON + 'micropython/neopixel.js',
-    'src/lib/gc.js': Simulator.PATH_LIB_COMMON + 'micropython/gc.js',
+    'src/lib/gc.py': Simulator.PATH_LIB + 'steami/gc.py',
+    'src/lib/stm.py': Simulator.PATH_LIB + 'steami/stm.py',
     'src/lib/onewire.js': Simulator.PATH_LIB_COMMON + 'micropython/onewire.js',
     'src/lib/dht.js': Simulator.PATH_LIB_COMMON + 'stm32/micropython/dht.js',
     // js specific board libraries
-    'src/lib/machine.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'micropython/machine.js',
-    'src/lib/pyb.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'micropython/pyb.js',
-    'src/lib/bluetooth.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'micropython/bluetooth.js',
-    'src/lib/ubluetooth.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'micropython/bluetooth.js',
+    'src/lib/_steami_gpio.js': Simulator.PATH_LIB + 'steami/gpio.js',
+    'src/lib/machine.py': Simulator.PATH_LIB + 'steami/machine.py',
+    'src/lib/machine_stm32.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'micropython/machine.js',
+    'src/lib/pyb.py': Simulator.PATH_LIB + 'steami/pyb.py',
+    'src/lib/pyb_stm32.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'micropython/pyb.js',
+    'src/lib/bluetooth.js': Simulator.PATH_LIB + 'steami/bluetooth.js',
+    'src/lib/ubluetooth.js': Simulator.PATH_LIB + 'steami/bluetooth.js',
     'src/lib/stm32_ble_uart.js': Simulator.PATH_LIB.replace('steami', 'wb55') + 'bluetooth/stm32_ble_uart.js',
     'src/lib/dht.js': Simulator.PATH_LIB_COMMON + 'stm32/micropython/dht.js',
     'src/lib/stm32_donutbot.js': Simulator.PATH_LIB + 'donutbot/stm32_donutbot.js',
@@ -37,7 +86,8 @@ Simulator.Mosaic.externalLibraries = {
     'src/lib/stm32_vl53l0x.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_vl53l0x.js',
     'src/lib/stm32_dht.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_dht.js',
     'src/lib/stm32_sgp30.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_sgp30.js',
-    'src/lib/stm32_scd30.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_scd30.js',
+    'src/lib/_steami_scd30_base.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_scd30.js',
+    'src/lib/stm32_scd30.py': Simulator.PATH_LIB + 'steami/stm32_scd30.py',
     'src/lib/stm32_hm330x.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_hm330x.js',
     'src/lib/stm32_bmp280.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_bmp280.js',
     'src/lib/stm32_gas.js': Simulator.PATH_LIB_COMMON + 'stm32/grove/stm32_gas.js',
@@ -56,60 +106,86 @@ Simulator.Mosaic.externalLibraries = {
     'src/lib/stm32_ir_receiver.js': Simulator.PATH_LIB_COMMON + 'stm32/infrared/stm32_ir_receiver.js',
     'src/lib/stm32_nec.js': Simulator.PATH_LIB_COMMON + 'stm32/infrared/stm32_nec.js',
     // js steami libraries
+    'src/lib/array.js': Simulator.PATH_LIB + 'steami/array.js',
+    'src/lib/bq27441.py': Simulator.PATH_LIB + 'steami/bq27441.py',
+    'src/lib/im34dt05.py': Simulator.PATH_LIB + 'steami/im34dt05.py',
+    'src/lib/gc9a01.py': Simulator.PATH_LIB + 'steami/gc9a01.py',
+    'src/lib/ism330dl.py': Simulator.PATH_LIB + 'steami/ism330dl.py',
+    'src/lib/urandom.js': Simulator.PATH_LIB + 'steami/urandom.js',
+    'src/lib/micropython.py': Simulator.PATH_LIB + 'steami/micropython.py',
+    'src/lib/_steami_config_json.js': Simulator.PATH_LIB + 'steami/steami_config_json.js',
+    'src/lib/steami_config.py': Simulator.PATH_LIB + 'steami/steami_config.py',
+    'src/lib/steami.js': Simulator.PATH_LIB + 'steami/steami.js',
+    'src/lib/steami_screen/__init__.py': Simulator.PATH_LIB + 'steami/steami_screen/__init__.py',
+    'src/lib/steami_screen/const.py': Simulator.PATH_LIB + 'steami/steami_screen/const.py',
+    'src/lib/steami_screen/colors.py': Simulator.PATH_LIB + 'steami/steami_screen/colors.py',
+    'src/lib/steami_screen/device.py': Simulator.PATH_LIB + 'steami/steami_screen/device.py',
+    'src/lib/steami_screen/gc9a01.py': Simulator.PATH_LIB + 'steami/steami_screen/gc9a01.py',
+    'src/lib/steami_screen/ssd1327.py': Simulator.PATH_LIB + 'steami/steami_screen/ssd1327.py',
     'src/lib/ssd1327.js': Simulator.PATH_LIB + 'steami/ssd1327.js',
-    'src/lib/hts221.js': Simulator.PATH_LIB + 'steami/HTS221.js',
+    'src/lib/daplink_bridge/__init__.py': Simulator.PATH_LIB + 'steami/daplink_bridge/__init__.py',
+    'src/lib/daplink_bridge/const.py': Simulator.PATH_LIB + 'steami/daplink_bridge/const.py',
+    'src/lib/daplink_flash.py': Simulator.PATH_LIB + 'steami/daplink_flash.py',
+    'src/lib/bme280/__init__.py': Simulator.PATH_LIB + 'steami/bme280/__init__.py',
+    'src/lib/bme280/const.py': Simulator.PATH_LIB + 'steami/bme280/const.py',
+    'src/lib/bme280/exceptions.py': Simulator.PATH_LIB + 'steami/bme280/exceptions.py',
+    'src/lib/wsen_hids.py': Simulator.PATH_LIB + 'steami/wsen_hids.py',
+    'src/lib/wsen_pads/__init__.py': Simulator.PATH_LIB + 'steami/wsen_pads/__init__.py',
+    'src/lib/wsen_pads/const.py': Simulator.PATH_LIB + 'steami/wsen_pads/const.py',
+    'src/lib/wsen_pads/exceptions.py': Simulator.PATH_LIB + 'steami/wsen_pads/exceptions.py',
+    'src/lib/lis2mdl/__init__.py': Simulator.PATH_LIB + 'steami/lis2mdl/__init__.py',
+    'src/lib/lis2mdl/device.py': Simulator.PATH_LIB + 'steami/lis2mdl/device.py',
     'src/lib/vl53l1x.js': Simulator.PATH_LIB + 'steami/vl53l1x.js',
-    'src/lib/bq27441.js': Simulator.PATH_LIB + 'steami/bq27441.js',
-    'src/lib/wsen_hids.js': Simulator.PATH_LIB + 'steami/wsen_hids.js',
-    'src/lib/wsen_pads.js': Simulator.PATH_LIB + 'steami/wsen_pads.js',
-    'src/lib/lis2mdl.js': Simulator.PATH_LIB + 'steami/lis2mdl.js',
-    'src/lib/ism330dl.js': Simulator.PATH_LIB + 'steami/ism330dl.js',
     'src/lib/mcp23009e/__init__.js': Simulator.PATH_LIB + 'steami/mcp23009e/__init__.js',
+    'src/lib/mcp23009e/pin.py': Simulator.PATH_LIB + 'steami/mcp23009e/pin.py',
     'src/lib/mcp23009e/const/__init__.js': Simulator.PATH_LIB + 'steami/mcp23009e/const/__init__.js',
     'src/lib/apds9960/__init__.js': Simulator.PATH_LIB + 'steami/apds9960/__init__.js',
     'src/lib/apds9960/const/__init__.js': Simulator.PATH_LIB + 'steami/apds9960/const/__init__.js',
 };
 
 Simulator.Mosaic.addSpecificInitializations = async function () {
+    if (!document.getElementById("steami-simulator-release")) {
+        document.getElementById("board-container")?.insertAdjacentHTML("afterend", steamiReleaseControl);
+    }
+    const selector = document.getElementById("steami-simulator-release");
+    if (selector) {
+        selector.value = Simulator.Mosaic.steamiRelease;
+        document.getElementById("steami-release-label").textContent =
+            Blockly.Msg.STEAMI_SIMULATOR_BOARD_REVISION
+            || (i18next.language?.startsWith("fr") ? "Révision de la carte STeaMi" : "STeaMi board revision");
+        selector.onchange = () => Simulator.Mosaic.updateSteamiRelease(selector.value);
+    }
+    Simulator.Mosaic.updateSteamiRelease(Simulator.Mosaic.steamiRelease);
     await Simulator.waitBoardViewer();
-    const board = document.getElementById("board-viewer").contentDocument;
-    if (board !== null) {
-        const up = 'translate(0px, -3px)',
-            down = 'translate(0px, 0px)';
-
-        const playButtonAnimation = function (id, animation) {
-            var button = board.querySelector("#" + id);
-            if (button !== null) {
-                button.style.transform = animation;
+    const board = document.getElementById("board-viewer")?.contentDocument;
+    if (!board) return;
+    for (const button of board.querySelectorAll("[data-button]")) {
+        const name = button.dataset.button;
+        const setPressed = (pressed) => {
+            button.classList.toggle("is-pressed", pressed);
+            const slider = document.getElementById(`steami-${name}-button_slider`);
+            if (slider?.classList.contains("ui-slider")) {
+                $(slider).slider("value", pressed ? 1 : 0);
             }
         };
-        const buttons_id = ['a', 'b', 'menu'];
-        for (const id of buttons_id) {
-            let button = board.querySelector("#button-" + id);
-            if (button != null) {
-                button.addEventListener("mousedown", function () {
-                    playButtonAnimation('ellipse_top-' + id, down);
-                    $('#steami-' + id + '-button_slider').slider('value', 1);
-                });
-                button.addEventListener("mouseup", function () {
-                    playButtonAnimation('ellipse_top-' + id, up);
-                    $('#steami-' + id + '-button_slider').slider('value', 0);
-                });
-                button.addEventListener("touchstart", function () {
-                    playButtonAnimation('ellipse_top-' + id, down);
-                    $('#steami-' + id + '-button_slider').slider('value', 1);
-                });
-                button.addEventListener("touchend", function () {
-                    playButtonAnimation('ellipse_top-' + id, up);
-                    $('#steami-' + id + '-button_slider').slider('value', 0);
-                });
-            }
-        }
-
+        button.onpointerdown = (event) => {
+            if (event.button !== 0) return;
+            if (event.isTrusted) button.setPointerCapture(event.pointerId);
+            setPressed(true);
+        };
+        button.onpointerup = button.onpointercancel = button.onlostpointercapture = () => setPressed(false);
     }
 };
 
 Simulator.Mosaic.addSpecificSkulptFunctions = function () {
+    if (!Sk.builtins.KeyboardInterrupt) {
+        Sk.builtins.KeyboardInterrupt = Sk.abstr.buildNativeClass("KeyboardInterrupt", {
+            constructor: function KeyboardInterrupt(...args) {
+                Sk.builtin.BaseException.apply(this, args);
+            },
+            base: Sk.builtin.BaseException
+        });
+    }
 
     // ultrasonic
 
@@ -215,13 +291,13 @@ Simulator.Mosaic.addSpecificSkulptFunctions = function () {
 // STM32
 Simulator.Mosaic.groveRegex = {
     // digital readers
-    "read-digital": /(pyb.|machine.|)Pin\(\'(P[0-9]{1,2})\',( |)(pyb.|machine.|)Pin.IN(?!, id=.*)(,|\))/gi,
+    "read-digital": /(?:pyb\.|machine\.)?Pin\(\s*["']P[0-9]{1,2}["']\s*,\s*(?:(?:pyb|machine)\.)?Pin\.IN\b(?!, id=.*)/gi,
     // analog readers
-    "read-analog": /(pyb.|)ADC\(\'(A[0-9]{1,2})\'\)/gi,
+    "read-analog": /(?:(?:machine|pyb)\.)?ADC\(\s*(?:(?:machine\.)?Pin\(\s*)?["']P[0-9]{1,2}["']/gi,
     // digital writers
-    "write-digital": /(pyb.|machine.|)Pin\(\'(P[0-9]{1,2})\',( |)(pyb.|machine.|)Pin.OUT(?!, id=.*)(,|\))/gi,
+    "write-digital": /(?:pyb\.|machine\.)?Pin\(\s*["']P[0-9]{1,2}["']\s*,\s*(?:(?:pyb|machine)\.)?Pin\.OUT\b(?!, id=.*)/gi,
     // pwm
-    "pwm": /(pyb.|machine.|)Pin\(\'(P[0-9]{1,2})\',( |)(pyb.|machine.|)Pin.OUT_PP(,|\))/gi,
+    "pwm": /(?:(?:machine\.)?PWM\(\s*(?:machine\.)?Pin\(\s*["']P[0-9]{1,2}["']|(?:pyb\.|machine\.)?Pin\(\s*["']P[0-9]{1,2}["']\s*,\s*(?:(?:pyb|machine)\.)?Pin\.OUT_PP\b)/gi,
     // I2C modules
     "lcdGrove": /(.|)LCD1602\(/gi,
     "oled": /(.|)SSD1306_I2C\(./gi,
@@ -248,39 +324,169 @@ Simulator.Mosaic.groveRegex = {
 };
 
 
+const steamiAnalogInputs = {
+    "steami-battery-percent": {
+        regex: /\b(?:Battery|BQ27441)\s*\(|\.bq27441\s*\(/, title: () => i18next.t("code.simulator.modules.batteryLevel"),
+        unit: "%", min: 0, max: 100, value: 75, step: 1
+    },
+    "steami-battery-voltage": {
+        regex: /\b(?:Battery|BQ27441)\s*\(|\.bq27441\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_BATTERY_VOLTAGE,
+        unit: "V", min: 3, max: 4.3, value: 3.8, step: 0.01
+    },
+    "steami-battery-current": {
+        regex: /\b(?:Battery|BQ27441)\s*\(|\.bq27441\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_BATTERY_CURRENT,
+        unit: "mA", min: -500, max: 500, value: -80, step: 1
+    },
+    "steami-battery-capacity": {
+        regex: /\.(?:capacity|capacity_remaining|minutes_left)\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_BATTERY_CAPACITY,
+        unit: "mAh", min: 0, max: 2000, value: 750, step: 1
+    },
+    "steami-battery-full-capacity": {
+        regex: /\.(?:full_capacity|capacity_full)\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_BATTERY_FULL_CAPACITY,
+        unit: "mAh", min: 0, max: 2000, value: 1000, step: 1
+    },
+    "steami-battery-health": {
+        regex: /\.(?:health|state_of_health)\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_BATTERY_HEALTH,
+        unit: "%", min: 0, max: 100, value: 95, step: 1
+    },
+    "steami-battery-temperature": {
+        regex: /\b(?:Battery|BQ27441)\s*\(|\.bq27441\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_BATTERY_TEMPERATURE,
+        unit: "°C", min: -20, max: 70, value: 24, step: 0.1
+    },
+    "steami-microphone-level": {
+        regex: /\b(?:Microphone|IMP34DT05)\s*\(|\.imp34dt05\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_MICROPHONELEVEL_TITLE,
+        unit: "dB SPL", min: 30, max: 100, value: 55, step: 1, microphone: true
+    },
+    "steami-microphone-frequency": {
+        regex: /\b(?:Microphone|IMP34DT05)\s*\(|\.imp34dt05\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_MICROPHONEFREQUENCY_TITLE,
+        unit: "Hz", min: 30, max: 8000, value: 440, step: 1, microphone: true
+    }
+};
+
+const steamiProximityPattern = /\bProximity\s*\(/;
+
+const steamiOptics = {
+    light: {
+        regex: /\bLight\s*\(|\.(?:ambient_light|enable_light_sensor)\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_LIGHT_TITLE,
+        min: 0, max: 65535, value: 500, picture: "Luminosité.png"
+    },
+    proximity: {
+        regex: /\.(?:enable_proximity_sensor|proximity)\s*\(/,
+        title: () => Blockly.Msg.SENSORS_STEAMI_PROXIMITY_TITLE
+            || (i18next.language?.startsWith("fr") ? "Proximité (APDS-9960)" : "Proximity (APDS-9960)"),
+        min: 0, max: 255, value: 0, picture: "Ultrason.png"
+    },
+    gesture: {
+        regex: /\bGesture\s*\(|\.(?:enable_gesture_sensor|is_gesture_available|gesture)\s*\(/, title: () => i18next.t("code.simulator.modules.gesture"),
+        min: 0, max: Simulator.Mosaic.steamiGestures.length - 1, value: 0, picture: "Capteur de gestes.png",
+        format: (value) => Simulator.Mosaic.steamiGestures[value]
+    }
+};
+for (const channel of ["red", "green", "blue"]) {
+    steamiOptics[channel] = {
+        regex: /\bColor\s*\(|\.(?:red|green|blue)_light\s*\(/, title: () => Blockly.Msg.SENSORS_STEAMI_COLOR_TITLE
+            .replace("%1", Blockly.Msg["SENSORS_STEAMI_COLOR_" + channel.toUpperCase()]),
+        min: 0, max: 65535, value: 0, picture: "feu-tricolore.png"
+    };
+}
+for (const [id, input] of Object.entries(steamiOptics)) {
+    steamiAnalogInputs["steami-optical-" + id] = {...input, unit: "", step: 1, optical: true};
+}
+
+for (const pad of ["P24", "P25", "P28", "P29"]) {
+    steamiAnalogInputs["steami-pad-" + pad.toLowerCase()] = {
+        regex: new RegExp("\\b(?:Pad\\s*\\(\\s*|MCP23009Pin\\s*\\([^,]+,\\s*)PAD_" + pad + "\\b"),
+        title: () => pad, min: 0, max: 1, value: 1, step: 1, unit: "", picture: "Bouton.png"
+    };
+}
+
+const steamiAxes = ["x", "y", "z"];
+for (const {id, label, regex, unit, min, max, step, defaults, picture} of [
+    {
+        id: "acceleration", label: "accelerometer", regex: /\b(?:Accelerometer|ISM330DL)\s*\(|\.(?:ism330dl|heading_tilt_compensated)\s*\(/,
+        unit: "g", min: -8, max: 8, step: 0.1, defaults: [0, 0, -1], picture: "Accélerateur.png"
+    },
+    {
+        id: "rotation", label: "gyroscope", regex: /\b(?:Gyroscope|ISM330DL)\s*\(|\.ism330dl\s*\(/,
+        unit: "°/s", min: -500, max: 500, step: 1, defaults: [0, 0, 0], picture: "gyroscope.png"
+    },
+    {
+        id: "magnetic-field", label: "magneticField", regex: /\b(?:Magnetometer|Compass|LIS2MDL)\s*\(|\.lis2mdl\s*\(/,
+        unit: "µT", min: -100, max: 100, step: 1, defaults: [0, 40, 0], picture: "Champ-magnetique.png"
+    }
+]) {
+    for (const [index, axis] of steamiAxes.entries()) {
+        steamiAnalogInputs["steami-" + id + "-" + axis] = {
+            regex, unit, min, max, step, value: defaults[index], picture,
+            title: () => i18next.t("code.simulator.modules." + label) + " · " + axis.toUpperCase()
+        };
+    }
+}
+
 Simulator.Mosaic.specific = {
 
-    extractPin: {
-        'read-digital': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, ""),
-        'write-digital': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, ""),
-        'pwm': (str) => str.split(',')[0].split('Pin(')[1].replace(/'/gi, "")
+    extractPin: Object.fromEntries(["read-digital", "write-digital", "read-analog", "pwm"].map(
+        kind => [kind, code => code.match(/["'](P[0-9]{1,2})["']/i)?.[1].toUpperCase()]
+    )),
+
+    setLed: function (state, name) {
+        const board = document.getElementById("board-viewer")?.contentDocument;
+        for (const led of board?.querySelectorAll(`[data-led="${name}"]`) || []) {
+            led.classList.toggle("is-lit", Boolean(state));
+        }
     },
 
-    setLed: function (state, selector, specificClass) {
-        const board = document.getElementById("board-viewer").contentDocument;
-        if (board != null) {
-            let led = board.querySelector("#" + selector + " path"),
-                border = board.querySelector("#" + selector + " rect");
-            if (led != null && border != null) {
-                if (state) {
-                    led.classList.add(specificClass);
-                    border.classList.add(specificClass);
-                } else {
-                    led.classList.remove(specificClass);
-                    border.classList.remove(specificClass);
-                }
-            }
+    getSteamiAnalogInput: function (id) {
+        return document.getElementById(id) ? Number(Simulator.getSliderValue(id)) : steamiAnalogInputs[id].value;
+    },
+
+    onStop: function () {
+        Simulator.Mosaic.pendingSteamiGesture = "NONE";
+        this.stopSteamiTone?.();
+        this.stopSteamiRadio?.();
+        this.stopSteamiGpio?.();
+        this.restoreSteamiBuiltins?.();
+        // The sliders outlive the run: callbacks of a stopped program must not fire in the next one.
+        $(".ui-slider").off(".steamiExpander .steamiButtons");
+        // Each run starts from an empty /flash and DAPLink file, as after flashing the board.
+        Simulator.fileStorage = {};
+        delete Simulator.Mosaic.steamiUsbFile;
+        const board = document.getElementById("board-viewer")?.contentDocument;
+        for (const led of board?.querySelectorAll("[data-led].is-lit") || []) {
+            led.classList.remove("is-lit");
         }
     },
 
     createSliders: function () {
-        // Grove sliders
-        $('#vl53l0x_slider,' +
-            '#vl53l1x_slider').slider({
-                min: 50,
-                max: 8200,
-                value: 500
+        for (const [id, {min, max, value, step}] of Object.entries(steamiAnalogInputs)) {
+            $("#" + id + "_slider").slider({min, max, value, step});
+        }
+        setSteamiOpticsAvailability();
+        $("#steami-optical-gesture_slider")
+            .off("slidechange.steamiGesture")
+            .on("slidechange.steamiGesture", (_, ui) => {
+                if (Simulator.Mosaic.steamiRelease !== "V1c") {
+                    Simulator.Mosaic.pendingSteamiGesture = Simulator.Mosaic.steamiGestures[ui.value];
+                }
             });
+        // Grove sliders
+        $('#vl53l0x_slider').slider({
+            min: 50,
+            max: 8200,
+            value: 500
+        });
+        $('#vl53l1x_slider').slider({
+            // 0 is "no target": the driver gives 0, steami.Distance -1.
+            min: 0,
+            max: 2500,
+            value: 500
+        });
+        $('#steami-pressure_slider').slider({
+            min: 300,
+            max: 1100,
+            value: 1013.25,
+            step: 0.25
+        });
         $('#colorSensor_slider_r,' +
             '#colorSensor_slider_g,' +
             '#colorSensor_slider_b').slider({
@@ -313,20 +519,6 @@ Simulator.Mosaic.specific = {
             value: 50,
             step: 0.01
         });
-
-        $('#apds9960-light_slider').slider({ min: 0, max: 1000, value: 100 });
-        // other sensors of the board
-        const range = (selector, min, max, value, step = 1) => $(selector).slider({ min, max, value, step });
-        range('#bq27441_slider_soc', 0, 100, 80);
-        range('#bq27441_slider_v', 3000, 4200, 3900);
-        range('#bq27441_slider_i', -1000, 1000, 0);
-        range('#wsen-hids_slider_hum', 0, 100, 50, 0.1);
-        range('#wsen-hids_slider_temp, #wsen-pads_slider_temp, #lis2mdl-temp_slider, #ism330dl-temp_slider', -40, 85, 20, 0.1);
-        range('#wsen-pads_slider_p', 260, 1260, 1013, 0.1);
-        range('#lis2mdl_slider_x, #lis2mdl_slider_y, #lis2mdl_slider_z', -100, 100, 0, 0.1);
-        range('#ism330dl-acc_slider_x, #ism330dl-acc_slider_y, #ism330dl-acc_slider_z', -2, 2, 0, 0.01);
-        range('#ism330dl-gyro_slider_x, #ism330dl-gyro_slider_y, #ism330dl-gyro_slider_z', -250, 250, 0);
-        $('#apds9960-proximity_slider').slider({ min: 0, max: 255, value: 0 });
     },
 
     calculs: {
@@ -334,18 +526,17 @@ Simulator.Mosaic.specific = {
             return (duty / PWM_MAX_DUTY * 100 - 3) * 180 / (12.5 - 3) - 90;
         },
         getServoSpeed(duty) {
-            const GAP = -10;
             if (duty == 0) {
                 return 0;
             }
-            return 100 * ((duty / PWM_MAX_DUTY * 100 - 3) * 2 / (12.5 - 3) - 2 + GAP / 90);
+            return (duty / PWM_MAX_DUTY * 100 - 7.5) * 40;
         }
     },
 
     definitions: [
         // STM32 modules
         {
-            regex: /LED\(3\)/gi,
+            regex: /LED\(3\)|\bPin\(\s*["']LED_BLUE["']|\bLed\s*\(/,
             id: "stm32-led1",
             get title() { return i18next.t('code.simulator.modules.ledBlue') },
             pin: 'STeaMi',
@@ -355,11 +546,11 @@ Simulator.Mosaic.specific = {
             pictureAnimation: "LED-animation.png",
             animate: function (Animator) {
                 Animator.led();
-                Simulator.Mosaic.specific.setLed(Animator.value, "LED_BLUE", "cls-12");
+                Simulator.Mosaic.specific.setLed(Animator.value, "LED_BLUE");
             }
         },
         {
-            regex: /LED\(2\)/gi,
+            regex: /LED\(2\)|\bPin\(\s*["']LED_GREEN["']|\bLed\s*\(/,
             id: "stm32-led2",
             get title() { return i18next.t('code.simulator.modules.ledGreen') },
             pin: 'STeaMi',
@@ -369,11 +560,11 @@ Simulator.Mosaic.specific = {
             pictureAnimation: "LED-animation.png",
             animate: function (Animator) {
                 Animator.led();
-                Simulator.Mosaic.specific.setLed(Animator.value, "LED_GREEN", "cls-9");
+                Simulator.Mosaic.specific.setLed(Animator.value, "LED_GREEN");
             }
         },
         {
-            regex: /LED\(1\)/gi,
+            regex: /LED\(1\)|\bPin\(\s*["']LED_RED["']|\bLed\s*\(/,
             id: "stm32-led3",
             get title() { return i18next.t('code.simulator.modules.ledRed') },
             pin: 'STeaMi',
@@ -383,7 +574,7 @@ Simulator.Mosaic.specific = {
             pictureAnimation: "LED-animation.png",
             animate: function (Animator) {
                 Animator.led();
-                Simulator.Mosaic.specific.setLed(Animator.value, "LED_RED", "cls-17");
+                Simulator.Mosaic.specific.setLed(Animator.value, "LED_RED");
             }
         },
         {
@@ -406,7 +597,7 @@ Simulator.Mosaic.specific = {
             picture: ""
         },
         {
-            regex: /pyb\.Pin\(\'A_BUTTON\'\)/,
+            regex: /\bPin\(\s*["']A_BUTTON["']|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]A["\x27]|wait_for_press\s*\()/,
             id: "steami-a-button",
             get title() { return i18next.t('code.simulator.modules.buttonName', { name: 'A' }) },
             pin: 'STeaMi',
@@ -427,7 +618,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /pyb\.Pin\(\'B_BUTTON\'\)/,
+            regex: /\bPin\(\s*["']B_BUTTON["']|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]B["\x27]|wait_for_press\s*\()/,
             id: "steami-b-button",
             get title() { return i18next.t('code.simulator.modules.buttonName', { name: 'B' }) },
             pin: 'STeaMi',
@@ -448,7 +639,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /pyb\.Pin\(\'MENU_BUTTON\'\)/,
+            regex: /\bPin\(\s*["']MENU_BUTTON["']|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]MENU["\x27]|wait_for_press\s*\()/,
             id: "steami-menu-button",
             get title() { return i18next.t('code.simulator.modules.buttonMenu') },
             pin: 'STeaMi',
@@ -469,7 +660,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /readSteamiButton\(\'UP_BUTTON\'\)/,
+            regex: /\bMCP23009_BTN_UP\b|readSteamiButton\(\'UP_BUTTON\'\)|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]UP["\x27]|wait_for_press\s*\()/,
             id: "steami-up-button",
             get title() { return i18next.t('code.simulator.modules.buttonUp') },
             pin: 'STeaMi',
@@ -492,7 +683,7 @@ Simulator.Mosaic.specific = {
 
         ,
         {
-            regex: /readSteamiButton\(\'DOWN_BUTTON\'\)/,
+            regex: /\bMCP23009_BTN_DOWN\b|readSteamiButton\(\'DOWN_BUTTON\'\)|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]DOWN["\x27]|wait_for_press\s*\()/,
             id: "steami-down-button",
             get title() { return i18next.t('code.simulator.modules.buttonDown') },
             pin: 'STeaMi',
@@ -513,7 +704,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /readSteamiButton\(\'LEFT_BUTTON\'\)/,
+            regex: /\bMCP23009_BTN_LEFT\b|readSteamiButton\(\'LEFT_BUTTON\'\)|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]LEFT["\x27]|wait_for_press\s*\()/,
             id: "steami-left-button",
             get title() { return i18next.t('code.simulator.modules.buttonLeft') },
             pin: 'STeaMi',
@@ -534,7 +725,7 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /readSteamiButton\(\'RIGHT_BUTTON\'\)/,
+            regex: /\bMCP23009_BTN_RIGHT\b|readSteamiButton\(\'RIGHT_BUTTON\'\)|\.(?:(?:is_pressed|was_pressed|was_released|get_presses)\s*\(\s*["\x27]RIGHT["\x27]|wait_for_press\s*\()/,
             id: "steami-right-button",
             get title() { return i18next.t('code.simulator.modules.buttonRight') },
             pin: 'STeaMi',
@@ -555,9 +746,10 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /hts\.temperature\(\)/gi,
+            regex: /\b(?:Temperature|WSEN_HIDS|WSEN_PADS|BME280|ISM330DL|LIS2MDL)\s*\(|\.(?:wsen_hids|wsen_pads|bme280|ism330dl|lis2mdl|dew_point)\s*\(/,
             id: "hts221-temp",
-            get title() { return 'HTS221 - ' + i18next.t('code.simulator.modules.temperature') },
+            builtin: true,
+            get title() { return i18next.t('code.simulator.modules.temperature') },
             pin: 'I2C',
             type: 'input',
             listeners: [{
@@ -575,9 +767,10 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /hts\.humidity\(\)/gi,
+            regex: /\b(?:Humidity|WSEN_HIDS|BME280)\s*\(|\.(?:wsen_hids|bme280)\s*\(/,
             id: "hts221-hum",
-            get title() { return 'HTS221 - ' + i18next.t('code.simulator.modules.humidity') },
+            builtin: true,
+            get title() { return i18next.t('code.simulator.modules.humidity') },
             pin: 'I2C',
             type: 'input',
             listeners: [{
@@ -595,9 +788,10 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /vl53l1x\.read\(\)/gi,
+            regex: new RegExp(/vl53l1x\.read\(\)|\b(?:Distance|VL53L1X)\s*\(|\.vl53l1x\s*\(/.source + "|" + steamiProximityPattern.source),
             id: "vl53l1x",
-            get title() { return 'VL53L1X - ' + i18next.t('code.simulator.modules.distance') },
+            builtin: true,
+            get title() { return i18next.t('code.simulator.modules.distance') },
             pin: 'I2C',
             type: 'input',
             listeners: [{
@@ -615,47 +809,43 @@ Simulator.Mosaic.specific = {
             }
         },
         {
-            regex: /apds\.ambient_light\(\)/,
-            id: "apds9960-light",
-            get title() { return 'APDS9960 - ' + i18next.t('code.simulator.modules.brightness') },
-            pin: 'I2C',
+            regex: /(?:\b(?:Pressure|WSEN_PADS|BME280)\s*\(|\.(?:wsen_pads|bme280)\s*\(|steami_pressure\.(?:read|altitude)\s*\()/,
+            id: "steami-pressure",
+            get title() { return i18next.t('code.simulator.modules.pressure') },
+            pin: 'STeaMi',
             type: 'input',
-            listeners: [{ default: 100, unit: '', color: "#f9d142", suffix: "", title: "" }],
-            picture: "Luminosité.png",
-            pictureAnimation: "Luminosité-animation.png",
+            listeners: [{
+                suffix: "",
+                default: 1013.25,
+                unit: 'hPa',
+                color: "#f9d142"
+            }],
+            class: 'gauge',
+            picture: "Temperature-Pression-Altitude.png",
+            pictureAnimation: "Temperature-animation.png",
             animate: function (Animator) {
-                Animator.opacity(0, 1000);
+                Animator.gauge();
             }
         },
-        {
-            regex: /apds\.proximity\(\)/,
-            id: "apds9960-proximity",
-            get title() { return 'APDS9960 - ' + i18next.t('code.simulator.modules.proximity') },
-            pin: 'I2C',
-            type: 'input',
-            listeners: [{ default: 0, unit: '', color: "#2D82E1", suffix: "", title: "" }],
-            pictureAnimation: "Transparent.png",
-            animate: Animator => $(Animator.valueId).html(Animator.value)
-        },
-        // other sensors of the board: one slider per value
-        ...[
-            { regex: /bq\.\w+\(\)/, id: 'bq27441', title: ['BQ27441', 'battery'], listeners: [['_soc', 80, '%'], ['_v', 3900, 'mV'], ['_i', 0, 'mA']] },
-            { regex: /hids\.read_one_shot\(\)/, id: 'wsen-hids', title: ['WSEN-HIDS', 'humidity'], listeners: [['_hum', 50, '%'], ['_temp', 20, '°C']] },
-            { regex: /pads\.read\(\)/, id: 'wsen-pads', title: ['WSEN-PADS', 'pressure'], listeners: [['_p', 1013, 'hPa'], ['_temp', 20, '°C']] },
-            { regex: /lis2mdl\.magnetic_field_ut\(\)/, id: 'lis2mdl', title: ['LIS2MDL', 'magneticField'], listeners: [['_x', 0, 'µT'], ['_y', 0, 'µT'], ['_z', 0, 'µT']] },
-            { regex: /lis2mdl\.temperature\(\)/, id: 'lis2mdl-temp', title: ['LIS2MDL', 'temperature'], listeners: [['', 20, '°C']] },
-            { regex: /ism330dl\.acceleration_g\(\)/, id: 'ism330dl-acc', title: ['ISM330DL', 'accelerometer'], listeners: [['_x', 0, 'g'], ['_y', 0, 'g'], ['_z', 0, 'g']] },
-            { regex: /ism330dl\.gyroscope_dps\(\)/, id: 'ism330dl-gyro', title: ['ISM330DL', 'gyroscope'], listeners: [['_x', 0, '°/s'], ['_y', 0, '°/s'], ['_z', 0, '°/s']] },
-            { regex: /ism330dl\.temperature\(\)/, id: 'ism330dl-temp', title: ['ISM330DL', 'temperature'], listeners: [['', 20, '°C']] },
-        ].map(sensor => ({
-            regex: sensor.regex,
-            id: sensor.id,
-            get title() { return sensor.title[0] + ' - ' + i18next.t('code.simulator.modules.' + sensor.title[1]) },
-            pin: 'I2C',
-            type: 'input',
-            listeners: sensor.listeners.map(([suffix, value, unit]) => ({ suffix, default: value, unit, color: "#f9d142", title: suffix.replace('_', '') })),
-            pictureAnimation: "Transparent.png",
-            animate: Animator => $(Animator.valueId).html(Animator.value)
-        })),
+        ...Object.entries(steamiAnalogInputs).map(([id, input]) => ({
+            id,
+            regex: input.regex,
+            get title() { return input.title(); },
+            pin: "STeaMi",
+            type: "input",
+            listeners: [{default: input.value, suffix: "", unit: input.unit, color: "#1a6da8"}],
+            class: "gauge",
+            picture: input.picture || (input.microphone ? "Capteur de son-micro.png" : "battery_buddy.svg"),
+            pictureAnimation: input.picture ? undefined : (input.microphone ? "Capteur de son-animation.png" : "battery_buddy_charger.svg"),
+            getBodyInjection: input.optical ? () =>
+                `<span class="steami-optics-unavailable">${steamiOpticsUnavailableText()}</span>` : undefined,
+            animate: function (Animator) {
+                if (input.picture) {
+                    $(Animator.valueId).text(input.format ? input.format(Animator.value) : Animator.value);
+                } else {
+                    Animator.gauge();
+                }
+            }
+        }))
     ]
 };

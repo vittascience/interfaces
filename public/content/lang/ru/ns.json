@@ -1814,7 +1814,8 @@
         "runningCode": "Выполняется ваш код... Пожалуйста, подождите.",
         "runningCodeStopButton": "Остановить",
         "i18n": "Сменить язык",
-        "settingsMenu": "Меню настроек"
+        "settingsMenu": "Меню настроек",
+        "installFirmware": "Install or reinstall the MicroPython firmware on the STeaMi (WebUSB)"
       },
       "label": {
         "boardWifi": "Wi-Fi платы",
@@ -1886,7 +1887,8 @@
         "advanced": "Продвинутый",
         "i18n": "Язык",
         "compile": "Компилировать",
-        "boardSelect": "Выбрать плату"
+        "boardSelect": "Выбрать плату",
+        "installFirmware": "Install MicroPython"
       },
       "menuTitles": {
         "downloadMenu": "Загрузка",
@@ -5201,6 +5203,8 @@
       "codeExecution": "Выполнение кода 'main.py'",
       "commandError": "Ошибка при отправке команды.",
       "libCollectingEnd": "Сбор библиотек с платы завершён.",
+      "uploadPreparationError": "Загрузка прервана: плата сообщила об ошибке во время подготовки (%1). Загрузите программу снова; если ошибка повторится, нажмите Reset и повторите попытку.",
+      "uploadPreparationSilent": "Загрузка прервана: плата перестала отвечать во время подготовки. Нажмите Reset и повторите попытку.",
       "consoleGraphData": "Программа отправляет в консоль графические данные.",
       "help": {
         "jsFileError": "[HELP] Ошибка при загрузке файла 'script.js'. Проверьте, что ID, используемые в блоках [html], соответствуют текстовым полям.",
@@ -8188,6 +8192,43 @@
         "buttonUnderstand": "Понятно",
         "accessInterface": "Перейти к интерфейсу <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>",
         "followTutorial": "Пройти урок <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>"
+      }
+    },
+    "steamiFirmware": {
+      "title": "Прошивка MicroPython для STeaMi",
+      "warning": "Внимание: установка прошивки удаляет все файлы, сохранённые на плате. Сделайте их резервную копию, прежде чем продолжить.",
+      "duration": "Установка занимает меньше минуты: не отключайте плату и не закрывайте эту страницу.",
+      "noWebUsb": "WebUSB недоступен в этом браузере (используйте Chrome или Edge). Вы можете скачать прошивку ниже и перетащить её на диск STEAMI.",
+      "progress": "Установка прошивки MicroPython {{version}}...",
+      "messages": {
+        "absent": "Похоже, на этой плате STeaMi не установлен MicroPython. Установить MicroPython {{version}}, чтобы загрузить вашу программу?",
+        "outdated": "Для этой платы STeaMi доступна более новая прошивка MicroPython ({{version}}).",
+        "outdatedWithVersion": "На этой плате STeaMi установлен MicroPython {{currentVersion}}, а рекомендуется {{version}}.",
+        "manual": "Установить или переустановить прошивку MicroPython {{version}} на плату STeaMi через USB."
+      },
+      "buttons": {
+        "install": "Установить MicroPython",
+        "installVersion": "Установить MicroPython {{version}}",
+        "download": "Скачать прошивку",
+        "later": "Позже",
+        "cancel": "Отмена"
+      },
+      "console": {
+        "flashing": "Установка MicroPython {{version}} через WebUSB (не отключайте плату)...",
+        "flashSuccess": "MicroPython {{version}} успешно установлен! Ожидание перезапуска платы...",
+        "postFlashNoReply": "MicroPython не отвечает после установки: нажмите кнопку Reset на STeaMi и повторите попытку.",
+        "boardBusy": "Плата STeaMi не отвечает: возможно, её занимает другой инструмент или запущенная программа. Нажмите Reset и повторите попытку.",
+        "uploadFsError": "Не удаётся записать программу в папку /flash платы STeaMi ({{error}}). Нажмите Reset и повторите попытку."
+      },
+      "errors": {
+        "noDevice": "Плата STeaMi не выбрана.",
+        "accessDenied": "Система запретила доступ к USB (в Linux проверьте правило udev для STeaMi), или плата уже используется в другой вкладке.",
+        "claimed": "Плата STeaMi уже используется другой вкладкой или программой. Закройте её и повторите попытку.",
+        "disconnected": "Плата STeaMi была отключена во время установки. Подключите её снова и повторите попытку.",
+        "webusbUnavailable": "WebUSB недоступен в этом браузере. Скачайте прошивку вручную и скопируйте её на диск STEAMI.",
+        "fetchFailed": "Не удалось скачать файл прошивки MicroPython. Проверьте подключение к Интернету.",
+        "notSteami": "Выбранное USB-устройство не является платой STeaMi. Выберите в списке устройство с именем «STeaMi» (micro:bit использует тот же USB-идентификатор).",
+        "generic": "Не удалось установить прошивку MicroPython. Нажмите Reset (или отключите и снова подключите плату) и повторите попытку."
       }
     }
   },

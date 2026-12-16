@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    const VALID_INTERFACES = ["arduino", "microbit", "python", "esp32", "wb55", "TI-83", "GalaxiaCircuitPython","raspberrypi" ,"galaxia", "mBot", "m5stack"];
+    const VALID_INTERFACES = ["arduino", "microbit", "python", "esp32", "wb55", "steami", "TI-83", "GalaxiaCircuitPython","raspberrypi" ,"galaxia", "mBot", "m5stack"];
     const DEFAULT_EDITOR = { 'link': null, 'interface': 'microbit' };
     let multiPage = {
         'first': {

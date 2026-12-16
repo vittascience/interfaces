@@ -3,21 +3,6 @@
  */
 'use strict';
 
-// Display - STeaMi OLED (128x128)
-Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TITLE'] = '[الشاشة] عرض النص %1 عند الموضع x %2 y %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TOOLTIP'] = 'يتيح كتابة نص على شاشة OLED لبطاقة STeaMi بحجم 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TITLE'] = '[الشاشة] التحكم في البكسل x %1 y %2 الحالة %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TOOLTIP'] = 'يتيح التحكم بكل بكسل في شاشة OLED لبطاقة STeaMi بحجم 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TITLE'] = '[الشاشة] رسم خط من (%1, %2) إلى (%3, %4)';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TOOLTIP'] = 'يتيح رسم خط بين نقطتين على شاشة OLED لبطاقة STeaMi بحجم 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TITLE'] = '[الشاشة] تعيين الخلفية إلى %1';
-Blockly.Msg['DISPLAY_STEAMI_OLED_WHITE'] = 'أبيض';
-Blockly.Msg['DISPLAY_STEAMI_OLED_BLACK'] = 'أسود';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TOOLTIP'] = 'يتيح عكس إضاءة خلفية الشاشة.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TITLE'] = '[الشاشة] مسح الشاشة';
-Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TOOLTIP'] = 'يتيح مسح محتوى شاشة OLED.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TITLE'] = '[الشاشة] عرض أيقونة %1 عند الموضع x %2 y %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TOOLTIP'] = 'يتيح عرض أيقونة من مكتبة الصور لـ STM32 عند الموضع (x,y) على شاشة grove OLED. وصل الشاشة إلى منفذ I2C.';
 // Input/Output - STeaMi Buttons
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TITLE'] = 'إذا كان الزر %1 %2 ف';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TOOLTIP'] = 'يتيح تنفيذ تعليمات حسب حالة أزرار بطاقة STeaMi المدمجة (A, B, Menu, Up, Down, Left, Right).';
@@ -25,50 +10,6 @@ Blockly.Msg['IO_STEAMI_BUTTON_UP'] = 'Up';
 Blockly.Msg['IO_STEAMI_BUTTON_DOWN'] = 'Down';
 Blockly.Msg['IO_STEAMI_BUTTON_LEFT'] = 'Left';
 Blockly.Msg['IO_STEAMI_BUTTON_RIGHT'] = 'Right';
-// Sensors - STeaMi APDS9960 - Ambient Light / Proximity / Gesture
-Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TITLE"] = "[APDS9960] %1";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TOOLTIP"] = "يعيد مستوى الإضاءة المحيطة (باللوكس)، المسافة المقاسة (بحد أقصى 100 مم) أو الإيماءة المكتشفة (left, right, up, down, near, far أو 'unknown' إذا لم يتم اكتشاف أي إيماءة) بواسطة المستشعر APDS9960";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_AMBIENTLIGHT"] = "الإضاءة المحيطة";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_PROXIMITY"] = "المسافة";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_GESTURE"] = "إيماءة";
-// Sensors - STeaMi HTS221 - Read Data
-Blockly.Msg["SENSORS_STEAMI_HTS221_READDATA_TITLE"] = "[HTS221] %1";
-Blockly.Msg["SENSORS_STEAMI_HTS221_TEMPERATURE"] = "درجة الحرارة";
-Blockly.Msg["SENSORS_STEAMI_HTS221_HUMIDITY"] = "الرطوبة";
-Blockly.Msg["SENSORS_STEAMI_HTS221_READDATA_TOOLTIP"] = "يعيد بيانات المستشعر HTS221 (درجة الحرارة بالـ°C أو الرطوبة بالنسبة المئوية %)";
-// Sensors - STeaMi VL53L1X - Read Distance
-Blockly.Msg["SENSORS_STEAMI_VL53L1X_READ_TITLE"] = "[VL53L1X] المسافة (%1)";
-Blockly.Msg["SENSORS_STEAMI_VL53L1X_READ_TOOLTIP"] = "يعيد المسافة المقاسة بواسطة المستشعر VL53L1X بالملليمترات أو السنتيمترات أو الأمتار";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_READDATA_TITLE"] = "[BQ27441] %1";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_READDATA_TOOLTIP"] = "يعود ببيانات البطارية المقاسة بواسطة مستشعر BQ27441";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_SOC"] = "حالة الشحن (%)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_VOLTAGE"] = "الجهد (ملي فولت)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_CURRENT"] = "التيار المتوسط (ملي أمبير)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_FULL_CAPACITY"] = "السعة الكاملة (ملي أمبير ساعة)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_REMAINING_CAPACITY"] = "السعة المتبقية (ملي أمبير ساعة)";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_READDATA_TITLE"] = "[WSEN_HIDS] %1";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_READDATA_TOOLTIP"] = "يعود بالرطوبة أو درجة الحرارة المقاسة بواسطة مستشعر WSEN_HIDS.";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_HUMIDITY"] = "الرطوبة";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_TEMPERATURE"] = "درجة الحرارة";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_READDATA_TITLE"] = "[WSEN_PADS] %1";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_READDATA_TOOLTIP"] = "يعود بالضغط أو درجة الحرارة المقاسة بواسطة مستشعر WSEN_PADS.";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_PRESSURE"] = "الضغط";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_TEMPERATURE"] = "درجة الحرارة";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_READDATA_TITLE"] = "[LIS2MDL] %1";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_READDATA_TOOLTIP"] = "يعود بالحقل المغناطيسي على المحاور X/Y/Z أو درجة الحرارة المقاسة بواسطة مستشعر LIS2MDL.";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_MAG_X"] = "الحقل المغناطيسي المحور X";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_MAG_Y"] = "الحقل المغناطيسي المحور Y";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_MAG_Z"] = "الحقل المغناطيسي المحور Z";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_TEMP"] = "درجة الحرارة";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_READDATA_TITLE"] = "[ISM330DL] %1";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_READDATA_TOOLTIP"] = "يعود بالتسارع على المحاور X/Y/Z، السرعة الزاوية على المحاور X/Y/Z، أو درجة الحرارة المقاسة بواسطة مستشعر ISM330DL.";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_ACCELERATION_X"] = "التسارع X";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_ACCELERATION_Y"] = "التسارع Y";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_ACCELERATION_Z"] = "التسارع Z";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_GYROSCOPE_X"] = "الجيروسكوب X";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_GYROSCOPE_Y"] = "الجيروسكوب Y";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_GYROSCOPE_Z"] = "الجيروسكوب Z";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_TEMPERATURE"] = "درجة الحرارة";
 Blockly.Msg['ROBOTS_DONUTBOT_TURN_RIGHT'] = 'يمين';
 Blockly.Msg['ROBOTS_DONUTBOT_RIGHT'] = 'يمين';
 Blockly.Msg['ROBOTS_DONUTBOT_LEFT'] = 'يسار';
@@ -144,16 +85,7 @@ Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_KEYWORDS'] = 'OLED، بكسل، ضوء
 Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_KEYWORDS'] = 'OLED، خط، رسم';
 Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_KEYWORDS'] = 'OLED، خلفية، لون';
 Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_KEYWORDS'] = 'OLED، شاشة، مسح';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_KEYWORDS'] = 'OLED، أيقونة، عرض';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_KEYWORDS'] = 'مفتاح، ضغط، حدث';
-Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_KEYWORDS"] = "سطوع، قرب";
-Blockly.Msg["SENSORS_STEAMI_HTS221_READDATA_KEYWORDS"] = "مقياس الرطوبة، مقياس الحرارة، رطوبة";
-Blockly.Msg["SENSORS_STEAMI_VL53L1X_READ_KEYWORDS"] = "جهاز قياس المسافة، عقبة";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_READDATA_KEYWORDS"] = "شحن، وقت التشغيل، طاقة";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_READDATA_KEYWORDS"] = "مقياس الرطوبة، مقياس الحرارة، رطوبة";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_READDATA_KEYWORDS"] = "بارومتر";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_READDATA_KEYWORDS"] = "مقياس المغناطيسية";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_READDATA_KEYWORDS"] = "مقياس التسارع، جيروسكوب، دوران";
 Blockly.Msg['ROBOTS_DONUTBOT_ULTRASONICRANGER_KEYWORDS'] = 'سونار، عقبة، مدى';
 Blockly.Msg['ROBOTS_DONUTBOT_LINE_DETECTOR_KEYWORDS'] = 'تتبع، اتبع، مسار';
 Blockly.Msg['ROBOTS_DONUTBOT_LINE_DETECTOR_FUNCTION_KEYWORDS'] = 'تتبع، مسار';

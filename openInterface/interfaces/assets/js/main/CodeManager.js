@@ -230,14 +230,33 @@ class CodeManager {
     _xmlToWorkspace(xml) {
         // The translation of the code connects its blocks without the input checks: the saved project may not match them, and
         // Blockly would reject the whole project.
-        const checker = this._workspace.connectionChecker;
+        const dom = Blockly.utils.xml.textToDom(xml);
+        const ws = this._workspace;
+        const checker = ws.connectionChecker;
         const doTypeChecks = checker.doTypeChecks;
         checker.doTypeChecks = () => true;
+        let ids;
         try {
-            Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), this._workspace);
+            ids = Blockly.Xml.domToWorkspace(dom, ws);
         } finally {
             checker.doTypeChecks = doTypeChecks;
         }
+        if (this._interface !== 'steami') return;
+
+        // Blockly can bump blocks while rendering the XML. Restore the saved
+        // positions before generation, which visits blocks in spatial order.
+        // Same selection as Blockly.Xml.domToWorkspace, so that ids[index] is the block of the index-th element.
+        const roots = Array.from(dom.childNodes).filter(node => ['block', 'shadow'].includes(node.nodeName.toLowerCase()));
+        roots.forEach((element, index) => {
+            const x = parseInt(element.getAttribute('x'), 10);
+            const y = parseInt(element.getAttribute('y'), 10);
+            if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+            const block = ws.getBlockById(ids[index]);
+            if (!block) return;
+            const pos = block.getRelativeToSurfaceXY();
+            const left = ws.RTL ? ws.getWidth() - x : x;
+            if (left !== pos.x || y !== pos.y) block.moveBy(left - pos.x, y - pos.y);
+        });
     };
     /**
      * Converts workspace dom to code in xml form.

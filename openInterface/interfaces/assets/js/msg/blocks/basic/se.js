@@ -143,6 +143,7 @@ Blockly.Msg["EXCEPTION_TRY_TOOLTIP"] = "Kör ett kodblock och tillåter att ett 
 Blockly.Msg["EXCEPTION_RAISE_TITLE"] = "utlös";
 Blockly.Msg["EXCEPTION_TRY_TITLE"] = "försök";
 Blockly.Msg["EXCEPTION_EXCEPT_TITLE"] = "vid undantag";
+Blockly.Msg["EXCEPTION_FINALLY_TITLE"] = "i alla fall";
 Blockly.Msg["CONTROLS_IF_HELPURL"] = "https://github.com/google/blockly/wiki/IfElse";
 Blockly.Msg["CONTROLS_IF_TOOLTIP_1"] = "Om ett värde är sant, kör några instruktioner.";
 Blockly.Msg["CONTROLS_IF_TOOLTIP_2"] = "Om ett värde är sant, kör det första blocket med instruktioner. Annars kör det andra blocket.";

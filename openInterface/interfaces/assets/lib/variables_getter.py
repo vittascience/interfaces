@@ -35,7 +35,8 @@ def _scan_global_vars(_):
     variables = variablesGetterScope if variablesGetterScope is not None else globals()
 
     for name in variables:
-      if name in [
+      if name.startswith('__') or name in [
+        'variablesGetter',
         'variablesGetterTimer',
         'variablesGetterBusy',
         'variablesGetterScope',

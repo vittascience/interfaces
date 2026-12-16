@@ -687,6 +687,10 @@ export default class Python2Blocks {
 	 * @returns {object} - The block xml node with child nodes (if any)
 	 * */
 	determineCallExpressionBlockType(node, parent = null) {
+		for (const interceptor of utils.callInterceptors) {
+			const block = interceptor(node, parent, this);
+			if (block) return block;
+		}
 		let identifier = '';
 		let statementsNode;
 		let callEditable = true;
@@ -842,7 +846,8 @@ export default class Python2Blocks {
 
 		if (Object.keys(this._functions).includes(identifier)) {
 			// call of a vitta function not translated by a block: kept as code, with the function (rawVittaFunctions)
-			if (this.vittaFunctions.has(identifier)) return { ...this.untranslatableExpression(node), vittaFunction: identifier };
+			// (the learned translations may still give the call its block: resolveBlockType keeps the functions only then)
+			if (this.vittaFunctions.has(identifier)) return { ...this.untranslatableExpression(node, !this.learned), vittaFunction: identifier };
 			this._functionsOrder.add(identifier);
 			const functionToCall = this._functions[identifier];
 			const procedureCallBlock = {
@@ -928,6 +933,10 @@ export default class Python2Blocks {
 	 * @returns {object} - The block xml node with child nodes (if any)
 	 */
 	determineAttributeBlockType(node, parent = null) {
+		for (const interceptor of utils.attributeInterceptors) {
+			const block = interceptor(node, parent, this);
+			if (block) return block;
+		}
 		if (utils.prototypeBlocks[node.text]) {
 			return utils.prototypeBlocks[node.text](node, null, null, null, null, null, parent);
 		}
@@ -965,12 +974,32 @@ export default class Python2Blocks {
 	}
 
 	/**
+	 * Operands of a binary operation, out of their parentheses
+	 * @param {object} node - The binary operation node
+	 * @returns {object[]} - [left, right]
+	 * */
+	binaryOperands(node) {
+		const checkType = ['integer', 'identifier', 'subscript_expression', 'binary_operator', 'float', 'call', 'attribute', ...utils.binaryOperandTypes];
+		return [node.children[0], node.children[2]].map((operand) => {
+			if (operand.type !== 'parenthesized_expression') return operand;
+			const inner = utils.checkForNested('parenthesized_expression', checkType, operand) || operand.children[1];
+			inner.parenthesized = true;
+			return inner;
+		});
+	}
+
+	/**
 	 * Serialize Binary expression block type
 	 * @description Binary expression can generate multiple blocks and may need interceptors to avoid simple math_arithmetic blocks (ex: string concatenation, array length, M_PI and constants, etc)
 	 * @param {object} node - The node to serialize
 	 * @returns {object} - The block xml node with child nodes (if any)
 	 * */
 	determineBinaryExpressionBlockType(node) {
+		for (const interceptor of utils.binaryExpressionInterceptors) {
+			const block = interceptor(node, this);
+			if (block) return block;
+		}
+
 		const operatorType = {
 			'+': 'ADD',
 			'-': 'MINUS',
@@ -998,17 +1027,7 @@ export default class Python2Blocks {
 				return utils.prototypeBlocks['text_join_simple']('text_join', null, null, null, stringNodes, null);
 			}
 		}
-		const checkType = ['integer', 'identifier', 'subscript_expression', 'binary_operator', 'float', 'call', 'attribute'];
-		let left = node.children[0];
-		if (left.type === 'parenthesized_expression') {
-			left = utils.checkForNested('parenthesized_expression', checkType, node.children[0]) || left.children[1];
-			left.parenthesized = true;
-		}
-		let right = node.children[2];
-		if (right.type === 'parenthesized_expression') {
-			right = utils.checkForNested('parenthesized_expression', checkType, node.children[2]) || right.children[1];
-			right.parenthesized = true;
-		}
+		const [left, right] = this.binaryOperands(node);
 
 		const comparisonOperators = ['EQ', 'NEQ', 'GT', 'LT', 'GTE', 'LTE', 'AND', 'OR'];
 		const interceptorResult = utils.checkBinaryInterceptor(left, operator, right);
@@ -1295,6 +1314,15 @@ export default class Python2Blocks {
 			if (args.length === 1 && !variableUsed) {
 				forBlock.values['TIMES'] = null;
 				forBlock.statementsNode['TIMES'] = args[0];
+				// On STeaMi the block writes int() around a computed count:
+				// "range(int(n))" is the block with n (else int(int(n))).
+				const count = args[0];
+				const countArgs = count?.type === 'call' && count.children?.[0]?.text === 'int'
+					? utils.getArgumentList(count.children.find((child) => child.type === 'argument_list')?.children || [])
+					: [];
+				if (INTERFACE_NAME === 'steami' && countArgs.length === 1 && countArgs[0].type !== 'list_splat') {
+					forBlock.statementsNode['TIMES'] = countArgs[0];
+				}
 				forBlock.type = 'controls_repeat';
 			} else if (args.length >= 1) {
 				forBlock.fields['VAR'] = variableElement;
@@ -1659,6 +1687,10 @@ export default class Python2Blocks {
 				statement: null,
 			};
 		}
+		for (const interceptor of utils.assignmentInterceptors) {
+			const block = interceptor(node, this);
+			if (block) return block;
+		}
 		// attribute assignment ("self.x = 1"): kept as code
 		if (!left || node.children[0]?.type === 'attribute' || node.children[0]?.type === 'tuple_pattern') {
 			return this.untranslatableBlock(node);
@@ -1837,7 +1869,13 @@ export default class Python2Blocks {
 	 */
 	determineAugmentedAssignmentBlockType(node) {
 		const [left, operator, right] = node.children;
-		if (left?.type === 'identifier' && operator?.text === '+=' && right) {
+		if (
+			left?.type === 'identifier' &&
+			operator?.text === '+=' &&
+			right &&
+			right.type !== 'list' &&
+			right.type !== 'string'
+		) {
 			const varID = this.getVariableID(left.text) || this.declareBlocklyVariable(left.text, null);
 			return {
 				type: 'variables_increment',
@@ -1973,8 +2011,8 @@ export default class Python2Blocks {
 		}
 	}
 
-	untranslatableExpression(node) {
-		this.keepNamedVittaFunctions(node.text);
+	untranslatableExpression(node, keepFunctions = true) {
+		if (keepFunctions) this.keepNamedVittaFunctions(node.text);
 		// parentheses kept (ex: 2 * (x // y))
 		const code = node.parenthesized ? `(${node.text})` : node.text;
 		return { type: 'untranslatable_expression', fields: { CODE: code }, values: {}, mutations: null, statementsNode: null, statement: null };
@@ -2472,6 +2510,10 @@ export default class Python2Blocks {
 	 * @returns {object} - The block xml node with child nodes (if any)
 	 * */
 	determineTryStatementBlockType(node, parent) {
+		// The pin shortcut cannot represent a finally clause.
+		if (node.children.some(child => child.type === 'finally_clause')) {
+			return utils.prototypeBlocks['try_statement'](node, parent) || this.untranslatableBlock(node);
+		}
 		// check the statement inside the children block and return the appropriate block (try/except are also used in pin declaration)
 		for (const child of node.children) {
 			if (child.type === 'block') {
@@ -2642,7 +2684,7 @@ export default class Python2Blocks {
 			if (this.learned.isDefinition(node)) return this.learnedDefinition(node);
 			const learnedBlock = pristineNode && this.learned.match(pristineNode, kind);
 			if (learnedBlock) return learnedBlock;
-			if (blockType?.vittaFunction) this.keepVittaFunction(blockType.vittaFunction);
+			if (blockType?.vittaFunction) this.keepNamedVittaFunctions(blockType.fields?.CODE);
 		} else if (blockType?.type === 'variables_get') {
 			// variable read by a learned block (ex: "ir_current_remote_button")
 			const learnedBlock = this.learned.match(node, 'value', true);
@@ -2717,6 +2759,8 @@ export default class Python2Blocks {
 			case 'false':
 			case 'true':
 				return this.determineBooleanBlockType(node, parent);
+			case 'with_statement':
+				return utils.prototypeBlocks.with_statement?.(node, this) || this.untranslatableBlock(node);
 			case 'try_statement':
 				return this.determineTryStatementBlockType(node, parent);
 			case 'import_from_statement':
@@ -2737,7 +2781,7 @@ export default class Python2Blocks {
 			case 'pass_statement':
 				return '';
 			default:
-				// constructions without block (class, with, list comprehension, lambda, tuple, set...): kept as code
+				// constructions without block (class, list comprehension, lambda, tuple, set...): kept as code
 				if (node.type.endsWith('_statement') || node.type.endsWith('_definition')) return this.untranslatableBlock(node);
 				if (node.type === 'dictionary') return this.dictionaryBlock(node) || this.untranslatableExpression(node);
 				if (['list_comprehension', 'dictionary_comprehension', 'set_comprehension', 'generator_expression', 'lambda', 'set', 'concatenated_string', 'slice', 'await', 'named_expression', 'list_splat', 'dictionary_splat'].includes(node.type)) return this.untranslatableExpression(node);
@@ -2765,16 +2809,18 @@ export default class Python2Blocks {
 
 			let xml = this.serializeNode(node, parent, grandParent);
 			// value block in place of a statement (ex: incomplete code being typed): kept as code
-			if (xml && typeof node?.text === 'string' && this.blockConnections(xml.getAttribute('type')).output) {
+			const isStatementMutation = xml?.querySelector?.(':scope > mutation')?.getAttribute('statement') === 'true';
+			if (xml && typeof node?.text === 'string' && !isStatementMutation && this.blockConnections(xml.getAttribute('type')).output) {
 				xml = this.rawStatementXml(node);
 			}
 			// standalone block (no previous nor output connection, ex: network_get_pi_name): placed at the top level
-			if (xml && this.xml && !this.blockConnections(xml.getAttribute('type')).previous && !this.blockConnections(xml.getAttribute('type')).output) {
+			if (xml && this.xml && !isStatementMutation && !this.blockConnections(xml.getAttribute('type')).previous && !this.blockConnections(xml.getAttribute('type')).output) {
 				this.xml.append(xml);
 				return;
 			}
 			// block without next connection followed by a statement: kept as code to chain the statement
-			if (xml && previousBlock && parent.type === 'block' && parentNode && !this.blockConnections(previousBlock.getAttribute('type')).next) {
+			const prevIsStatementMutation = previousBlock?.querySelector?.(':scope > mutation')?.getAttribute('statement') === 'true';
+			if (xml && previousBlock && parent.type === 'block' && parentNode && !prevIsStatementMutation && !this.blockConnections(previousBlock.getAttribute('type')).next) {
 				const raw = this.rawStatementXml(parentNode);
 				previousBlock.replaceWith(raw);
 				previousBlock = raw;
@@ -2983,6 +3029,8 @@ export default class Python2Blocks {
 				...whiles,
 			];
 		};
+		// top-level statements of the program, in their order (interfaces analysing the whole program)
+		this._moduleChildren = [...astJson.children];
 		this.xml = utils.newNode('xml', { xmlns: 'https://developers.google.com/blockly/xml' }, null, null);
 		if (!Blockly.Blocks['on_start']) {
 			// Interface without start block (Python): script whose statements follow each other at the top level,
@@ -3068,6 +3116,7 @@ export default class Python2Blocks {
 		this.interface_specific = { ...utils.SPECIFIC_INIT };
 		this.interface_specific_end = {};
 		this.droppedStatements = [];
+		this._moduleChildren = null;
 	}
 
 	/**

@@ -31,5 +31,9 @@ Blockly.Python.exception_try = function (block) {
     branchCode = Blockly.Python.statementToCode(block, "EXCEPTARG") || Blockly.Python.PASS;
     code += "except:" + NEWLINE + branchCode;
   }
+  if (block.getInput("FINALLY")) {
+    branchCode = Blockly.Python.statementToCode(block, "FINALLY") || Blockly.Python.PASS;
+    code += "finally:" + NEWLINE + branchCode;
+  }
   return code;
 };

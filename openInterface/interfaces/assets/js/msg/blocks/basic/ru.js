@@ -97,6 +97,7 @@ Blockly.Msg["EXCEPTION_TRY_TOOLTIP"] = "Выполняет блок кода и 
 Blockly.Msg["EXCEPTION_RAISE_TITLE"] = "вызвать";
 Blockly.Msg["EXCEPTION_TRY_TITLE"] = "попытаться";
 Blockly.Msg["EXCEPTION_EXCEPT_TITLE"] = "при исключении";
+Blockly.Msg["EXCEPTION_FINALLY_TITLE"] = "в любом случае";
 Blockly.Msg["CONTROLS_IF_HELPURL"] = "https://github.com/google/blockly/wiki/IfElse";
 Blockly.Msg["CONTROLS_IF_TOOLTIP_1"] = "Если значение истинно, то выполните некоторые операторы.";
 Blockly.Msg["CONTROLS_IF_TOOLTIP_2"] = "Если значение истинно, то выполните первый блок операторов. В противном случае выполните второй блок операторов.";
