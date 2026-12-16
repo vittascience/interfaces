@@ -3,21 +3,6 @@
  */
 'use strict';
 
-// Display - STeaMi OLED (128x128)
-Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TITLE'] = '[Экран] вывести текст %1 по координатам x %2 y %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_ADDTEXT_TOOLTIP'] = 'Позволяет вывести текст на OLED‑экран платы STeaMi размером 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TITLE'] = '[Экран] установить пиксель x %1 y %2 состояние %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_TOOLTIP'] = 'Позволяет управлять отдельными пикселями OLED‑экрана платы STeaMi размером 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TITLE'] = '[Экран] нарисовать линию от (%1, %2) до (%3, %4)';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_TOOLTIP'] = 'Позволяет нарисовать линию между двумя точками на OLED‑экране платы STeaMi размером 128x128.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TITLE'] = '[Экран] установить фон %1';
-Blockly.Msg['DISPLAY_STEAMI_OLED_WHITE'] = 'белый';
-Blockly.Msg['DISPLAY_STEAMI_OLED_BLACK'] = 'чёрный';
-Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_TOOLTIP'] = 'Позволяет инвертировать отображение экрана (инверсия цветов).';
-Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TITLE'] = '[Экран] очистить экран';
-Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_TOOLTIP'] = 'Очищает содержимое OLED‑экрана.';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TITLE'] = '[Экран] вывести значок %1 по координатам x %2 y %3';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_TOOLTIP'] = 'Отображает значок из библиотеки Image для STM32 в позиции (x,y) на Grove OLED‑экране. Подключите дисплей к порту I2C.';
 // Input/Output - STeaMi Buttons
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TITLE'] = 'если кнопка %1 %2, то';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_TOOLTIP'] = 'Позволяет выполнять действия в зависимости от состояния встроенных кнопок платы STeaMi (A, B, Menu, Up, Down, Left, Right).';
@@ -25,50 +10,6 @@ Blockly.Msg['IO_STEAMI_BUTTON_UP'] = 'Up';
 Blockly.Msg['IO_STEAMI_BUTTON_DOWN'] = 'Down';
 Blockly.Msg['IO_STEAMI_BUTTON_LEFT'] = 'Left';
 Blockly.Msg['IO_STEAMI_BUTTON_RIGHT'] = 'Right';
-// Sensors - STeaMi APDS9960 - Ambient Light / Proximity / Gesture
-Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TITLE"] = "[APDS9960] %1";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_TOOLTIP"] = "Возвращает уровень освещённости (в люксах), расстояние (макс. 100 мм) или обнаруженный жест (left, right, up, down, near, far или 'unknown', если жест не обнаружен) датчика APDS9960";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_AMBIENTLIGHT"] = "освещённость";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_PROXIMITY"] = "расстояние";
-Blockly.Msg["SENSORS_STEAMI_APDS9960_GESTURE"] = "жест";
-// Sensors - STeaMi HTS221 - Read Data
-Blockly.Msg["SENSORS_STEAMI_HTS221_READDATA_TITLE"] = "[HTS221] %1";
-Blockly.Msg["SENSORS_STEAMI_HTS221_TEMPERATURE"] = "температура";
-Blockly.Msg["SENSORS_STEAMI_HTS221_HUMIDITY"] = "влажность";
-Blockly.Msg["SENSORS_STEAMI_HTS221_READDATA_TOOLTIP"] = "Возвращает данные датчика HTS221 (температура в °C или влажность в %)";
-// Sensors - STeaMi VL53L1X - Read Distance
-Blockly.Msg["SENSORS_STEAMI_VL53L1X_READ_TITLE"] = "[VL53L1X] расстояние (%1)";
-Blockly.Msg["SENSORS_STEAMI_VL53L1X_READ_TOOLTIP"] = "Возвращает расстояние, измеренное датчиком VL53L1X, в миллиметрах, сантиметрах или метрах";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_READDATA_TITLE"] = "[BQ27441] %1";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_READDATA_TOOLTIP"] = "Возвращает данные о батарее, измеренные датчиком BQ27441";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_SOC"] = "уровень заряда (%)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_VOLTAGE"] = "напряжение (мВ)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_CURRENT"] = "средний ток (мА)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_FULL_CAPACITY"] = "полная емкость (мАч)";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_REMAINING_CAPACITY"] = "остаточная емкость (мАч)";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_READDATA_TITLE"] = "[WSEN_HIDS] %1";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_READDATA_TOOLTIP"] = "Возвращает влажность или температуру, измеренные датчиком WSEN_HIDS.";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_HUMIDITY"] = "влажность";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_TEMPERATURE"] = "температура";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_READDATA_TITLE"] = "[WSEN_PADS] %1";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_READDATA_TOOLTIP"] = "Возвращает давление или температуру, измеренные датчиком WSEN_PADS.";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_PRESSURE"] = "давление";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_TEMPERATURE"] = "температура";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_READDATA_TITLE"] = "[LIS2MDL] %1";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_READDATA_TOOLTIP"] = "Возвращает магнитное поле по осям X/Y/Z или температуру, измеренную датчиком LIS2MDL.";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_MAG_X"] = "магнитное поле по оси X";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_MAG_Y"] = "магнитное поле по оси Y";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_MAG_Z"] = "магнитное поле по оси Z";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_TEMP"] = "температура";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_READDATA_TITLE"] = "[ISM330DL] %1";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_READDATA_TOOLTIP"] = "Возвращает ускорение по осям X/Y/Z, угловую скорость по осям X/Y/Z или температуру, измеренную датчиком ISM330DL.";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_ACCELERATION_X"] = "ускорение X";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_ACCELERATION_Y"] = "ускорение Y";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_ACCELERATION_Z"] = "ускорение Z";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_GYROSCOPE_X"] = "гироскоп X";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_GYROSCOPE_Y"] = "гироскоп Y";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_GYROSCOPE_Z"] = "гироскоп Z";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_TEMPERATURE"] = "температура";
 Blockly.Msg['ROBOTS_DONUTBOT_TURN_RIGHT'] = 'право';
 Blockly.Msg['ROBOTS_DONUTBOT_RIGHT'] = 'право';
 Blockly.Msg['ROBOTS_DONUTBOT_LEFT'] = 'влево';
@@ -144,16 +85,7 @@ Blockly.Msg['DISPLAY_STEAMI_OLED_SETPIXEL_KEYWORDS'] = 'OLED, пиксель, с
 Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWLINE_KEYWORDS'] = 'OLED, линия, рисовать';
 Blockly.Msg['DISPLAY_STEAMI_OLED_SETBACKGROUND_KEYWORDS'] = 'OLED, фон, цвет';
 Blockly.Msg['DISPLAY_STEAMI_OLED_CLEARSCREEN_KEYWORDS'] = 'OLED, экран, очистить';
-Blockly.Msg['DISPLAY_STEAMI_OLED_DRAWICON_KEYWORDS'] = 'OLED, иконка, дисплей';
 Blockly.Msg['IO_STEAMI_ONSWITCHBUTTONPRESSED_KEYWORDS'] = 'кнопка, нажать, событие';
-Blockly.Msg["SENSORS_STEAMI_APDS9960_READ_DATA_KEYWORDS"] = "яркость, близость";
-Blockly.Msg["SENSORS_STEAMI_HTS221_READDATA_KEYWORDS"] = "гигрометр, термометр, влажность";
-Blockly.Msg["SENSORS_STEAMI_VL53L1X_READ_KEYWORDS"] = "измеритель расстояния, препятствие";
-Blockly.Msg["SENSORS_STEAMI_BQ27441_READDATA_KEYWORDS"] = "заряд, время работы, энергия";
-Blockly.Msg["SENSORS_STEAMI_WSEN_HIDS_READDATA_KEYWORDS"] = "гигрометр, термометр, влажность";
-Blockly.Msg["SENSORS_STEAMI_WSEN_PADS_READDATA_KEYWORDS"] = "барометр";
-Blockly.Msg["SENSORS_STEAMI_LIS2MDL_READDATA_KEYWORDS"] = "магнитометр";
-Blockly.Msg["SENSORS_STEAMI_ISM330DL_READDATA_KEYWORDS"] = "акселерометр, гироскоп, вращение";
 Blockly.Msg['ROBOTS_DONUTBOT_ULTRASONICRANGER_KEYWORDS'] = 'сонар, препятствие, расстояние';
 Blockly.Msg['ROBOTS_DONUTBOT_LINE_DETECTOR_KEYWORDS'] = 'отслеживание, следить, путь';
 Blockly.Msg['ROBOTS_DONUTBOT_LINE_DETECTOR_FUNCTION_KEYWORDS'] = 'отслеживание, путь';

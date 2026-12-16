@@ -5,7 +5,6 @@
 'use strict';
 
 // ssd1327
-// hts221
 // mcp23009e
 
 ACMsg.SSD1327_CLASS_SSD1327 = "Clase base del controlador de pantalla OLED SSD1327 (escala de grises de 4 bits). Proporciona un FrameBuffer para dibujar y controles de alto nivel para la pantalla.";
@@ -55,50 +54,6 @@ ACMsg.SSD1327_SPI_WRITE_DATA = "Envía un búfer de datos por SPI.";
 ACMsg.SSD1327_TEXT = "Dibuja texto en (x, y) con un color en escala de grises (valor predeterminado 15).";
 ACMsg.SSD1327_WRITE_CMD = "Bajo nivel: escribir un solo byte de comando en la pantalla (implementado por subclases).";
 ACMsg.SSD1327_WRITE_DATA = "Bajo nivel: escribir un búfer de datos en la pantalla (implementado por subclases).";
-ACMsg.HTS221_MODULE = "Controlador para el sensor de humedad y temperatura HTS221 (I2C). Proporciona calibración y métodos auxiliares para leer la humedad relativa y la temperatura.";
-ACMsg.HTS221_CLASS = "Controlador del sensor HTS221 (humedad y temperatura). Inicializa los datos de calibración y configura el sensor para mediciones continuas.";
-ACMsg.HTS221_CONSTRUCTOR = "Crea una instancia del controlador HTS221 en el bus I2C indicado. La dirección del sensor por defecto es 0x5f.";
-ACMsg.HTS221_INT16 = "Convierte un valor sin signo de 16 bits a un entero con signo (complemento a dos).";
-ACMsg.HTS221_CALIBRATE_TEMPERATURE = "Lee y calcula los coeficientes de calibración de temperatura desde los registros de calibración del sensor. Se llama automáticamente durante la inicialización.";
-ACMsg.HTS221_CALIBRATE_HUMIDITY = "Lee y calcula los coeficientes de calibración de humedad desde los registros de calibración del sensor. Se llama automáticamente durante la inicialización.";
-ACMsg.HTS221_SETREG = "Escribe un byte (dat) en el registro dado (reg) usando escritura de memoria I2C.";
-ACMsg.HTS221_GETREG = "Lee un byte del registro dado (reg).";
-ACMsg.HTS221_GET2REG = "Lee un valor de 16 bits en little-endian desde dos registros consecutivos comenzando en reg.";
-ACMsg.HTS221_WHOAMI = "Lee el valor del registro WHO_AM_I (identificación del dispositivo).";
-ACMsg.HTS221_STATUS = "Lee el registro STATUS (banderas de datos listos para humedad/temperatura).";
-ACMsg.HTS221_POWEROFF = "Apaga el sensor poniendo a 0 el bit PD en CTRL_REG1.";
-ACMsg.HTS221_POWERON = "Enciende el sensor estableciendo el bit PD en CTRL_REG1.";
-ACMsg.HTS221_GETODR = "Obtiene el campo de tasa de salida de datos (ODR) de CTRL_REG1.";
-ACMsg.HTS221_SETODR = "Establece el campo de tasa de salida de datos (ODR) en CTRL_REG1.";
-ACMsg.HTS221_GETAV = "Obtiene la configuración de promediado desde AV_CONF.";
-ACMsg.HTS221_SETAV = "Establece la configuración de promediado en AV_CONF (resolución humedad/temperatura).";
-ACMsg.HTS221_TEMPERATURE = "Calcula y devuelve la temperatura en grados Celsius usando los valores de calibración.";
-ACMsg.HTS221_HUMIDITY = "Calcula y devuelve la humedad relativa en porcentaje usando los valores de calibración.";
-ACMsg.HTS221_GET = "Devuelve una lista [humidity, temperature] con los últimos valores calculados.";
-ACMsg.HTS221_HTS_I2C_ADDR = "Registro/constante: HTS_I2C_ADDR.";
-ACMsg.HTS221_HTS221_WHO_AM_I = "Registro/constante: HTS221_WHO_AM_I.";
-ACMsg.HTS221_HTS221_AV_CONF = "Registro/constante: HTS221_AV_CONF.";
-ACMsg.HTS221_HTS221_CTRL_REG1 = "Registro/constante: HTS221_CTRL_REG1.";
-ACMsg.HTS221_HTS221_CTRL_REG2 = "Registro/constante: HTS221_CTRL_REG2.";
-ACMsg.HTS221_HTS221_CTRL_REG3 = "Registro/constante: HTS221_CTRL_REG3.";
-ACMsg.HTS221_HTS221_STATUS_REG = "Registro/constante: HTS221_STATUS_REG.";
-ACMsg.HTS221_HTS221_HUMIDITY_OUT_L = "Registro/constante: HTS221_HUMIDITY_OUT_L.";
-ACMsg.HTS221_HTS221_HUMIDITY_OUT_H = "Registro/constante: HTS221_HUMIDITY_OUT_H.";
-ACMsg.HTS221_HTS221_TEMP_OUT_L = "Registro/constante: HTS221_TEMP_OUT_L.";
-ACMsg.HTS221_HTS221_TEMP_OUT_H = "Registro/constante: HTS221_TEMP_OUT_H.";
-ACMsg.HTS221_HTS221_H0_rH_x2 = "Registro/constante: HTS221_H0_rH_x2.";
-ACMsg.HTS221_HTS221_H1_rH_x2 = "Registro/constante: HTS221_H1_rH_x2.";
-ACMsg.HTS221_HTS221_T0_degC_x8 = "Registro/constante: HTS221_T0_degC_x8.";
-ACMsg.HTS221_HTS221_T1_degC_x8 = "Registro/constante: HTS221_T1_degC_x8.";
-ACMsg.HTS221_HTS221_T1T0_msb = "Registro/constante: HTS221_T1T0_msb.";
-ACMsg.HTS221_HTS221_H0_T0_OUT_L = "Registro/constante: HTS221_H0_T0_OUT_L.";
-ACMsg.HTS221_HTS221_H0_T0_OUT_H = "Registro/constante: HTS221_H0_T0_OUT_H.";
-ACMsg.HTS221_HTS221_H1_T0_OUT_L = "Registro/constante: HTS221_H1_T0_OUT_L.";
-ACMsg.HTS221_HTS221_H1_T0_OUT_H = "Registro/constante: HTS221_H1_T0_OUT_H.";
-ACMsg.HTS221_HTS221_T0_OUT_L = "Registro/constante: HTS221_T0_OUT_L.";
-ACMsg.HTS221_HTS221_T0_OUT_H = "Registro/constante: HTS221_T0_OUT_H.";
-ACMsg.HTS221_HTS221_T1_OUT_L = "Registro/constante: HTS221_T1_OUT_L.";
-ACMsg.HTS221_HTS221_T1_OUT_H = "Registro/constante: HTS221_T1_OUT_H.";
 ACMsg.MCP23009E_MODULE = "Controlador I2C para el expansor de E/S de 8 bits MCP23009E. Proporciona utilidades para registros, configuración de GPIO y manejo de interrupciones.";
 ACMsg.MCP23009E_SUBMODULE_CONST = "Submódulo con direcciones de registros y constantes de bits. Uso: from mcp23009e.const import *";
 ACMsg.MCP23009E_DEVICE_MODULE = "Módulo del controlador del dispositivo MCP23009E.";

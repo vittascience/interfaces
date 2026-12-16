@@ -23,8 +23,8 @@ const BOARD_SHIELD_GROVE = "shield-grove"
 const BOARD_DEFAULT = BOARD_STEAMI;
 //standalone_blocks
 const BLOCKS_OUTSIDE_SCOPE = ["on_start", "forever", "scratch_on_start", "procedures_defnoreturn", "procedures_defreturn"];
-//example projects
-const EXAMPLE_PROJECT_LINKS = ['6179123b047c9', '617913b27de64', '61791c04546a9', '61792d540443b', '62015c8dddb93'];
+//example projects (add verified STeaMi project link IDs once published from openInterface/steami/examples/)
+const EXAMPLE_PROJECT_LINKS = [];
 //adc
 const READ_ANALOG_MAX_VALUE = 4095;
 const PWM_MAX_DUTY = 255;
@@ -55,12 +55,12 @@ const INTERFACE_BOARDS = {
 //simulator
 const SIMULATOR_DEFAULT_BOARD = INTERFACE_BOARDS[BOARD_DEFAULT];
 const SIMULATOR_DEFAULT_ROBOT = 'Alphabot';
+//firmware
+const STEAMI_FIRMWARE_VERSION = "v0.71.0";
+const STEAMI_FIRMWARE_FILE = "steami-micropython-firmware-v0.71.0.bin";
 //serial
 const SERIAL_OPTIONS = {
     chunkSizes: {
-        write: {
-            'default': 0.0625 // KiB (reduced compared to default STM32)
-        },
         write: {
             'default': 0.125 // KiB (reduced compared to default STM32)
         },

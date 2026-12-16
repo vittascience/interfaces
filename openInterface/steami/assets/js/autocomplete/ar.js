@@ -5,7 +5,6 @@
 'use strict';
 
 // ssd1327
-// hts221
 // mcp23009e
 
 ACMsg.SSD1327_CLASS_SSD1327 = "الفئة الأساسية لسائق شاشة OLED SSD1327 (تدرج رمادي 4-بت). توفر FrameBuffer للرسم وتحكمات عالية المستوى بالشاشة.";
@@ -55,50 +54,6 @@ ACMsg.SSD1327_SPI_WRITE_DATA = "أرسل مخزن بيانات عبر SPI.";
 ACMsg.SSD1327_TEXT = "ارسم نصاً عند (x, y) بلون تدرج رمادي (الافتراضي 15).";
 ACMsg.SSD1327_WRITE_CMD = "مستوى منخفض: اكتب بايت أمر واحد إلى الشاشة (تنفيذ بواسطة الفئات الفرعية).";
 ACMsg.SSD1327_WRITE_DATA = "مستوى منخفض: اكتب مخزن بيانات إلى الشاشة (تنفيذ بواسطة الفئات الفرعية).";
-ACMsg.HTS221_MODULE = "سائق لمستشعر الرطوبة والحرارة HTS221 (I2C). يوفر معايرة وأساليب مريحة لقراءة الرطوبة النسبية ودرجة الحرارة.";
-ACMsg.HTS221_CLASS = "سائق مستشعر HTS221 (رطوبة + حرارة). يهيئ بيانات المعايرة ويضبط المستشعر للقياسات المستمرة.";
-ACMsg.HTS221_CONSTRUCTOR = "أنشئ مثيلاً لسائق HTS221 على ناقل I2C المحدد. عنوان المستشعر الافتراضي هو 0x5f.";
-ACMsg.HTS221_INT16 = "حوّل قيمة 16-بت غير موقعة إلى عدد صحيح موقّع (المكمل الثنائي).";
-ACMsg.HTS221_CALIBRATE_TEMPERATURE = "اقرأ واحسب معاملات معايرة درجة الحرارة من سجلات المعايرة في المستشعر. تُستدعى تلقائياً أثناء التهيئة.";
-ACMsg.HTS221_CALIBRATE_HUMIDITY = "اقرأ واحسب معاملات معايرة الرطوبة من سجلات المعايرة في المستشعر. تُستدعى تلقائياً أثناء التهيئة.";
-ACMsg.HTS221_SETREG = "اكتب بايت واحد (dat) إلى السجل المحدد (reg) باستخدام كتابة ذاكرة عبر I2C.";
-ACMsg.HTS221_GETREG = "اقرأ بايت واحد من السجل المحدد (reg).";
-ACMsg.HTS221_GET2REG = "اقرأ قيمة 16-بت بترتيب البايت الصغير من سجلين متتاليين بدءًا من reg.";
-ACMsg.HTS221_WHOAMI = "اقرأ قيمة سجل WHO_AM_I (معرّف الجهاز).";
-ACMsg.HTS221_STATUS = "اقرأ سجل STATUS (علامات جاهزية البيانات للرطوبة/الحرارة).";
-ACMsg.HTS221_POWEROFF = "أوقف تشغيل المستشعر بإلغاء ضبط البت PD في CTRL_REG1.";
-ACMsg.HTS221_POWERON = "شغّل المستشعر بتعيين البت PD في CTRL_REG1.";
-ACMsg.HTS221_GETODR = "احصل على حقل معدل بيانات الخرج (ODR) من CTRL_REG1.";
-ACMsg.HTS221_SETODR = "اضبط حقل معدل بيانات الخرج (ODR) في CTRL_REG1.";
-ACMsg.HTS221_GETAV = "احصل على تكوين التوسيط من AV_CONF.";
-ACMsg.HTS221_SETAV = "اضبط تكوين التوسيط في AV_CONF (دقة الرطوبة/الحرارة).";
-ACMsg.HTS221_TEMPERATURE = "احسب وأعد درجة الحرارة بالدرجات المئوية باستخدام قيم المعايرة.";
-ACMsg.HTS221_HUMIDITY = "احسب وأعد الرطوبة النسبية بالنسبة المئوية باستخدام قيم المعايرة.";
-ACMsg.HTS221_GET = "أعد قائمة [humidity, temperature] بأحدث القيم المحسوبة.";
-ACMsg.HTS221_HTS_I2C_ADDR = "مسجل/ثابت: HTS_I2C_ADDR.";
-ACMsg.HTS221_HTS221_WHO_AM_I = "مسجل/ثابت: HTS221_WHO_AM_I.";
-ACMsg.HTS221_HTS221_AV_CONF = "مسجل/ثابت: HTS221_AV_CONF.";
-ACMsg.HTS221_HTS221_CTRL_REG1 = "مسجل/ثابت: HTS221_CTRL_REG1.";
-ACMsg.HTS221_HTS221_CTRL_REG2 = "مسجل/ثابت: HTS221_CTRL_REG2.";
-ACMsg.HTS221_HTS221_CTRL_REG3 = "مسجل/ثابت: HTS221_CTRL_REG3.";
-ACMsg.HTS221_HTS221_STATUS_REG = "مسجل/ثابت: HTS221_STATUS_REG.";
-ACMsg.HTS221_HTS221_HUMIDITY_OUT_L = "مسجل/ثابت: HTS221_HUMIDITY_OUT_L.";
-ACMsg.HTS221_HTS221_HUMIDITY_OUT_H = "سجل/ثابت: HTS221_HUMIDITY_OUT_H.";
-ACMsg.HTS221_HTS221_TEMP_OUT_L = "سجل/ثابت: HTS221_TEMP_OUT_L.";
-ACMsg.HTS221_HTS221_TEMP_OUT_H = "سجل/ثابت: HTS221_TEMP_OUT_H.";
-ACMsg.HTS221_HTS221_H0_rH_x2 = "سجل/ثابت: HTS221_H0_rH_x2.";
-ACMsg.HTS221_HTS221_H1_rH_x2 = "سجل/ثابت: HTS221_H1_rH_x2.";
-ACMsg.HTS221_HTS221_T0_degC_x8 = "سجل/ثابت: HTS221_T0_degC_x8.";
-ACMsg.HTS221_HTS221_T1_degC_x8 = "سجل/ثابت: HTS221_T1_degC_x8.";
-ACMsg.HTS221_HTS221_T1T0_msb = "سجل/ثابت: HTS221_T1T0_msb.";
-ACMsg.HTS221_HTS221_H0_T0_OUT_L = "سجل/ثابت: HTS221_H0_T0_OUT_L.";
-ACMsg.HTS221_HTS221_H0_T0_OUT_H = "سجل/ثابت: HTS221_H0_T0_OUT_H.";
-ACMsg.HTS221_HTS221_H1_T0_OUT_L = "سجل/ثابت: HTS221_H1_T0_OUT_L.";
-ACMsg.HTS221_HTS221_H1_T0_OUT_H = "سجل/ثابت: HTS221_H1_T0_OUT_H.";
-ACMsg.HTS221_HTS221_T0_OUT_L = "سجل/ثابت: HTS221_T0_OUT_L.";
-ACMsg.HTS221_HTS221_T0_OUT_H = "سجل/ثابت: HTS221_T0_OUT_H.";
-ACMsg.HTS221_HTS221_T1_OUT_L = "سجل/ثابت: HTS221_T1_OUT_L.";
-ACMsg.HTS221_HTS221_T1_OUT_H = "سجل/ثابت: HTS221_T1_OUT_H.";
 ACMsg.MCP23009E_MODULE = "برنامج تشغيل I2C لموسع الدخل/الإخراج 8-بت MCP23009E. يوفر دوال مساعدة للسجلات، إعداد منافذ GPIO، وأدوات لإدارة المقاطعات.";
 ACMsg.MCP23009E_SUBMODULE_CONST = "وحدة فرعية تحتوي على عناوين السجلات وثوابت البت. الاستخدام: from mcp23009e.const import *";
 ACMsg.MCP23009E_DEVICE_MODULE = "وحدة برنامج تشغيل الجهاز لـ MCP23009E.";
