@@ -199,6 +199,10 @@ Blockly.Python.cyberpi_led_show = function (block) {
     return "cyberpi.led.show(" + colours + ")" + NEWLINE;
 };
 
+Blockly.Python.cyberpi_led_colors = function (block) {
+    return ["'" + block.getFieldValue("COLORS") + "'", Blockly.Python.ORDER_ATOMIC];
+};
+
 Blockly.Python.cyberpi_led_add_brightness = function (block) {
     Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
     const brightness = Blockly.Python.valueToCode(block, "BRIGHTNESS", Blockly.Python.ORDER_NONE) || "10";

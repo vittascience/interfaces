@@ -1,0 +1,1 @@
+{"avr": {"initrd": "arduino-avr-initrd.zst", "initrdHash": "5496ed3fd475c164", "initrdSize": 118629376, "memoryMB": 448}, "renesas": {"initrd": "arduino-renesas-initrd.zst", "initrdHash": "2f711a2db6ed92a6", "initrdSize": 185101312, "memoryMB": 640}}

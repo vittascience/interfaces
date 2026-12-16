@@ -4589,7 +4589,9 @@ class ProjectManager {
         const localCompilationInterfaces = ['arduino', 'mBot'];
         if (!localCompilationInterfaces.includes(INTERFACE_NAME)) return;
         await this.loadJavascriptFile(`/public/js/scripts/vittaCompilation/VittaCompilator.js`, 'module');
-        return;
+        $('#localCompilationCheckBox').prop('checked', vittaCompilator.isEnabled()).on('change', function () {
+            vittaCompilator.setEnabled(this.checked);
+        });
     }
 
     _setDuoMode() {

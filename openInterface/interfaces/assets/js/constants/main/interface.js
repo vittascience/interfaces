@@ -190,6 +190,7 @@ const TOOLBOXES_SVGS = {
     "cutebot_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_robot_cutebot'],
     "tpbot_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_robot_tpbot'],
     "tinybit_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_robot_tinybit'],
+    "yahboombitbot_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_robot_tinybit'],
     "display_microbit_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_microbit'],
     "io_microbit_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_microbit'],
     "sensors_microbit_subcategory": TOOLBOXES_SVGS_DEFINITION['icon_microbit'],

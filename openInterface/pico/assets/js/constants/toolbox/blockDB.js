@@ -165,7 +165,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "sensors_getGroveMotion": this.Set.field('PIN', "p16"),
             "sensors_getPiezoVibration": this.Set.field('PIN', "p16"),
             // actuators - motors
-            "actuators_setServoAngle": this.Set.field('PIN', "p16") + this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.field('PIN', "p16") + this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.field('PIN', "p16") + this.Set.number("SPEED", 100),
             "actuators_setMotorPower": this.Set.field('PIN', "p16") + this.Set.number("POWER", PWM_MAX_DUTY),
             "actuators_kitronik_controlMotor": this.Set.number("SPEED", 100),

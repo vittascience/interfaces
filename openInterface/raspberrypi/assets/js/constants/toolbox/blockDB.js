@@ -61,7 +61,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "sensors_camera_showVideoInVittascience": '<value name="FILENAME"><block type="text_join"><mutation items="2"></mutation>' + this.Set.text("ADD0", 'video_') + '<value name="ADD1"><block type="io_datetime_ymd_hms"></block></value></block></value>',
 
             // actuators - motors
-            "actuators_setServoAngle": this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.number("SPEED", 100),
             "actuators_setMotorPower": this.Set.number("POWER", 100),
             "actuators_setVibrationMotorState": this.Set.state(),
@@ -85,13 +85,13 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "robots_yahboom_g1tank_setLedColor": this.Set.state(),
             "robots_yahboom_g1tank_setLedColor_RGB": this.Set.number("R", 255) + this.Set.number("G") + this.Set.number("B"),
             "robots_yahboom_g1tank_setLedColor_Palette": this.Set.colour_picker('#009900'),
-            "robots_yahboom_g1tank_setLEDServoAngle": this.Set.number("ANGLE", 90),
+            "robots_yahboom_g1tank_setLEDServoAngle": this.Set.servoAngle(),
             "robots_yahboom_g1tank_setGo": this.Set.number("SPEED", 20),
             "robots_yahboom_g1tank_turn": this.Set.number("SPEED", 20),
             "robots_yahboom_g1tank_spin": this.Set.number("SPEED", 20),
             "robots_yahboom_g1tank_controlMotors": this.Set.number("SPEED", 20),
-            "robots_yahboom_g1tank_setCameraPanAngle": this.Set.number("ANGLE", 90),
-            "robots_yahboom_g1tank_setCameraTiltAngle": this.Set.number("ANGLE", 30),
+            "robots_yahboom_g1tank_setCameraPanAngle": this.Set.angle(),
+            "robots_yahboom_g1tank_setCameraTiltAngle": this.Set.angle("ANGLE", 30),
 
             /** Python default blocks */
 

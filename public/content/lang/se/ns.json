@@ -1,4 +1,277 @@
 {
+  "affiliate": {
+    "dashboard": {
+      "title": "Affiliateområde",
+      "lead": "Hej {{firstname}}",
+      "suspended": {
+        "title": "Affiliatekonto suspenderat",
+        "text": "Din länk genererar inte längre provisioner. Provisioner som redan har tjänats kvarstår och din historia är fortfarande tillgänglig. Har du några frågor? <a href=\"/about?contact=1\">Kontakta oss</a>."
+      },
+      "bubble": {
+        "money": "Din provisionsbalans ökar, bra jobbat!",
+        "start": "Dela din länk för att få dina första provisioner!"
+      },
+      "link": {
+        "title": "Din affiliate-länk",
+        "text": "Alla som skapar ett konto via denna länk är knutna till dig, för alltid.",
+        "copy": "Kopiera",
+        "copied": "Kopierad!",
+        "copyFailed": "Kopiering misslyckades",
+        "share": "Dela",
+        "shareTitle": "Vittascience",
+        "shareText": "Upptäck Vittascience, digitala verktyg för att undervisa i vetenskap och programmering:"
+      },
+      "wallet": {
+        "title": "Provisionsbalans",
+        "available": "Kommande uttalande",
+        "next": "Uttalande den {{date}}",
+        "pending": "Väntar på kundens betalning",
+        "awaiting": "Väntar på din faktura",
+        "paid": "Redan mottagen",
+        "info": "Varje kvartal kommer du att få ett e-postmeddelande som sammanfattar dina provisioner och bjuder in dig att skicka din faktura till Vittascience. Det finns ingen minimiutbetalningströskel."
+      },
+      "stats": {
+        "clicks": "Klick på din länk",
+        "referrals": "Registreringar via din länk",
+        "orders": "Köp",
+        "revenue": "Genererade intäkter (exkl. moms)"
+      },
+      "commissions": {
+        "title": "Provisionshistorik",
+        "empty": "Inga provisioner ännu. De visas här så snart en hänvisad användare gör ett inköp.",
+        "date": "Datum",
+        "referral": "Användare",
+        "label": "Detaljer",
+        "base": "Belopp exkl. moms",
+        "amount": "Provision",
+        "status": "Status",
+        "referralNumber": "Användare #{{n}}",
+        "category": {
+          "subscription": "Prenumeration",
+          "kit": "Vittascience-kit",
+          "other": "Övriga produkter"
+        },
+        "renewal": "förnyelse",
+        "clawback": "Återbetalning av ett köp som redan ingår i ett uttalande",
+        "manual": "Justering",
+        "state": {
+          "pending": "Väntar på kundens betalning",
+          "available": "Tillgänglig",
+          "frozen": "I ett uttalande",
+          "paid": "Betald",
+          "cancelled": "Avbokad"
+        }
+      },
+      "payouts": {
+        "title": "Dina betalningar",
+        "empty": "Inga uttalanden ännu. Ditt första kommer att skickas i början av nästa kvartal.",
+        "period": "Kvartal",
+        "reference": "Referens",
+        "amount": "Belopp exkl. moms",
+        "status": "Status",
+        "state": {
+          "awaiting_invoice": "Väntar på din faktura",
+          "paid": "Betald den {{date}}",
+          "cancelled": "Avbokad"
+        }
+      },
+      "company": {
+        "title": "Din organisation",
+        "name": "Företagsnamn",
+        "siret": "SIRET",
+        "companyId": "Registreringsnummer",
+        "vat": "Momsnummer",
+        "address": "Adress",
+        "contact": "Kontakt",
+        "edit": "Har något förändrats? <a href=\"/about?contact=1\">Kontakta oss</a> för att uppdatera det."
+      },
+      "rules": {
+        "lead": "För att hålla programmet rättvist för alla, vänligen följ dessa regler.",
+        "terms": "Läs programvillkoren igen"
+      },
+      "rates": {
+        "title": "Dina provisionssatser",
+        "subscription": "Prenumerationer",
+        "kit": "Vittascience-kit",
+        "other": "Övriga produkter"
+      }
+    },
+    "hero": {
+      "title": "Bli en <span>Vittascience-partner</span>",
+      "lead": "Utbildar, rådger eller skapar du innehåll för lärare? Gå med i vårt affiliateprogram, introducera Vittascience för ditt samhälle och tjäna provisioner på upp till {{maxRate}}% på köp som gjorts via din länk.",
+      "bubble": "Introducera Vittascience för ditt samhälle!"
+    },
+    "cta": {
+      "join": "Gå med i programmet",
+      "reapply": "Skicka in en ny ansökan",
+      "dashboard": "Gå till mitt affiliateområde",
+      "loginHint": "Programmet är reserverat för yrkesverksamma med SIRET-nummer (eller motsvarande). Logga in eller skapa ett konto för att ansöka."
+    },
+    "status": {
+      "pending": {
+        "title": "Ansökan under granskning",
+        "text": "Vi har mottagit din ansökan. Du kommer att få vårt svar via e-post."
+      },
+      "rejected": {
+        "title": "Din ansökan accepterades inte",
+        "reason": "Orsak:",
+        "text": "Du kan skicka en ny ansökan genom att fylla i eller korrigera din information."
+      },
+      "suspended": {
+        "title": "Ditt affiliate-konto är avstängt",
+        "text": "Din länk genererar inte längre provisioner. Kontakta oss för mer information."
+      },
+      "closed": {
+        "title": "Ansökningar stängda",
+        "text": "Programmet accepterar inte nya ansökningar just nu. Kom tillbaka snart!"
+      }
+    },
+    "how": {
+      "title": "Hur fungerar det?",
+      "step1": {
+        "title": "Ansök",
+        "text": "Fyll i ansökningsformuläret. Vårt team granskar din begäran och svarar via e-post."
+      },
+      "step2": {
+        "title": "Dela din länk",
+        "text": "När din ansökan är godkänd kan du dela din personliga affiliate-länk med ditt nätverk."
+      },
+      "step3": {
+        "title": "Ta emot dina provisioner",
+        "text": "Tjäna provisioner på köp som görs via din affiliate-länk. Varje kvartal får du ett e-postmeddelande som bjuder in dig att skicka din faktura till Vittascience."
+      }
+    },
+    "who": {
+      "title": "Vem är programmet för?",
+      "text": "Affiliate-programmet är reserverat för yrkesverksamma och organisationer med ett SIRET-nummer (eller motsvarande) som verkar inom utbildning, vetenskap eller digital teknik.",
+      "item1": "Digitala utbildningstränare och konsulter",
+      "item2": "Innehållsskapare och författare av undervisningsresurser",
+      "item3": "Utbildningsmedia",
+      "item4": "EdTech-återförsäljare och integratörer",
+      "item5": "Föreningar och organisationer för vetenskapskommunikation"
+    },
+    "scope": {
+      "title": "Programfördelar",
+      "item1": {
+        "title": "{{rateSubscription}}% på prenumerationer",
+        "text": "På alla prenumerationer och deras förnyelser, under hela prenumerationsperioden."
+      },
+      "item2": {
+        "title": "{{rateKit}}% på Vittascience-kits",
+        "text": "På varje Vittascience-kit som köps via din länk."
+      },
+      "item3": {
+        "title": "{{rateOther}}% på andra produkter",
+        "text": "På alla andra produkter i butiken."
+      },
+      "item4": {
+        "title": "Betalas varje kvartal",
+        "text": "Dina provisioner betalas varje kvartal, utan minimumtröskel."
+      }
+    },
+    "rules": {
+      "title": "Verksamhetskod",
+      "lead": "Transparent, ärlig kommunikation som respekterar vårt utbildningssamhälle.",
+      "item1": "Presentera Vittascience korrekt, utan vilseledande löften.",
+      "item2": "Ange tydligt den kommersiella karaktären av ditt partnerskap.",
+      "item3": "Skicka inga oönskade meddelanden.",
+      "item4": "Presentera dig inte som representant för Vittascience och använd inte vårt varumärke i betald reklam.",
+      "item5": "Be inte om elever eller skolor som en del av programmet.",
+      "item6": "Undvik eventuella intressekonflikter och respektera dina yrkesmässiga åtaganden.",
+      "item7": "Använd inte din egen länk för att generera provisioner och skapa inga falska konton."
+    },
+    "faq": {
+      "title": "Vanliga frågor",
+      "q1": "Vem kan bli affiliate?",
+      "a1": "Yrkesverksamma och organisationer med ett SIRET-nummer (eller motsvarande) och ett Vittascience-konto, som arbetar inom utbildning, vetenskap eller digital teknik. Varje ansökan granskas av vårt team.",
+      "q2": "Hur beräknas mina provisioner?",
+      "a2": "Varje provision är en procentandel av köpbeloppet utan moms, efter rabatter och exklusive frakt: {{rateSubscription}}% på prenumerationer, inklusive förnyelser, {{rateKit}}% på Vittascience-kits och {{rateOther}}% på andra produkter. En provision blir tillgänglig så snart köpet är betalt; den minskas eller avbryts vid en återbetalning.",
+      "q3": "Vilka köp genererar provision?",
+      "a3": "Alla köp som görs i butiken av de personer du hänvisade: prenumerationer, kits och andra produkter. Fraktkostnader, presentkort, beställningar gjorda av en återförsäljare och dina egna köp ger ingen provision.",
+      "q4": "Hur fungerar min affiliate-länk?",
+      "a4": "När någon klickar på din länk och sedan skapar ett konto eller lägger sin första beställning inom {{days}} dagar, knyts de till dig, förutsatt att de aldrig har köpt tidigare. De förblir knutna efteråt: alla deras följande köp ger dig provisioner.",
+      "q5": "När och hur betalas mina provisioner?",
+      "a5": "I början av varje kvartal får du ett e-postmeddelande med information om dina provisioner och den information som behövs för att ställa ut din faktura. Betalning sker via banköverföring så snart din faktura mottagits. Det finns inget minimibelopp.",
+      "q6": "Finns det ett minimibelopp för betalning?",
+      "a6": "Nej. Dina provisioner betalas varje kvartal, oavsett deras belopp."
+    },
+    "terms": {
+      "title": "Villkor för affiliate-programmet",
+      "item1": "Programmet är reserverat för yrkesverksamma och organisationer med ett SIRET-nummer (eller motsvarande) och ett Vittascience-konto. Vittascience granskar varje ansökan och kan godkänna eller avslå den.",
+      "item2": "Provisionerna uppgår till {{rateSubscription}}% av beloppet utan moms för prenumerationer, inklusive förnyelser och för hela prenumerationsperioden, {{rateKit}}% av den för Vittascience-kits och {{rateOther}}% av den för andra butikprodukter, efter rabatter och exklusive frakt. Presentkort, beställningar gjorda av en återförsäljare och dina egna köp ger ingen provision.",
+      "item3": "En kund knyts till dig om de skapar ett konto eller lägger sin första beställning inom {{days}} dagar efter att ha klickat på din länk, utan att någonsin ha köpt tidigare. Om flera länkar klickades vinner den senaste. Knytningen är sedan permanent.",
+      "item4": "En provision är \"under behandling\" tills det motsvarande köpet har betalats, och \"tillgänglig\" när det är betalt. Den minskas eller avbryts vid en återbetalning eller avbokning, även efter betalning: det berörda beloppet dras då från dina följande provisioner.",
+      "item5": "I början av varje kalenderkvartal skickar Vittascience en e-post med en översikt över dina tillgängliga provisioner, utan något minimibelopp. Du utfärdar då en faktura till Vittascience med dina bankuppgifter. Betalningen görs via banköverföring inom 30 dagar efter att ha mottagit en giltig faktura.",
+      "item6": "Provisioner är inkomst för din organisation: du är ansvarig för relaterade skatte- och sociala skyldigheter, inklusive den moms som gäller för din faktura.",
+      "item7": "Underlåtenhet att följa verksamhetskoden leder till avstängning av ditt affiliate-konto och avbokning av obetalda provisioner.",
+      "item8": "Vittascience kan ändra provisionssatserna eller dessa villkor, eller avsluta programmet. Redan intjänade provisioner påverkas inte.",
+      "version": "Villkorsversion:"
+    },
+    "final": {
+      "title": "Redo att introducera Vittascience?"
+    },
+    "form": {
+      "title": "Ansökan till affiliate-programmet",
+      "close": "Stäng",
+      "intro": "Fyll i informationen nedan för att gå med i vårt affiliate-program. Vårt team kommer att granska din ansökan och svara via e-post. Fält markerade med * är obligatoriska.",
+      "you": "Dina kontaktuppgifter",
+      "firstname": "Förnamn",
+      "lastname": "Efternamn",
+      "job": "Jobbtitel",
+      "jobPlaceholder": "T.ex. tränare, manager, marknadsföringsansvarig",
+      "phone": "Telefon",
+      "email": "Kontakt-e-post",
+      "emailHelp": "Vi kommer att skriva till denna adress angående programmet.",
+      "company": "Din organisation",
+      "country": "Land",
+      "siret": "SIRET (eller motsvarande)",
+      "siretHelp": "14 siffror. Vi fyller automatiskt i din organisations uppgifter.",
+      "siretHelpOther": "Officiellt registreringsnummer för din organisation i ditt land.",
+      "vat": "EU-momsnummer",
+      "companyName": "Företagsnamn",
+      "street": "Adress",
+      "complement": "Adressrad 2",
+      "zipcode": "Postnummer",
+      "city": "Stad",
+      "activity": "Din verksamhet",
+      "website": "Webbplats eller socialt nätverk",
+      "audience": "Beräknad publik",
+      "audienceNone": "Jag vet inte",
+      "audience_lt1k": "Färre än 1 000 personer",
+      "audience_1k10k": "1 000 till 10 000 personer",
+      "audience_gt10k": "Mer än 10 000 personer",
+      "promotion": "Hur skulle du vilja introducera Vittascience?",
+      "promotionPlaceholder": "Utbildning, videokanal, nyhetsbrev, blogg, lärarstöd…",
+      "terms": "Jag accepterar <a href=\"/affiliate#aff-terms\" target=\"_blank\" rel=\"noopener\">programmets villkor</a> och samtycker till att följa dess uppförandekod.",
+      "cancel": "Avbryt",
+      "submit": "Skicka min ansökan",
+      "sending": "Skickar…",
+      "doneTitle": "Din ansökan har skickats!",
+      "doneText": "Vårt team kommer att granska din begäran. Du kommer att få svar via e-post.",
+      "doneClose": "Stäng"
+    },
+    "errors": {
+      "required": "Detta fält är obligatoriskt.",
+      "invalid": "Detta värde är ogiltigt.",
+      "too_long": "Detta värde är för långt.",
+      "siret_invalid": "Detta SIRET-nummer är ogiltigt (14 siffror, kontrollsiffra).",
+      "invalid_id": "Detta registreringsnummer är ogiltigt (4 till 30 bokstäver eller siffror).",
+      "terms": "Du måste acceptera programmets villkor.",
+      "closed": "Programmet accepterar inte nya ansökningar för tillfället.",
+      "already_applied": "Du har redan skickat en ansökan. Ladda om sidan för att se dess status.",
+      "session": "Din session har löpt ut. Ladda om sidan och försök igen.",
+      "login": "Du måste vara inloggad för att ansöka.",
+      "server": "Ett fel inträffade. Försök igen om en stund.",
+      "fields": "Vissa fält behöver åtgärdas."
+    },
+    "siret": {
+      "searching": "Letar efter företaget…",
+      "found": "Företag funnet: {{name}}",
+      "closed": "Varning: denna enhet är listad som stängd.",
+      "notFound": "Företag hittades inte i katalogen: kontrollera numret eller fyll i uppgifterna manuellt.",
+      "unavailable": "Sökning inte tillgänglig: fyll i uppgifterna manuellt."
+    }
+  },
   "webinars": {
     "hero": {
       "title": "Vittascience <span>Webbinarier</span>",
@@ -798,6 +1071,8 @@
       },
       "premiumRemovedFromCart": "Premium-abonnemanget har tagits bort från din kundvagn: ditt konto är redan prenumererat.",
       "premiumAlreadySubscribedCart": "Ditt konto har redan ett Premium-abonnemang: detta abonnemang kan inte läggas till kundvagnen.",
+      "renewalPrefilled": "Din förnyelse är klar: prenumerationen från din beställning nr. {{number}} ligger i din kundvagn och dina uppgifter har fyllts i. Kontrollera sammanfattningen och bekräfta.",
+      "renewalCartKept": "De artiklar som redan finns i din kundvagn finns fortfarande kvar: ta bort dem om du inte vill beställa dem.",
       "premiumModal": {
         "title": "Premium-abonnemang från din profil",
         "message": "Med kort kan en beställning endast innehålla ett 1-användar Premium-abonnemang. Multianvändarabonnemang tecknas från din profil, via vår säkra återkommande betalning, eller genom offert.",
@@ -985,6 +1260,21 @@
         "already_reviewed": "Du har redan recenserat den här produkten.",
         "generic": "Din recension kunde inte sparas. Försök igen."
       }
+    },
+    "shopRenew": {
+      "loginTitle": "Förnya din Premium-prenumeration",
+      "loginText": "Logga in på ditt Vittascience-konto: din prenumeration väntar i din kundvagn med dina uppgifter.",
+      "loginButton": "Logga in",
+      "subscribedTitle": "Ditt konto är redan prenumererat",
+      "subscribedText": "Ditt konto har redan en automatiskt förnyad Premium-prenumeration: det finns inget att göra. Om du har några frågor, kontakta oss.",
+      "unavailableTitle": "Planen är inte längre tillgänglig online",
+      "unavailableText": "Denna plan erbjuds inte längre i butiken. Kontakta oss så förbereder vi ett motsvarande erbjudande.",
+      "notfoundTitle": "Ogiltig förnyelselänk",
+      "notfoundText": "Denna länk har löpt ut eller är inte längre giltig. Du kan välja din prenumeration i butiken eller kontakta oss.",
+      "errorTitle": "Ett fel inträffade",
+      "errorText": "Din förnyelse kunde inte förberedas. Försök igen om en stund eller kontakta oss.",
+      "shopButton": "Gå till butiken",
+      "contact": "Kontakta oss"
     },
     "shopPayLink": {
       "thanksTitle": "Tack, din betalning har mottagits",
@@ -1348,6 +1638,16 @@
       "console": "Konsol",
       "simulator": "Simulator"
     },
+    "multiSelect": {
+      "start": "Flera urval",
+      "title": "Valda block",
+      "selected": "{{count}} block vald/valda",
+      "copied": "{{count}} block kopierade",
+      "duplicated": "{{count}} block duplicerade",
+      "deleted": "{{count}} block raderade",
+      "delete": "Radera",
+      "close": "Rensa urvalet"
+    },
     "blockExtensions": {
       "category": "Tillägg",
       "title": "Blocktillägg",
@@ -1422,8 +1722,8 @@
     "nameError": "Kontrollera att funktionsnamnet är korrekt",
     "pythonSyntaxError": "Python-syntaxfel: kontrollera på den här raden (eller den föregående) \":\" i slutet av if/for/while/def, indraget, parenteserna och citattecknen.",
     "webPreview": {
-        "showConsole": "Visa konsolen",
-        "hideConsole": "Dölj konsolen"
+      "showConsole": "Visa konsolen",
+      "hideConsole": "Dölj konsolen"
     },
     "rewriteSpecialChar": "Byt namn på variabeln så att den inte innehåller specialtecken på rad ",
     "serialAPI": {
@@ -1439,6 +1739,7 @@
       "raspberrypiConnectionFailed": "[Raspberry Pi] Anslutningen till värden \"{{host}}\" misslyckades.",
       "raspberrypiDisconnected": "Raspberry Pi har kopplats från.",
       "boardMustBeConnectedForDownload": "Kortet måste vara anslutet till den seriella porten för att ladda upp programmet.",
+      "boardMustBeConnectedForFiles": "Kortet måste vara anslutet till den seriella porten för att visa dess filer.",
       "boardMustBeConnectedForREPL": "Kortet måste vara anslutet till den seriella porten för att öppna Micropython REPL.",
       "boardMustBeConnectedVariables": "Kortet måste vara anslutet till den seriella porten för att visa variabelpanelen.",
       "boardMustBeConnectedForArduino": "Kortet måste vara anslutet till den seriella porten för att skicka kommandon.",
@@ -2086,6 +2387,17 @@
           "erase-pencil": "Radera ritning",
           "color-pencil": "Linjefärg",
           "initial-angle": "Ställ in startvinkel",
+          "colors": {
+            "white": "Vit",
+            "black": "Svart",
+            "red": "Röd",
+            "green": "Grön",
+            "blue": "Blå",
+            "yellow": "Gul",
+            "purple": "Lila",
+            "orange": "Orange",
+            "grey": "Grå"
+          },
           "record": "Spela in",
           "screenshot": "Skärmdump"
         },
@@ -2119,6 +2431,8 @@
       },
       "messages": {
         "senseHatRequired": "Välj kortet \"Sense HAT\" i simulatorns kortväljare för att använda dessa block.",
+        "notSimulated": "{{name}} är inte tillgänglig i simulatorn. Du kan fortfarande ladda upp denna kod till ditt kort.",
+        "noVoice": "Ingen röst för språket \"{{lang}}\" i denna webbläsare",
         "start": "Starta simulering",
         "stop": "Stoppa simulering",
         "module": "Modulen",
@@ -2137,6 +2451,7 @@
         "bluebot-buttons": "Du kan använda knapparna på Blue-bot-roboten för att programmera den!"
       },
       "modules": {
+        "matatacon": "MatataCon",
         "lcdGrove": "Grove LCD-skärm",
         "oled": "OLED-skärm",
         "neopixel": "Neopixel",
@@ -2245,6 +2560,8 @@
         "bodyAccelerometer": "Kropp - Accelerometer",
         "bodyAngularSpeed": "Kropp - Vinkelhastighet",
         "bodyTouchSensor": "Beröringssensor för Kroppen",
+        "rpm": "rpm",
+        "proximity": "Närhet",
         "brightness": "Ljusstyrka",
         "builtinBuzzer": "Inbyggd Summer",
         "builtinLed": "Inbyggd LED",
@@ -4749,6 +5066,11 @@
           "unlimitedReset": "Ihr Premium-Abo beinhaltet unbegrenzte Textgenerierung",
           "unlimitedConditions": "Mit dem Premium-Abo ist die Textgenerierung unbegrenzt."
         }
+      },
+      "deleteConfirm": {
+        "text": "Denna bild kommer att raderas permanent. Detta kan inte ångras.",
+        "confirm": "Radera permanent",
+        "cancel": "Avbryt"
       },
       "notifications": {
         "image-is-broken": "😒 Hoppsan, något gick fel — försök igen med en annan instruktion",
@@ -7355,7 +7677,13 @@
           "toggleComment": "Kommentera / ta bort kommentar",
           "find": "Sök",
           "replace": "Sök och ersätt",
-          "navigateBlocks": "Navigera mellan block"
+          "navigateBlocks": "Navigera mellan block",
+          "selectBlock": "Lägg till blocket i urvalet, eller ta bort det",
+          "selectBox": "Välj blocken i en ruta"
+        },
+        "gestures": {
+          "click": "Klicka",
+          "drag": "Dra"
         }
       },
       "codeOnly": {
@@ -7371,28 +7699,6 @@
           "title": "Lämna kodendastläge",
           "content": "Vill du låsa upp kodendastläget så att block- och hybridlägen kan användas igen?"
         }
-      },
-      "local-compilation": {
-        "title": "Lokal kompilering",
-        "description": {
-          "one": "Den här funktionen låter dig kompilera lokalt, enbart i din webbläsare, utan serveranrop.",
-          "two": "Du måste vänta tills kompileringen är klar innan du kan ladda upp ditt kompilerade program till kortet!"
-        },
-        "buttons": {
-          "back": "Tillbaka",
-          "upload": "Ladda upp till kortet"
-        },
-        "events": {
-          "cppFileCreated": ".cpp-fil skapad",
-          "objectFileCreated": "Objektfil kompilerad",
-          "elfFileCreated": "elf-fil kompilerad",
-          "hexFileCreated": "hex-fil kompilerad"
-        },
-        "downloadLabel": "Laddar ner kompilatorn&nbsp;",
-        "loadingDescription": "Kompilatorn laddas, det kan ta några minuter...",
-        "emulatorLoaded": "Kompilatorn är laddad!",
-        "compilationStepsLabel": "Kompilerar&nbsp;",
-        "compilationDone": "Kompilering klar &#x2705;"
       },
       "mpy-fs": {
         "title": "Filer från kortet",
@@ -7944,6 +8250,32 @@
         "not-exist": "https://thispersondoesnotexist.fr",
         "vittascience-datasets": "Använd dataset som finns på Vittascience",
         "understood": "Jag förstår"
+      },
+      "pii-detected": {
+        "title": "Personuppgifter upptäckta",
+        "intro": "Din text verkar innehålla <b>personuppgifter</b>. Dessa kommer att skickas till en artificiell intelligens-tjänst.",
+        "list-label": "Upptäckta föremål:",
+        "item-separator": ": ",
+        "excerpt-label": "Passager som upptäckts i din text:",
+        "advice": "För att skydda dig själv och andra, ersätt det med påhittad information.",
+        "edit": "Redigera min text",
+        "send-anyway": "Skicka ändå",
+        "types": {
+          "name": "Personens namn",
+          "email": "E-postadress",
+          "phone": "Telefonnummer",
+          "address": "Adress eller plats",
+          "birth-date": "Födelsedatum",
+          "date": "Datum",
+          "bank": "Bankuppgifter",
+          "card": "Bankkortnummer",
+          "id-number": "ID- eller officiellt nummer",
+          "ip": "IP-adress",
+          "url": "Webbadress",
+          "credentials": "Användarnamn eller lösenord",
+          "organization": "Organisation eller skola",
+          "other": "Personuppgifter"
+        }
       },
       "camera-blocked": {
         "title": "Fel vid åtkomst till kameran",
@@ -8561,6 +8893,7 @@
     "isActiveToken": "Tokenen du valde används för närvarande, välj en annan!",
     "modelNotFound": "Det är ett tillfälligt problem med modellen. Prova en annan modell.",
     "temporaryError": "Denna AI har för närvarande problem, försök med en annan modell.",
+    "messageTooLong": "Detta meddelande är för långt för denna modell. Förkorta det eller välj en modell med ett större kontextfönster.",
     "backendNotificationFailed": "Das Bild wurde generiert, konnte jedoch nicht in der Datenbank gespeichert werden.",
     "noResource": "Ingen resurs finns tillgänglig för din begäran.",
     "noCompatible": "Funktionen är inte kompatibel med « tänkande »",
@@ -9501,6 +9834,14 @@
     "tts": {
       "title": "Text-till-tal",
       "desc": "Omvandla text till mänskligt tal"
+    },
+    "assistant": {
+      "badge": "Ny",
+      "title": "Vitta Assistent",
+      "desc": "Överlåt dina vardagliga uppgifter till en självständig AI.",
+      "aria_labels": {
+        "title": "Vitta Assistent - Överlåt dina vardagliga uppgifter till en självständig AI (ny flik)"
+      }
     },
     "useExistingModel": {
       "title": "Använd en redan tränad modell",

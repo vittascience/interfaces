@@ -168,6 +168,68 @@ Blockly.Arduino.communication_SDWriteDataSPI = function (block) {
     return "sd_writeData(" + data + ");" + NEWLINE;
 };
 
+// Adafruit Datalogging Shield (RTClib + Adafruit_BusIO + SD)
+
+Blockly.Arduino.Generators.adafruitDatalogger_setupNonBlockingSerial = function () {
+    const baudEl = typeof document !== 'undefined' ? document.getElementById("baud") : null;
+    const baudRate = baudEl && baudEl.value ? baudEl.value : 9600;
+    const existingSerial = Blockly.Arduino.codeSetup_ && Blockly.Arduino.codeSetup_['setup_serial'];
+    const overwriteBlockingSerial = !existingSerial || existingSerial.startsWith('serial_setupConnection(');
+    Blockly.Arduino.addSetup('setup_serial', "Serial.begin(" + baudRate + ");", overwriteBlockingSerial);
+};
+
+Blockly.Arduino.Generators.adafruitDatalogger_setupRtc = function (rtcChip) {
+    const chip = rtcChip === "DS1307" ? "DS1307" : "PCF8523";
+    Blockly.Arduino.addInclude('Wire', INCLUDE_WIRE);
+    Blockly.Arduino.addInclude('Adafruit_I2CDevice', INCLUDE_ADAFRUIT_I2CDEVICE);
+    Blockly.Arduino.addInclude('RTClib', INCLUDE_RTCLIB);
+
+    const rtcClass = chip === "DS1307" ? "RTC_DS1307" : "RTC_PCF8523";
+    Blockly.Arduino.declarations_['adafruit_datalogger_rtc'] = rtcClass + " rtc;";
+
+    let rtcSetup = "if (!rtc.begin()) {" + NEWLINE;
+    rtcSetup += "  Serial.println(F(\"Erreur: RTC introuvable\"));" + NEWLINE;
+    rtcSetup += "}";
+    if (chip === "DS1307") {
+        rtcSetup += " else if (!rtc.isrunning()) {" + NEWLINE;
+        rtcSetup += "  rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));" + NEWLINE;
+        rtcSetup += "}";
+    } else {
+        rtcSetup += " else {" + NEWLINE;
+        rtcSetup += "  if (!rtc.initialized() || rtc.lostPower()) {" + NEWLINE;
+        rtcSetup += "    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));" + NEWLINE;
+        rtcSetup += "  }" + NEWLINE;
+        rtcSetup += "  rtc.start();" + NEWLINE;
+        rtcSetup += "}";
+    }
+
+    Blockly.Arduino.addSetup('setup_wire', "Wire.begin();", false);
+    Blockly.Arduino.addSetup('adafruit_datalogger_rtc', rtcSetup, true);
+    Blockly.Arduino.addFunction('adafruitDatalogger_getDateTime', FUNCTIONS_ARDUINO.DEF_ADAFRUIT_DATALOGGER_GET_DATETIME);
+};
+
+Blockly.Arduino.communication_adafruitDatalogger_writeData = function (block) {
+    const rtcChip = block.getFieldValue("RTC_CHIP") || "PCF8523";
+    const csPin = block.getFieldValue("CS") || "10";
+    const rawFilename = (block.getFieldValue("FILENAME") || "DATA.CSV").trim().replace(/^"(.*)"$/, "$1").trim() || "DATA.CSV";
+    const escapedFilename = JSON.stringify(rawFilename);
+    const data = Blockly.Arduino.valueToCode(block, "DATA", Blockly.Arduino.ORDER_NONE) || '""';
+
+    Blockly.Arduino.Generators.adafruitDatalogger_setupNonBlockingSerial();
+    Blockly.Arduino.addInclude('SPI', INCLUDE_SPI);
+    Blockly.Arduino.addInclude('SD', INCLUDE_SD);
+    Blockly.Arduino.Generators.adafruitDatalogger_setupRtc(rtcChip);
+    Blockly.Arduino.addFunction('adafruitDatalogger_writeData', FUNCTIONS_ARDUINO.DEF_ADAFRUIT_DATALOGGER_WRITE_DATA);
+
+    let sdSetup = "if (!SD.begin(" + csPin + ")) {" + NEWLINE;
+    sdSetup += "  Serial.println(F(\"Erreur: carte SD\"));" + NEWLINE;
+    sdSetup += "}";
+    Blockly.Arduino.addSetup('adafruit_datalogger_sd', sdSetup, true);
+
+    const rowExpr = data === '""' ? 'adafruitDatalogger_getDateTime()' : 'adafruitDatalogger_getDateTime() + ";" + ' + data;
+    return "adafruitDatalogger_writeData(" + escapedFilename + ", " + rowExpr + ");" + NEWLINE;
+};
+
 // Grove Serial Bluetooth - //http://wiki.seeedstudio.com/Grove-Serial_Bluetooth/
 
 Blockly.Arduino.serialBluetooth_codeInitialization = function (block) {

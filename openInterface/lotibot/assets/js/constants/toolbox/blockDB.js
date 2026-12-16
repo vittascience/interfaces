@@ -29,7 +29,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "communication_playComputerFrequency": this.Set.number("FREQUENCY", 440),
             // actuators
             "actuators_set_motors": this.Set.number("DISTANCE", 10),
-            "actuators_rotate_with_angle": this.Set.number("ANGLE", 90),
+            "actuators_rotate_with_angle": this.Set.angle(),
             "actuators_draw_square": this.Set.number("DISTANCE", 10),
             
             /** Python default blocks */

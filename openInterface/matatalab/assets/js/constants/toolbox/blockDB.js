@@ -18,7 +18,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // matatalab
             "actuators_move": this.Set.number("STEPS", 1),
             "actuators_move_cm": this.Set.number("DISTANCE", 10),
-            "actuators_turn": this.Set.number("ANGLE", 90),
+            "actuators_turn": this.Set.angle(),
             "actuators_setGear": this.Set.number("GEAR", 3),
             "actuators_setSpeed": this.Set.number("LEFT", 10) + this.Set.number("RIGHT", 10),
             "actuators_dance": this.Set.number("ID", 1),

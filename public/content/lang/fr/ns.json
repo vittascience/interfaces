@@ -1761,6 +1761,12 @@
       "baudrateError": "Une erreur est survenue lors de la lecture des données sur le port série. Essayer de changer le baudrate dans les paramètres de la console.",
       "firmwareWarning": "Attention, pour bénéficier de toutes les fonctionnalités de cette interface avec la carte STM32, veuillez passer sur la version 1.17 du firmware MicroPython en suivant ce tutoriel: <a href=\"https://fr.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Update the firmware</a>",
       "compiling": "Compilation en cours. Ceci peut prendre jusqu'à quelques secondes...",
+      "localCompiler": {
+        "offline": "Pas de connexion internet : le programme est compilé dans le navigateur.",
+        "download": "Téléchargement du compilateur ({{percent}} %)...",
+        "starting": "Démarrage du compilateur...",
+        "compiling": "Compilation dans le navigateur. Ceci peut prendre quelques minutes..."
+      },
       "noSpaceLeft": "Il n'y a plus d'espace disponible sur la carte pour téléverser le programme.",
       "skykickNotInCodingMode": "La manette SkyKick n'est pas en mode codage (Link) : les commandes sont ignorées. Passez la manette en mode Link pour piloter le drone.",
       "skykickDroneNotPaired": "Le drone ne répond pas : vérifiez qu'il est allumé et appairé à la manette.",
@@ -3118,6 +3124,8 @@
       "noPortAvailable": "Aucun port n'est disponible",
       "emptyCode": "Erreur: le code est vide.",
       "compilation": "Une erreur est survenue lors de la compilation.",
+      "localCompilerStart": "Le compilateur local n'a pas pu démarrer. Vérifier la connexion internet puis relancer la compilation.",
+      "localCompilerTimeout": "La compilation a été arrêtée : elle dépasse 5 minutes dans le navigateur. Utiliser la compilation en ligne pour ce programme.",
       "syntax": "Erreur de syntaxe. Voir détails dans la console",
       "offlineCompilation": "Vous êtes hors ligne : la compilation se fait sur nos serveurs, elle reprendra avec la connexion. Le simulateur, lui, fonctionne hors ligne."
     },
@@ -5069,6 +5077,30 @@
           "unlimitedReset": "Votre abonnement Premium inclut une génération de texte illimitée",
           "unlimitedConditions": "Votre abonnement Premium inclut une génération de texte illimitée."
         }
+      },
+      "report": {
+        "button": "Signaler",
+        "loginText": "Connectez-vous pour signaler cette image, celle-ci sera immédiatement retirée en attendant la prise en compte de votre signalement.",
+        "login": "Se connecter",
+        "signup": "S'inscrire",
+        "text": "Signalez cette image, celle-ci sera immédiatement retirée en attendant la prise en compte de votre signalement.",
+        "reasonLabel": "Motif",
+        "submit": "Valider",
+        "cancel": "Annuler",
+        "success": "Image signalée, elle est retirée en attendant la modération.",
+        "errors": {
+          "tooShort": "Le motif doit contenir au moins 5 caractères.",
+          "rateLimited": "Vous avez atteint la limite de 5 signalements par heure.",
+          "alreadyReported": "Vous avez déjà signalé cette image.",
+          "notFound": "Cette image n'est plus disponible.",
+          "generic": "Le signalement a échoué. Veuillez réessayer.",
+          "saving": "Image en cours d'enregistrement, réessayez dans un instant."
+        }
+      },
+      "deleteConfirm": {
+        "text": "Cette image sera supprimée définitivement. Cette action est irréversible.",
+        "confirm": "Supprimer définitivement",
+        "cancel": "Annuler"
       },
       "notifications": {
         "image-is-broken": "😒 Désolé, quelque chose s'est mal passé. Veuillez réessayer avec un autre prompt.",
@@ -7441,6 +7473,11 @@
           "sound": {
             "title": "Volume des bruitages des blocs"
           },
+          "localCompilation": {
+            "title": "Compilation locale",
+            "notice": "Le code est compilé dans le navigateur, sans passer par le serveur. Le compilateur est téléchargé à la première utilisation (environ 20 Mo, 30 Mo de plus pour l'Uno R4) et la compilation est plus lente.",
+            "text": "Compiler dans le navigateur"
+          },
           "toolbox": {
             "title": "Choix de la toolbox",
             "notice": "Vous pouvez changer le mode de l'interface. Cela change les catégories et le style des blocs.",
@@ -7694,28 +7731,6 @@
           "title": "Quitter le mode code seul",
           "content": "Souhaitez-vous déverrouiller le mode code seul afin de pouvoir à nouveau utiliser les modes blocs et hybride ?"
         }
-      },
-      "local-compilation": {
-        "title": "Compilation locale",
-        "description": {
-          "one": "Cette fonctionnalité propose une compilation locale, uniquement dans votre navigateur, sans appel vers un serveur.",
-          "two": "Vous devez attendre que la compilation se termine avant de pouvoir téléverser votre programme compilé sur la carte !"
-        },
-        "buttons": {
-          "back": "Retour",
-          "upload": "Téléverser sur la carte"
-        },
-        "events": {
-          "cppFileCreated": "Fichier .cpp créé",
-          "objectFileCreated": "Fichier object compilé",
-          "elfFileCreated": "Fichier elf compilé",
-          "hexFileCreated": "Fichier hex compilé"
-        },
-        "downloadLabel": "Téléchargement du compilateur&nbsp;",
-        "loadingDescription": "Chargement du compilateur en cours, ceci peut prendre quelques minutes...",
-        "emulatorLoaded": "Compilateur chargé !",
-        "compilationStepsLabel": "Compilation&nbsp;",
-        "compilationDone": "Compilation achevée &#x2705;"
       },
       "mpy-fs": {
         "title": "Fichiers de la carte",
@@ -8891,6 +8906,7 @@
     "asebaTranspileError": "Une erreur est survenue lors de la transpilation du code Aseba !",
     "microcontrollerFileDownloaded": "Les fichiers pour le microcontroller ont été téléchargés sur votre appareil !",
     "microcontrollerErrorDisconnection": "Erreur: vous avez été déconnecté du serveur pendant la conversion!",
+    "microcontrollerConversionError": "Erreur : la conversion du modèle a échoué. Réessayer plus tard.",
     "projectNameAlreadyUsed": "Vous avez déjà un projet qui porte ce nom. Veuillez en choisir un autre !",
     "connexionClosed": "Connexion fermée",
     "modelAlreadyConverted": "Le modèle a déjà été converti, utilisation du modèle local...",

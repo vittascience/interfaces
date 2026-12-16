@@ -22,8 +22,7 @@ option = {
                 var texts = [date.getHours(), date.getMinutes(), date.getSeconds()];
                 return texts.join(':');
             }
-        },
-        data: []
+        }
     },
     legend: {
         show: false,
@@ -38,10 +37,6 @@ option = {
 originalOption = option;
 
 function updateChart(data) {
-    if (chart != undefined) {
-        option = chart.getOption();
-    }
-    
     if (typeof SerialAPI === 'undefined' || (SerialAPI && !SerialAPI.isDownloading) || (typeof InterfaceConnection !== 'undefined' && InterfaceConnection.serial && !InterfaceConnection.serial.isDownloading)) {
         if (InterfaceMonitor.tooltips) {
             if (InterfaceMonitor.tooltips.graphButton === false) {
@@ -71,118 +66,84 @@ function updateChart(data) {
         return;
     }
 
-    if (option.series.length + 1 < data.length) {
-        // if we need to update the number of series because there is more data incoming
-        addSeriesInChart(data);
-    } else if (option.series.length + 1 > data.length) {
-        // if we need to reset because there is less data incoming
+    const names = data.slice(1).map(column => column[0]);
+    if (seriesPoints.length > names.length) {
+        // reset because there is less data incoming
+        resetChartData();
         chart.setOption(originalOption, true);
-    } else {
-        addDataInSeries(data);
+        return;
     }
-
-    // resize the chart
-    chart.resize()
+    if (names.join('\n') !== seriesNames.join('\n')) {
+        // more data incoming, or renamed data
+        addSeriesInChart(data);
+    }
+    addDataInSeries(data);
 };
 
-function addSeriesInChart(data) {
+// Points of each series, kept here: chart.getOption() deep-clones every point, too slow for a fast sensor stream
+let seriesPoints = [];
+let seriesNames = [];
+let chartRenderPending = false;
 
-    if (chart == undefined) {
-        initChart();
-        return;
+function resetChartData() {
+    seriesPoints = [];
+    seriesNames = [];
+}
+
+function addSeriesInChart(data) {
+    seriesNames = data.slice(1).map(column => column[0]);
+    while (seriesPoints.length < seriesNames.length) {
+        seriesPoints.push([]);
     }
 
     currentSeriesDisplay.innerHTML = "";
-    option = chart.getOption();
-
     // Creation of the "All Data" option
     let allDataOption = document.createElement("option");
     allDataOption.innerHTML = jsonPath("code.monitor.controls.text.menu.allData");
     allDataOption.value = 'allData';
     currentSeriesDisplay.appendChild(allDataOption);
-
-    for (let i = 1; i < data.length; i++) {
+    for (const name of seriesNames) {
         let dataOption = document.createElement("option");
-        dataOption.innerHTML = data[i][0];
-        dataOption.value = data[i][0];
+        dataOption.innerHTML = name;
+        dataOption.value = name;
         currentSeriesDisplay.appendChild(dataOption);
+    }
 
-        // create a new series    
-        let newSeries = {
-            data: [],
+    chart.setOption({
+        series: seriesNames.map((name, i) => ({
+            data: seriesPoints[i],
             type: 'line',
             smooth: $('#tracer-smooth').prop('checked'),
             itemStyle: {
-                // check if the color is defined in the data
-                color: colors[i - 1] == undefined ? colors[i % colors.length] : colors[i - 1]
+                color: colors[i % colors.length]
             },
-            name: data[i][0],
+            name: name,
             animationDuration: 0,
-        };
-
-        // set existing option.series in seriesData
-        seriesData = Array.from(chart.getOption().series);
-        seriesData.push(newSeries);
-
-        // update series
-        chart.setOption({
-            series: seriesData
-        });
-
-        // add series to the #tracer-select
-        let newOption = document.createElement("option");
-        newOption.value = data[i][0];
-        newOption.text = data[i][0];
-    }
-    addDataInSeries(data);
-
-    // resize the chart
+        }))
+    });
+    updateCheckbox(data);
     chart.resize();
 }
 
 function addDataInSeries(data) {
-    // add time in xAxis
-    let time = new Date(data[0][1]);
-    let timeData = Array.from(chart.getOption().xAxis[0].data);
-    timeData.push(time);
-    chart.setOption({
-        xAxis: {
-            data: timeData
-        }
-    });
-
-    // add data in series
+    const maxPoints = Number(numberOfValuesSelect.value);
     for (let i = 1; i < data.length; i++) {
-
-        let currentTimestamp = data[0][1];
-        let currentData = {
-            name: data[i][0],
-            value: data[i][1]
+        const points = seriesPoints[i - 1];
+        points.push([data[0][1], data[i][1]]);
+        if (points.length > maxPoints) {
+            points.splice(0, points.length - maxPoints);
         }
-
-        // update series name
-        let currentSeries = Array.from(chart.getOption().series);
-
-        if (currentSeries[i - 1].name != currentData.name) {
-            currentSeries[i - 1].name = currentData.name;
-        }
-
-        // x axis data is stored after the colum with index 0
-        currentSeries[i - 1].data.push([currentTimestamp, currentData.value]);
-
-        // if the number of data is greater than the number of values to display, we remove the first one
-        while (currentSeries[i - 1].data.length > numberOfValuesSelect.value) {
-            currentSeries[i - 1].data.shift();
-        }
-
-        // update series data
-        chart.setOption({
-            series: currentSeries
+    }
+    // One redraw per frame at most, whatever the number of lines received meanwhile
+    if (!chartRenderPending) {
+        chartRenderPending = true;
+        requestAnimationFrame(() => {
+            chartRenderPending = false;
+            if (chart != undefined && seriesPoints.length) {
+                chart.setOption({ series: seriesPoints.map(points => ({ data: points })) });
+            }
         });
     }
-    updateCheckbox(data);
-    // resize the chart
-    chart.resize();
 }
 
 function updateCheckbox(data) {
@@ -299,6 +260,7 @@ function initChart(isReset = false) {
 function reset_traceur() {
     option = originalOption;
     chart = undefined;
+    resetChartData();
 
     // reset the chart
     initChart(true);

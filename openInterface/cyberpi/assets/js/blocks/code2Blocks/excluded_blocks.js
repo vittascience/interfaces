@@ -15,6 +15,7 @@ const AUTHORIZED_BLOCKS_DISPLAY = [
     // sprites (methods of a variable, see ast_sprites.js)
     'cyberpi_sprite_draw',
     'cyberpi_sprite_draw_sketch',
+    'cyberpi_sprite_draw_pixel',
     'cyberpi_sprite_move',
     'cyberpi_sprite_move_to',
     'cyberpi_sprite_move_random',

@@ -5,6 +5,13 @@
 // If any new block imports any library, add that library name here.
 Blockly.Python.addReservedWords("math,random");
 
+// angles of the dials (math_angle, math_servo_angle): numbers
+Blockly.Python.math_angle = function (block) {
+    return [block.getFieldValue('ANGLE'), Blockly.Python.ORDER_ATOMIC];
+};
+
+Blockly.Python.math_servo_angle = Blockly.Python.math_angle;
+
 Blockly.Python.math_number = function (block) {
   let code = Number(block.getFieldValue("NUM"));
   let order;

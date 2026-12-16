@@ -28,6 +28,10 @@ Blockly.Python.actuators_audio_play_note = function (block) {
     return "cyberpi.audio.play_music(" + note + ", " + duration + ")" + NEWLINE;
 };
 
+Blockly.Python.actuators_audio_note = function (block) {
+    return [block.getFieldValue("NOTE"), Blockly.Python.ORDER_ATOMIC];
+};
+
 Blockly.Python.actuators_audio_play_drum = function (block) {
     Blockly.Python.addImport('cyberpi', IMPORT_CYBERPI);
     const song = block.getFieldValue("SONG");

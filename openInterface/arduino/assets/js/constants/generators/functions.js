@@ -601,6 +601,37 @@ void ${obj}_clear(${cls} *oled) {
 }`,
 
   /**
+   * Format current date/time (YYYY-MM-DD HH:MM:SS) from Adafruit RTClib using a char buffer and snprintf.
+   * @return {String}
+   */
+  DEF_ADAFRUIT_DATALOGGER_GET_DATETIME:
+`String adafruitDatalogger_getDateTime() {
+  DateTime now = rtc.now();
+  char buffer[24];
+  snprintf(buffer, sizeof(buffer), "%04d-%02d-%02d %02d:%02d:%02d",
+           (int)now.year(), (int)now.month(), (int)now.day(),
+           (int)now.hour(), (int)now.minute(), (int)now.second());
+  return String(buffer);
+}`,
+
+  /**
+   * Append a timestamped row on SD card.
+   * @param {const char*} filename
+   * @param {const String&} data
+   * @return {void}
+   */
+  DEF_ADAFRUIT_DATALOGGER_WRITE_DATA:
+`void adafruitDatalogger_writeData(const char* filename, const String& data) {
+  File dataFile = SD.open(filename, FILE_WRITE);
+  if (dataFile) {
+    dataFile.println(data);
+    dataFile.close();
+  } else {
+    Serial.println(F("Erreur: ouverture fichier SD"));
+  }
+}`,
+
+  /**
    * Setup SD shield module by SPI transmission.
    * @param {uint8_t} pin
    * @return {void}

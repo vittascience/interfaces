@@ -113,7 +113,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "sensors_SCD30_forcedCalibration": this.Set.number("DEFAULT", 420),
             "sensors_displayMlx90621CustomValues": "<value name=\"VALUES\"><block type=\"sensors_getMlx90621Temperature\"><field name=\"DATA_TYPE\">int</field></block></value>",
             // actuators - motors
-            "actuators_setServoAngle": this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.number("SPEED", 100),
             "actuators_setMotorPower": this.Set.number("POWER", PWM_MAX_DUTY),
             "actuators_setVibrationMotorState": this.Set.state(),
@@ -126,7 +126,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "actuators_mosfet_setFrequency": this.Set.number("FREQUENCY", 10),
             // actuators - kitronik
             "actuators_kitronik_controlMotor": this.Set.number("SPEED", 100),
-            "actuators_kitronikShield_setServoAngle": this.Set.number("SERVO", 1) + this.Set.number("ANGLE", 90),
+            "actuators_kitronikShield_setServoAngle": this.Set.number("SERVO", 1) + this.Set.servoAngle(),
             // actuators - buzzer/speaker
             "actuators_music_playNotes":
                 `<mutation items='3'></mutation>

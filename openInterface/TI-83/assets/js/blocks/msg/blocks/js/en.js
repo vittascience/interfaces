@@ -781,3 +781,4 @@ Blockly.Msg['TI_DRAW_SET_PEN_KEYWORDS'] = 'draw';
 Blockly.Msg['TI_DRAW_PLOT_XY_KEYWORDS'] = 'draw';
 Blockly.Msg['TI_DRAW_SHOW_KEYWORDS'] = 'draw';
 Blockly.Msg['TI_PLOTLIB_LIN_REG_KEYWORDS'] = 'linear, regression, plot';
+Blockly.Msg['TURTLE_CONTROl_TURTLE_TOOLTIP'] = 'Enable to show/hide the turtle.';

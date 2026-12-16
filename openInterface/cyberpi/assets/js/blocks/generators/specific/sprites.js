@@ -39,3 +39,11 @@ const SPRITES_TEMPLATES = {
 for (const [type, template] of Object.entries(SPRITES_TEMPLATES)) {
     Blockly.Python[type] = (block) => Blockly.Python.Generators.template(block, template.replace(/\n/g, NEWLINE));
 }
+
+// pixel drawing of 16 x 16: colours from left to right and from top to bottom, 0 for a transparent pixel (the transparent
+// pixels at the end are left out)
+Blockly.Python.cyberpi_sprite_draw_pixel = function (block) {
+    const pixels = block.getFieldValue("PIXELS").split(",").map((pixel) => pixel ? "0x" + pixel.toUpperCase() : "0");
+    while (pixels.length && pixels[pixels.length - 1] == "0") pixels.pop();
+    return Blockly.Python.Generators.template(block, "{SPRITE}.draw_pixel([" + pixels.join(", ") + "], 16, 16)");
+};

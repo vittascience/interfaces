@@ -803,6 +803,12 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'communication_writeOpenLogSd',
                         'communication_SDWriteDataSPI'
                     ]
+                },
+                {
+                    'label': '%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_SUBCATEGORY}',
+                    "blocks": [
+                        'communication_adafruitDatalogger_writeData'
+                    ]
                 }
             ]
         },

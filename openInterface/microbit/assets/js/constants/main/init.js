@@ -110,6 +110,7 @@ const LIBRARIES_PATH = {
     'wukong': "/robot",
     'matrixLidarDistanceSensor': "/robot",
     'tinybit': "/robot",
+    'yahboom_bitbot': "/robot",
     'edgeModel': "/ai",
 };
 const BOARD_DEFAULT = 'microbit';

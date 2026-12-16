@@ -25,6 +25,38 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     ]
   },
 
+  // Angle with a dial (shadow of the turn and rotation inputs of the toolboxes), see field_angle.js
+  {
+    "type": "math_angle",
+    "message0": "%1",
+    "args0": [
+      {
+        "type": "field_angle",
+        "name": "ANGLE",
+        "value": 90
+      }
+    ],
+    "output": "Number",
+    "style": "math_blocks"
+  },
+
+  // Angle of a servo, from 0 to 180, with a half dial (shadow of the servo inputs of the toolboxes)
+  {
+    "type": "math_servo_angle",
+    "message0": "%1",
+    "args0": [
+      {
+        "type": "field_angle",
+        "name": "ANGLE",
+        "value": 90,
+        "min": 0,
+        "max": 180
+      }
+    ],
+    "output": "Number",
+    "style": "math_blocks"
+  },
+
   // Block for basic arithmetic operator.
   {
     "type": "math_arithmetic",

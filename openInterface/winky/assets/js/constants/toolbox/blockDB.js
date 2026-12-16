@@ -18,9 +18,9 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // sensor
             "sensors_getProximityDetection": this.Set.field("DISTANCE", "3"),
             // actuators
-            "actuators_setNeckPosition": this.Set.number("ANGLE", 90),
-            "actuators_setNeckRotate": this.Set.number("ANGLE", 90),
-            "actuators_setEarsPosition": this.Set.number("ANGLE", 90),
+            "actuators_setNeckPosition": this.Set.angle(),
+            "actuators_setNeckRotate": this.Set.angle(),
+            "actuators_setEarsPosition": this.Set.angle(),
             // sounds
             "sounds_setVolume": this.Set.number("VOLUME", 50),
             // communication

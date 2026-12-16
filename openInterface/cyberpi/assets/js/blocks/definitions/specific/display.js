@@ -553,6 +553,19 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         ]
     },
 
+    // BUILTIN LEDs _ COLOURS OF THE 5 LEDs (shadow of "show the colours")
+    {
+        "type": "cyberpi_led_colors",
+        "message0": "%1",
+        "args0": [{
+            "type": "field_led_strip",
+            "name": "COLORS",
+            "count": 5
+        }],
+        "output": "String",
+        "style": "display_blocks"
+    },
+
     // BUILTIN LEDs _ ADD BRIGHTNESS
     {
         "type": "cyberpi_led_add_brightness",

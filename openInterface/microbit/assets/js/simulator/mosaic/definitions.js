@@ -89,6 +89,7 @@ Simulator.Mosaic.externalLibraries = {
     'src/lib/superbit.js': Simulator.PATH_LIB + 'robots/superbit.js',
     'src/lib/WOM_Sensor_Kit.js': Simulator.PATH_LIB + 'robots/WOM_Sensor_Kit.js',
     'src/lib/tinybit.js': Simulator.PATH_LIB + 'robots/tinybit.js',
+    'src/lib/yahboom_bitbot.js': Simulator.PATH_LIB + 'robots/yahboom_bitbot.js',
 };
 
 Simulator.Mosaic.addSpecificInitializations = async function () {
@@ -1014,6 +1015,22 @@ Simulator.Mosaic.specific = {
         });
         $('.mod_mb-tinybit-ultrasonic_t,' +
             '.mod_mb-tinybit-ultrasonic_d').slider({
+                min: 0,
+                max: 14575,
+                value: 1166,
+                step: 0.1
+            });
+
+        // Yahboom Bit:bot simulator inputs
+        $('#mb-yahboombitbot-finderLeft_slider_v,' +
+            '#mb-yahboombitbot-finderRight_slider_v').slider({
+                min: 0,
+                max: 1,
+                value: 0,
+                step: 1
+            });
+        $('.mod_mb-yahboombitbot-ultrasonic_t,' +
+            '.mod_mb-yahboombitbot-ultrasonic_d').slider({
                 min: 0,
                 max: 14575,
                 value: 1166,
@@ -3407,6 +3424,83 @@ Simulator.Mosaic.specific = {
             pin: 'Tiny:bit (P8)',
             type: 'input',
             listeners: [{ default: -1, unit: '', color: "#777", suffix: "_v", get title() { return i18next.t('code.simulator.modules.keyCode') } }]
+        },
+
+        // Robots - Yahboom Bit:bot
+        ...['Left', 'Right'].map(side => ({
+            regex: /yahboom_bitbot\.(set_wheels|stop)\(/gi,
+            id: "mb-yahboombitbot-motor" + side,
+            get title() { return i18next.t('code.simulator.modules.motor' + side) },
+            pin: 'Bit:bot (I2C 0x41)',
+            type: 'output',
+            value: 0,
+            picture: "Roue.png",
+            pictureAnimation: "Roue-animation.png",
+            animate: function (Animator) {
+                const pwm = Animator.value;
+                const rpm = Math.abs(pwm) / 255 * Robots.YahboomBitBot.MAX_SPEED;
+                $(Animator.valueId).html(Math.round(Math.abs(pwm)));
+                $(".mb-yahboombitbot-motor" + side).css("animation", pwm === 0 ? "none" : "rotation-" + (pwm > 0 ? "forward" : "backward") + " " + (60 / rpm) + "s infinite linear");
+            }
+        })),
+        {
+            regex: /yahboom_bitbot\.headlights\(/gi,
+            id: "mb-yahboombitbot-headlights",
+            get title() { return i18next.t('code.simulator.modules.rgbHeadlights') },
+            pin: 'Bit:bot (I2C 0x41)',
+            type: 'output',
+            value: [0, 0, 0],
+            class: 'RGB-circle',
+            pictureAnimation: "Transparent.png",
+            animate: function (Animator) {
+                $(Animator.animId).css('background', "rgb(" + Animator.value.join(",") + ")");
+            }
+        },
+        ...[1, 2, 3].map(i => ({
+            regex: new RegExp('yahboom_bitbot\\.servo\\(' + i + ','),
+            id: 'mb-yahboombitbot-servo' + i,
+            get title() { return i18next.t('code.simulator.modules.servoNumber', { n: 'S' + i }) },
+            pin: 'Bit:bot (I2C 0x41)',
+            type: 'output',
+            class: 'servo',
+            value: 90,
+            picture: "Servo.png",
+            pictureAnimation: "Servo-animation.png",
+            animate: function (Animator) {
+                $(Animator.valueId).html(Math.round(Animator.value) + " °");
+                $(Animator.animId).css("transform", "rotate(" + Animator.value + "deg)");
+            }
+        })),
+        ...[['Left', 'P2'], ['Right', 'P1']].map(([side, pin]) => ({
+            regex: /yahboom_bitbot\.track\(/gi,
+            id: "mb-yahboombitbot-finder" + side,
+            get title() { return i18next.t('code.simulator.modules.lineSensor' + side) },
+            pin: 'Bit:bot (' + pin + ')',
+            type: 'input',
+            class: 'finder',
+            listeners: [{ default: 0, unit: '', color: "#000", suffix: "_v" }],
+            picture: "Capteur-ligne-line.png",
+            pictureAnimation: "Capteur-ligne-anim.png",
+            animate: function (Animator) {
+                Animator.translation('digital', Animator.value === 1);
+            }
+        })),
+        {
+            regex: /yahboom_bitbot\.distance\(/gi,
+            id: "mb-yahboombitbot-ultrasonic",
+            get title() { return i18next.t('code.simulator.modules.ultrasonicRangefinder') },
+            pin: 'Bit:bot (P14/P15)',
+            pins: 'digital',
+            type: 'input',
+            listeners: [{ default: 20, unit: 'cm', color: "#f9d142 ", suffix: "_d", get title() { return i18next.t('code.simulator.modules.distance') } }, { suffix: "_t", default: 1166, unit: 'μs', color: "#f9d142", get title() { return i18next.t('code.simulator.modules.duration') } }],
+            class: 'ultrasonic',
+            picture: "Ultrason.png",
+            pictureAnimation: "Ultrason-animation.png",
+            animate: function (Animator) {
+                const callbackAnim = (value) => Animator.opacity(14575, 0, text = value);
+                const distance = Animator.value > 0 ? roundFloat(Simulator.Mosaic.grove.calculs.getDistance(Animator.value), 1) : -1;
+                Animator.updateListeners({ "_d": distance, "_t": Animator.value }, callbackAnim);
+            }
         },
 
         // BitCar

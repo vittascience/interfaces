@@ -98,6 +98,8 @@ Simulator.Mosaic.groveRegex = {
 	"electromagnet": /PIN_ELECTROMAGNET_((A|D|)[0-9]{1,2})/gi,
 	"vibrationMotor": /PIN_VIBRATION_MOTOR_((A|D|)[0-9]{1,2})/gi,
 	"openlog": /OpenLog_((A|D|)[0-9]{1,2})/g,
+	"sdSpi": /sd_setupCard\(\s*((A|D|)[0-9]{1,2})\s*\)/g,
+	"adafruitDatalog": /SD\.begin\(\s*((A|D|)[0-9]{1,2})\s*\)/g,
 	"groveBT": /PIN_BT_RX/g,
 	"hc05": /PIN_HC05_RX/g,
 	"hm10": /PIN_HM10_RX/g,
@@ -944,7 +946,47 @@ Simulator.Mosaic.specific = {
 				Animator.bluetooth();
 			}
 		},
-	]
+		{
+			id: "sdSpi",
+			title: "Module SD SPI",
+			pin: 'pin n°',
+			pins: 'digital',
+			type: 'output',
+			codeFlag: 'Module SD SPI',
+			value: 0,
+			class: "openlog",
+			picture: "CarteSD.png",
+			pictureAnimation: "CarteSD-animation.png",
+			animate: function (Animator) {
+				Simulator.Mosaic.specific.animateSdCard(Animator);
+			}
+		},
+		{
+			id: "adafruitDatalog",
+			title: "Adafruit Datalog",
+			pin: 'pin n°',
+			pins: 'digital',
+			type: 'output',
+			codeFlag: 'Adafruit Datalog',
+			value: 0,
+			class: "openlog",
+			picture: "CarteSD.png",
+			pictureAnimation: "CarteSD-animation.png",
+			animate: function (Animator) {
+				Simulator.Mosaic.specific.animateSdCard(Animator);
+			}
+		},
+	],
+
+	animateSdCard: function (Animator) {
+		const valueId = Animator.valueId;
+		$(valueId).html("ON");
+		$(Animator.animId).css("opacity", 1);
+		setTimeout(function () {
+			$(valueId).html("OFF");
+			$(Animator.animId).css("opacity", 0);
+		}, 500);
+	}
 };
 /**
  * Pins given by a name (#define CAPTEUR A0, const int BOUTON = 4, int led = 13) replaced by their value in the calls of

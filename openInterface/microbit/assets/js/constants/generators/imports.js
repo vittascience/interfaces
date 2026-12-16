@@ -37,6 +37,7 @@ const IMPORT_UHANDBIT = "from uhandbit import *";
 const IMPORT_WUKONG = 'from wukong import WUKONG';
 const IMPORT_SUPERBIT = "import superbit";
 const IMPORT_WOM_SENSOR_KIT = "import WOM_Sensor_Kit";
+const IMPORT_YAHBOOM_BITBOT = "import yahboom_bitbot";
 //grove modules libraries - I2C
 const IMPORT_BMP280 = "from bmp280 import BMP280";
 const IMPORT_COLOR_SENSOR = "from color_sensor import GroveI2cColorSensorV2";

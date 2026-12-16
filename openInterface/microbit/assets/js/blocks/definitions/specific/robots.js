@@ -3945,7 +3945,364 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
             "block_init_helpurl"
         ]
     },
+    /** YAHBOOM BIT:BOT BLOCKS **/
 
+    // BLOCK YAHBOOM BITBOT ULTRASONIC DISTANCE
+    {
+        "type": "robots_getYahboomBitBotUltrasonicRanger",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_ULTRASONICDISTANCE_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "DATA",
+            "options": [
+                ["%{BKY_ROBOTS_UNIT_CM}", "CM"],
+                ["%{BKY_ROBOTS_UNIT_INCH}", "INCH"]
+            ]
+        }],
+        "output": "Number",
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_ULTRASONICDISTANCE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT READ PATROL
+    {
+        "type": "robots_readYahboomBitBotPatrol",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_READPATROL_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "DIR",
+            "options": [
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_LEFT}", "left"],
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_RIGHT}", "right"]
+            ]
+        }],
+        "output": "Number",
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_READPATROL_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET GO
+    {
+        "type": "robots_setYahboomBitBotGo",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETGO_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "DIR",
+            "options": [
+                ["%{BKY_ROBOTS_GO_FORWARD}", "FORWARD"],
+                ["%{BKY_ROBOTS_GO_BACKWARD}", "BACKWARD"]
+            ]
+        }, {
+            "type": "input_value",
+            "name": "SPEED",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETGO_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT TURN
+    {
+        "type": "robots_setYahboomBitBotTurn",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_TURN_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "DIR",
+            "options": [
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_RIGHT}", "RIGHT"],
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_LEFT}", "LEFT"]
+            ]
+        }, {
+            "type": "input_value",
+            "name": "SPEED",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_TURN_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET WHEELS
+    {
+        "type": "robots_setYahboomBitBotWheels",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETWHEELS_TITLE}",
+        "args0": [{
+            "type": "input_value",
+            "name": "LEFT",
+            "check": "Number"
+        }, {
+            "type": "input_value",
+            "name": "RIGHT",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETWHEELS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT CONTROL MOTORS
+    {
+        "type": "robots_controlYahboomBitBotMotors",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_CONTROLMOTORS_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "MOTOR",
+            "options": [
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_RIGHT}", "RIGHT"],
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_LEFT}", "LEFT"]
+            ]
+        }, {
+            "type": "field_grid_dropdown",
+            "name": "DIR",
+            "options": [
+                ["↻", "CLOCKWISE"],
+                ["↺", "ANTICLOCKWISE"]
+            ]
+        }, {
+            "type": "input_value",
+            "name": "SPEED",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_CONTROLMOTORS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT STOP
+    {
+        "type": "robots_setYahboomBitBotStop",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_STOP_TITLE}",
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_STOP_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET SERVO ANGLE
+    {
+        "type": "robots_setYahboomBitBotServoAngle",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETSERVOANGLE_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "SERVO",
+            "options": [
+                ["S1", "1"],
+                ["S2", "2"],
+                ["S3", "3"],
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_ALL}", "ALL"]
+            ]
+        }, {
+            "type": "input_value",
+            "name": "ANGLE",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETSERVOANGLE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET BUZZER
+    {
+        "type": "robots_setYahboomBitBotBuzzer",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETBUZZER_TITLE}",
+        "args0": [{
+            "type": "input_value",
+            "name": "FREQUENCY",
+            "check": "Number"
+        }, {
+            "type": "input_value",
+            "name": "TIME",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETBUZZER_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT PLAY MUSIC
+    {
+        "type": "robots_playYahboomBitBotMusic",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_PLAYMUSIC_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "MUSIC",
+            "options": [
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_SCALE}", "GAMME"],
+                ["Star Wars", "SW"],
+                ["R2D2", "R2D2"]
+            ]
+        }],
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_PLAYMUSIC_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT CONTROL HEADLIGHTS PALETTE
+    {
+        "type": "robots_controlYahboomBitBotHeadlightsPalette",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_CONTROLHEADLIGHTSPALETTE_TITLE}",
+        "args0": [{
+            "type": "input_value",
+            "name": "COLOR",
+            "check": "Colour"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_CONTROLHEADLIGHTSPALETTE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT CONTROL HEADLIGHTS
+    {
+        "type": "robots_controlYahboomBitBotHeadlights",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_CONTROLHEADLIGHTS_TITLE}",
+        "args0": [{
+            "type": "input_value",
+            "name": "R",
+            "check": "Number"
+        }, {
+            "type": "input_value",
+            "name": "G",
+            "check": "Number"
+        }, {
+            "type": "input_value",
+            "name": "B",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_CONTROLHEADLIGHTS_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET NEOPIXEL PALETTE
+    {
+        "type": "robots_setYahboomBitBotNeopixelPalette",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETNEOPIXELPALETTE_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "LED",
+            "options": [
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_ALL}", "all"],
+                ["1", "0"],
+                ["2", "1"],
+                ["3", "2"]
+            ]
+        }, {
+            "type": "input_value",
+            "name": "COLOR",
+            "check": "Colour"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETNEOPIXELPALETTE_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET NEOPIXEL
+    {
+        "type": "robots_setYahboomBitBotNeopixel",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETNEOPIXEL_TITLE}",
+        "args0": [{
+            "type": "field_grid_dropdown",
+            "name": "LED",
+            "options": [
+                ["%{BKY_ROBOTS_YAHBOOMBITBOT_ALL}", "all"],
+                ["1", "0"],
+                ["2", "1"],
+                ["3", "2"]
+            ]
+        }, {
+            "type": "input_value",
+            "name": "R",
+            "check": "Number"
+        }, {
+            "type": "input_value",
+            "name": "G",
+            "check": "Number"
+        }, {
+            "type": "input_value",
+            "name": "B",
+            "check": "Number"
+        }],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETNEOPIXEL_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
+
+    // BLOCK YAHBOOM BITBOT SET RAINBOW
+    {
+        "type": "robots_setYahboomBitBotRainbow",
+        "message0": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETRAINBOW_TITLE}",
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "robots_blocks",
+        "tooltip": "%{BKY_ROBOTS_YAHBOOMBITBOT_SETRAINBOW_TOOLTIP}",
+        "extensions": [
+            "block_init_helpurl"
+        ]
+    },
     /* Begin BitCar blocks */
 
     // BLOCK BITCAR ULTRASONIC RANGER

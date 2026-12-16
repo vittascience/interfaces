@@ -43,6 +43,16 @@ for (const mode of ['draw_text', 'draw_QR']) {
 	spriteMethod(mode, (args) => args.length == 1 ? { type: 'cyberpi_sprite_draw', fields: { MODE: mode }, inputs: { TEXT: args[0] } } : null);
 }
 spriteMethod('draw_sketch', (args) => args.length == 0 ? { type: 'cyberpi_sprite_draw_sketch' } : null);
+// draw_pixel([0xFF0000, 0, ...], 16, 16): list of at most 256 colours (0 = transparent), size of the block: 16 x 16
+spriteMethod('draw_pixel', (args) => {
+	const items = args[0]?.type === 'list' ? args[0].children.filter((child) => !['[', ']', ','].includes(child.type)) : null;
+	const sizes = args.slice(1).map((arg) => arg.text);
+	if (!items || items.length > 256 || items.some((item) => item.type !== 'integer') || sizes.some((size) => size !== '16')) return null;
+	const colours = items.map((item) => Number(item.text.replace(/_/g, '')));
+	if (colours.some((colour) => !(colour >= 0 && colour <= 0xffffff))) return null;
+	const pixels = colours.map((colour) => colour ? colour.toString(16).padStart(6, '0') : '');
+	return { type: 'cyberpi_sprite_draw_pixel', fields: { PIXELS: pixels.join(',') } };
+});
 for (const axis of ['move_x', 'move_y']) {
 	spriteMethod(axis, (args) => args.length == 1 ? { type: 'cyberpi_sprite_move', fields: { AXIS: axis }, inputs: { STEP: args[0] } } : null);
 }

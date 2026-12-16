@@ -16,6 +16,8 @@ const LIB_IMPORT = {
     INCLUDE_PRINTF: "#include <printf.h>",
     INCLUDE_DS1307: "#include <DS1307.h>",
     INCLUDE_PCF85063TP: "#include <PCF85063TP.h>",
+    INCLUDE_ADAFRUIT_I2CDEVICE: "#include <Adafruit_I2CDevice.h>",
+    INCLUDE_RTCLIB: "#include <RTClib.h>",
     INCLUDE_IR_REMOTE: "#include <IRremote.hpp>",
     INCLUDE_NRF24L01: "#include <nRF24L01.h>",
     INCLUDE_RF24: "#include <RF24.h>",

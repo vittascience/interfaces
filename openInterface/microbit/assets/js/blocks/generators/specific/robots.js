@@ -2385,3 +2385,179 @@ Blockly.Python.robots_buildingBitonJoystickDir = function (block) {
     }
     return "if WOM_Sensor_Kit.WOM_rocker(" + pinX + ", " + pinY + ", " + dir + "):" + NEWLINE + branchCode;
 };
+// Yahboom Bit:bot
+
+Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT = function () {
+    Blockly.Python.addImport('yahboom_bitbot', IMPORT_YAHBOOM_BITBOT);
+    Blockly.Python.addConstant('yahboombitbot-robot', "\"\"\" YahboomBitBot robot \"\"\"");
+};
+
+// Yahboom Bit:bot - Detection
+
+Blockly.Python.robots_getYahboomBitBotUltrasonicRanger = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    switch (block.getFieldValue("DATA")) {
+        case "INCH":
+            return ["yahboom_bitbot.distance() / 2.54", Blockly.Python.ORDER_MULTIPLICATIVE];
+        case "CM":
+        default:
+            return ["yahboom_bitbot.distance()", Blockly.Python.ORDER_ATOMIC];
+    }
+};
+
+Blockly.Python.robots_readYahboomBitBotPatrol = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    return ["yahboom_bitbot.track(\"" + block.getFieldValue("DIR") + "\")", Blockly.Python.ORDER_ATOMIC];
+};
+
+// Yahboom Bit:bot - Moving
+
+Blockly.Python.robots_setYahboomBitBotGo = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_UNARY_SIGN) || "0";
+    switch (block.getFieldValue("DIR")) {
+        case "FORWARD":
+            return "yahboom_bitbot.set_wheels(" + speed + ", " + speed + ")" + NEWLINE;
+        case "BACKWARD":
+            return "yahboom_bitbot.set_wheels(-" + speed + ", -" + speed + ")" + NEWLINE;
+    }
+};
+
+Blockly.Python.robots_setYahboomBitBotTurn = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_UNARY_SIGN) || "0";
+    switch (block.getFieldValue("DIR")) {
+        case "RIGHT":
+            return "yahboom_bitbot.set_wheels(" + speed + ", -" + speed + ")" + NEWLINE;
+        case "LEFT":
+            return "yahboom_bitbot.set_wheels(-" + speed + ", " + speed + ")" + NEWLINE;
+    }
+};
+
+Blockly.Python.robots_setYahboomBitBotWheels = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const left = Blockly.Python.valueToCode(block, "LEFT", Blockly.Python.ORDER_NONE) || "0";
+    const right = Blockly.Python.valueToCode(block, "RIGHT", Blockly.Python.ORDER_NONE) || "0";
+    return "yahboom_bitbot.set_wheels(" + left + ", " + right + ")" + NEWLINE;
+};
+
+Blockly.Python.robots_controlYahboomBitBotMotors = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const dir = block.getFieldValue("DIR");
+    const motor = block.getFieldValue("MOTOR");
+    let speed = Blockly.Python.valueToCode(block, "SPEED", Blockly.Python.ORDER_UNARY_SIGN) || "0";
+    if (dir === "ANTICLOCKWISE") {
+        speed = "-" + speed;
+    }
+    if (motor === "LEFT") {
+        return "yahboom_bitbot.set_wheels(" + speed + ", 0)" + NEWLINE;
+    } else {
+        return "yahboom_bitbot.set_wheels(0, " + speed + ")" + NEWLINE;
+    }
+};
+
+Blockly.Python.robots_setYahboomBitBotStop = function () {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    return "yahboom_bitbot.stop()" + NEWLINE;
+};
+
+// Yahboom Bit:bot - Control
+
+Blockly.Python.robots_setYahboomBitBotServoAngle = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const servo = block.getFieldValue("SERVO");
+    const angle = Blockly.Python.valueToCode(block, "ANGLE", Blockly.Python.ORDER_NONE) || "0";
+    switch (servo) {
+        case "ALL":
+            return "yahboom_bitbot.servo(1, " + angle + ")" + NEWLINE
+                + "yahboom_bitbot.servo(2, " + angle + ")" + NEWLINE
+                + "yahboom_bitbot.servo(3, " + angle + ")" + NEWLINE;
+        default:
+            return "yahboom_bitbot.servo(" + servo + ", " + angle + ")" + NEWLINE;
+    }
+};
+
+Blockly.Python.robots_setYahboomBitBotBuzzer = function (block) {
+    Blockly.Python.addImport('utime', IMPORT_UTIME);
+    Blockly.Python.addConstant('yahboombitbot-robot', "\"\"\" YahboomBitBot robot \"\"\"");
+    Blockly.Python.addFunction('pitch', FUNCTIONS_MICROBIT.DEF_BUZZER_PITCH);
+    Blockly.Python.addInit('buzzer_module_pin0', "# YahboomBitBot Buzzer on pin0");
+    const freq = Blockly.Python.valueToCode(block, "FREQUENCY", Blockly.Python.ORDER_NONE) || "0";
+    const time = Blockly.Python.valueToCode(block, "TIME", Blockly.Python.ORDER_NONE) || "0";
+    return "pitch(pin0, " + freq + ", " + time + ")" + NEWLINE;
+};
+
+Blockly.Python.robots_playYahboomBitBotMusic = function (block) {
+    Blockly.Python.addImport('utime', IMPORT_UTIME);
+    Blockly.Python.addConstant('yahboombitbot-robot', "\"\"\" YahboomBitBot robot \"\"\"");
+    Blockly.Python.addFunction('pitch', FUNCTIONS_MICROBIT.DEF_BUZZER_PITCH);
+    Blockly.Python.addInit('buzzer_module_pin0', "# YahboomBitBot Buzzer on pin0");
+    switch (block.getFieldValue("MUSIC")) {
+        case "GAMME":
+            Blockly.Python.addFunction('BuzzerGamme', FUNCTIONS_MICROBIT.DEF_BUZZER_GAMME);
+            return "BuzzerGamme(pin0)" + NEWLINE;
+        case "SW":
+            Blockly.Python.addFunction('BuzzerStarWars', FUNCTIONS_MICROBIT.DEF_BUZZER_STAR_WARS);
+            return "BuzzerStarWars(pin0)" + NEWLINE;
+        case "R2D2":
+            Blockly.Python.addFunction('BuzzerR2D2', FUNCTIONS_MICROBIT.DEF_BUZZER_R2D2);
+            return "BuzzerR2D2(pin0)" + NEWLINE;
+        default:
+            throw Error("Unhandled option (robots_playYahboomBitBotMusic)");
+    }
+};
+
+// Yahboom Bit:bot - RGB LED
+
+Blockly.Python.robots_controlYahboomBitBotHeadlightsPalette = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
+    return "yahboom_bitbot.headlights" + colour + NEWLINE;
+};
+
+Blockly.Python.robots_controlYahboomBitBotHeadlights = function (block) {
+    Blockly.Python.ROBOTS_YAHBOOM_BITBOT_INIT();
+    const r = Blockly.Python.valueToCode(block, "R", Blockly.Python.ORDER_NONE) || "0";
+    const g = Blockly.Python.valueToCode(block, "G", Blockly.Python.ORDER_NONE) || "0";
+    const b = Blockly.Python.valueToCode(block, "B", Blockly.Python.ORDER_NONE) || "0";
+    return "yahboom_bitbot.headlights(" + r + ", " + g + ", " + b + ")" + NEWLINE;
+};
+
+Blockly.Python.robots_setYahboomBitBotNeopixelPalette = function (block) {
+    Blockly.Python.addImport('neopixel', IMPORT_NEOPIXEL);
+    Blockly.Python.addConstant('yahboombitbot-robot', "\"\"\" YahboomBitBot robot \"\"\"");
+    Blockly.Python.addInit('neopixel_pin16', "# Neopixel on pin16");
+    Blockly.Python.addInit('yahboom_bitbot_neopixel', "npYahboomBitBot = neopixel.NeoPixel(pin16, 3)");
+    const led = block.getFieldValue("LED");
+    const colour = Blockly.Python.valueToCode(block, "COLOR", Blockly.Python.ORDER_NONE) || "(0,0,0)";
+    if (led == "all") {
+        return "for i in range(3):" + NEWLINE + "  npYahboomBitBot[i] = " + colour + NEWLINE + "npYahboomBitBot.show()" + NEWLINE;
+    } else {
+        return "npYahboomBitBot[" + led + "] = " + colour + NEWLINE + "npYahboomBitBot.show()" + NEWLINE;
+    }
+};
+
+Blockly.Python.robots_setYahboomBitBotNeopixel = function (block) {
+    Blockly.Python.addImport('neopixel', IMPORT_NEOPIXEL);
+    Blockly.Python.addConstant('yahboombitbot-robot', "\"\"\" YahboomBitBot robot \"\"\"");
+    Blockly.Python.addInit('neopixel_pin16', "# Neopixel on pin16");
+    Blockly.Python.addInit('yahboom_bitbot_neopixel', "npYahboomBitBot = neopixel.NeoPixel(pin16, 3)");
+    const r = Blockly.Python.valueToCode(block, "R", Blockly.Python.ORDER_NONE) || "0";
+    const g = Blockly.Python.valueToCode(block, "G", Blockly.Python.ORDER_NONE) || "0";
+    const b = Blockly.Python.valueToCode(block, "B", Blockly.Python.ORDER_NONE) || "0";
+    if (block.getFieldValue("LED") == "all") {
+        return "for i in range(3):" + NEWLINE + "  npYahboomBitBot[i] = (" + r + ", " + g + ", " + b + ")" + NEWLINE + "npYahboomBitBot.show()" + NEWLINE;
+    } else {
+        return "npYahboomBitBot[" + block.getFieldValue("LED") + "] = (" + r + ", " + g + ", " + b + ")" + NEWLINE + "npYahboomBitBot.show()" + NEWLINE;
+    }
+};
+
+Blockly.Python.robots_setYahboomBitBotRainbow = function () {
+    Blockly.Python.addImport('neopixel', IMPORT_NEOPIXEL);
+    Blockly.Python.addConstant('yahboombitbot-robot', "\"\"\" YahboomBitBot robot \"\"\"");
+    Blockly.Python.addInit('neopixel_pin16', "# Neopixel on pin16");
+    Blockly.Python.addInit('yahboom_bitbot_neopixel', "npYahboomBitBot = neopixel.NeoPixel(pin16, 3)");
+    Blockly.Python.addFunction('neopixel_showAllLed', FUNCTIONS_MICROBIT.DEF_NEOPIXEL_SHOW_ALL_LED);
+    Blockly.Python.addFunction('neopixel_rainbow', FUNCTIONS_MICROBIT.DEF_NEOPIXEL_RAINBOW);
+    return "neopixel_rainbow(npYahboomBitBot, 3)" + NEWLINE;
+};

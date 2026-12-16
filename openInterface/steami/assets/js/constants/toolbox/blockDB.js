@@ -89,7 +89,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // sensors - gas
             "sensors_SCD30_forcedCalibration": this.Set.number('DEFAULT', 420),
             // actuators - motors
-            "actuators_setServoAngle": this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.number("SPEED", 100),
             "actuators_setMotorPower": this.Set.number("POWER", 100),
             "actuators_setVibrationMotorState": this.Set.state(),
@@ -109,7 +109,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "robots_donutbot_setGo": this.Set.number("SPEED", 50),
             "robots_donutbot_controlMotor": this.Set.number("SPEED", 50),
             "robots_donutbot_turnTo": this.Set.number("SPEED", 50),
-            "robots_donutbot_turnToAngle": this.Set.number("ANGLE", 90) + this.Set.number("SPEED", 50),
+            "robots_donutbot_turnToAngle": this.Set.angle() + this.Set.number("SPEED", 50),
             "robots_donutbot_neopixel_setColor": this.Set.number("R", 255) + this.Set.number("G") + this.Set.number("B"),
             "robots_donutbot_neopixel_setPaletteColor": this.Set.colour_picker('#22b573'),
             "robots_donutbot_blinkRobot": this.Set.colour_picker('#ff0000'),

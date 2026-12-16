@@ -11,14 +11,6 @@ const InterfaceConnection = {
 	hex: null,
 	r4Uploader: null,
 	minimaUp: null,
-	localCompilation: {
-		initialLoads: false,
-		isCompiling: false,
-		downloaded: false,
-		eventList: ['cppFileCreated', 'objectFileCreated', 'elfFileCreated', 'hexFileCreated'],
-		currentEvent: false,
-		loaded: false
-	},
 	filePath: "/openInterface/interfaces/assets/js/serial/arduino/",
 	progressBar: {
 
@@ -250,7 +242,7 @@ const InterfaceConnection = {
 				this._endCompilingProgress();
 				const compilationDuration = Date.now() - compilationStartTime;
 				// R4 Minima: the DFU device (WebUSB) is chosen after the compilation and needs a new user gesture
-				if (this._isMinima() && compilationDuration > 4000 && $_GET('compiler') !== 'local') {
+				if (this._isMinima() && compilationDuration > 4000) {
 					await this._askForUserGesture();
 				}
 				$("#compiling-notice").hide()
@@ -305,7 +297,6 @@ const InterfaceConnection = {
 	 * @returns {undefined} in early return case
 	 */
 	_displayCompilingNotice() {
-		if ($_GET('compiler') === 'local') return;
 		let compilingNoticeElt = document.querySelector('#compiling-notice');
 		if (compilingNoticeElt === null) {
 			compilingNoticeElt = document.createElement('div');
@@ -349,7 +340,8 @@ const InterfaceConnection = {
 				borderRadius: '20px'
 			});
 			const compilingNoticeTextElt = document.createElement('div');
-			compilingNoticeTextElt.textContent = i18next.t('code.serialAPI.compiling');
+			compilingNoticeTextElt.id = 'compiling-notice-text';
+			compilingNoticeTextElt.setAttribute('aria-live', 'polite');
 			const compilingProgressElt = document.createElement('div');
 			Object.assign(compilingProgressElt.style, {
 				width: '100%',
@@ -388,27 +380,46 @@ const InterfaceConnection = {
 		}
 		const compilingButton = document.querySelector('#compiling-notice-upload-btn');
 		compilingButton.style.display = 'none';
+		document.querySelector('#compiling-notice-text').textContent = i18next.t('code.serialAPI.compiling');
 		compilingNoticeElt.style.display = 'flex';
 		this._startCompilingProgress();
 	},
 
 	/**
 	 * Fill the progress bar of the compiling notice while waiting for the compilation server
-	 * ponytail: the server gives no progress, so it is an estimate tending to 95% (half in ~7 s), set to 100% at the end
+	 * Until the server sends its progress (_setCompilingProgress), it is an estimate tending to 95%
+	 * (half in ~1.5 s, measured 0.1 to 3.5 s), set to 100% at the end
+	 * The estimate never goes below _compilingProgressPercent, which can be raised meanwhile
 	 * @private
+	 * @param {number} timeConstant - in ms, the bar reaches 60% after this time
 	 */
-	_startCompilingProgress() {
+	_startCompilingProgress(timeConstant = 2000) {
 		const progressBarElt = document.querySelector('#compiling-notice-progress-bar');
 		clearInterval(this._compilingProgressInterval);
+		this._compilingProgressPercent = 0;
 		progressBarElt.style.transition = 'none';
 		progressBarElt.style.width = '0%';
 		getComputedStyle(progressBarElt).width;
 		progressBarElt.style.transition = 'width 0.5s linear';
 		const startTime = Date.now();
 		this._compilingProgressInterval = setInterval(() => {
-			const percentage = 95 * (1 - Math.exp(-(Date.now() - startTime) / 10000));
-			progressBarElt.style.width = percentage + '%';
+			this._compilingProgressPercent = Math.max(this._compilingProgressPercent, 95 * (1 - Math.exp(-(Date.now() - startTime) / timeConstant)));
+			progressBarElt.style.width = this._compilingProgressPercent + '%';
 		}, 500);
+	},
+
+	/**
+	 * Display the progress sent by the compilation server, instead of the estimate
+	 * The bar never goes back (the estimate may be ahead of the first progress received)
+	 * @param {number} percentage - 0 to 100
+	 * @private
+	 */
+	_setCompilingProgress(percentage) {
+		clearInterval(this._compilingProgressInterval);
+		const progressBarElt = document.querySelector('#compiling-notice-progress-bar');
+		if (!progressBarElt) return;
+		this._compilingProgressPercent = Math.max(this._compilingProgressPercent || 0, percentage);
+		progressBarElt.style.width = this._compilingProgressPercent + '%';
 	},
 
 	/**
@@ -848,6 +859,7 @@ const InterfaceConnection = {
 			const callback = function (response, uploadSkipped) {
 				if (!response) {
 					InterfaceMonitor.writeConsole('code.errorMsg.compilation', 'warning', false, true);
+					pseudoModal.closeLatestModal();
 					reject("VPS backend error");
 					//In "success" is false, that means compilation worked out.
 				} else if (response.success) {
@@ -884,17 +896,36 @@ const InterfaceConnection = {
 
 			if (!data) return reject("data is " + data);
 
-			if ($_GET('compiler') === 'local') {
+			if (window.vittaCompilator?.isEnabled()) {
 				this._manageLocalCompilation(data, callback, skipUpload);
 				return;
 			}
 			this._displayCompilingNotice();
 			const payload = new FormData();
-			payload.append("json", JSON.stringify(data));
+			// stream: the answer is NDJSON, "progress" lines then a "result" line (services/post/postCompile.php)
+			payload.append("json", JSON.stringify({ ...data, stream: true }));
 			const request = new XMLHttpRequest();
+			let readLength = 0;
+			request.onprogress = function () {
+				// complete lines received since the last call
+				const end = this.responseText.lastIndexOf('\n') + 1;
+				if (end <= readLength) return;
+				const lines = this.responseText.slice(readLength, end).split('\n');
+				readLength = end;
+				for (const line of lines) {
+					const message = _this._parseCompileLine(line);
+					if (message && message.type === 'progress') _this._setCompilingProgress(message.percent);
+				}
+			};
 			request.onreadystatechange = function () {
 				if (this.readyState === XMLHttpRequest.DONE) {
-					// offline (interface from the cache of /interfaces-sw.js): the compilation is done by the server
+					// offline (interface from the cache of /interfaces-sw.js): compiled in the browser instead, with the
+					// compiler cached by /interfaces-sw.js (openInterface/interfaces/offline-files.php)
+					if (this.status === 0 && window.vittaCompilator) {
+						InterfaceMonitor.writeConsole('code.serialAPI.localCompiler.offline', 'neutral', false, true);
+						_this._manageLocalCompilation(data, callback, skipUpload);
+						return;
+					}
 					if (this.status === 0) {
 						InterfaceMonitor.writeConsole('code.errorMsg.offlineCompilation', 'warning', false, true);
 						_this._endCompilingProgress();
@@ -902,16 +933,50 @@ const InterfaceConnection = {
 						pseudoModal.closeLatestModal();
 						return resolve();
 					}
-					const responseJson = JSON.parse(this.responseText);
+					// unstable connection: proxy error page (502/504, not JSON) or compiler server down (500)
+					const responseJson = this.status < 500 ? _this._parseCompileResponse(this.responseText) : null;
 					callback(responseJson, skipUpload);
 				}
 			};
+			// connection lost during the request: give up instead of waiting forever (status 0 above)
+			request.timeout = 60000;
 
 			let dynamicUrl = '';
 			if (typeof IS_CAPYTALE_CONTEXT !== 'undefined') dynamicUrl = 'https://fr.vittascience.com';
 			request.open("POST", `${dynamicUrl}/services/post/postCompile.php`, true);
 			request.send(payload);
 		});
+	},
+
+	/**
+	 * Get the answer of services/post/postCompile.php: the last line with "success"
+	 * (NDJSON "result" line when streaming, the whole JSON otherwise)
+	 * @param {string} responseText
+	 * @returns {Object|null} null if there is none (proxy error page, truncated answer)
+	 * @private
+	 */
+	_parseCompileResponse(responseText) {
+		const lines = responseText.split('\n');
+		for (let i = lines.length - 1; i >= 0; i--) {
+			const message = this._parseCompileLine(lines[i]);
+			if (message && typeof message.success !== 'undefined') return message;
+		}
+		console.error('Invalid compilation answer', responseText);
+		return null;
+	},
+
+	/**
+	 * @param {string} line - a line of the compilation answer
+	 * @returns {Object|null} the parsed JSON, null if the line is empty or not JSON
+	 * @private
+	 */
+	_parseCompileLine(line) {
+		if (!line.trim()) return null;
+		try {
+			return JSON.parse(line);
+		} catch (e) {
+			return null;
+		}
 	},
 
 	/**
@@ -926,124 +991,41 @@ const InterfaceConnection = {
 	},
 
 	/**
-	 * Manage the local compilation within the browser
+	 * Compile in the browser (?compiler=local or general settings), showing the progress in the compiling notice
+	 * The first compilation waits for the compiler image download and boot, as does the first one for
+	 * another board family (Uno R4)
 	 * @private
 	 * @param {object} data - The incoming data for the compilation
-	 * @param {function} callback - The function to be cast after code compilation
+	 * @param {function} callback - The function to be cast after code compilation, as for the server answer
 	 * @param {boolean} skipUpload - Wether the upload process is triggered or not after compilation
-	 * @returns {undefined} Early return cases
 	 */
 	async _manageLocalCompilation(data, callback, skipUpload) {
-		const uploadButtonElt = document.querySelector('#local-compilation-upload-btn');
-		const compilationDoneElt = document.querySelector('#local-compilation-compilation-done');
-		if (!uploadButtonElt) return;
-		this._manageLoadingProgress();
-		pseudoModal.openModal('modal-local-compilation');
-		if (this.localCompilation.isCompiling) return;
-		compilationDoneElt.style.display = 'none';
-		if (this.localCompilation.loaded) document.querySelector('#local-compilation-info').style.display = 'flex';
-		uploadButtonElt.setAttribute('disabled', 'true');
-		this.localCompilation.currentEvent = false;
-		this._setCompilationProgressBar(this.localCompilation.currentEvent);
-		this.localCompilation.isCompiling = true;
-		this._createVittaCompilatorCompilationEvents();
-		const compilationResponse = await vittaCompilator.compileCode(data.files[0].content, data.build);
-		compilationDoneElt.style.display = 'block';
-		this.localCompilation.isCompiling = false;
-		if (!compilationResponse) return;
-		if (skipUpload) {
-			callback(compilationResponse, skipUpload);
-		}
-		uploadButtonElt.removeAttribute('disabled');
-		uploadButtonElt.addEventListener('click', function uploadLocalHex() {
-			uploadButtonElt.setAttribute('disabled', 'true');
-			uploadButtonElt.removeEventListener('click', uploadLocalHex);
-			callback(compilationResponse, skipUpload);
-			pseudoModal.closeLatestModal();
-		});
-		document.querySelector('#local-compilation-info').style.display = 'none';
-	},
-
-	/**
-	 * Manage the loading informations for the local compilator
-	 * @private
-	 * @returns {undefined} Early return cases
-	 */
-	_manageLoadingProgress() {
-		if (this.localCompilation.initialLoads) return;
-		const addLoadingInfo = () => { document.querySelector('#local-compilation-loading-area').innerHTML = `<img class="local-compilation-spinner" src="${CDN_PATH}/public/content/img/spinning-loader.svg">${i18next.t('modals.standard.local-compilation.loadingDescription')}`; };
-		const addLoadedInfo = () => { document.querySelector('#local-compilation-loading-area').innerHTML = `${i18next.t('modals.standard.local-compilation.emulatorLoaded')} &#x2705;`; };
-		this.localCompilation.initialLoads = true;
-		this._setLoadingProgressBar(vittaCompilator.downloadProgress);
-		vittaCompilator.on('downloadProgress', 'downloadProgressSerialApi', (percentage) => {
-			this._setLoadingProgressBar(percentage);
-		});
-		vittaCompilator.on('downloadComplete', 'downloadCompleteSerialApi', () => {
-			addLoadingInfo();
-		});
-		vittaCompilator.on('emulatorLoaded', 'emulatorLoadedSerialApi', () => {
-			addLoadedInfo();
-			this.localCompilation.loaded = true;
-			document.querySelector('#local-compilation-info').style.display = 'flex';
-		});
-		vittaCompilator.on('commandError', 'commandErrorSerialApi', (errorMessage) => {
-			InterfaceMonitor.writeConsole('code.errorMsg.syntax', 'warning');
-			InterfaceMonitor.writeConsole(errorMessage.replace(/\n/gi, '</br>'), 'warning');
-			pseudoModal.closeLatestModal();
-		});
-		if (vittaCompilator.downloadProgress !== 100) return;
-		if (vittaCompilator.compilatorLoaded) {
-			return addLoadedInfo();
-		}
-		addLoadingInfo();
-	},
-
-	/**
-	 * Display the percentage in the local compilation modal progress bar
-	 * @private
-	 * @param {number} percentage - The percentage to be displayed
-	 */
-	_setLoadingProgressBar(percentage) {
-		percentage = Math.round(percentage);
-		const downloadAreaElt = document.querySelector('#local-compilation-download-area'),
-			progressBarWrapperElt = document.querySelector('#compilation-progress-bar-wrapper'),
-			progressBarElt = document.querySelector('#compilation-progress-bar'),
-			progressLabelElt = document.querySelector('#compilation-download-label');
-		progressLabelElt.textContent = `${percentage}%`;
-		progressBarElt.style.transform = `scaleX(${percentage / 100})`;
-		if (percentage !== 100 || this.localCompilation.downloaded) return;
-		this.localCompilation.downloaded = true;
-		progressBarWrapperElt.style.display = 'none';
-		const validatedEmojiElt = document.createElement('div');
-		validatedEmojiElt.innerHTML = '	&#x2705;';
-		downloadAreaElt.appendChild(validatedEmojiElt);
-	},
-
-	/**
-	 * Add the various listeners for the local compilator
-	 * @private
-	 */
-	_createVittaCompilatorCompilationEvents() {
-		this.localCompilation.eventList.map((eventName) => {
-			vittaCompilator.on(eventName, `${eventName}SerialApi`, () => {
-				this._setCompilationProgressBar(eventName);
-			});
-		});
-	},
-
-	_setCompilationProgressBar(eventName) {
-		if (!eventName) {
-			document.querySelector('#compilation-steps-name').textContent = '';
-			document.querySelector('#compilation-steps-progress-bar').style.transform = `scaleX(0)`;
-			return;
-		}
-		this.localCompilation.currentEvent = eventName;
-		const currentEventStep = i18next.t(`modals.standard.local-compilation.events.${eventName}`);
-		const eventsLength = this.localCompilation.eventList.length;
-		const currentEventIndex = this.localCompilation.eventList.indexOf(eventName);
-		const percentage = ((currentEventIndex + 1) / eventsLength) * 100;
-		document.querySelector('#compilation-steps-name').textContent = currentEventStep;
-		document.querySelector('#compilation-steps-progress-bar').style.transform = `scaleX(${percentage / 100})`;
+		this._displayCompilingNotice();
+		const textElt = document.querySelector('#compiling-notice-text');
+		const startPhase = (textKey, timeConstant) => {
+			textElt.textContent = i18next.t(textKey);
+			this._startCompilingProgress(timeConstant);
+		};
+		// Compiling a sketch takes 10 s to 3 min in the emulator, most of it to compile the object file
+		startPhase('code.serialAPI.localCompiler.compiling', 15000);
+		const events = {
+			downloadProgress: (percentage) => {
+				textElt.textContent = i18next.t('code.serialAPI.localCompiler.download', { percent: percentage });
+				this._setCompilingProgress(percentage);
+			},
+			downloadComplete: () => startPhase('code.serialAPI.localCompiler.starting', 3000),
+			emulatorLoaded: () => startPhase('code.serialAPI.localCompiler.compiling', 15000),
+			objectFileCreated: () => { this._compilingProgressPercent = Math.max(this._compilingProgressPercent, 85); },
+			elfFileCreated: () => { this._compilingProgressPercent = Math.max(this._compilingProgressPercent, 95); }
+		};
+		for (const eventName in events) vittaCompilator.on(eventName, 'localCompilationNotice', events[eventName]);
+		const [sketch, ...otherFiles] = data.files;
+		const response = await vittaCompilator.compileCode(sketch.content, data.build, otherFiles);
+		for (const eventName in events) vittaCompilator.off(eventName, 'localCompilationNotice');
+		// false: a compilation is already running, it will answer
+		if (response === false) return;
+		if (response === null) InterfaceMonitor.writeConsole('code.errorMsg.localCompilerStart', 'warning', false, true);
+		callback(response, skipUpload);
 	},
 
 	/**

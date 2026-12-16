@@ -1,4 +1,277 @@
 {
+  "affiliate": {
+    "dashboard": {
+      "title": "Affiliate-Bereich",
+      "lead": "Hallo {{firstname}}",
+      "suspended": {
+        "title": "Affiliate-Konto gesperrt",
+        "text": "Ihr Link generiert keine Provisionen mehr. Bereits verdiente Provisionen bleiben fällig und Ihre Historie bleibt verfügbar. Haben Sie Fragen? <a href=\"/about?contact=1\">Kontaktieren Sie uns</a>."
+      },
+      "bubble": {
+        "money": "Ihr Provisionssaldo wächst, gut gemacht!",
+        "start": "Teilen Sie Ihren Link, um Ihre ersten Provisionen zu erhalten!"
+      },
+      "link": {
+        "title": "Ihr Affiliate-Link",
+        "text": "Jeder, der über diesen Link ein Konto erstellt, gehört für immer zu Ihnen.",
+        "copy": "Kopieren",
+        "copied": "Kopiert!",
+        "copyFailed": "Kopieren fehlgeschlagen",
+        "share": "Teilen",
+        "shareTitle": "Vittascience",
+        "shareText": "Entdecken Sie Vittascience, digitale Werkzeuge zum Lehren von Wissenschaft und Programmierung:"
+      },
+      "wallet": {
+        "title": "Provisionssaldo",
+        "available": "Nächste Abrechnung",
+        "next": "Abrechnung am {{date}}",
+        "pending": "Warten auf Kundenzahlung",
+        "awaiting": "Warten auf Ihre Rechnung",
+        "paid": "Bereits erhalten",
+        "info": "Jedes Quartal erhalten Sie eine E-Mail, die Ihre Provisionen zusammenfasst und Sie einlädt, Ihre Rechnung an Vittascience zu senden. Es gibt keinen Mindestzahlungsbetrag."
+      },
+      "stats": {
+        "clicks": "Klicks auf Ihren Link",
+        "referrals": "Anmeldungen über Ihren Link",
+        "orders": "Einkäufe",
+        "revenue": "Generierter Umsatz (zzgl. MwSt.)"
+      },
+      "commissions": {
+        "title": "Provisionshistorie",
+        "empty": "Noch keine Provisionen. Diese erscheinen hier, sobald ein geworbener Nutzer einen Einkauf tätigt.",
+        "date": "Datum",
+        "referral": "Nutzer",
+        "label": "Details",
+        "base": "Betrag excl. MwSt.",
+        "amount": "Provision",
+        "status": "Status",
+        "referralNumber": "Nutzer #{{n}}",
+        "category": {
+          "subscription": "Abonnement",
+          "kit": "Vittascience Kits",
+          "other": "Andere Produkte"
+        },
+        "renewal": "Erneuerung",
+        "clawback": "Rückerstattung eines bereits in einer Abrechnung enthaltenen Kaufs",
+        "manual": "Anpassung",
+        "state": {
+          "pending": "Warten auf Kundenzahlung",
+          "available": "Verfügbar",
+          "frozen": "In einer Abrechnung",
+          "paid": "Bezahlt",
+          "cancelled": "Storniert"
+        }
+      },
+      "payouts": {
+        "title": "Ihre Zahlungen",
+        "empty": "Noch keine Abrechnung. Ihre erste wird zu Beginn des nächsten Quartals gesendet.",
+        "period": "Quartal",
+        "reference": "Referenz",
+        "amount": "Betrag zzgl. MwSt.",
+        "status": "Status",
+        "state": {
+          "awaiting_invoice": "Warten auf Ihre Rechnung",
+          "paid": "Bezahlt am {{date}}",
+          "cancelled": "Storniert"
+        }
+      },
+      "company": {
+        "title": "Ihre Organisation",
+        "name": "Firmenname",
+        "siret": "SIRET",
+        "companyId": "Registrierungsnummer",
+        "vat": "USt-IdNr.",
+        "address": "Adresse",
+        "contact": "Kontakt",
+        "edit": "Hat sich etwas geändert? <a href=\"/about?contact=1\">Kontaktieren Sie uns</a>, um dies zu aktualisieren."
+      },
+      "rules": {
+        "lead": "Um das Programm für alle fair zu gestalten, beachten Sie bitte diese Regeln.",
+        "terms": "Lesen Sie die Programmrichtlinien erneut"
+      },
+      "rates": {
+        "title": "Ihre Provisionssätze",
+        "subscription": "Abonnements",
+        "kit": "Vittascience Kits",
+        "other": "Andere Produkte"
+      }
+    },
+    "hero": {
+      "title": "Werden Sie <span>Vittascience Partner</span>",
+      "lead": "Schulen Sie, beraten Sie oder erstellen Sie Inhalte für Lehrer? Treten Sie unserem Affiliate-Programm bei, stellen Sie Vittascience Ihrer Community vor und verdienen Sie Provisionen von bis zu {{maxRate}}% auf Einkäufe, die über Ihren Link getätigt werden.",
+      "bubble": "Stellen Sie Vittascience Ihrer Community vor!"
+    },
+    "cta": {
+      "join": "Treten Sie dem Programm bei",
+      "reapply": "Neue Bewerbung senden",
+      "dashboard": "Gehe zu meinem Affiliate-Bereich",
+      "loginHint": "Programm nur für Fachleute mit einer SIRET-Nummer (oder vergleichbar). Melden Sie sich an oder erstellen Sie ein Konto, um sich zu bewerben."
+    },
+    "status": {
+      "pending": {
+        "title": "Antrag wird geprüft",
+        "text": "Wir haben Ihren Antrag erhalten. Sie erhalten unsere Antwort per E-Mail."
+      },
+      "rejected": {
+        "title": "Ihr Antrag wurde abgelehnt",
+        "reason": "Grund:",
+        "text": "Sie können einen neuen Antrag einreichen, indem Sie Ihre Angaben vervollständigen oder korrigieren."
+      },
+      "suspended": {
+        "title": "Ihr Affiliate-Konto ist gesperrt",
+        "text": "Ihr Link generiert keine Provisionen mehr. Kontaktieren Sie uns für weitere Informationen."
+      },
+      "closed": {
+        "title": "Anträge geschlossen",
+        "text": "Das Programm nimmt momentan keine neuen Anträge an. Kommen Sie bald wieder!"
+      }
+    },
+    "how": {
+      "title": "Wie funktioniert es?",
+      "step1": {
+        "title": "Bewerben",
+        "text": "Füllen Sie das Antragsformular aus. Unser Team prüft Ihre Anfrage und antwortet per E-Mail."
+      },
+      "step2": {
+        "title": "Teilen Sie Ihren Link",
+        "text": "Sobald Ihr Antrag angenommen wurde, teilen Sie Ihren persönlichen Affiliate-Link mit Ihrer Community."
+      },
+      "step3": {
+        "title": "Erhalten Sie Ihre Provisionen",
+        "text": "Verdienen Sie Provisionen auf Käufe, die über Ihren Affiliate-Link getätigt werden. Jedes Quartal erhalten Sie eine E-Mail, die Sie einlädt, Ihre Rechnung an Vittascience zu senden."
+      }
+    },
+    "who": {
+      "title": "Für wen ist das Programm?",
+      "text": "Das Affiliate-Programm ist Fachleuten und Organisationen mit einer SIRET-Nummer (oder einem Äquivalent) vorbehalten, die im Bereich Bildung, Wissenschaft oder digitale Technologie tätig sind.",
+      "item1": "Trainer und Berater für digitale Bildung",
+      "item2": "Inhaltscreator und Autoren von Lehrmaterialien",
+      "item3": "Bildungsmedien",
+      "item4": "EdTech-Händler und Integratoren",
+      "item5": "Wissenschaftskommunikationsverbände und -organisationen"
+    },
+    "scope": {
+      "title": "Vorteile des Programms",
+      "item1": {
+        "title": "{{rateSubscription}}% auf Abonnements",
+        "text": "Auf alle Abonnements und deren Verlängerungen für die gesamte Dauer des Abonnements."
+      },
+      "item2": {
+        "title": "{{rateKit}}% auf Vittascience-Kits",
+        "text": "Auf jedes Vittascience-Kit, das über Ihren Link gekauft wird."
+      },
+      "item3": {
+        "title": "{{rateOther}}% auf andere Produkte",
+        "text": "Auf alle anderen Produkte im Shop."
+      },
+      "item4": {
+        "title": "Vierteljährliche Auszahlung",
+        "text": "Ihre Provisionen werden vierteljährlich ohne Mindestschwelle ausgezahlt."
+      }
+    },
+    "rules": {
+      "title": "Verhaltenskodex",
+      "lead": "Transparente und ehrliche Kommunikation, die unsere Bildungscommunity respektiert.",
+      "item1": "Präsentieren Sie Vittascience genau, ohne irreführende Versprechungen.",
+      "item2": "Geben Sie die kommerzielle Natur Ihrer Partnerschaft klar an.",
+      "item3": "Versenden Sie keine unaufgeforderten Nachrichten.",
+      "item4": "Präsentieren Sie sich nicht als Vertreter von Vittascience und verwenden Sie unsere Marke nicht in bezahlter Werbung.",
+      "item5": "Werben Sie keine Schüler oder Schulen im Rahmen des Programms.",
+      "item6": "Vermeiden Sie jegliche Interessenkonflikte und respektieren Sie Ihre beruflichen Verpflichtungen.",
+      "item7": "Nutzen Sie Ihren eigenen Link nicht, um Provisionen zu generieren, und erstellen Sie keine gefälschten Konten."
+    },
+    "faq": {
+      "title": "Häufig gestellte Fragen",
+      "q1": "Wer kann Affiliate werden?",
+      "a1": "Fachleute und Organisationen mit einer SIRET-Nummer (oder Äquivalent) und einem Vittascience-Konto, die im Bereich Bildung, Wissenschaft oder digitale Technologie tätig sind. Jeder Antrag wird von unserem Team geprüft.",
+      "q2": "Wie werden meine Provisionen berechnet?",
+      "a2": "Jede Provision ist ein Prozentsatz des Kaufbetrags ohne Mehrwertsteuer, nach Rabatten und ohne Versandkosten: {{rateSubscription}}% auf Abonnements, einschließlich Verlängerungen, {{rateKit}}% auf Vittascience-Kits und {{rateOther}}% auf andere Produkte. Eine Provision wird verfügbar, sobald der Kauf bezahlt ist; sie wird im Falle einer Rückerstattung reduziert oder storniert.",
+      "q3": "Welche Käufe verdienen eine Provision?",
+      "a3": "Alle Käufe, die im Shop von den Personen getätigt werden, die Sie geworben haben: Abonnements, Kits und andere Produkte. Versandkosten, Geschenkkarten, Bestellungen von einem Wiederverkäufer und Ihre eigenen Käufe verdienen keine Provisionen.",
+      "q4": "Wie funktioniert mein Affiliate-Link?",
+      "a4": "Wenn jemand auf Ihren Link klickt und innerhalb von {{days}} Tagen ein Konto erstellt oder seine erste Bestellung aufgibt, wird er Ihnen zugeordnet, sofern er vorher nie gekauft hat. Er bleibt danach zugeordnet: Alle seine folgenden Käufe verdienen Ihnen Provisionen.",
+      "q5": "Wann und wie werden meine Provisionen ausgezahlt?",
+      "a5": "Zu Beginn jedes Quartals erhalten Sie eine E-Mail mit dem Betrag Ihrer Provisionen und den Informationen, die Sie zur Erstellung Ihrer Rechnung benötigen. Die Zahlung erfolgt per Überweisung, sobald Ihre Rechnung eingegangen ist. Es gibt keinen Mindestbetrag.",
+      "q6": "Gibt es einen Mindestzahlungsbetrag?",
+      "a6": "Nein. Ihre Provisionen werden vierteljährlich ausgezahlt, unabhängig von ihrem Betrag."
+    },
+    "terms": {
+      "title": "Bedingungen des Affiliate-Programms",
+      "item1": "Das Programm ist Fachleuten und Organisationen mit einer SIRET-Nummer (oder Äquivalent) und einem Vittascience-Konto vorbehalten. Vittascience prüft jeden Antrag und kann ihn annehmen oder ablehnen.",
+      "item2": "Die Provisionen betragen {{rateSubscription}}% des Betrags ohne Mehrwertsteuer für Abonnements, einschließlich Verlängerungen und für die gesamte Dauer des Abonnements, {{rateKit}}% für Vittascience-Kits und {{rateOther}}% für andere Shop-Produkte, nach Rabatten und ohne Versandkosten. Geschenkkarten, Bestellungen von einem Wiederverkäufer und Ihre eigenen Käufe verdienen keine Provision.",
+      "item3": "Ein Kunde wird Ihnen zugeordnet, wenn er innerhalb von {{days}} Tagen nach dem Klick auf Ihren Link ein Konto erstellt oder seine erste Bestellung aufgibt und zuvor nie gekauft hat. Wenn mehrere Links angeklickt wurden, zählt der letzte. Die Zuordnung ist dann dauerhaft.",
+      "item4": "Eine Provision ist \"ausstehend\", bis der entsprechende Kauf bezahlt ist, und wird dann \"verfügbar\", sobald sie bezahlt ist. Sie wird im Falle einer Rückerstattung oder Stornierung, auch nach der Zahlung, reduziert oder storniert: Der betroffene Betrag wird dann von Ihren folgenden Provisionen abgezogen.",
+      "item5": "Zu Beginn jedes Kalenderquartals sendet Vittascience Ihnen eine E-Mail mit dem Stand Ihrer verfügbaren Provisionen, ohne Mindestbetrag. Sie stellen dann eine Rechnung an Vittascience aus, die Ihre Bankverbindung enthält. Die Zahlung erfolgt innerhalb von 30 Tagen nach Erhalt einer ordnungsgemäßen Rechnung per Überweisung.",
+      "item6": "Provisionen sind Einkommen Ihrer Organisation: Sie sind für die damit verbundenen steuerlichen und sozialrechtlichen Verpflichtungen verantwortlich, einschließlich der auf Ihre Rechnung anfallenden Mehrwertsteuer.",
+      "item7": "Die Nichteinhaltung des Verhaltenskodex führt zur Sperrung Ihres Affiliate-Kontos und zur Stornierung unbezahlter Provisionen.",
+      "item8": "Vittascience kann die Provisionssätze oder diese Bedingungen ändern oder das Programm beenden. Bereits erworbene Provisionen sind davon nicht betroffen.",
+      "version": "Versionsnummer der Bedingungen:"
+    },
+    "final": {
+      "title": "Bereit, Vittascience vorzustellen?"
+    },
+    "form": {
+      "title": "Anmeldung für das Affiliate-Programm",
+      "close": "Schließen",
+      "intro": "Füllen Sie die untenstehenden Informationen aus, um unserem Affiliate-Programm beizutreten. Unser Team wird Ihren Antrag prüfen und per E-Mail antworten. Pflichtfelder sind mit * gekennzeichnet.",
+      "you": "Ihre Kontaktdaten",
+      "firstname": "Vorname",
+      "lastname": "Nachname",
+      "job": "Berufsbezeichnung",
+      "jobPlaceholder": "z.B. Trainer, Manager, Marketing-Leiter",
+      "phone": "Telefon",
+      "email": "Kontakt-E-Mail",
+      "emailHelp": "Wir werden an diese Adresse bezüglich des Programms schreiben.",
+      "company": "Ihre Organisation",
+      "country": "Land",
+      "siret": "SIRET (oder Äquivalent)",
+      "siretHelp": "14 Ziffern. Wir füllen die Details Ihrer Organisation automatisch aus.",
+      "siretHelpOther": "Offizielle Registrierungsnummer Ihrer Organisation in Ihrem Land.",
+      "vat": "EU-Umsatzsteuernummer",
+      "companyName": "Unternehmensname",
+      "street": "Adresse",
+      "complement": "Adresszeile 2",
+      "zipcode": "Postleitzahl",
+      "city": "Stadt",
+      "activity": "Ihre Tätigkeit",
+      "website": "Website oder soziale Netzwerke",
+      "audience": "Geschätzte Zielgruppe",
+      "audienceNone": "Ich weiß nicht",
+      "audience_lt1k": "Weniger als 1.000 Personen",
+      "audience_1k10k": "1.000 bis 10.000 Personen",
+      "audience_gt10k": "Mehr als 10.000 Personen",
+      "promotion": "Wie möchten Sie Vittascience vorstellen?",
+      "promotionPlaceholder": "Schulung, Videokanal, Newsletter, Blog, Unterstützung für Lehrer…",
+      "terms": "Ich akzeptiere die <a href=\"/affiliate#aff-terms\" target=\"_blank\" rel=\"noopener\">Teilnahmebedingungen</a> und stimme zu, den Verhaltenskodex einzuhalten.",
+      "cancel": "Abbrechen",
+      "submit": "Meine Bewerbung senden",
+      "sending": "Wird gesendet…",
+      "doneTitle": "Ihre Bewerbung wurde gesendet!",
+      "doneText": "Unser Team wird Ihre Anfrage prüfen. Sie erhalten eine Antwort per E-Mail.",
+      "doneClose": "Schließen"
+    },
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "invalid": "Dieser Wert ist ungültig.",
+      "too_long": "Dieser Wert ist zu lang.",
+      "siret_invalid": "Diese SIRET-Nummer ist ungültig (14 Ziffern, Prüfziffer).",
+      "invalid_id": "Diese Registrierungsnummer ist ungültig (4 bis 30 Buchstaben oder Ziffern).",
+      "terms": "Sie müssen die Teilnahmebedingungen akzeptieren.",
+      "closed": "Das Programm nimmt derzeit keine neuen Bewerbungen an.",
+      "already_applied": "Sie haben bereits eine Bewerbung gesendet. Laden Sie die Seite neu, um den Status zu sehen.",
+      "session": "Ihre Sitzung ist abgelaufen. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "login": "Sie müssen angemeldet sein, um sich zu bewerben.",
+      "server": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es in wenigen Momenten erneut.",
+      "fields": "Einige Felder müssen korrigiert werden."
+    },
+    "siret": {
+      "searching": "Unternehmen wird gesucht…",
+      "found": "Unternehmen gefunden: {{name}}",
+      "closed": "Warnung: Diese Einrichtung ist als geschlossen aufgeführt.",
+      "notFound": "Unternehmen nicht im Verzeichnis gefunden: Überprüfen Sie die Nummer oder fügen Sie die Details manuell ein.",
+      "unavailable": "Suche nicht verfügbar: Fügen Sie die Details manuell ein."
+    }
+  },
   "webinars": {
     "hero": {
       "title": "Vittascience <span>Webinare</span>",
@@ -798,6 +1071,8 @@
       },
       "premiumRemovedFromCart": "Das Premium-Abonnement wurde aus Ihrem Warenkorb entfernt: Ihr Konto ist bereits abonniert.",
       "premiumAlreadySubscribedCart": "Ihr Konto hat bereits ein Premium-Abonnement: Dieses Abonnement kann nicht in den Warenkorb gelegt werden.",
+      "renewalPrefilled": "Ihre Verlängerung ist bereit: Das Abonnement Ihrer Bestellung Nr. {{number}} befindet sich im Warenkorb, und Ihre Daten wurden ausgefüllt. Überprüfen Sie die Zusammenfassung und bestätigen Sie.",
+      "renewalCartKept": "Die bereits in Ihrem Warenkorb befindlichen Artikel sind weiterhin vorhanden: Entfernen Sie sie, wenn Sie sie nicht bestellen möchten.",
       "premiumModal": {
         "title": "Premium-Abonnement von Ihrem Profil",
         "message": "Per Karte kann eine Bestellung nur ein 1-benutzer Premium-Abonnement enthalten. Multi-Benutzer-Abonnements werden über Ihr Profil, durch unsere sichere wiederkehrende Zahlung oder per Angebot abgeschlossen.",
@@ -985,6 +1260,21 @@
         "already_reviewed": "Sie haben dieses Produkt bereits bewertet.",
         "generic": "Ihre Bewertung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
       }
+    },
+    "shopRenew": {
+      "loginTitle": "Verlängern Sie Ihr Premium-Abonnement",
+      "loginText": "Melden Sie sich in Ihrem Vittascience-Konto an: Ihr Abonnement wird im Warenkorb auf Sie warten, mit Ihren Daten.",
+      "loginButton": "Anmelden",
+      "subscribedTitle": "Ihr Konto ist bereits abonniert",
+      "subscribedText": "Ihr Konto hat bereits ein automatisch erneuertes Premium-Abonnement: Es gibt nichts zu tun. Wenn Sie Fragen haben, kontaktieren Sie uns.",
+      "unavailableTitle": "Plan online nicht mehr verfügbar",
+      "unavailableText": "Dieser Plan wird im Shop nicht mehr angeboten. Kontaktieren Sie uns, und wir werden ein entsprechendes Angebot vorbereiten.",
+      "notfoundTitle": "Ungültiger Verlängerungslink",
+      "notfoundText": "Dieser Link ist abgelaufen oder nicht mehr gültig. Sie können Ihr Abonnement im Shop wählen oder uns kontaktieren.",
+      "errorTitle": "Ein Fehler ist aufgetreten",
+      "errorText": "Ihre Verlängerung konnte nicht vorbereitet werden. Bitte versuchen Sie es in einem Moment erneut oder kontaktieren Sie uns.",
+      "shopButton": "Zum Shop gehen",
+      "contact": "Kontaktieren Sie uns"
     },
     "shopPayLink": {
       "thanksTitle": "Danke, Ihre Zahlung wurde erhalten",
@@ -1348,6 +1638,16 @@
       "console": "Konsole",
       "simulator": "Simulator"
     },
+    "multiSelect": {
+      "start": "Mehrfachauswahl",
+      "title": "Ausgewählte Blöcke",
+      "selected": "{{count}} Block(e) ausgewählt",
+      "copied": "{{count}} Block(e) kopiert",
+      "duplicated": "{{count}} Block(e) dupliziert",
+      "deleted": "{{count}} Block(e) gelöscht",
+      "delete": "Löschen",
+      "close": "Auswahl löschen"
+    },
     "blockExtensions": {
       "category": "Erweiterungen",
       "title": "Block-Erweiterungen",
@@ -1422,8 +1722,8 @@
     "nameError": "Bitte überprüfen Sie, ob der Funktionsname korrekt ist",
     "pythonSyntaxError": "Python-Syntaxfehler: Prüfen Sie in dieser Zeile (oder der vorherigen) den \":\" am Ende von if/for/while/def, die Einrückung, die Klammern und die Anführungszeichen.",
     "webPreview": {
-        "showConsole": "Konsole anzeigen",
-        "hideConsole": "Konsole ausblenden"
+      "showConsole": "Konsole anzeigen",
+      "hideConsole": "Konsole ausblenden"
     },
     "rewriteSpecialChar": "Bitte benennen Sie die Variable in Zeile ohne Sonderzeichen um ",
     "serialAPI": {
@@ -1439,6 +1739,7 @@
       "raspberrypiConnectionFailed": "[Raspberry Pi] Die Verbindung mit dem Host „{{host}}“ ist fehlgeschlagen.",
       "raspberrypiDisconnected": "Der Raspberry Pi wurde getrennt.",
       "boardMustBeConnectedForDownload": "Das Board muss mit dem seriellen Port verbunden sein, um das Programm hochzuladen.",
+      "boardMustBeConnectedForFiles": "Das Board muss an den seriellen Port angeschlossen sein, um seine Dateien anzuzeigen.",
       "boardMustBeConnectedForREPL": "Das Board muss mit dem seriellen Port verbunden sein, um den Micropython REPL zu öffnen.",
       "boardMustBeConnectedVariables": "Das Board muss mit dem seriellen Port verbunden sein, um die Variablentabelle anzuzeigen.",
       "boardMustBeConnectedForArduino": "Das Board muss mit dem seriellen Port verbunden sein, um einen Befehl zu senden.",
@@ -2086,6 +2387,17 @@
           "erase-pencil": "Zeichnung löschen",
           "color-pencil": "Zeichenfarbe",
           "initial-angle": "Startwinkel des Roboters",
+          "colors": {
+            "white": "Weiß",
+            "black": "Schwarz",
+            "red": "Rot",
+            "green": "Grün",
+            "blue": "Blau",
+            "yellow": "Gelb",
+            "purple": "Lila",
+            "orange": "Orange",
+            "grey": "Grau"
+          },
           "record": "Video",
           "screenshot": "Screenshot"
         },
@@ -2119,6 +2431,8 @@
       },
       "messages": {
         "senseHatRequired": "Wählen Sie das Board „Sense HAT“ in der Board-Auswahl des Simulators, um diese Blöcke zu verwenden.",
+        "notSimulated": "{{name}} ist im Simulator nicht verfügbar. Du kannst diesen Code jedoch weiterhin auf dein Board hochladen.",
+        "noVoice": "Für die Sprache \"{{lang}}\" gibt es keine Sprachausgabe in diesem Browser",
         "start": "Simulation gestartet",
         "stop": "Simulation gestoppt",
         "module": "Das Modul",
@@ -2137,6 +2451,7 @@
         "bluebot-buttons": "Sie können die Tasten des Blue-bot-Roboters zum Programmieren verwenden!"
       },
       "modules": {
+        "matatacon": "MatataCon",
         "lcdGrove": "Grove LCD-Bildschirm",
         "oled": "OLED-Bildschirm",
         "neopixel": "Neopixel",
@@ -2245,6 +2560,8 @@
         "bodyAccelerometer": "Körper - Beschleunigungsmesser",
         "bodyAngularSpeed": "Körper - Winkelgeschwindigkeit",
         "bodyTouchSensor": "Körperberührungssensor",
+        "rpm": "U/min",
+        "proximity": "Nähe",
         "brightness": "Helligkeit",
         "builtinBuzzer": "Integrierter Summer",
         "builtinLed": "Integrierte LED",
@@ -4749,6 +5066,11 @@
           "unlimitedReset": "Ihr Premium-Abonnement umfasst unbegrenzte Textgenerierung.",
           "unlimitedConditions": "Ihr Premium-Abonnement umfasst unbegrenzte Textgenerierung."
         }
+      },
+      "deleteConfirm": {
+        "text": "Dieses Bild wird dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+        "confirm": "Dauerhaft löschen",
+        "cancel": "Abbrechen"
       },
       "notifications": {
         "image-is-broken": "😒 Entschuldigung, da ist etwas schiefgelaufen. Bitte versuche es mit einem anderen Prompt erneut.",
@@ -7355,7 +7677,13 @@
           "toggleComment": "Kommentar umschalten",
           "find": "Suchen",
           "replace": "Suchen und Ersetzen",
-          "navigateBlocks": "Zwischen Blöcken navigieren"
+          "navigateBlocks": "Zwischen Blöcken navigieren",
+          "selectBlock": "Füge den Block zur Auswahl hinzu oder entferne ihn",
+          "selectBox": "Wähle die Blöcke in einem Feld aus"
+        },
+        "gestures": {
+          "click": "Klicken",
+          "drag": "Ziehen"
         }
       },
       "codeOnly": {
@@ -7371,28 +7699,6 @@
           "title": "Nur‑Code‑Modus verlassen",
           "content": "Möchten Sie den Nur‑Code‑Modus aufheben, damit Block‑ und Hybrid‑Modi wieder genutzt werden können?"
         }
-      },
-      "local-compilation": {
-        "title": "Lokale Kompilierung",
-        "description": {
-          "one": "Diese Funktion bietet eine lokale Kompilierung direkt im Browser, ohne Serveranfrage.",
-          "two": "Sie müssen warten, bis die Kompilierung abgeschlossen ist, bevor Sie Ihr kompiliertes Programm auf die Karte hochladen können!"
-        },
-        "buttons": {
-          "back": "Zurück",
-          "upload": "Auf die Karte hochladen"
-        },
-        "events": {
-          "cppFileCreated": ".cpp-Datei erstellt",
-          "objectFileCreated": "Objektdatei kompiliert",
-          "elfFileCreated": "Elf-Datei kompiliert",
-          "hexFileCreated": "Hex-Datei kompiliert"
-        },
-        "downloadLabel": "Compiler wird heruntergeladen&nbsp;",
-        "loadingDescription": "Compiler wird geladen, das kann einige Minuten dauern...",
-        "emulatorLoaded": "Compiler geladen!",
-        "compilationStepsLabel": "Kompilierung&nbsp;",
-        "compilationDone": "Kompilierung abgeschlossen &#x2705;"
       },
       "mpy-fs": {
         "title": "Dateien vom Board",
@@ -7944,6 +8250,32 @@
         "not-exist": "https://thispersondoesnotexist.fr",
         "vittascience-datasets": "Verwenden Sie Datensätze, die auf Vittascience verfügbar sind",
         "understood": "Verstanden"
+      },
+      "pii-detected": {
+        "title": "Personenbezogene Daten erkannt",
+        "intro": "Dein Text scheint <b>personenbezogene Daten</b> zu enthalten. Diese würden an einen KI-Dienst gesendet.",
+        "list-label": "Erkannte Elemente:",
+        "item-separator": ": ",
+        "excerpt-label": "Abschnitte in deinem Text gefunden:",
+        "advice": "Um dich und andere zu schützen, ersetze sie durch fiktive Informationen.",
+        "edit": "Text bearbeiten",
+        "send-anyway": "Trotzdem senden",
+        "types": {
+          "name": "Name der Person",
+          "email": "E-Mail-Adresse",
+          "phone": "Telefonnummer",
+          "address": "Adresse oder Ort",
+          "birth-date": "Geburtsdatum",
+          "date": "Datum",
+          "bank": "Bankdaten",
+          "card": "Bankkartennummer",
+          "id-number": "Personalausweis- oder Aktenzeichen",
+          "ip": "IP-Adresse",
+          "url": "Webadresse",
+          "credentials": "Benutzername oder Passwort",
+          "organization": "Organisation oder Schule",
+          "other": "Personenbezogene Daten"
+        }
       },
       "camera-blocked": {
         "title": "Fehler beim Laden der Kamera",
@@ -8561,6 +8893,7 @@
     "isActiveToken": "Der ausgewählte Token wird derzeit verwendet, bitte wählen Sie einen anderen!",
     "modelNotFound": "Es gibt ein vorübergehendes Problem mit dem Modell. Bitte versuchen Sie ein anderes Modell.",
     "temporaryError": "Diese KI hat derzeit ein Problem, bitte versuchen Sie ein anderes Modell.",
+    "messageTooLong": "Diese Nachricht ist zu lang für dieses Modell. Kürze sie oder wähle ein Modell mit einem größeren Kontextfenster.",
     "backendNotificationFailed": "Das Bild wurde generiert, konnte aber nicht in der Datenbank gespeichert werden.",
     "noResource": "Keine Ressource für Ihre Anfrage verfügbar",
     "noCompatible": "Die Funktion ist nicht kompatibel mit der « Reflexion »",
@@ -9501,6 +9834,14 @@
     "tts": {
       "title": "Sprachsynthese",
       "desc": "Text in menschliche Stimme umwandeln"
+    },
+    "assistant": {
+      "badge": "Neu",
+      "title": "Vitta-Assistent",
+      "desc": "Überlasse deine alltäglichen Aufgaben einer souveränen KI.",
+      "aria_labels": {
+        "title": "Vitta Assistant - Überlasse deine alltäglichen Aufgaben einer souveränen KI (neuer Tab)"
+      }
     },
     "useExistingModel": {
       "title": "Ein bereits trainiertes Modell verwenden",

@@ -18,8 +18,8 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // actuators
             "actuators_startMotorContinuous": this.Set.number("SPEED", 50),
             "actuators_startMotorForTime": this.Set.number("SPEED", 50) + this.Set.number("TIME", 1),
-            "actuators_moveMotorToPosition": this.Set.number("ANGLE", 90) + this.Set.number("SPEED", 50),
-            "actuators_moveMotorByDegrees": this.Set.number("ANGLE", 90) + this.Set.number("SPEED", 50),
+            "actuators_moveMotorToPosition": this.Set.angle() + this.Set.number("SPEED", 50),
+            "actuators_moveMotorByDegrees": this.Set.angle() + this.Set.number("SPEED", 50),
             // io - time
             "io_pause": this.Set.number("TIME", 1),
             "io_waitUntil": "<value name='UNTIL'><block type='logic_compare'>" + this.Set.field("OP", "EQ") + this.Set.number("B", 1) + "</block></value>",            // communication - console
@@ -32,7 +32,6 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "communication_playComputerFrequency": this.Set.number("FREQUENCY", 440),
             // actuators
             "actuators_set_motors": this.Set.number("DISTANCE", 10),
-            "actuators_rotate_with_angle": this.Set.number("ANGLE", 90),
 
             /** Python default blocks */
 
