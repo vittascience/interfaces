@@ -407,7 +407,11 @@ const Main = (function () {
      *  @param {object} event Event firing the render.
      */
     Code.renderContent = function (event) {
-        if (typeof projectManager === undefined || !projectManager) {
+        // the project manager comes with loadingPrivate, after the interface: wait for it while loadingPrivate runs, but
+        // not after (no project manager then: its scripts failed to load, or a page without one), or the blocks never
+        // update the code again
+        const noProjectManager = typeof projectManager === 'undefined' || !projectManager;
+        if (noProjectManager && typeof privateLoadingDone !== 'undefined' && !privateLoadingDone) {
             setTimeout(() => {
                 Code.renderContent(event);
             }, 50);
@@ -459,7 +463,7 @@ const Main = (function () {
                         }
                     }
                 }
-                if (Code.getInterface() === 'web') {
+                if (Code.getInterface() === 'web' && !noProjectManager) {
                     projectManager.renderContent(event, Code.workspace);
                 }
                 Code.generateCode();

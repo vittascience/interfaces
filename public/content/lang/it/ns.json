@@ -5201,6 +5201,8 @@
       "codeExecution": "Codice in esecuzione 'main.py'",
       "commandError": "Si è verificato un errore durante l'invio del comando.",
       "libCollectingEnd": "Raccolta delle librerie dalla scheda completata.",
+      "uploadPreparationError": "Caricamento interrotto: la scheda ha segnalato un errore durante la preparazione (%1). Caricare di nuovo; se l'errore si ripresenta, premere Reset e riprovare.",
+      "uploadPreparationSilent": "Caricamento interrotto: la scheda non risponde più durante la preparazione. Premere Reset e riprovare.",
       "consoleGraphData": "Il programma invia dati grafici alla console.",
       "help": {
         "jsFileError": "[HELP] Si è verificato un errore durante il caricamento del file 'script.js'. Verifica che gli ID usati nei blocchi [html] siano campi di testo.",

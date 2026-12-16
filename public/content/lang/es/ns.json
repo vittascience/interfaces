@@ -5201,6 +5201,8 @@
       "codeExecution": "Ejecutando código 'main.py'",
       "commandError": "Ocurrió un error al enviar el comando.",
       "libCollectingEnd": "Recopilación de bibliotecas desde la placa completada.",
+      "uploadPreparationError": "Carga interrumpida: la placa indicó un error durante su preparación (%1). Vuelva a cargar; si el error se repite, pulse Reset y vuelva a intentarlo.",
+      "uploadPreparationSilent": "Carga interrumpida: la placa dejó de responder durante su preparación. Pulse Reset y vuelva a intentarlo.",
       "consoleGraphData": "El programa envía datos gráficos a la consola.",
       "help": {
         "jsFileError": "[HELP] Ocurrió un error al subir el archivo 'script.js'. Verifica que los IDs usados en los bloques [html] sean entradas de texto.",

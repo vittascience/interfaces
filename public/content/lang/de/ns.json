@@ -5201,6 +5201,8 @@
       "codeExecution": "Ausführung des Codes 'main.py'",
       "commandError": "Beim Senden des Befehls ist ein Fehler aufgetreten.",
       "libCollectingEnd": "Sammeln der Bibliotheken vom Board abgeschlossen.",
+      "uploadPreparationError": "Hochladen abgebrochen: Die Platine hat bei der Vorbereitung einen Fehler gemeldet (%1). Laden Sie erneut hoch; tritt der Fehler wieder auf, drücken Sie Reset und versuchen Sie es erneut.",
+      "uploadPreparationSilent": "Hochladen abgebrochen: Die Platine antwortet bei der Vorbereitung nicht mehr. Drücken Sie Reset und versuchen Sie es erneut.",
       "consoleGraphData": "Das Programm sendet grafische Daten an die Konsole.",
       "help": {
         "jsFileError": "[HELP] Beim Hochladen der Datei 'script.js' ist ein Fehler aufgetreten. Prüfe, ob die in den [html]-Blöcken verwendeten IDs Textfelder sind.",

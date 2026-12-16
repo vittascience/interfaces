@@ -5518,6 +5518,8 @@
       "codeExecution": "Running 'main.py' code",
       "commandError": "An error occured while sending command.",
       "libCollectingEnd": "Collecting libraries from board complete.",
+      "uploadPreparationError": "Upload stopped: the board reported an error while it was being prepared (%1). Upload again; if the error comes back, press Reset and try again.",
+      "uploadPreparationSilent": "Upload stopped: the board stopped responding while it was being prepared. Press Reset and try again.",
       "consoleGraphData": "The program sends graphical data to the console.",
       "help": {
         "jsFileError": "[HELP] An error occurred while uploading the file 'script.js'. Verify that the IDs used in the [html] blocks are text entries.",

@@ -55,8 +55,14 @@ class MicropythonRepl {
         this._FSlibrariesCollectedResolve = null;
         this._FSlibrariesRemovedResolve = null;
         this._FSwebFilesUploadedResolve = null;
+        // Files of the board, as listed by the last libraries collection
+        this._filesInFS = [];
         this._FSlibrarySingleDownloadResolve = null;
         this._FileUploadedResolve = null;
+        // Preparation script pasted on the board, waiting for its marker (see _waitForBoardStep)
+        this._boardStep = null;
+        this._lastReceivedAt = 0;
+        this._readingActive = false;
         this._progressHideTimeout = null;
         this.upload_t0 = null;
         this.readingDelay = 50;
@@ -77,9 +83,12 @@ class MicropythonRepl {
         this.readingDelayPerKiB = options.readingDelayPerKiB || 100; // ms
         this.libReaderType = options.libReaderType || "chunk";
         this.variablesGetterTimeout = options.variablesGetterTimeout || 1000; // ms
+        // A board silent that long while it runs a preparation script has stopped
+        this.boardStepSilenceMs = options.boardStepSilenceMs || 20000; // ms
         this.defaultFsPath = options.defaultFsPath ?? '/';
         this.CMDS = {
             LIB_GETTER_START: "[CMD_LIB_GETTER_START]",
+            FS_FILE: "[CMD_FS_FILE]",
             FS_LIB_REMOVED: "[CMD_FS_LIB_REMOVED]",
             LIB_LINE: "[CMD_LIB_LINE]",
             LIB_CHUNK: "[CMD_LIB_CHUNK]",
@@ -191,10 +200,6 @@ class MicropythonRepl {
      * @memberof MicropythonRepl
      */
     async write(cmd) {
-        for (var i = 128; i < 256; i++) {
-            const hex = '\\\\x' + i.toString(16);
-            cmd = cmd.replace(new RegExp(String.fromCharCode(i), 'g'), hex);
-        }
         return await this.serial.write(new TextEncoder('utf-8').encode(cmd));
     };
     /**
@@ -285,9 +290,11 @@ class MicropythonRepl {
         // Upload main.py
         const commands = this._scriptUploaderCommands(this.MAIN_FILENAME, this._code);
         this.enqueueCommandList(commands);
+        // sent through the normal REPL, which drops every byte from 0x80: the
+        // message goes as an ASCII literal (see _asciiPythonString)
         const memoryCmds = [
-            this._MPY_CMD.import_library('gc') + '; ' + this._MPY_CMD.getFreeMemory(),
-            this._MPY_CMD.import_library('os') + `; s = os.statvfs('${this.defaultFsPath}'); total_bytes = s[1] * s[2]; used_bytes = total_bytes - s[1] * s[3]; print("[HELP] Contenu du stockage de fichiers: " + str(os.listdir())); print("[HELP] L'espace de stockage est utilisé à {} % (soit {} KiB). La carte ${this.boardName} a un total de {} KiB.".format(round(100*used_bytes / total_bytes), round(used_bytes/1024), round(total_bytes/1024)))`
+            this._MPY_CMD.import_library('gc') + `; print("[HELP] " + str(${this._MPY_CMD.getFreeMemory()}))`,
+            this._MPY_CMD.import_library('os') + `; s = os.statvfs('${this.defaultFsPath}'); total_bytes = s[1] * s[2]; used_bytes = total_bytes - s[1] * s[3]; print("[HELP] Contenu du stockage de fichiers: " + str(os.listdir())); print(${this._asciiPythonString(`[HELP] L'espace de stockage est utilisé à {} % (soit {} KiB). La carte ${this.boardName} a un total de {} KiB.`)}.format(round(100*used_bytes / total_bytes), round(used_bytes/1024), round(total_bytes/1024))); del s, total_bytes, used_bytes`
         ];
         this.enqueueCommandList(memoryCmds);
     };
@@ -316,14 +323,9 @@ class MicropythonRepl {
      * @memberof MicropythonRepl
      */
     async _removeLibrariesFromFS(requestedLibs) {
-        let commands = [
-            "import os",
-            "def mpy_removeLibrariesFromFS():",
-            "  print(os.uname())"
-        ];
-        let scripts = "  scripts = ['main.py'";
+        const scripts = ['main.py'];
         if (["esp32", "m5stack", "galaxia", "pico"].includes(Main.getInterface())) {
-            scripts += ",'vitta_script.js','vitta_style.css','client.js'";
+            scripts.push('vitta_script.js', 'vitta_style.css', 'client.js');
         }
         this.libAlreadyInFs = [];
         const FSlibraries = Object.keys(this.internalLibraries);
@@ -340,28 +342,108 @@ class MicropythonRepl {
                 }
             }
             if (!this.libAlreadyInFs.includes(libName)) {
-                scripts += ",'" + libName + "'";
+                scripts.push(libName);
                 delete this.internalLibraries[libName];
             }
         }
-        const filteredUnusedLib = Object.keys(VittaInterface.externalLibraries).map(lib => lib + '.py')
-            .filter(lib => !requestedLibs.map(lib => lib.filename).includes(lib))
-            .filter(lib => lib !== this.VG_FILENAME);
-        const filteredUnusedLibArr = "['" + filteredUnusedLib.join('\',\'') + "']";
-        scripts += "]";
-        commands.push(scripts)
-        commands = commands.concat([
-            "  for i in os.listdir():",
-            "    if i in scripts or i in " + filteredUnusedLibArr + ":",
-            "      print('Removing ' + i)",
-            "      os.remove(i)",
-            "  print(os.listdir())"
-        ]);
-
-        commands.push("mpy_removeLibrariesFromFS()");
-        commands.push(`print('${this.CMDS.FS_LIB_REMOVED}')`);
+        const requestedNames = requestedLibs.map(lib => lib.filename);
+        const unusedLibs = Object.keys(VittaInterface.externalLibraries).map(lib => lib + '.py')
+            .filter(lib => !requestedNames.includes(lib) && lib !== this.VG_FILENAME);
+        // Decided here from the files the collection listed: the board no
+        // longer gets every known library name (about 800 bytes on one line
+        // for the 43 STM32 libraries) to compare each of its files with.
+        const toRemove = this._filesInFS.filter(name => scripts.includes(name) || unusedLibs.includes(name));
+        const commands = [
+            "import os",
+            "def mpy_removeLibrariesFromFS():",
+            "  print(os.uname())",
+            "  for i in (" + toRemove.map(name => this._asciiPythonString(name) + ",").join("") + "):",
+            "    print('Removing ' + i)",
+            "    os.remove(i)",
+            "  print(os.listdir())",
+            "mpy_removeLibrariesFromFS()",
+            `print('${this.CMDS.FS_LIB_REMOVED}')`
+        ];
         await this.sendPasteCommand(commands);
-        await new Promise(resolve => { this._FSlibrariesRemovedResolve = resolve; });
+        await this._waitForBoardStep('libraries removal', resolve => { this._FSlibrariesRemovedResolve = resolve; });
+    };
+    /**
+     * Wait for the marker printed at the end of a preparation script pasted on
+     * the board. Rejects with a BoardStepError when the board is back at its
+     * prompt without printing it (the script raised, ex: MemoryError), or when
+     * it stays silent for boardStepSilenceMs (it stopped, ex: fatal error).
+     * @private
+     * @param {string} name step name, for the error
+     * @param {function(?function): void} setResolve stores the resolver called on the marker
+     * @returns {Promise<void>}
+     * @memberof MicropythonRepl
+     */
+    _waitForBoardStep(name, setResolve) {
+        return new Promise((resolve, reject) => {
+            const step = { name, armed: false, lastLine: '' };
+            const finish = () => {
+                clearInterval(timer);
+                if (this._boardStep === step) this._boardStep = null;
+                setResolve(null);
+            };
+            setResolve(() => { finish(); resolve(); });
+            step.fail = (silent, disconnected = false) => {
+                finish();
+                // The script may have stopped while collecting, or before defining
+                // _readFileFromFS: the next upload starts from scratch.
+                this._collectingLibs = false;
+                this.libDownloaderReady = false;
+                const error = /(Error|Exception)\b/.test(step.lastLine) ? step.lastLine : '';
+                reject(new BoardStepError(name, error, silent, disconnected));
+            };
+            this._lastReceivedAt = Date.now();
+            const timer = setInterval(() => {
+                if (!this._readingActive) {
+                    // Disconnected: this REPL no longer reads the board
+                    step.fail(false, true);
+                } else if (Date.now() - this._lastReceivedAt > this.boardStepSilenceMs) {
+                    step.fail(true);
+                }
+            }, 250);
+            this._boardStep = step;
+        });
+    };
+    /**
+     * Stop an upload whose preparation failed on the board: drop the pending
+     * commands, hide the progress bar and tell why, so that the next upload,
+     * REPL or file action works. A board that raised is already back at its
+     * prompt; a silent one gets a CTRL-C, in case it still waits in paste mode.
+     * After a disconnection, the serial port may already serve a new REPL:
+     * only this REPL's queue is dropped.
+     * @public
+     * @param {Error} error
+     * @returns {Promise<void>}
+     * @memberof MicropythonRepl
+     */
+    async abortUpload(error) {
+        this.Queue.reset();
+        if (error?.disconnected) {
+            return;
+        }
+        this.readingStatus.isError = false;
+        this.readingDelay = 50;
+        this.upload_t0 = null;
+        this.serial.isDownloading = false;
+        this.progressBar?.hideProgressBar(50);
+        let message = jsonPath('code.repl.commandError');
+        if (error?.silent) {
+            message = jsonPath('code.repl.uploadPreparationSilent');
+        } else if (error?.name === 'BoardStepError') {
+            message = jsonPath('code.repl.uploadPreparationError').replace('%1', error.boardError || error.step);
+        }
+        InterfaceMonitor.writeConsole(message, 'warning', true, true);
+        if (error?.silent && this.serial.isConnected) {
+            await this.open();
+        } else if (this.isOpen) {
+            // The board is at its prompt: show it again after the message, so that
+            // what is typed next does not stick to the message
+            InterfaceMonitor.writeConsole('>>> ');
+        }
     };
     /**
      * Get library downloader commands.
@@ -479,6 +561,7 @@ class MicropythonRepl {
             "def runLibrariesGetter():",
             `  print('${this.CMDS.LIB_GETTER_START}')`,
             "  for f in os.listdir():",
+            `    print('${this.CMDS.FS_FILE}' + f)`,
             "    if f.endswith('.py') and f not in " + FSlibrariesArr + " and f in " + requestLibsArr + ":",
             "      _readFileFromFS(f)",
             "runLibrariesGetter()",
@@ -490,7 +573,7 @@ class MicropythonRepl {
             const libCommands = this._libraryDownloaderCommands();
             await this.sendPasteCommand(libCommands.concat(commands));
         }
-        await new Promise(resolve => { this._FSlibrariesCollectedResolve = resolve; });
+        await this._waitForBoardStep('libraries collection', resolve => { this._FSlibrariesCollectedResolve = resolve; });
     };
     /**
      * Upload script.js and style.css files, generated by blocks, into FS board.
@@ -513,9 +596,71 @@ class MicropythonRepl {
             if (commands.length) {
                 commands = commands.concat(`print('${this.CMDS.FS_JS_CSS_FILES_UPLOADED}')`);
                 await this.sendPasteCommand(commands);
-                await new Promise(resolve => { this._FSwebFilesUploadedResolve = resolve; });
+                await this._waitForBoardStep('web files upload', resolve => { this._FSwebFilesUploadedResolve = resolve; });
             }
         }
+    };
+    /**
+     * Python string literal of a text, in ASCII only.
+     * The commands are typed in the normal REPL, whose line editor drops every
+     * byte from 0x80 and reads DEL (0x7f) as Backspace: each such character
+     * is sent as a \x, \u or \U escape, which MicroPython turns back into the
+     * character (f.write then stores it in UTF-8). JSON.stringify already
+     * escapes the control characters below 0x20.
+     * @private
+     * @param {string} text
+     * @returns {string} literal
+     * @memberof MicropythonRepl
+     */
+    _asciiPythonString(text) {
+        return JSON.stringify(text).replace(/[^\x20-\x7e]/gu, (char) => {
+            const code = char.codePointAt(0);
+            if (code <= 0xff) return '\\x' + code.toString(16).padStart(2, '0');
+            if (code <= 0xffff) return '\\u' + code.toString(16).padStart(4, '0');
+            return '\\U' + code.toString(16).padStart(8, '0');
+        });
+    };
+    /**
+     * Length of a character once escaped by _asciiPythonString. Characters
+     * below 0x7f count for one, as before escaping was introduced.
+     * @private
+     * @param {string} char one code point
+     * @returns {number} length
+     * @memberof MicropythonRepl
+     */
+    _escapedCharLength(char) {
+        const code = char.codePointAt(0);
+        if (code < 0x7f) return 1;
+        if (code <= 0xff) return 4;
+        if (code <= 0xffff) return 6;
+        return 10;
+    };
+    /**
+     * Split a text so that each part, once escaped by _asciiPythonString,
+     * stays within size: an escape sequence or a surrogate pair is never cut.
+     * @private
+     * @param {string} str
+     * @param {number} size
+     * @returns {Array<string>} chunks
+     * @memberof MicropythonRepl
+     */
+    _chunkEscaped(str, size) {
+        size = Math.max(1, Math.floor(size) || 1);
+        const chunks = [];
+        let chunk = '';
+        let length = 0;
+        for (const char of str) {
+            const charLength = this._escapedCharLength(char);
+            if (chunk && length + charLength > size) {
+                chunks.push(chunk);
+                chunk = '';
+                length = 0;
+            }
+            chunk += char;
+            length += charLength;
+        }
+        if (chunk) chunks.push(chunk);
+        return chunks;
     };
     /**
      * Get commands for uploading a script into board FS.
@@ -528,16 +673,16 @@ class MicropythonRepl {
     _scriptUploaderCommands(filename, code) {
         const chunkLength = Math.round(this.writeChunkSize * this.BLOCK_BYTE);
         const commands = [];
-        commands.push(`f = open(${JSON.stringify(filename)}, "w")`);
+        commands.push(`f = open(${this._asciiPythonString(filename)}, "w")`);
         if (code && code.length > 0) {
-            const chunks = this._chunk(code, chunkLength);
+            const chunks = this._chunkEscaped(code, chunkLength);
             if (chunks && chunks.length > 0) {
                 for (let i = 0; i < chunks.length; i++) {
-                    commands.push(`f.write(${JSON.stringify(chunks[i])})`);
+                    commands.push(`f.write(${this._asciiPythonString(chunks[i])})`);
                 }
             }
         }
-        commands.push("f.close()");
+        commands.push("f.close(); del f");
         return commands;
     };
     /**
@@ -730,6 +875,14 @@ def base64_decode(data):
      * @memberof MicropythonRepl
      */
     async readingLoop() {
+        this._readingActive = true;
+        try {
+            await this._readingLoop();
+        } finally {
+            this._readingActive = false;
+        }
+    };
+    async _readingLoop() {
         const REPL = '>>> ';
         this.isLoopClosed = false;
         this.readingStatus = {
@@ -749,6 +902,7 @@ def base64_decode(data):
                     }
                     continue;
                 } else {
+                    this._lastReceivedAt = Date.now();
                     this.buffer += value;
                     //console.log(value)
                     if (this.buffer.indexOf('\r') < 0) {
@@ -759,6 +913,10 @@ def base64_decode(data):
                         for (var i = 0; i < lines.length; i++) {
                             let line = lines[i];
                             if (line) {
+                                // The last output of a preparation script: its error, if it raised
+                                if (this._boardStep?.armed && !this.isPasteMode && line.trim() && !line.includes(REPL)) {
+                                    this._boardStep.lastLine = line.trim();
+                                }
                                 if (this._checkFirmwarePresence(line)) {
                                     break;
                                 }
@@ -892,6 +1050,10 @@ def base64_decode(data):
      * @memberof MicropythonRepl
      */
     async _manageREPL(line) {
+        // Back at the prompt before the marker of a preparation script: it raised
+        if (this._boardStep?.armed) {
+            this._boardStep.fail(false);
+        }
         if (this.isOpen) {
             this._printResponseOnConsole(this.END_MPY_CMD);
         }
@@ -953,6 +1115,10 @@ def base64_decode(data):
      */
     async _managePasteMode(line) {
         this.isPasteMode = true;
+        // The script is being pasted: the next prompt comes after it ran
+        if (this._boardStep) {
+            this._boardStep.armed = true;
+        }
         this._printResponseOnConsole(line.replace(/=== \n/g, "=== "));
         if (!this.readingStatus.isError || line.match(/KeyboardInterrupt/)) {
             if (!this.Queue.isEmpty()) {
@@ -1078,6 +1244,9 @@ def base64_decode(data):
      * @memberof MicropythonRepl
      */
     _manageGraphData(line) {
+        if (this.serial && this.serial.isDownloading) {
+            return;
+        }
         const value = parseFloat(line);
         let graph = null;
         if (!isNaN(value)) {
@@ -1110,6 +1279,7 @@ def base64_decode(data):
         // === global collecting mode : start ===
         if (line.includes(this.CMDS.LIB_GETTER_START)) {
             this._collectingLibs = true;
+            this._filesInFS = [];
             this._currentLibName = null;
             this._currentLibLength = 0;
             this._currentLibRead = 0;
@@ -1117,6 +1287,12 @@ def base64_decode(data):
         }
 
         if (!this._collectingLibs && !this._singleLibCollecting) return;
+
+        // === a file of the board, listed for _removeLibrariesFromFS ===
+        if (this._collectingLibs && line.startsWith(this.CMDS.FS_FILE)) {
+            this._filesInFS.push(line.slice(this.CMDS.FS_FILE.length));
+            return;
+        }
 
         // === global colelcting mode : end ===
         if (line.includes(this.CMDS.LIB_GETTER_END)) {
@@ -1136,11 +1312,13 @@ def base64_decode(data):
             this._currentLibName = currentLib[0];
             this._currentLibLength = parseInt(currentLib[1], 10) || 0;
             this._currentLibRead = 0;
+            this._chunkBuffer = '';
 
             if (this._singleLibCollecting) {
                 this._singleLibContent = '';
             } else {
                 this.internalLibraries[this._currentLibName] = '';
+                this._currentLibBytes = [];
                 InterfaceMonitor.writeConsole("Collecting '" + this._currentLibName + "' : " + (this._currentLibLength / this.BLOCK_BYTE).toFixed(1) + ' KiB', 'neutral');
             }
             return;
@@ -1165,10 +1343,14 @@ def base64_decode(data):
                 this._FSlibrarySingleDownloadResolve = null;
                 this._singleLibContent = '';
                 this._singleLibBytes = [];
+            } else if (this._currentLibName && this._currentLibBytes?.length) {
+                this.internalLibraries[this._currentLibName] = new TextDecoder('utf-8').decode(new Uint8Array(this._currentLibBytes));
             }
+            this._currentLibBytes = [];
             this._currentLibName = null;
             this._currentLibLength = 0;
             this._currentLibRead = 0;
+            this._chunkBuffer = '';
             return;
         }
 
@@ -1206,9 +1388,11 @@ def base64_decode(data):
                 }
                 this._currentLibRead += fullHex.length / 2;
             } else {
-                const content = this._decodeHexChunk(fullHex);
-                this.internalLibraries[this._currentLibName] += content;
-                this._currentLibRead += content.length;
+                this._currentLibBytes = this._currentLibBytes || [];
+                for (let i = 0; i < fullHex.length; i += 2) {
+                    this._currentLibBytes.push(parseInt(fullHex.slice(i, i + 2), 16));
+                }
+                this._currentLibRead += fullHex.length / 2;
             }
 
             this._updateLibProgress();
@@ -1288,7 +1472,6 @@ def base64_decode(data):
             //     return;
             // }
         }
-        response = this._decodeConsoleEscapes(response);
         const stream = this._getStreamStyle(response);
         if (this.isCommand && !this.isPasteMode && !this.isRawOpen && !this.readingStatus.isError) {
             let html = this.ansi_up.ansi_to_html(stream.data);
@@ -1441,12 +1624,13 @@ def base64_decode(data):
     /**
      * Normalize python code for comparing different sources (online or board FS)
      * @private
-     * @param {string} source
+     * @param {string|Uint8Array} source
      * @returns {string} python
      * @memberof MicropythonRepl
      */
     _normalizePythonSource(source) {
-        return this._decodeConsoleEscapes(source)
+        const text = ArrayBuffer.isView(source) ? new TextDecoder('utf-8').decode(source) : String(source ?? '');
+        return text
             .replace(/\r\n?/g, '\n')
             .replace(/^[ \t]+$/gm, '')      // lignes "vides" avec espaces -> vide
             .replace(/[ \t]+$/gm, '')       // espaces en fin de ligne
@@ -1454,7 +1638,7 @@ def base64_decode(data):
             .trim();
     };
     /**
-    * Split large string in chunks.
+    * Split large string in chunks without splitting UTF-16 surrogate pairs.
     * @private
     * @param {string} str
     * @param {int} size
@@ -1462,43 +1646,54 @@ def base64_decode(data):
     * @memberof MicropythonRepl
     */
     _chunk(str, size) {
-        const numChunks = Math.ceil(str.length / size);
-        const chunks = new Array(numChunks);
-        for (var i = 0, o = 0; i < numChunks; ++i, o += size) {
-            chunks[i] = str.substr(o, size);
+        size = Math.max(1, Math.floor(size) || 1);
+        const chunks = [];
+        for (let o = 0; o < str.length;) {
+            let end = Math.min(o + size, str.length);
+            if (end < str.length) {
+                const code = str.charCodeAt(end - 1);
+                if (code >= 0xD800 && code <= 0xDBFF) {
+                    end += 1;
+                }
+            }
+            chunks.push(str.slice(o, end));
+            o = end;
         }
         return chunks;
     };
     /**
-    * Decode hex string in base64 from serial port.
+    * Decode UTF-8 hex string from serial port.
     * @private
-    * @param {string} value (base64)
+    * @param {string} value (hex)
     * @return {string} result
     * @memberof MicropythonRepl
     */
     _decodeHexChunk(value) {
-        let result = '';
-        for (let i = 0; i < value.length; i += 2) {
-            result += String.fromCharCode(parseInt(value.substr(i, 2), 16));
+        const bytes = new Uint8Array(Math.floor(value.length / 2));
+        for (let i = 0; i < bytes.length; i++) {
+            bytes[i] = parseInt(value.substr(i * 2, 2), 16);
         }
-        return result;
-    };
-    /**
-    * Decode encoded characters from serial port.
-    * @private
-    * @param {string} value
-    * @return {string} result
-    * @memberof MicropythonRepl
-    */
-    _decodeConsoleEscapes(value) {
-        if (typeof value !== 'string') {
-            return value;
-        }
-        return value.replace(/\\x([0-9a-fA-F]{2})/g, (_, hex) =>
-            String.fromCharCode(parseInt(hex, 16))
-        );
+        return new TextDecoder('utf-8').decode(bytes);
     };
 }
+
+/**
+ * A preparation script pasted on the board failed: it raised (boardError holds
+ * its last line, ex: "MemoryError: ..."), the board went silent or it was
+ * disconnected.
+ */
+class BoardStepError extends Error {
+    constructor(step, boardError = '', silent = false, disconnected = false) {
+        super(disconnected ? `The board was disconnected during the ${step}`
+            : silent ? `The board stopped answering during the ${step}`
+                : `The ${step} failed on the board${boardError ? ': ' + boardError : ''}`);
+        this.name = 'BoardStepError';
+        this.step = step;
+        this.boardError = boardError;
+        this.silent = silent;
+        this.disconnected = disconnected;
+    }
+};
 
 class Queue {
     constructor() {

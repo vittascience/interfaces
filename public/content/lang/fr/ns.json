@@ -5518,6 +5518,8 @@
       "codeExecution": "Exécution du code 'main.py'",
       "commandError": "Une erreur s'est produite lors de l'envoi de la commande.",
       "libCollectingEnd": "Récupération des librairies de la carte terminée.",
+      "uploadPreparationError": "Téléversement interrompu : la carte a signalé une erreur pendant sa préparation (%1). Téléversez à nouveau ; si l'erreur revient, appuyez sur Reset puis réessayez.",
+      "uploadPreparationSilent": "Téléversement interrompu : la carte ne répond plus pendant sa préparation. Appuyez sur Reset puis réessayez.",
       "consoleGraphData": "Le programme envoie des données graphiques dans la console.",
       "help": {
         "jsFileError": "[AIDE] Une erreur est survenue lors du transfert du fichier 'script.js'. Vérifier que les ID utilisés dans le blocs [html] soient des entrées textes.",
