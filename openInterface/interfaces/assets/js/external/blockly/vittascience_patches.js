@@ -762,7 +762,9 @@ Blockly.ZoomControls.prototype.screenshot_ = function (e) {
   e.preventDefault();
 };
 
-Blockly.ZoomControls.prototype.workspaceToSvg_ = async function (e, t, imageOptions) {
+// Standalone SVG (string) of the blocks of a workspace: the .blockly* CSS and the images (base64) are embedded.
+// Used by the screenshot (workspaceToSvg_) and by the CI (.github/scripts/render-blocks.mjs).
+Blockly.VittaScreenshot.workspaceSvg = async function (workspace, t) {
   async function fetchImageAsBase64Url(imageUrl) {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
@@ -788,13 +790,13 @@ Blockly.ZoomControls.prototype.workspaceToSvg_ = async function (e, t, imageOpti
     textareas[i].textContent = textareas[i].value;
   }
 
-  const boundingBox = this.vittaGet_("workspace").getBlocksBoundingBox();
+  const boundingBox = workspace.getBlocksBoundingBox();
   const x = boundingBox.x || boundingBox.left;
   const y = boundingBox.y || boundingBox.top;
   const width = boundingBox.width || boundingBox.right - x;
   const height = boundingBox.height || boundingBox.bottom - y;
 
-  const canvas = this.vittaGet_("workspace").getCanvas().cloneNode(true);
+  const canvas = workspace.getCanvas().cloneNode(true);
   canvas.removeAttribute('transform');
 
   const images = canvas.getElementsByTagName('image');
@@ -820,8 +822,8 @@ Blockly.ZoomControls.prototype.workspaceToSvg_ = async function (e, t, imageOpti
   svg.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
   svg.setAttribute(
     'class',
-    `blocklySvg ${this.vittaGet_("workspace").options.renderer || 'geras'}-renderer ${
-      this.vittaGet_("workspace").getTheme ? this.vittaGet_("workspace").getTheme().name + '-theme' : ''
+    `blocklySvg ${workspace.options.renderer || 'geras'}-renderer ${
+      workspace.getTheme ? workspace.getTheme().name + '-theme' : ''
     }`
   );
   svg.setAttribute('width', width);
@@ -902,8 +904,17 @@ Blockly.ZoomControls.prototype.workspaceToSvg_ = async function (e, t, imageOpti
   }
 
   const svgString = new XMLSerializer().serializeToString(svg);
-  const svgDataUri = 'data:image/svg+xml,' + encodeURIComponent(svgString.replace(/&nbsp/g, '&#160'));
-  console.log(svg)
+  return svgString.replace(/&nbsp/g, '&#160');
+};
+
+Blockly.ZoomControls.prototype.workspaceToSvg_ = async function (e, t, imageOptions) {
+  const boundingBox = this.vittaGet_("workspace").getBlocksBoundingBox();
+  const x = boundingBox.x || boundingBox.left;
+  const y = boundingBox.y || boundingBox.top;
+  const width = boundingBox.width || boundingBox.right - x;
+  const height = boundingBox.height || boundingBox.bottom - y;
+  const svgString = await Blockly.VittaScreenshot.workspaceSvg(this.vittaGet_("workspace"), t);
+  const svgDataUri = 'data:image/svg+xml,' + encodeURIComponent(svgString);
   this.svgToPng_(svgDataUri, width, height, e, imageOptions);
 };
 

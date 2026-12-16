@@ -1,10 +1,15 @@
 // STM32 stm32_ble_uart module
 
 var $builtinmodule = function () {
-
+    // Sk.importModule with canSuspend returns a Suspension, not a module:
+    // chain it (as os.js does) so the fallback works when the program has not
+    // imported bluetooth itself.
+    return Sk.misceval.chain(
+        (Sk.globals && Sk.globals.bluetooth) || Sk.importModule("bluetooth", false, true),
+        (bluetoothMod) => {
 	var stm32_ble_uart = {};
 
-    const bluetooth = Sk.globals.bluetooth.$d;
+    const bluetooth = bluetoothMod.$d;
 
 	stm32_ble_uart.__name__ = new Sk.builtin.str("stm32_ble_uart");
 
@@ -14,19 +19,19 @@ var $builtinmodule = function () {
     stm32_ble_uart._FLAG_WRITE = new Sk.builtin.int_(0x0008);
     stm32_ble_uart._FLAG_NOTIFY = new Sk.builtin.int_(0x0010);
     
-    stm32_ble_uart._UART_UUID = bluetooth.UUID({}, new Sk.builtin.str('6E400001-B5A3-F393-E0A9-E50E24DCCA9E'));
+    stm32_ble_uart._UART_UUID = Sk.misceval.callsimArray(bluetooth.UUID, [new Sk.builtin.str('6E400001-B5A3-F393-E0A9-E50E24DCCA9E')]);
     stm32_ble_uart._UART_TX = new Sk.builtin.tuple([
-        Object.getPrototypeOf(bluetooth.UUID({}, new Sk.builtin.str("6E400003-B5A3-F393-E0A9-E50E24DCCA9E"))),
-        stm32_ble_uart._FLAG_NOTIFY.v // Cette caractéristique notifiera le central des modifications que lui apportera le périphérique
+        Sk.misceval.callsimArray(bluetooth.UUID, [new Sk.builtin.str("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")]),
+        stm32_ble_uart._FLAG_NOTIFY // Cette caractéristique notifiera le central des modifications que lui apportera le périphérique
     ]);
     stm32_ble_uart._UART_RX = new Sk.builtin.tuple([
-        Object.getPrototypeOf(bluetooth.UUID({}, new Sk.builtin.str("6E400002-B5A3-F393-E0A9-E50E24DCCA9E"))),
-        stm32_ble_uart._FLAG_WRITE.v // Le central pourra écrire dans cette caractéristique
+        Sk.misceval.callsimArray(bluetooth.UUID, [new Sk.builtin.str("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")]),
+        stm32_ble_uart._FLAG_WRITE // Le central pourra écrire dans cette caractéristique
     ]);
 
     stm32_ble_uart._UART_SERVICE = new Sk.builtin.tuple([
-        Object.getPrototypeOf(stm32_ble_uart._UART_UUID),
-        (stm32_ble_uart._UART_TX.v, stm32_ble_uart._UART_RX.v)
+        stm32_ble_uart._UART_UUID,
+        new Sk.builtin.tuple([stm32_ble_uart._UART_TX, stm32_ble_uart._UART_RX])
     ]);
 
     // org.bluetooth.characteristic.gap.appearance.xml
@@ -43,7 +48,7 @@ var $builtinmodule = function () {
 
             self._ble = Object.getPrototypeOf(ble);
             self._ble.active.func_code(ble, new Sk.builtin.bool(true));
-            self._ble.irq.func_code(ble, Sk.builtin.func(_irq));
+            self._ble.irq.func_code(ble, new Sk.builtin.func(_irq));
 
             // Enregistrement du service
             handles = self._ble.gatts_register_services.func_code(ble, stm32_ble_uart._UART_SERVICE);
@@ -129,7 +134,8 @@ var $builtinmodule = function () {
                     if (editor !== undefined && editor.ble_uart._tx_buffer && editor.ble_uart._tx_buffer.length != 0) {
                         const dataArray = editor.ble_uart._tx_buffer;
                         self._rx_buffer = dataArray.map(function (data) {
-                            return data.content;
+                            const content = data.content;
+                            return content && Array.isArray(content.bytes) ? Uint8Array.from(content.bytes) : content;
                         });
                         multiEditor[INTERFACE_NAME][editor.id].dateUpdated = Math.floor(new Date() / 1000);
                         multiEditor[INTERFACE_NAME][editor.id].ble_uart = {
@@ -146,19 +152,27 @@ var $builtinmodule = function () {
         });
         
         var read = function (self, sz) {
-            // Retourne les catactères reçus dans RX
-            let size;
-            if (size === undefined) {
-                size = self._rx_buffer.length;
-            } else {
-                size = sz.v;
+            // Retourne les octets reçus dans RX (compatibles avec .decode() en Python 3 / MicroPython)
+            const chunk = self._rx_buffer.shift();
+            if (chunk === undefined || chunk === null) {
+                return new Sk.builtin.bytes([]);
             }
-            return new Sk.builtin.str(self._rx_buffer.shift());
+            const rawBytes = chunk instanceof Uint8Array
+                ? chunk
+                : new TextEncoder().encode(String(chunk));
+            if (sz !== undefined && !Sk.builtin.checkNone(sz)) {
+                Sk.builtin.pyCheckType("sz", "integer", Sk.builtin.checkInt(sz));
+                const n = Sk.ffi.remapToJs(sz);
+                if (n >= 0 && n < rawBytes.length) {
+                    self._rx_buffer.unshift(rawBytes.slice(n));
+                    return new Sk.builtin.bytes(rawBytes.slice(0, n));
+                }
+            }
+            return new Sk.builtin.bytes(rawBytes);
         };
 
         read.co_varnames = ['self', 'sz'];
-		read.$defaults = [Sk.builtin.none(), undefined];
-		read.co_numargs = 2;
+        read.$defaults = [Sk.builtin.none()];
 
         $loc.read = new Sk.builtin.func(read);
 
@@ -188,7 +202,9 @@ var $builtinmodule = function () {
                         InterfaceMonitor.writeConsole("BLE Error: no service");
                     }
                 };
-                sendBluetoothData(data.v);
+                const isBytes = data.v instanceof Uint8Array;
+                // JSON turns a Uint8Array into an object of indexes: store bytes as a list of numbers
+                sendBluetoothData(isBytes ? { 'bytes': Array.from(data.v) } : data.v);
                 const date = new Date();
                 let s;
                 if (date.getSeconds() < 10) {
@@ -197,7 +213,8 @@ var $builtinmodule = function () {
                     s = date.getSeconds();
                 }
                 const strClock = date.getHours() + ":" + date.getMinutes() + ":" + s;
-                InterfaceMonitor.writeConsole(strClock + " - Donnée envoyée par le module BLE : '" + data.v + "'\n")
+                const shown = isBytes ? Sk.misceval.objectRepr(data) : "'" + data.v + "'";
+                InterfaceMonitor.writeConsole(strClock + " - Donnée envoyée par le module BLE : " + shown + "\n")
                 // TO DO
                 for (conn_handle in self._connections) {
                     //self._ble.gatts_notify.func_code(ble, conn_handle, self._tx_handle, data);
@@ -208,5 +225,7 @@ var $builtinmodule = function () {
 	}, 'UART_BLE', []);
 
 	return stm32_ble_uart;
+        }
+    );
 };
 

@@ -86,6 +86,18 @@
     }
   });
 
+  // The STeaMi illustration extends above the same Grove shield.
+  const steami = microbit("steami_grove_shield.svg");
+  const steamiExtraHeight = steami.SIZE.h * 234 / 473;
+  steami.SIZE.h += steamiExtraHeight;
+  steami.INITIAL_POS_PERCENT.y = 46;
+  const steamiPorts = new Set([
+    ...Object.values(steami.pins).filter(port => port !== steami.pins.I2C),
+    ...Object.values(steami.pins.I2C),
+    ...Object.values(steami.power)
+  ]);
+  for (const port of steamiPorts) port.y += steamiExtraHeight / 2;
+
   // Grove shield for Arduino Nano (Arduino Nano, Arduino Nano ESP32), pins named 'D2', 'A0'...
   const nanoShield = (picture) => {
     const nano = {
@@ -345,7 +357,7 @@
     unoGroveQwiic: unoQwiic,
     microbitGrove: microbit("microbit_grove_shield.svg"),
     galaxiaGrove: microbit("galaxia_grove_shield.svg"),
-    steamiGrove: microbit("steami_grove_shield.svg"),
+    steamiGrove: steami,
     nanoGrove: nanoShield("esp32/assets/media/simulator/board/arduino_nano_esp32_grove_shield.svg"),
     nanoGroveArduino: nanoShield("arduino/assets/media/simulator/board/arduino_nano_grove_shield.svg"),
     megaGrove: mega,

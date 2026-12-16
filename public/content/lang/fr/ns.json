@@ -2115,7 +2115,8 @@
         "repl": "Appuyer sur la touche entrée ↩️ pour exécuter la commande",
         "runningCode": "Exécution de votre code... Veuillez patienter.",
         "runningCodeStopButton": "Arrêter",
-        "i18n": "Changer de langue"
+        "i18n": "Changer de langue",
+        "installFirmware": "Installer ou réinstaller le firmware MicroPython sur la STeaMi (WebUSB)"
       },
       "label": {
         "boardWifi": "Wi-Fi de la carte",
@@ -2187,7 +2188,8 @@
         "advanced": "Avancé",
         "i18n": "Langue",
         "compile": "Compiler",
-        "boardSelect": "Choisir la carte"
+        "boardSelect": "Choisir la carte",
+        "installFirmware": "Installer MicroPython"
       },
       "menuTitles": {
         "downloadMenu": "Téléchargement",
@@ -2202,9 +2204,9 @@
       "public": "Public"
     },
     "blockly": {
-        "clearSearch": "Effacer la recherche",
+      "clearSearch": "Effacer la recherche",
       "label": {
-          "description": "Description",
+        "description": "Description",
         "trash": "<img src='/openInterface/interfaces/assets/media/empty_trash_icon.svg' class='empty-icon'></img>Vider la corbeille",
         "backpack": "<img src='/openInterface/interfaces/assets/media/empty_trash_icon.svg' class='empty-icon'></img>Vider le sac à dos"
       },
@@ -6974,17 +6976,17 @@
         }
       },
       "blocksScreenshot": {
-          "title": "Capture des blocs",
-          "quality": "Qualité",
-          "qualities": {
-              "screen": "Écran (×1)",
-              "good": "Bonne (×2)",
-              "high": "Haute (×4)",
-              "veryHigh": "Très haute (×8)"
-          },
-          "format": "Format",
-          "size": "Taille de l'image : {{width}} × {{height}} pixels",
-          "download": "Télécharger"
+        "title": "Capture des blocs",
+        "quality": "Qualité",
+        "qualities": {
+          "screen": "Écran (×1)",
+          "good": "Bonne (×2)",
+          "high": "Haute (×4)",
+          "veryHigh": "Très haute (×8)"
+        },
+        "format": "Format",
+        "size": "Taille de l'image : {{width}} × {{height}} pixels",
+        "download": "Télécharger"
       },
       "arduino-q-wifi": {
         "title": "Wi-Fi de la carte Arduino UNO Q",
@@ -7789,14 +7791,14 @@
         "loadingError": "Le projet n'a pas pu être chargé : la connexion au serveur a échoué. Vérifiez votre connexion internet puis rechargez la page.",
         "reloadPage": "Recharger la page",
         "localDraft": {
-            "title": "Modifications non enregistrées",
-            "content": "Ce projet contient des modifications qui n'ont pas été enregistrées sur le serveur. Elles ont été conservées dans ce navigateur.",
-            "lastChange": "Dernière modification :",
-            "hint": "Si vous ouvrez la version enregistrée, ces modifications seront définitivement perdues.",
-            "buttons": {
-                "restore": "Récupérer mes modifications",
-                "discard": "Ouvrir la version enregistrée"
-            }
+          "title": "Modifications non enregistrées",
+          "content": "Ce projet contient des modifications qui n'ont pas été enregistrées sur le serveur. Elles ont été conservées dans ce navigateur.",
+          "lastChange": "Dernière modification :",
+          "hint": "Si vous ouvrez la version enregistrée, ces modifications seront définitivement perdues.",
+          "buttons": {
+            "restore": "Récupérer mes modifications",
+            "discard": "Ouvrir la version enregistrée"
+          }
         },
         "privateProject": "Projet privé",
         "rightsChange": "Droits d'accès changés",
@@ -8539,6 +8541,43 @@
         "buttonUnderstand": "J'ai compris",
         "accessInterface": "Accéder à l'interface <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>",
         "followTutorial": "Suivre le tutoriel <i class=\"fa-solid fa-chevron-right ms-1\" aria-hidden=\"true\"></i>"
+      }
+    },
+    "steamiFirmware": {
+      "title": "Firmware MicroPython STeaMi",
+      "warning": "Attention : l'installation efface les fichiers enregistrés sur la carte. Sauvegardez-les avant de continuer.",
+      "duration": "L'installation dure moins d'une minute : ne pas débrancher la carte ni fermer la page.",
+      "noWebUsb": "WebUSB n'est pas disponible dans ce navigateur (utilisez Chrome ou Edge). Vous pouvez télécharger le firmware ci-dessous et le glisser sur le lecteur STEAMI.",
+      "progress": "Installation du firmware MicroPython {{version}}...",
+      "messages": {
+        "absent": "Cette carte STeaMi ne semble pas avoir MicroPython installé. Installer MicroPython {{version}} pour téléverser votre programme ?",
+        "outdated": "Une version plus récente du firmware MicroPython ({{version}}) est disponible pour cette carte STeaMi.",
+        "outdatedWithVersion": "Cette carte STeaMi utilise MicroPython {{currentVersion}}, alors que la version {{version}} est recommandée.",
+        "manual": "Installer ou réinstaller le firmware MicroPython {{version}} sur la carte STeaMi via USB."
+      },
+      "buttons": {
+        "install": "Installer MicroPython",
+        "installVersion": "Installer MicroPython {{version}}",
+        "download": "Télécharger le firmware",
+        "later": "Plus tard",
+        "cancel": "Annuler"
+      },
+      "console": {
+        "flashing": "Installation de MicroPython {{version}} via WebUSB (ne pas débrancher la carte)...",
+        "flashSuccess": "MicroPython {{version}} installé avec succès ! Redémarrage de la carte...",
+        "postFlashNoReply": "MicroPython ne répond pas après l'installation : appuyez sur le bouton Reset de la STeaMi puis réessayez.",
+        "boardBusy": "La carte STeaMi ne répond pas : un autre outil ou un programme en cours bloque peut-être le port série. Appuyez sur Reset puis réessayez.",
+        "uploadFsError": "Le programme ne peut pas être écrit dans le dossier /flash de la carte STeaMi ({{error}}). Appuyez sur Reset puis réessayez."
+      },
+      "errors": {
+        "noDevice": "Aucune carte STeaMi sélectionnée.",
+        "accessDenied": "Accès USB refusé par le système (sous Linux, vérifiez la règle udev de la STeaMi) ou carte déjà utilisée par un autre onglet.",
+        "claimed": "La carte STeaMi est déjà utilisée par un autre onglet ou logiciel. Fermez-le puis réessayez.",
+        "disconnected": "La carte STeaMi a été déconnectée pendant l'installation. Rebranchez-la puis réessayez.",
+        "webusbUnavailable": "WebUSB n'est pas disponible dans ce navigateur. Téléchargez le firmware et glissez-le sur le lecteur STEAMI.",
+        "fetchFailed": "Impossible de télécharger le fichier firmware MicroPython. Vérifiez votre connexion Internet.",
+        "notSteami": "Le périphérique USB sélectionné n'est pas une carte STeaMi. Dans la liste, choisissez le périphérique nommé « STeaMi » (le micro:bit partage le même identifiant USB).",
+        "generic": "Échec de l'installation du firmware MicroPython. Appuyez sur Reset (ou débranchez/rebranchez la carte) puis réessayez."
       }
     }
   },

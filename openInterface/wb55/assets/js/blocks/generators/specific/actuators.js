@@ -31,13 +31,13 @@ Blockly.Python.actuators_setMotorPower = function (block) {
 Blockly.Python.actuators_setVibrationMotorState = function (block) {
     const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
     const pinName = Blockly.Python.Generators.digital_write(block.getFieldValue("PIN"), 'Vibration Motor');
-    return 'try:' + NEWLINE + '  ' + pinName + ".high() if " + state + " else " + pinName + ".low()" + NEWLINE + 'except:' + NEWLINE + '  ' + pinName + ".value(" + state + ")" + NEWLINE;
+    return 'try:' + NEWLINE + Blockly.Python.INDENT + pinName + ".high() if " + state + " else " + pinName + ".low()" + NEWLINE + 'except:' + NEWLINE + Blockly.Python.INDENT + pinName + ".value(" + state + ")" + NEWLINE;
 };
 
 Blockly.Python.actuators_setGroveRelayState = function (block) {
     const state = Blockly.Python.valueToCode(block, "STATE", Blockly.Python.ORDER_NONE) || "0";
     const pinName = Blockly.Python.Generators.digital_write(block.getFieldValue("PIN"), 'Grove Relay');
-    return 'try:' + NEWLINE + '  ' + pinName + ".high() if " + state + " else " + pinName + ".low()" + NEWLINE + 'except:' + NEWLINE + '  ' + pinName + ".value(" + state + ")" + NEWLINE;
+    return 'try:' + NEWLINE + Blockly.Python.INDENT + pinName + ".high() if " + state + " else " + pinName + ".low()" + NEWLINE + 'except:' + NEWLINE + Blockly.Python.INDENT + pinName + ".value(" + state + ")" + NEWLINE;
 };
 
 // MOSFET

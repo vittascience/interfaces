@@ -58,7 +58,7 @@ Blockly.Python.procedures_defreturn = function (block) {
     }
   }
 
-  var returnValue = Blockly.Python.valueToCode(block, "RETURN", Blockly.Python.ORDER_NONE) || "",
+  var returnValue = block.getInput("RETURN") ? (Blockly.Python.valueToCode(block, "RETURN", Blockly.Python.ORDER_NONE) || "") : "",
     xfix2 = "";
   if (branch && returnValue) {
     xfix2 = xfix1;

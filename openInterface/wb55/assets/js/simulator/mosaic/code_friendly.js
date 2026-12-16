@@ -14,7 +14,8 @@ Simulator.CodeFriendly.replace_pinModules = function (code) {
 	//pitch
 	code = code.replace(/def pitch( |)\(/g, 'def pitch_UNUSED(');
 	//pin modules
-	code = Simulator.CodeFriendly.neutralizeUart(code);
+	// The STeaMi simulator has its own UART: only the WB55 neutralizes it.
+	if (INTERFACE_NAME !== "steami") code = Simulator.CodeFriendly.neutralizeUart(code);
 	code = code.replace(/.*tim_[0-9].channel.*/, '');
 	return code;
 };

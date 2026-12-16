@@ -111,6 +111,9 @@ function getBlocklyMsgScripts(interfaceName, language) {
     const SPECIFIC_PATH = `${_PATH}/${interfaceName}/assets/js/blocks/msg`;
     // interfaces using blocks of other interfaces (unihiker: micro:bit modules and AI blocks of Python)
     const BORROWED = { steami: ['wb55'], unihiker: ['microbit', 'python'], arduinoq: ['arduino', 'python', 'web'] };
+    // interfaces whose block messages are complete only in these languages: in the other ones, the English messages
+    // are loaded first so that an untranslated block shows English text instead of its message key
+    const TRANSLATED = { steami: ['en', 'fr'] };
     const common = [{ id: "blockly_core_msg", src: `${CDN_PATH}/openInterface/interfaces/assets/js/external/blockly/msg/${language}.js` }];
     if (interfaceName != 'web') {
         common.push({ id: "common_block_msg", src: `${COMMON_PATH}/blocks/basic/${language}.js` });
@@ -125,6 +128,9 @@ function getBlocklyMsgScripts(interfaceName, language) {
     }
     for (const other of BORROWED[interfaceName] || []) {
         specific.push({ id: other + "_block_msg", src: `${CDN_PATH}/openInterface/${other}/assets/js/blocks/msg/blocks/js/${language}.js` });
+    }
+    if (TRANSLATED[interfaceName] && !TRANSLATED[interfaceName].includes(language)) {
+        specific.push({ id: "block_msg_fallback", src: `${SPECIFIC_PATH}/blocks/js/en.js` });
     }
     specific.push({ id: "block_msg", src: `${SPECIFIC_PATH}/blocks/js/${language}.js` });
     return { common, specific };

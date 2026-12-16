@@ -94,6 +94,12 @@ Blockly.Python.logic_operation = function (block) {
       argument1 = defaultArgument;
     }
   }
+  // On STeaMi the code is written like ast.unparse: a negation after the
+  // first operand is in parentheses (`a and (not b)`).
+  const operandB = block.getInputTargetBlock("B");
+  if (INTERFACE_NAME === 'steami' && operandB && operandB.type === "logic_negate") {
+    argument1 = "(" + argument1 + ")";
+  }
   return [argument0 + " " + operator + " " + argument1, order];
 };
 

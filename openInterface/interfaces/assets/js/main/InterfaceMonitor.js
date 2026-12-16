@@ -699,7 +699,7 @@ const InterfaceMonitor = {
     },
 
     hasMonitorDebugger() {
-        return ["esp32", "galaxia", "m5stack", "microbit", "pico", "wb55", "l476"].includes(INTERFACE_NAME)
+        return ["esp32", "galaxia", "m5stack", "microbit", "pico", "wb55", "l476", "steami"].includes(INTERFACE_NAME)
             || (INTERFACE_NAME === 'unihiker' && IS_UNIHIKER_K10);
     },
 

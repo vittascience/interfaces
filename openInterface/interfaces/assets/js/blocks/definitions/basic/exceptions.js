@@ -130,6 +130,7 @@ Blockly.Constants.Exception.EXCEPTION_TRY_MUTATOR_MIXIN = {
       container.setAttribute('except', this.exceptArgCount_);
     }
     container.setAttribute('exceptarg', this.elseCount_ ? 1 : 0);
+    if (this.finally_) container.setAttribute('finally', '1');
     return container;
   },
   /**
@@ -142,6 +143,7 @@ Blockly.Constants.Exception.EXCEPTION_TRY_MUTATOR_MIXIN = {
     this.exceptArgCount_ = parseInt(xmlElement.getAttribute('except'), 10) || 0;
     const exceptArg = xmlElement.getAttribute('exceptarg');
     this.elseCount_ = exceptArg === null ? 1 : (parseInt(exceptArg, 10) || 0);
+    this.finally_ = xmlElement.getAttribute('finally') === '1';
     this.rebuildShape_();
   },
   // Store pointers to any connected child blocks.
@@ -256,6 +258,17 @@ Blockly.Constants.Exception.EXCEPTION_TRY_MUTATOR_MIXIN = {
           new Blockly.FieldImage(this.REMOVE_IMAGE_DATAURI, this.buttonSize,
             this.buttonSize, Blockly.Msg.ARIA_LABEL_REMOVE_INPUT, that.removeExceptArg_.bind(that), false));
       this.appendStatementInput('EXCEPTARG');
+    }
+    if (this.finally_) {
+      if (!this.getInput('FINALLY')) {
+        this.appendDummyInput('FINALLYTITLE').appendField(Blockly.Msg.EXCEPTION_FINALLY_TITLE || 'finally');
+        this.appendStatementInput('FINALLY');
+      }
+      this.moveInputBefore('FINALLYTITLE', null);
+      this.moveInputBefore('FINALLY', null);
+    } else if (this.getInput('FINALLY')) {
+      this.removeInput('FINALLYTITLE');
+      this.removeInput('FINALLY');
     }
     if (this.getInput('ADDBUTTON')) this.removeInput('ADDBUTTON');
     var that = this;

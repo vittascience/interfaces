@@ -1,11 +1,13 @@
 /* Wiring simulator */
 
 #wiring-simulator {
+  display: block;
   border: 2px solid #ccc;
   touch-action: none;
 }
 
 #simulator-wires {
+  width: 100%;
   text-align: center;
   position: relative;
   /* overflow hidden so that the canvas with pixel sizes doesn't make a scrollbar appear */
@@ -649,7 +651,8 @@
 /* Zoom buttons, floating at the bottom right of the wiring canvas */
 .wiring-canvas-container {
   position: relative;
-  line-height: 0; /* no text line under the inline canvas: the controls are right at its bottom */
+  width: fit-content;
+  margin-inline: auto;
 }
 
 .wiring-zoom {

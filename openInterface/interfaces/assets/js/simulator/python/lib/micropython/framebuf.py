@@ -3,10 +3,15 @@
 # Implémente :
 #   - constantes : MONO_VLSB, MONO_HLSB, MONO_HMSB, RGB565, GS2_HMSB, GS4_HMSB, GS8
 #   - FrameBuffer(buffer, width, height, format, stride=width)
-#   - format supporté : GS4_HMSB (4 bits / pixel, 2 pixels / octet, horizontal MSB)
+#   - formats supportés : GS4_HMSB, MONO_HLSB et MONO_HMSB
 #   - méthodes : fill, pixel, hline, vline, line, rect, fill_rect, scroll, blit
 #
 # À compléter si tu veux d'autres formats ou text/ellipse/poly.
+
+try:
+    import _framebuf_accel
+except ImportError:
+    _framebuf_accel = None
 
 # Constantes de format (valeurs arbitraires mais stables)
 MONO_VLSB   = 0
@@ -123,35 +128,25 @@ class FrameBuffer:
         self.format = format
         self.stride = int(stride) if stride is not None else self.width
         self.buf = buffer
+        self._native = (_framebuf_accel is not None and type(self) is FrameBuffer
+                        and type(buffer) is bytearray and hasattr(buffer, "_data"))
 
-        # On ne gère que GS4_HMSB dans cette implémentation
-        if self.format != GS4_HMSB:
-            raise ValueError("Ce port Skulpt de framebuf ne supporte que GS4_HMSB pour l'instant")
+        if self.format == GS4_HMSB:
+            self._bits = 4
+        elif self.format in (MONO_HLSB, MONO_HMSB):
+            self._bits = 1
+        else:
+            raise ValueError("Format de FrameBuffer non pris en charge")
 
-        # 4 bits / pixel => 2 pixels / octet
-        bpp = 4
-        pixels = self.stride * self.height
-        bytes_needed = (pixels * bpp + 7) // 8
-        if len(self.buf) < bytes_needed:
-            raise ValueError("Buffer trop petit pour width/height/stride en GS4_HMSB")
+        self._row_bytes = (self.stride * self._bits + 7) // 8
+        self._mask = (1 << self._bits) - 1
+        if len(self.buf) < self._row_bytes * self.height:
+            raise ValueError("Buffer trop petit pour width/height/stride")
 
     # ---------- helpers internes ----------
 
     def _check_bounds(self, x, y):
         return 0 <= x < self.width and 0 <= y < self.height
-
-    def _index_gs4_hmsb(self, x, y):
-        """
-        GS4_HMSB : 4 bits par pixel, horizontal, MSB à gauche
-        -> 2 pixels par octet
-        pixel 0 : bits 7..4
-        pixel 1 : bits 3..0
-        """
-        idx = y * self.stride + x          # index du pixel "logique"
-        byte_index = idx // 2              # 2 pixels / octet
-        pixel_in_byte = idx % 2            # 0 ou 1
-        shift = 4 if pixel_in_byte == 0 else 0
-        return byte_index, shift
 
     # ---------- API publique ----------
 
@@ -168,28 +163,23 @@ class FrameBuffer:
                 return 0
             return
 
-        byte_index, shift = self._index_gs4_hmsb(x, y)
+        if self._native and c is None:
+            return _framebuf_accel.read(self.buf._data, self._row_bytes, self.format, x, y)
+
+        bit = x * self._bits
+        byte_index = y * self._row_bytes + bit // 8
+        shift = bit % 8 if self.format == MONO_HMSB else 8 - self._bits - bit % 8
         b = self.buf[byte_index]
 
         if c is None:
-            # lecture
-            return (b >> shift) & 0x0F
-
-        # écriture (4 bits)
-        c &= 0x0F
-        mask = ~(0x0F << shift) & 0xFF
-        b = (b & mask) | (c << shift)
-        self.buf[byte_index] = b
+            return (b >> shift) & self._mask
+        value = int(bool(c)) if self._bits == 1 else c & self._mask
+        self.buf[byte_index] = (b & ~(self._mask << shift)) | (value << shift)
 
     def fill(self, c):
-        """
-        Remplit tout le buffer avec la couleur c (0..15)
-        """
-        c &= 0x0F
-        # pack 2 pixels dans un octet
-        packed = (c << 4) | c
-        for i in range(len(self.buf)):
-            self.buf[i] = packed
+        value = (255 if c else 0) if self._bits == 1 else (c & 0x0F) * 17
+        for i in range(self._row_bytes * self.height):
+            self.buf[i] = value
 
     def hline(self, x, y, w, c):
         """
@@ -276,6 +266,11 @@ class FrameBuffer:
         h = int(h)
         if w <= 0 or h <= 0:
             return
+        if self._native and self._bits == 1:
+            _framebuf_accel.fill_mono(self.buf._data, self._row_bytes, self.format,
+                                     max(0, x), max(0, y), min(self.width, x + w),
+                                     min(self.height, y + h), bool(c))
+            return
         y_end = y + h
         for iy in range(y, y_end):
             self.hline(x, iy, w, c)
@@ -308,10 +303,7 @@ class FrameBuffer:
 
     def blit(self, fbuf, x, y, key=-1, palette=None):
         """
-        Blit simplifié :
-          - source = autre FrameBuffer
-          - même format GS4_HMSB
-          - key et palette ignorés pour l'instant
+        Copie les valeurs de pixels, avec une palette facultative et une couleur transparente.
         """
         x = int(x)
         y = int(y)
@@ -330,8 +322,12 @@ class FrameBuffer:
             else:
                 raise TypeError("fbuf doit être un FrameBuffer ou un tuple/list")
 
-        if fbuf.format != self.format:
-            raise ValueError("blit(): formats différents non gérés dans cette version")
+        if self._native and fbuf._native and palette is None and isinstance(key, int):
+            _framebuf_accel.blit(self.buf._data, self._row_bytes, self.format,
+                                fbuf.buf._data, fbuf._row_bytes, fbuf.format, x, y,
+                                max(0, -x), max(0, -y), min(fbuf.width, self.width - x),
+                                min(fbuf.height, self.height - y), key)
+            return
 
         for sy in range(fbuf.height):
             dy = y + sy
@@ -342,6 +338,8 @@ class FrameBuffer:
                 if dx < 0 or dx >= self.width:
                     continue
                 col = fbuf.pixel(sx, sy)
+                if palette is not None:
+                    col = palette.pixel(col, 0)
                 if key != -1 and col == key:
                     continue
                 self.pixel(dx, dy, col)
@@ -365,9 +363,30 @@ class FrameBuffer:
 
             x += 8  # caractère suivant
 
-    # ------- Méthodes non implémentées (facultatives) -------
     def ellipse(self, x, y, xr, yr, c, f=False, m=0xF):
-        raise NotImplementedError("FrameBuffer.ellipse() n'as pas encore été implémenté")
+        x = int(x)
+        y = int(y)
+        xr = int(xr)
+        yr = int(yr)
+        if xr < 0 or yr < 0:
+            return
+
+        def draw_quadrants(dx, dy):
+            for flag, sx, sy in ((1, 1, -1), (2, -1, -1), (4, -1, 1), (8, 1, 1)):
+                if not m & flag:
+                    continue
+                if f:
+                    self.hline(x - dx if sx < 0 else x, y + sy * dy, dx + 1, c)
+                else:
+                    self.pixel(x + sx * dx, y + sy * dy, c)
+
+        for dy in range(yr + 1):
+            dx = round(xr * (1 - (dy / yr) ** 2) ** 0.5) if yr else xr
+            draw_quadrants(dx, dy)
+        if not f:
+            for dx in range(xr + 1):
+                dy = round(yr * (1 - (dx / xr) ** 2) ** 0.5) if xr else yr
+                draw_quadrants(dx, dy)
 
     def poly(self, x, y, coords, c, f=False):
         raise NotImplementedError("FrameBuffer.poly() n'as pas encore été implémenté")

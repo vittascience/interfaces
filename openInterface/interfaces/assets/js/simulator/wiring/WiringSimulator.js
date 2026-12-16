@@ -121,7 +121,7 @@ var WiringSimulator = {
             </div>
         </div>
         <div id="wiring-message-container"></div>
-        <div class="d-flex justify-content-center my-2">
+        <div id="wiring-toolbar" class="d-flex flex-wrap justify-content-center py-2">
             <div id="wiring-buttons-control" class="control-run-btn btn-group oi-btn-group-simulator oi-simulation-activated"></div>
             <div id="wiring-buttons-fullscreen" class="control-mode-btn oi-btn-group-simulator oi-option-activated"></div>
             <div class="wiring-buttons btn-group oi-btn-group-simulator oi-option-activated">
@@ -230,12 +230,20 @@ var WiringSimulator = {
       this.updateModules();
       Simulator.mosaicChanged = false;
     }
-    // Follow the simulator width (fullscreen, window resize), resizing the canvas only when needed as it clears it.
-    const width = Math.floor($("#simulator").width()) || this.canvas.width;
-    if (this.canvas.width !== width) {
+    // Measure the visible wiring view, including the space needed by its toolbar.
+    const wiring = this.canvas.closest("#simulator-wires");
+    const panel = wiring.parentElement;
+    const toolbarHeight = wiring.querySelector("#wiring-toolbar").offsetHeight;
+    const border = this.canvas.offsetWidth - this.canvas.clientWidth;
+    const availableHeight = panel.clientHeight - toolbarHeight - border;
+    const width = Math.floor(Math.min(wiring.clientWidth - border, availableHeight / this.Track.RATIO));
+    if (width > 0 && this.canvas.width !== width) {
+      const ratio = width / this.canvas.width;
+      this.view.x *= ratio;
+      this.view.y *= ratio;
       this.canvas.width = width;
       this.canvas.height = width * this.Track.RATIO;
-      $("#wiring-overlay").height(this.canvas.height + 4);
+      $("#wiring-overlay").height(this.canvas.height + border);
     }
     this.drawBackground();
     this.drawLogo();

@@ -69,7 +69,12 @@ class MicropythonRepl {
         this.libAlreadyInFs = [];
         this.variablesGetterRequested = false;
         this.builtinLibrariesByInterface = {
-            steami: ['hts221', 'hts221.py', 'lis2mdl', 'lis2mdl.py'],
+            steami: [
+                'apds9960', 'bme280', 'bq27441', 'daplink_bridge', 'daplink_flash',
+                'gc9a01', 'im34dt05', 'ism330dl', 'lis2mdl', 'mcp23009e',
+                'ssd1327', 'steami', 'steami_config', 'steami_screen',
+                'vl53l1x', 'wsen_hids', 'wsen_pads',
+            ].flatMap((name) => [name, `${name}.py`]),
         };
         this.ansi_up = new AnsiUp;
         if (options.progressBar !== null || options.progressBar) {
