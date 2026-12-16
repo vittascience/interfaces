@@ -11280,6 +11280,8 @@ Sk.setupObjects = function (py3) {
         delete Sk.builtins["unicode"];
         delete Sk.builtins["basestring"];
         delete Sk.builtins["long_$rw$"];
+        // Python 3: IOError is an alias of OSError.
+        Sk.builtins["IOError"] = Sk.builtin.OSError;
         Sk.builtin.int_.prototype.$r = function () {
             return new Sk.builtin.str(this.v.toString());
         };
@@ -11325,6 +11327,7 @@ Sk.setupObjects = function (py3) {
         Sk.builtins["unicode"] = Sk.builtin.str;
         Sk.builtins["basestring"] = Sk.builtin.str;
         Sk.builtins["long_$rw$"] = Sk.builtin.lng;
+        Sk.builtins["IOError"] = Sk.builtin.IOError;
         Sk.builtin.int_.prototype.$r = function () {
             const v = this.v;
             if (typeof v === "number") {
@@ -19443,17 +19446,28 @@ Sk.builtin.file = function (name, mode, buffering) {
              * START VITTASCIENCE ADDS / manage read/write additional files
              */
             if (typeof VittaInterface !== 'undefined') {
-                if (mode.v == "w") {
-                    this.data$ = "";
-                    Sk.vittaFileStorage()[this.name] = "";
-                } else if (mode.v == "a" || mode.v == "r") {
-                    if (Sk.vittaFileStorage()[this.name] !== undefined) {
-                        this.data$ = Sk.vittaFileStorage()[this.name];
-                    } else {
-                        throw new Sk.builtin.IOError("[Errno 2] No such file or directory: '" + name.v + "'");
+                const binary = mode.v.includes("b");
+                const files = Sk.vittaFileStorage();
+                const toBytes = (value) => value instanceof Uint8Array
+                    ? value : new TextEncoder().encode(String(value));
+                const toText = (value) => value instanceof Uint8Array
+                    ? new TextDecoder().decode(value) : String(value);
+                if (mode.v == "w" || mode.v == "wb") {
+                    this.data$ = binary ? new Uint8Array(0) : "";
+                    files[this.name] = this.data$;
+                } else if (mode.v == "a" || mode.v == "ab") {
+                    const existing = Object.hasOwn(files, this.name) ? files[this.name] : null;
+                    this.data$ = existing === null
+                        ? (binary ? new Uint8Array(0) : "")
+                        : (binary ? toBytes(existing) : toText(existing));
+                    files[this.name] = this.data$;
+                } else if (mode.v == "r" || mode.v == "rb") {
+                    if (!Object.hasOwn(files, this.name)) {
+                        throw Sk.builtin.file.$ioError("[Errno 2] No such file or directory: '" + name.v + "'");
                     }
+                    this.data$ = binary ? toBytes(files[this.name]) : toText(files[this.name]);
                 } else {
-                    throw new Sk.builtin.IOError("No file opening mode: '" + mode.v + "'");
+                    throw Sk.builtin.file.$ioError("No file opening mode: '" + mode.v + "'");
                 }
             } else {
                 /**
@@ -19464,7 +19478,7 @@ Sk.builtin.file = function (name, mode, buffering) {
                     if (mode.v == "w" || mode.v == "a") {
                         this.data$ = "";
                     } else {
-                        throw new Sk.builtin.IOError("[Errno 2] No such file or directory: '" + name.v + "'");
+                        throw Sk.builtin.file.$ioError("[Errno 2] No such file or directory: '" + name.v + "'");
                     }
                 } else {
                     if (elem.nodeName.toLowerCase() == "textarea") {
@@ -19479,11 +19493,15 @@ Sk.builtin.file = function (name, mode, buffering) {
             this.data$ = Sk.read(name.v);
         }
 
-        this.lineList = this.data$.split("\n");
-        this.lineList = this.lineList.slice(0, -1);
+        if (typeof this.data$ === "string") {
+            this.lineList = this.data$.split("\n");
+            this.lineList = this.lineList.slice(0, -1);
 
-        for (i in this.lineList) {
-            this.lineList[i] = this.lineList[i] + "\n";
+            for (i in this.lineList) {
+                this.lineList[i] = this.lineList[i] + "\n";
+            }
+        } else {
+            this.lineList = [];
         }
         this.currentLine = 0;
     }
@@ -19499,6 +19517,17 @@ Sk.builtin.file = function (name, mode, buffering) {
 
 Sk.abstr.setUpInheritance("file", Sk.builtin.file, Sk.builtin.object);
 Sk.abstr.setUpBuiltinMro(Sk.builtin.file);
+
+// File errors are OSError in Python 3 (IOError is its alias there) and IOError in Python 2.
+Sk.builtin.file.$ioError = function (message) {
+    return Sk.__future__.python3 ? new Sk.builtin.OSError(message) : new Sk.builtin.IOError(message);
+};
+
+Sk.builtin.file.$checkOpen = function (self) {
+    if (self.closed) {
+        throw new Sk.builtin.ValueError("I/O operation on closed file");
+    }
+};
 
 Sk.builtin.file.prototype["$r"] = function () {
     return new Sk.builtin.str("<" +
@@ -19523,6 +19552,11 @@ Sk.builtin.file.prototype.tp$iter = function () {
         $index     : currentLine,
         $lines     : allLines,
         tp$iternext: function () {
+            Sk.builtin.file.$checkOpen(ret.$obj);
+            if (ret.$obj.data$ instanceof Uint8Array) {
+                const line = Sk.builtin.file.$readline(ret.$obj);
+                return line.v.length ? line : undefined;
+            }
             if (ret.$index >= ret.$lines.length) {
                 return undefined;
             }
@@ -19568,18 +19602,21 @@ Sk.builtin.file.prototype["read"] = new Sk.builtin.func(function read(self, size
         throw new Sk.builtin.ValueError("I/O operation on closed file");
     }
 
-    if (size === undefined) {
+    if (size === undefined || size === Sk.builtin.none.none$) {
         l_size = len;
     } else {
         l_size = Sk.ffi.remapToJs(size);
+        if (l_size < 0) {
+            l_size = len;
+        }
     }
 
-    ret = new Sk.builtin.str(self.data$.substr(self.pos$, l_size));
-    if(size === undefined){
-        self.pos$ = len;
-    }else{
-        self.pos$ += Sk.ffi.remapToJs(size);
+    if (self.data$ instanceof Uint8Array) {
+        ret = new Sk.builtin.bytes(self.data$.slice(self.pos$, self.pos$ + l_size));
+    } else {
+        ret = new Sk.builtin.str(self.data$.substr(self.pos$, l_size));
     }
+    self.pos$ += l_size;
     if (self.pos$ >= len) {
         self.pos$ = len;
     }
@@ -19618,6 +19655,14 @@ Sk.builtin.file.$readline = function (self, size, prompt) {
             return new Sk.builtin.str(x);
         }
     } else {
+        Sk.builtin.file.$checkOpen(self);
+        if (self.data$ instanceof Uint8Array) {
+            const newline = self.data$.indexOf(10, self.pos$);
+            const end = newline === -1 ? self.data$.length : newline + 1;
+            const bytes = self.data$.slice(self.pos$, end);
+            self.pos$ = Math.max(self.pos$, end);
+            return new Sk.builtin.bytes(bytes);
+        }
         var line = "";
         if (self.currentLine < self.lineList.length) {
             line = self.lineList[self.currentLine];
@@ -19636,8 +19681,15 @@ Sk.builtin.file.prototype["readlines"] = new Sk.builtin.func(function readlines(
         return new Sk.builtin.NotImplementedError("readlines ins't implemented because the web doesn't support Ctrl+D");
     }
 
+    Sk.builtin.file.$checkOpen(self);
     var i;
     var arr = [];
+    if (self.data$ instanceof Uint8Array) {
+        while (self.pos$ < self.data$.length) {
+            arr.push(Sk.builtin.file.$readline(self));
+        }
+        return new Sk.builtin.list(arr);
+    }
     for (i = self.currentLine; i < self.lineList.length; i++) {
         arr.push(new Sk.builtin.str(self.lineList[i]));
     }
@@ -19645,6 +19697,7 @@ Sk.builtin.file.prototype["readlines"] = new Sk.builtin.func(function readlines(
 });
 
 Sk.builtin.file.prototype["seek"] = new Sk.builtin.func(function seek(self, offset, whence) {
+    Sk.builtin.file.$checkOpen(self);
     var l_offset =  Sk.ffi.remapToJs(offset);
 
     if (whence === undefined) {
@@ -19662,6 +19715,7 @@ Sk.builtin.file.prototype["seek"] = new Sk.builtin.func(function seek(self, offs
 });
 
 Sk.builtin.file.prototype["tell"] = new Sk.builtin.func(function tell(self) {
+    Sk.builtin.file.$checkOpen(self);
     return Sk.ffi.remapToPy(self.pos$);
 });
 
@@ -19671,6 +19725,7 @@ Sk.builtin.file.prototype["truncate"] = new Sk.builtin.func(function truncate(se
 
 Sk.builtin.file.prototype["write"] = new Sk.builtin.func(function write(self, str) {
     var mode = Sk.ffi.remapToJs(self.mode);
+    Sk.builtin.file.$checkOpen(self);
     if (mode === "w" || mode === "wb" || mode === "a" || mode === "ab") {
         if (Sk.filewrite) {
             if (self.closed) {
@@ -19688,8 +19743,35 @@ Sk.builtin.file.prototype["write"] = new Sk.builtin.func(function write(self, st
              */
             if (typeof VittaInterface !== 'undefined') {
                 if (self.name !== '/dev/stdout' && self.name !== '/dev/stdin' & self.name !== '/dev/stderr') {
-                    self.data$ += Sk.ffi.remapToJs(str);
-                    Sk.vittaFileStorage()[self.name] += Sk.ffi.remapToJs(str);
+                    if (mode === "wb" || mode === "ab") {
+                        let chunk;
+                        if (str instanceof Sk.builtin.str) {
+                            if (Sk.__future__.python3) {
+                                throw new Sk.builtin.TypeError("a bytes-like object is required, not 'str'");
+                            }
+                            chunk = Uint8Array.from(str.v, (char) => char.charCodeAt(0) & 0xff);
+                        } else if (str instanceof Sk.builtin.bytes) {
+                            chunk = str.v;
+                        } else if (typeof str._toUint8Array === "function") {
+                            chunk = str._toUint8Array();
+                        } else if (str.v instanceof Uint8Array) {
+                            chunk = str.v;
+                        } else {
+                            chunk = Uint8Array.from(Sk.misceval.arrayFromIterable(str), item => Sk.ffi.remapToJs(item) & 0xff);
+                        }
+                        const current = self.data$ instanceof Uint8Array ? self.data$ : new TextEncoder().encode(String(self.data$));
+                        const merged = new Uint8Array(current.length + chunk.length);
+                        merged.set(current, 0);
+                        merged.set(chunk, current.length);
+                        self.data$ = merged;
+                        Sk.vittaFileStorage()[self.name] = merged;
+                        return new Sk.builtin.int_(chunk.length);
+                    } else {
+                        const text = Sk.ffi.remapToJs(str);
+                        self.data$ += text;
+                        Sk.vittaFileStorage()[self.name] += text;
+                        return new Sk.builtin.int_(text.length);
+                    }
                 } else {
                     if (self.fileno === 1) {
                         Sk.output(Sk.ffi.remapToJs(str));
@@ -19709,7 +19791,7 @@ Sk.builtin.file.prototype["write"] = new Sk.builtin.func(function write(self, st
             }
         }
     } else {
-        throw new Sk.builtin.IOError("File not open for writing");
+        throw Sk.builtin.file.$ioError("File not open for writing");
     }
     return Sk.builtin.none.none$;
 });
