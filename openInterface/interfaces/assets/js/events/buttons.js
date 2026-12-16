@@ -990,7 +990,7 @@ sur l'interface ${link}\n\n`;
         if (typeof window.maClasseTiIntegration !== 'undefined' && window.maClasseTiIntegration) {
             header += `${body}\n${footer('MaClasseTI.fr', 'https://maclasseti.fr/python')}`
         } else {
-            header += `Interface: ${INTERFACE_NAME}\n${body}\n${footer('Vittascience', `http://vittascience.com/${INTERFACE_NAME}`)}`;
+            header += `Interface: ${INTERFACE_NAME}\n${body}\n${footer('Vittascience', `https://vittascience.com/${INTERFACE_NAME}`)}`;
         }
         header += `${commentsClose}\n\n`;
         script = header + script;
@@ -1065,7 +1065,7 @@ function generateWebFileHeader(name, description) {
         + '\n\n'
         + 'Projet généré par Vittascience.\n\n'
         + 'Ce fichier contient le code textuel ainsi que le code blocs. Il peut être importé de nouveau\n'
-        + 'sur l\'interface http://vittascience.com/web/ \n'
+        + 'sur l\'interface https://vittascience.com/web/ \n'
         + '--> \n\n';
     return header;
 }
