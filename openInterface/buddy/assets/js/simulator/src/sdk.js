@@ -1178,7 +1178,7 @@ var $builtinmodule = function () {
 						if (speed.v > 0)
 							move('straightForward', speed);
 						else
-							move('staightBackward', speed);
+							move('straightBackward', speed);
 					}
 				} else {
 					UIManager.showErrorMessage("error-message", "BuddyException" + ": " + "\'" + speed.v + "\' La vitesse doit être comprise dans l'intervalle [-0.7;-0.05]U[0.05;0.7].");

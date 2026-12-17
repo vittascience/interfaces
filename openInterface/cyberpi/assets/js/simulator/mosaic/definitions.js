@@ -147,6 +147,9 @@ const MBUILD_SIM_INPUTS = {
     smart_camera: [['_sign', 0, 7, 0, '', 'sign'], ['_label', 0, 15, 0, '', 'label'], ['_x', 0, 319, 160, '', 'x'], ['_y', 0, 239, 120, '', 'y'],
         ['_w', 0, 319, 50, '', 'w'], ['_h', 0, 239, 50, '', 'h'], ['_cross', 0, 4, 0, '', 'cross']]
 };
+// AI Camera 2.0: what the camera sees (one target), [suffix, min, max, default, unit, label]
+const AICAMERA_SIM_INPUTS = [['_n', 0, 5, 0, '', 'n'], ['_x', 0, 640, 320, '', 'x'], ['_y', 0, 480, 240, '', 'y'], ['_w', 0, 640, 100, '', 'w'],
+    ['_h', 0, 480, 100, '', 'h'], ['_c', 0, 100, 90, '%', 'conf.'], ['_type', 1, 80, 1, '', 'type'], ['_offset', -100, 100, 0, '', 'offset']];
 const MBUILD_SIM_OUTPUTS = ['led_matrix', 'rgb_led', 'led_driver', 'speaker', 'motor_driver', 'servo_driver', 'smart_servo', 'ir'];
 // ids of the mosaic modules can not contain '_'
 const mbuildId = (name) => 'mbuild-' + name.replace(/_/g, '-');
@@ -216,6 +219,9 @@ Simulator.Mosaic.specific = {
         for (const port of ['S1', 'S2']) {
             $('#mbot2-pins_slider_d' + port).slider({ min: 0, max: 1, value: 0 });
             $('#mbot2-pins_slider_a' + port).slider({ min: 0, max: 5, value: 0, step: 0.1 });
+        }
+        for (const [suffix, min, max, value] of AICAMERA_SIM_INPUTS) {
+            $('#mbuild-aicamera_slider' + suffix).slider({ min, max, value, step: 1 });
         }
         for (const [name, listeners] of Object.entries(MBUILD_SIM_INPUTS)) {
             for (const [suffix, min, max, value] of listeners) {
@@ -352,6 +358,27 @@ Simulator.Mosaic.specific = {
             type: 'output',
             value: ""
         })),
+        /* AI Camera 2.0 */
+        {
+            regex: /mbuild\.ai_camera\./,
+            id: 'mbuild-aicamera',
+            get title() { return Blockly.Msg['SUBCATEGORY_AICAMERA'] || 'AI Camera 2.0' },
+            pin: 'mBuild',
+            type: 'input',
+            listeners: AICAMERA_SIM_INPUTS.map(([suffix, min, max, value, unit, label]) => ({ suffix, default: value, unit, color: "#f9d142", title: label })),
+            picture: "Transparent.png",
+            animate: function (Animator) {
+                $(Animator.valueId).text(Animator.value);
+            }
+        },
+        {
+            regex: /mbuild\.ai_camera\./,
+            id: 'mbuild-aicamera-state',
+            get title() { return (Blockly.Msg['SUBCATEGORY_AICAMERA'] || 'AI Camera 2.0') + ' - mode' },
+            pin: 'mBuild',
+            type: 'output',
+            value: ""
+        },
         /* CyberPi motion sensing */
         {
             regex: /cyberpi\.(is_(tilt\w*|face\w*|stand|handstand)|get_(pitch|roll|yaw)|reset_yaw)\(|event\.is_(tilt|face)/,

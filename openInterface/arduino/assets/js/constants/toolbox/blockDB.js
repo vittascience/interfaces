@@ -84,6 +84,10 @@ const TOOLBOXES_BLOCKS_CONTENT = {
                 '<value name="DATA"><block type="text_join">' + this.Set.text("ADD0", '{data1}') + this.Set.text("ADD1", ';') + this.Set.text("ADD2", '{data2}') + '</block></value>',
             "communication_SDWriteDataSPI": this.Set.field("CS", '4') + '<value name="DATA"><block type="text_join">'
                 + this.Set.text("ADD0", '{data1}') + this.Set.text("ADD1", ';') + this.Set.text("ADD2", '{data2}') + '</block></value>',
+            "communication_adafruitDatalogger_writeData": this.Set.field("RTC_CHIP", 'PCF8523') + this.Set.field("CS", '10')
+                + this.Set.field("FILENAME", 'DATA.CSV')
+                + '<value name="DATA"><block type="text_join">'
+                + this.Set.text("ADD0", '{data1}') + this.Set.text("ADD1", ';') + this.Set.text("ADD2", '{data2}') + '</block></value>',
             // communication - bluetooth
             "communication_groveSerialBluetooth_setATCommand": this.Set.field("RX", '7') + this.Set.field("TX", '6') + this.Set.text("VALUE"),
             "communication_groveSerialBluetooth_getATCommand": this.Set.field("RX", '7') + this.Set.field("TX", '6'),
@@ -195,7 +199,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // sensors - other
             "sensors_mlx90621_readObjectTemperature": this.Set.variable("VALUE", '{listVariable}'),
             // actuators - servomotors
-            "actuators_setServoAngle": this.Set.field("PIN", '3') + this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.field("PIN", '3') + this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.field("PIN", '3') + this.Set.number("SPEED", 100),
             "actuators_servo_detach": this.Set.field("PIN", '3'),
             // actuators - I2C motor driver

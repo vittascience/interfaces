@@ -89,12 +89,28 @@ class Utils {
 		this.binaryInterceptors = {};
 		// functions (ifBlock, node) => block | null, tried on every if statement (ex: blocks generating if/elif chains)
 		this.ifStatementInterceptors = [];
+		// number and string literals in an input whose toolbox shadow (blockDB) is one of these blocks, ex: dial of an angle
+		// { <shadow type>: { field: <field name>, accept: (literal) => value } }, accept: Python literal (ex: "60", "'r o y'")
+		// => value of the field, or null for the usual block (math_number, text...)
+		this.literalShadowTypes = {
+			math_angle: { field: 'ANGLE', accept: this.integerIn(0, 360) },
+			math_servo_angle: { field: 'ANGLE', accept: this.integerIn(0, 180) },
+		};
 		// worst practice ever => need to find a better way to access the python2Blocks object
 		this.python2Blocks = null;
 
 		this.interfaceImports();
 
 		Utils.instance = this;
+	}
+
+	/**
+	 * @param {number} min
+	 * @param {number} max
+	 * @returns {Function} (literal) => the literal if it is an integer from min to max (ex: "60"), else null
+	 */
+	integerIn(min, max) {
+		return (literal) => /^\d+$/.test(literal) && Number(literal) >= min && Number(literal) <= max ? literal : null;
 	}
 
 	/**

@@ -1761,6 +1761,12 @@
       "baudrateError": "An error occurred while reading data from the serial port. Try to change the baudrate in the monitor settings.",
       "firmwareWarning": "Attention, to benefit from all the functionalities of this interface with the STM32 board, please upgrade to firmware version 1.17 by following this tutorial: <b><a href=\"https://en.vittascience.com/learn/tutorial.php?id=398\" target=\"_blank\" rel=\"noopener noreferrer\">Update the firmware</a></b>",
       "compiling": "Compilation in progress. This can take up to a few seconds...",
+      "localCompiler": {
+        "offline": "No internet connection: the program is compiled in the browser.",
+        "download": "Downloading the compiler ({{percent}}%)...",
+        "starting": "Starting the compiler...",
+        "compiling": "Compiling in the browser. This can take a few minutes..."
+      },
       "noSpaceLeft": "There is not enough space left on the board to upload the program.",
       "skykickNotInCodingMode": "The SkyKick controller is not in coding (Link) mode: commands are ignored. Switch the controller to Link mode to fly the drone.",
       "skykickDroneNotPaired": "The drone does not answer: check that it is on and paired with the controller.",
@@ -3118,6 +3124,8 @@
       "noPortAvailable": "No available port.",
       "emptyCode": "Error: the code is empty.",
       "compilation": "An error occurred during compilation.",
+      "localCompilerStart": "The local compiler could not start. Check the internet connection, then start the compilation again.",
+      "localCompilerTimeout": "The compilation was stopped: it takes more than 5 minutes in the browser. Use the online compilation for this program.",
       "syntax": "Syntax error. See details in console.",
       "offlineCompilation": "You are offline: the compilation is done on our servers, it will be available again once you are back online. The simulator works offline."
     },
@@ -5066,6 +5074,30 @@
           "unlimitedReset": "Your Premium subscription includes unlimited text generation",
           "unlimitedConditions": "Your Premium subscription includes unlimited text generation."
         }
+      },
+      "report": {
+        "button": "Report",
+        "loginText": "Log in to report this image. It will be removed right away while your report is reviewed.",
+        "login": "Log in",
+        "signup": "Sign up",
+        "text": "Report this image. It will be removed right away while your report is reviewed.",
+        "reasonLabel": "Reason",
+        "submit": "Submit",
+        "cancel": "Cancel",
+        "success": "Image reported. It is removed while it awaits moderation.",
+        "errors": {
+          "tooShort": "The reason must be at least 5 characters long.",
+          "rateLimited": "You have reached the limit of 5 reports per hour.",
+          "alreadyReported": "You have already reported this image.",
+          "notFound": "This image is no longer available.",
+          "generic": "The report failed. Please try again.",
+          "saving": "The image is still being saved, please try again in a moment."
+        }
+      },
+      "deleteConfirm": {
+        "text": "This image will be permanently deleted. This cannot be undone.",
+        "confirm": "Delete permanently",
+        "cancel": "Cancel"
       },
       "notifications": {
         "image-is-broken": "😒 Sorry, something went wrong, try again with a different prompt",
@@ -7441,6 +7473,11 @@
           "sound": {
             "title": "Block sounds volume"
           },
+          "localCompilation": {
+            "title": "Local compilation",
+            "notice": "The code is compiled in the browser, without using the server. The compiler is downloaded on first use (about 20 MB, plus 30 MB for the Uno R4) and compiling is slower.",
+            "text": "Compile in the browser"
+          },
           "toolbox": {
             "title": "Toolbox style",
             "notice": "You can change style of the toolbox. This changes categories and blocks style.",
@@ -7694,28 +7731,6 @@
           "title": "Leave code-only mode",
           "content": "Do you wish to unlock code-only mode so that block and hybrid modes can be used again?"
         }
-      },
-      "local-compilation": {
-        "title": "Local compilation",
-        "description": {
-          "one": "This feature allows you to compile locally, in your browser only, without any server call.",
-          "two": "You have to wait for the compilation to finish before you can upload your compiled program to the card!"
-        },
-        "buttons": {
-          "back": "Back",
-          "upload": "Upload to board"
-        },
-        "events": {
-          "cppFileCreated": ".cpp file created",
-          "objectFileCreated": "Object file compiled",
-          "elfFileCreated": "elf file compiled",
-          "hexFileCreated": "hex file compiled"
-        },
-        "downloadLabel": "Downloading compiler&nbsp;",
-        "loadingDescription": "Compiler loading in progress, may take a few minutes...",
-        "emulatorLoaded": "Compiler loaded!",
-        "compilationStepsLabel": "Compiling&nbsp;",
-        "compilationDone": "Compilation finished &#x2705;"
       },
       "mpy-fs": {
         "title": "Files from board",
@@ -8891,6 +8906,7 @@
     "asebaTranspileError": "An error occurred while transpiling the Aseba code!",
     "microcontrollerFileDownloaded": "The files for the microcontroller have been downloaded to your device!",
     "microcontrollerErrorDisconnection": "Error: you have been disconnected from the server during conversion!",
+    "microcontrollerConversionError": "Error: the model conversion failed. Try again later.",
     "projectNameAlreadyUsed": "You already have a project with this name. Please choose another one!",
     "connexionClosed": "Connection closed",
     "modelAlreadyConverted": "Model has already been converted, using local model...",

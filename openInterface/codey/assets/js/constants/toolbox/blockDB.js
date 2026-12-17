@@ -42,7 +42,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // robots
             "robots_move": this.Set.number("SPEED", 50),
             "robots_drive": this.Set.number("LEFT_SPEED", 50) + this.Set.number("RIGHT_SPEED", 50),
-            "robots_turnByDegree": this.Set.number("DEGREES", 90),
+            "robots_turnByDegree": this.Set.angle("DEGREES"),
 
             /** Python default blocks */
 

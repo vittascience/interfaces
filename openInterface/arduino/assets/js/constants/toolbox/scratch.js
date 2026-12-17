@@ -310,6 +310,7 @@ const TOOLBOX_SCRATCH_CONTENT = {
             "blocks": [
                 'communication_writeOpenLogSd',
                 'communication_SDWriteDataSPI',
+                'communication_adafruitDatalogger_writeData'
             ]
         },
         {

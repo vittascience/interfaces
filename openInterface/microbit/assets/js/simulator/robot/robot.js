@@ -1,4 +1,92 @@
 const Robots = {
+  'YahboomBitBot': {
+    CODE_REGEXP: /""" YahboomBitBot robot """/,
+    INITIAL_ZOOM: 0,
+    IMG_LINK: `${_PATH}/microbit/assets/media/simulator/robot/robot_yahboombitbot.svg`,
+    WIDTH_CM: 13,
+    RATIO: 240 / 260, // svg ratio
+    POSITIVE_Y_TO_UP: true,
+    POSITIVE_X_TO_RIGHT: true,
+    AXIS_UNIT: 'cm',
+    INITIAL_POS_PERCENT: { x: 15, y: 50 },
+    WHEELS_X_POSITION: -3,
+    WHEELS_CENTER_RADIUS: 5,
+    WHEELS_DIAMETER: 6.5,
+    MIN_SPEED: 0,
+    MAX_SPEED: 150, // rpm
+    image: null,
+    rotationCenter: { x: 0, y: 0 },
+    angle: 0,
+    previousAngle: 0,
+    angularSpeed: 0,
+    motorLeft: { speed: 0, dir: 0, pwm: 0 },
+    motorRight: { speed: 0, dir: 0, pwm: 0 },
+    color: 'rgb(230,0,18)',
+
+    initObjects: function () {
+      this.initDistanceSensorsSlots();
+      this.DistanceSensors = new DistanceSensorSimulator(this,
+        this.distanceSensorsSlots.slots,
+        this.distanceSensorsSlots.lineWidth,
+        this.distanceSensorsSlots.blinkerDiameter);
+      const exportValue = function (value, id) {
+        const sliderID = "#mb-yahboombitbot-finder" + id + "_slider_v";
+        if ($(sliderID).data("ui-slider")) {
+          // yahboom_bitbot.track returns 1 on a black line, 0 on a light floor.
+          const detected = value < 50 ? 1 : 0;
+          $(sliderID).slider('value', detected);
+          const mod = Simulator.getModuleByKey("mb-yahboombitbot-finder" + id);
+          if (mod) Simulator.setAnimator(mod, mod.id, detected);
+        }
+      };
+      this.lineFinder = new LineFinderSimulator(this, [
+        { id: 'Left', initial: [34, -6] },
+        { id: 'Right', initial: [34, 6] }
+      ], 2, exportValue);
+    },
+    initDistanceSensorsSlots: function () {
+      this.distanceSensorsSlots = {
+        blinkerDiameter: 30,
+        lineWidth: 3,
+        slots: [
+          { id: "mb-yahboombitbot-ultrasonic", suffix: '_t', initial: [40, 0], angle: 0, pin: null }
+        ]
+      };
+    },
+    resizeObjects: function (zoom) {
+      this.lineFinder.resize(zoom);
+      this.DistanceSensors.resize(zoom);
+    },
+    updateObjectsPosition: function () {
+      this.lineFinder.updatePosition();
+      this.angle += this.DistanceSensors.ERROR_DX_NUL;
+      this.DistanceSensors.updatePosition();
+    },
+    measurements: function () {
+      this.lineFinder.measure();
+      this.DistanceSensors.measure();
+      this.angle -= this.DistanceSensors.ERROR_DX_NUL;
+    },
+    drawObjects: function () {
+      this.lineFinder.draw();
+      this.DistanceSensors.draw();
+    },
+    resetObjects: function () {
+      this.lineFinder.reset();
+      this.DistanceSensors.reset(this);
+      this.motorLeft.speed = this.motorRight.speed = 0;
+      this.motorLeft.dir = this.motorRight.dir = 0;
+      this.motorLeft.pwm = this.motorRight.pwm = 0;
+    },
+    getMotorSpeed: function () {
+      // yahboom_bitbot.set_wheels takes signed PWM values from -255 to 255.
+      for (const motor of ['motorLeft', 'motorRight']) {
+        const pwm = this[motor].pwm || 0;
+        this[motor].dir = Math.sign(pwm);
+        this[motor].speed = RobotSimulator.convertRPMtoSpeedMS(Math.abs(pwm) / 255 * this.MAX_SPEED);
+      }
+    }
+  },
   'Maqueen': {
     CODE_REGEXP: /""" Maqueen robot """/,
     INITIAL_ZOOM: 0,

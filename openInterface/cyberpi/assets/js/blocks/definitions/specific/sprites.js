@@ -73,6 +73,29 @@ Blockly.defineBlocksWithJsonArray([
             ]
         },
         {
+            "type": "cyberpi_sprite_draw_pixel",
+            "message0": "%{BKY_CYBERPI_SPRITE_DRAW_PIXEL_TITLE}",
+            "args0": [
+                {
+                    "type": "field_variable",
+                    "name": "SPRITE",
+                    "variable": "sprite"
+                },
+                {
+                    "type": "field_pixel_art",
+                    "name": "PIXELS"
+                }
+            ],
+            "inputsInline": true,
+            "previousStatement": null,
+            "nextStatement": null,
+            "style": "display_blocks",
+            "tooltip": "%{BKY_CYBERPI_SPRITE_DRAW_PIXEL_TOOLTIP}",
+            "extensions": [
+                "block_init_helpurl"
+            ]
+        },
+        {
             "type": "cyberpi_sprite_move",
             "message0": "%{BKY_CYBERPI_SPRITE_MOVE_TITLE}",
             "args0": [

@@ -14,13 +14,38 @@ class VittaCompilator extends Observable {
         if (VittaCompilator._instance) return VittaCompilator._instance;
         VittaCompilator._instance = this;
         this._compilator = null;
-        this._compilatorDownloaded = false;
-        this.compilatorLoaded = false;
-        this._compilatorLoadingResolve = null;
+        this._initialization = null; // Promise of the compilator start: true when ready
         this._isCompiling = false;
-        this._isLoading = false;
-        this.downloadProgress = 0;
-        if (typeof $_GET !== 'undefined' && $_GET('compiler') === 'local') this._init();
+        if (this.isEnabled()) this._init();
+    }
+
+    /**
+     * Whether the code is compiled in the browser: ?compiler=local, or the choice saved by the general settings
+     * @public
+     * @returns {boolean}
+     */
+    isEnabled() {
+        if (typeof $_GET !== 'undefined' && $_GET('compiler') === 'local') return true;
+        if (this._enabled !== undefined) return this._enabled;
+        try {
+            return localStorage.getItem('localCompilation') === 'on';
+        } catch (e) {
+            return false; // storage blocked by the browser
+        }
+    }
+
+    /**
+     * Save the choice of the general settings (modal-settings), for all the projects of this browser
+     * @public
+     * @param {boolean} enabled
+     */
+    setEnabled(enabled) {
+        this._enabled = enabled; // kept for this page when the browser blocks the storage
+        try {
+            localStorage.setItem('localCompilation', enabled ? 'on' : 'off');
+        } catch (e) { /* storage blocked by the browser */ }
+        // Download the compiler now rather than at the first compilation
+        if (enabled && !this._compilator) this._init();
     }
     
     /**
@@ -28,47 +53,28 @@ class VittaCompilator extends Observable {
      * @private
      */
     _init() {
-        this._isLoading = true;
-        this._loadArduinoCompilator();
+        this._compilator = new ArduinoCompilator();
         this._addListeners();
+        this._initialization = this._compilator.init();
     }
 
     /**
      * Compile the provided code using the current compilator
      * @public
      * @param {String} code - The code to be compiled
-     * @returns {Promise} The compiled code
+     * @param {object|null} compilationParameters - the board: mcu, fqbn, variant...
+     * @param {Array<{filename: string, content: string}>} otherFiles - files included by the code
+     * @returns {Promise<object|null|false>} {success, message, output, stderr}, null if the compiler could not start
+     * (the next call tries again), false if a compilation is already running
      */
-    async compileCode(code, compilationParameters = null) {
+    async compileCode(code, compilationParameters = null, otherFiles = []) {
         if (this._isCompiling) return false;
         this._isCompiling = true;
-        if (!this.compilatorLoaded && !this._isLoading) this._init();
-        await this._awaitCompilatorLoaded();
-        const compiledCode = await this._compilator.compile(code, compilationParameters);
+        if (!this._compilator) this._init();
+        if (!(await this._initialization)) this._initialization = this._compilator.init();
+        const compiledCode = await this._initialization ? await this._compilator.compile(code, compilationParameters, otherFiles) : null;
         this._isCompiling = false;
         return compiledCode;
-    }
-
-    /**
-     * Instanciate and initialize the arduino compilator
-     * @private
-     */
-    _loadArduinoCompilator() {
-        this._compilator = new ArduinoCompilator();
-        this._compilator.init();
-    }
-
-    /**
-     * Await the compilator to be loaded
-     * @private
-     * @returns {Promise} true
-     */
-    async _awaitCompilatorLoaded() {
-        if (this.compilatorLoaded) return true;
-        await new Promise((resolve) => {
-            this._compilatorLoadingResolve = resolve;
-        });
-        return true;
     }
 
     /**
@@ -77,18 +83,13 @@ class VittaCompilator extends Observable {
      */
     _addListeners() {
         this._compilator.on('downloadProgress', 'passingDownloadProgress', (percentage) => {
-            this.downloadProgress = percentage;
             this.trigger('downloadProgress', percentage);
         });
         this._compilator.on('downloadComplete', 'passingdownloadComplete', () => {
             this.trigger('downloadComplete');
-            this._compilatorDownloaded = true;
         });
         this._compilator.on('emulatorLoaded', 'passingEmulatorLoaded', () => {
             this.trigger('emulatorLoaded');
-            this.compilatorLoaded = true;
-            this._isLoading = false;
-            if (this._compilatorLoadingResolve) this._compilatorLoadingResolve();
         });
         this._compilator.on('commandError', 'passingEmulatorError', (errorOutput) => {
             this.trigger('commandError', errorOutput);

@@ -166,6 +166,28 @@ const TOOLBOX_VITTASCIENCE_CATEGORIES = [
 ];
 
 const TOOLBOX_VITTASCIENCE_SUBCATEGORIES = {
+    "camera": [
+        {
+            "kind": "category",
+            "toolboxitemid": "camera_smart",
+            "name": "Smart Camera",
+            "style": "camera_category",
+            "cssConfig": {
+                "icon": "icon_blockly svgIcon"
+            },
+            "contents": []
+        },
+        {
+            "kind": "category",
+            "toolboxitemid": "camera_aicamera",
+            "name": "%{BKY_SUBCATEGORY_AICAMERA}",
+            "style": "camera_category",
+            "cssConfig": {
+                "icon": "icon_blockly svgIcon"
+            },
+            "contents": []
+        }
+    ],
     "display": [
         {
             "kind": "category",
@@ -499,6 +521,7 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
                         'cyberpi_sprite_new',
                         'cyberpi_sprite_draw',
                         'cyberpi_sprite_draw_sketch',
+                        'cyberpi_sprite_draw_pixel',
                         'cyberpi_sprite_move',
                         'cyberpi_sprite_move_to',
                         'cyberpi_sprite_move_random',
@@ -741,25 +764,165 @@ const TOOLBOX_VITTASCIENCE_CONTENT = {
     ],
     "camera": [
         {
-            "label": "%{BKY_MBUILD_MODULE_SMART_CAMERA}",
-            "blocks": [
-                'mbuild_camera_set_mode',
-                'mbuild_camera_learn',
-                'mbuild_camera_detect_sign',
-                'mbuild_camera_detect_sign_location',
-                'mbuild_camera_get_sign',
-                'mbuild_camera_detect_label',
-                'mbuild_camera_get_label',
-                'mbuild_camera_set_line',
-                'mbuild_camera_detect_cross',
-                'mbuild_camera_get_line',
-                'mbuild_camera_get_cross_angle',
-                'mbuild_camera_set_vector_angle',
-                'mbuild_camera_set_kp',
-                'mbuild_camera_get_diff_speed',
-                'mbuild_camera_is_lock',
-                'mbuild_camera_light',
-                'mbuild_camera_reset'
+            "subCategoryId": 'camera_smart',
+            "contents": [
+                {
+                    "label": "%{BKY_SMARTCAMERA_LABEL_GENERAL}",
+                    "blocks": [
+                        'mbuild_camera_set_mode',
+                        'mbuild_camera_light',
+                        'mbuild_camera_reset'
+                    ]
+                },
+                {
+                    "label": "%{BKY_SMARTCAMERA_LABEL_COLOR_BLOCKS}",
+                    "blocks": [
+                        'mbuild_camera_learn',
+                        'mbuild_camera_detect_sign',
+                        'mbuild_camera_detect_sign_location',
+                        'mbuild_camera_get_sign'
+                    ]
+                },
+                {
+                    "label": "%{BKY_SMARTCAMERA_LABEL_BARCODES}",
+                    "blocks": [
+                        'mbuild_camera_detect_label',
+                        'mbuild_camera_get_label'
+                    ]
+                },
+                {
+                    "label": "%{BKY_SMARTCAMERA_LABEL_LINE}",
+                    "blocks": [
+                        'mbuild_camera_set_line',
+                        'mbuild_camera_detect_cross',
+                        'mbuild_camera_get_line',
+                        'mbuild_camera_get_cross_angle',
+                        'mbuild_camera_set_vector_angle'
+                    ]
+                },
+                {
+                    "label": "%{BKY_SMARTCAMERA_LABEL_FOLLOW}",
+                    "blocks": [
+                        'mbuild_camera_set_kp',
+                        'mbuild_camera_get_diff_speed',
+                        'mbuild_camera_is_lock'
+                    ]
+                }
+            ]
+        },
+        {
+            "subCategoryId": 'camera_aicamera',
+            "contents": [
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_GENERAL}",
+                    "blocks": [
+                        'aicamera_start_recognition',
+                        'aicamera_current_mode',
+                        'aicamera_light'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_FACES}",
+                    "blocks": [
+                        'aicamera_face_learn',
+                        'aicamera_face_rename',
+                        'aicamera_face_delete_all',
+                        'aicamera_face_delete',
+                        'aicamera_face_get',
+                        'aicamera_face_get_text',
+                        'aicamera_face_get_by_name',
+                        'aicamera_face_get_emotion_by_name'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_OBJECTS}",
+                    "blocks": [
+                        'aicamera_object_count',
+                        'aicamera_object_rename',
+                        'aicamera_object_delete',
+                        'aicamera_object_get',
+                        'aicamera_object_get_kind',
+                        'aicamera_object_get_by_type'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_COLORS}",
+                    "blocks": [
+                        'aicamera_color_count',
+                        'aicamera_color_get',
+                        'aicamera_color_get_color'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_TAGS}",
+                    "blocks": [
+                        'aicamera_tag_mode',
+                        'aicamera_tag_set_size',
+                        'aicamera_tag_get',
+                        'aicamera_tag_get_result',
+                        'aicamera_tag_get_by_result',
+                        'aicamera_tag_angle',
+                        'aicamera_tag_angle_by_result',
+                        'aicamera_tag_distance',
+                        'aicamera_tag_distance_by_result'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_GESTURES}",
+                    "blocks": [
+                        'aicamera_gesture_get',
+                        'aicamera_gesture_get_type',
+                        'aicamera_gesture_get_by_type',
+                        'aicamera_gesture_get_point',
+                        'aicamera_gesture_get_point_by_type'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_PATH}",
+                    "blocks": [
+                        'aicamera_path_detected',
+                        'aicamera_path_get',
+                        'aicamera_path_offset'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_POSTURES}",
+                    "blocks": [
+                        'aicamera_posture_get',
+                        'aicamera_posture_get_type',
+                        'aicamera_posture_get_by_type',
+                        'aicamera_posture_get_point',
+                        'aicamera_posture_get_point_by_type'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_TEXT}",
+                    "blocks": [
+                        'aicamera_text_get',
+                        'aicamera_text_get_result',
+                        'aicamera_text_get_by_result'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_SPEECH}",
+                    "blocks": [
+                        'aicamera_speech_result',
+                        'aicamera_speech_is_keyword',
+                        'aicamera_speech_record_keyword',
+                        'aicamera_speech_keyword_count'
+                    ]
+                },
+                {
+                    "label": "%{BKY_AICAMERA_LABEL_MODELS}",
+                    "blocks": [
+                        'aicamera_model_deploy',
+                        'aicamera_detection_get',
+                        'aicamera_detection_get_type',
+                        'aicamera_detection_get_by_type',
+                        'aicamera_classification_result',
+                        'aicamera_classification_confidence'
+                    ]
+                }
             ]
         }
     ],

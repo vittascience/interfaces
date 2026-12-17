@@ -130,7 +130,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "sensors_getGroveMotion": this.Set.field("PIN", '8'),
             "sensors_getPiezoVibration": this.Set.field("PIN", '8'),
             // actuators - servomotors
-            "actuators_setServoAngle": this.Set.field("PIN", '3') + this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.field("PIN", '3') + this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.field("PIN", '3') + this.Set.number("SPEED", 100),
             "actuators_servo_detach": this.Set.field("PIN", '3'),
             // actuators - I2C motor driver

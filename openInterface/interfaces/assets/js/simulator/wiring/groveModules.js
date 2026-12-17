@@ -1047,7 +1047,7 @@ WiringSimulator.groveDefinitions = [
     picture: "water-atomizer.svg",
   },
   {
-    id: "openlog",
+    id: ["openlog", "sdSpi", "adafruitDatalog"],
     wireOrientation: "bottom",
     wirePosition: {
       GND: {

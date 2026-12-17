@@ -943,6 +943,24 @@ export default class Python2Blocks {
 	}
 
 	/**
+	 * Shadow block of the toolbox (blockDB) for the input receiving a literal (ex: dial of an angle), see
+	 * utils.literalShadowTypes
+	 * @param {object} node - The number or string node
+	 * @returns {object|null} - The shadow block, or null for the usual block
+	 * */
+	literalShadow(node) {
+		if (!node.receiver || typeof ToolboxManager === 'undefined') return null;
+		const { type, input } = node.receiver;
+		// blockDB of the interface, built once
+		this.toolboxDb ??= ToolboxManager.DB_?.get?.() || {};
+		const shadowType = String(this.toolboxDb[type] || '').match(new RegExp(`<value name="${input}"><shadow type="(\\w+)"`))?.[1];
+		const shadow = shadowType && utils.literalShadowTypes[shadowType];
+		const value = shadow ? shadow.accept(node.text) : null;
+		if (value === null || value === undefined) return null;
+		return { type: shadowType, fields: { [shadow.field]: value }, values: null, mutations: null, statementsNode: null, element: 'shadow' };
+	}
+
+	/**
 	 * Serialize Number literal block type
 	 * @description Number literal return a simple math_number block with the value of the number literal
 	 * @param {object} node - The node to serialize
@@ -955,6 +973,8 @@ export default class Python2Blocks {
 		const value = Number(number);
 		const isDecimal = !/^-?0[xX]/.test(number) && /[.eE]/.test(number);
 		if (!Number.isFinite(value) || /^-?0[oO]/.test(number) || (Number.isInteger(value) && (isDecimal || !Number.isSafeInteger(value)))) return this.untranslatableExpression(node);
+		const shadow = this.literalShadow(node);
+		if (shadow) return shadow;
 		return {
 			type: 'math_number',
 			fields: { NUM: number },
@@ -1485,6 +1505,8 @@ export default class Python2Blocks {
 		// f-strings and bytes: kept as code (the text block would lose the prefix)
 		const stringStart = node.children?.find((child) => child.type === 'string_start')?.text || '';
 		if (/[fFbB]/.test(stringStart)) return this.untranslatableExpression(node);
+		const shadow = this.literalShadow(node);
+		if (shadow) return shadow;
 		if (node.is_exec) {
 			return {
 				type: 'text',

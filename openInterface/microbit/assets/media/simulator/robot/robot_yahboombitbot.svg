@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240">
+  <defs>
+    <linearGradient id="yb-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a9a9a"/>
+      <stop offset="0.5" stop-color="#f2f2f2"/>
+      <stop offset="1" stop-color="#9a9a9a"/>
+    </linearGradient>
+    <radialGradient id="yb-lens" cx="0.4" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#c9f7cf"/>
+      <stop offset="1" stop-color="#7fd88b"/>
+    </radialGradient>
+    <pattern id="yb-tread" width="10" height="40" patternUnits="userSpaceOnUse">
+      <rect width="10" height="40" fill="#1c1c1c"/>
+      <path d="M2 2 L8 2 L6 38 L0 38 Z" fill="#2e2e2e"/>
+    </pattern>
+  </defs>
+  <!-- wheels (rear) -->
+  <rect x="5" y="0" width="130" height="40" rx="12" fill="url(#yb-tread)" stroke="#000" stroke-width="2"/>
+  <rect x="5" y="200" width="130" height="40" rx="12" fill="url(#yb-tread)" stroke="#000" stroke-width="2"/>
+  <!-- yellow gear motors -->
+  <rect x="42" y="38" width="66" height="24" rx="3" fill="#f2b705" stroke="#b58700" stroke-width="1.5"/>
+  <rect x="42" y="178" width="66" height="24" rx="3" fill="#f2b705" stroke="#b58700" stroke-width="1.5"/>
+  <!-- expansion board -->
+  <path d="M40 50 H222 Q250 50 250 78 V162 Q250 190 222 190 H40 Q28 190 28 178 V62 Q28 50 40 50 Z" fill="#141414" stroke="#000" stroke-width="2"/>
+  <path d="M40 50 H222 Q250 50 250 78 V162 Q250 190 222 190 H40 Q28 190 28 178 V62 Q28 50 40 50 Z" fill="none" stroke="#3a3a3a" stroke-width="1" transform="translate(4 4) scale(0.97)"/>
+  <!-- acrylic top plate with brass standoffs -->
+  <rect x="38" y="62" width="118" height="116" rx="6" fill="#0a0a0a" fill-opacity="0.85" stroke="#4a4a4a" stroke-width="1.5"/>
+  <circle cx="48" cy="72" r="4" fill="#d4a62a"/>
+  <circle cx="48" cy="168" r="4" fill="#d4a62a"/>
+  <circle cx="146" cy="72" r="4" fill="#d4a62a"/>
+  <circle cx="146" cy="168" r="4" fill="#d4a62a"/>
+  <!-- servo headers S1 S2 S3 -->
+  <g>
+    <rect x="128" y="150" width="8" height="24" fill="#222"/>
+    <circle cx="132" cy="154" r="2" fill="#f2c200"/><circle cx="132" cy="162" r="2" fill="#e53935"/><circle cx="132" cy="170" r="2" fill="#111" stroke="#666" stroke-width="0.6"/>
+    <rect x="138" y="150" width="8" height="24" fill="#222"/>
+    <circle cx="142" cy="154" r="2" fill="#f2c200"/><circle cx="142" cy="162" r="2" fill="#e53935"/><circle cx="142" cy="170" r="2" fill="#111" stroke="#666" stroke-width="0.6"/>
+    <rect x="148" y="150" width="8" height="24" fill="#222"/>
+    <circle cx="152" cy="154" r="2" fill="#f2c200"/><circle cx="152" cy="162" r="2" fill="#e53935"/><circle cx="152" cy="170" r="2" fill="#111" stroke="#666" stroke-width="0.6"/>
+  </g>
+  <!-- micro:bit standing in its slot (seen from above) -->
+  <rect x="160" y="60" width="12" height="120" rx="2" fill="#1d1d1d" stroke="#000" stroke-width="1"/>
+  <rect x="160" y="60" width="12" height="18" fill="#2b6cb0"/>
+  <rect x="172" y="66" width="4" height="108" fill="#d4a62a"/>
+  <!-- red servo bracket -->
+  <rect x="180" y="96" width="14" height="48" rx="3" fill="#c8102e" stroke="#7a0a1c" stroke-width="1.5"/>
+  <!-- ultrasonic sensor (two transducers facing forward) -->
+  <rect x="194" y="68" width="8" height="104" rx="2" fill="#111" stroke="#000" stroke-width="1"/>
+  <rect x="202" y="74" width="26" height="40" rx="4" fill="url(#yb-silver)" stroke="#777" stroke-width="1"/>
+  <rect x="202" y="126" width="26" height="40" rx="4" fill="url(#yb-silver)" stroke="#777" stroke-width="1"/>
+  <rect x="225" y="78" width="4" height="32" fill="#555"/>
+  <rect x="225" y="130" width="4" height="32" fill="#555"/>
+  <!-- RGB headlights -->
+  <circle cx="234" cy="66" r="13" fill="url(#yb-lens)" stroke="#5fae6a" stroke-width="1.5"/>
+  <circle cx="234" cy="174" r="13" fill="url(#yb-lens)" stroke="#5fae6a" stroke-width="1.5"/>
+  <!-- NeoPixel LEDs -->
+  <circle cx="242" cy="104" r="4" fill="#fff" stroke="#999" stroke-width="1"/>
+  <circle cx="242" cy="120" r="4" fill="#fff" stroke="#999" stroke-width="1"/>
+  <circle cx="242" cy="136" r="4" fill="#fff" stroke="#999" stroke-width="1"/>
+</svg>

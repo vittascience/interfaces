@@ -26,7 +26,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // actuators
             "actuators_go": this.Set.number("DISTANCE", 10) + this.Set.number("SPEED", 50),
             "actuators_go_infinity": this.Set.number("SPEED", 50),
-            "actuators_rotate": this.Set.number("ANGLE", 90) + this.Set.number("SPEED", 50),
+            "actuators_rotate": this.Set.angle() + this.Set.number("SPEED", 50),
             "actuators_rotate_infinity": this.Set.number("SPEED", 50),
 
             /** Python default blocks */

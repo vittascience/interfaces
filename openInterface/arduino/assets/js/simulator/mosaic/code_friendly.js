@@ -188,7 +188,17 @@ Simulator.CodeFriendly.replace_pinModules = function (code) {
 	// pow
 	code = code.replace(/Math\.pow/g, 'pow');
 	//wire
-	code = code.replace(/  Wire.begin\(\);/g, '');
+	code = code.replace(/^[ \t]*Wire\.begin\(\);/gm, '');
+	// AVR compile-time macros and PROGMEM F() flash-string macro
+	const now = new Date();
+	const compileDate = '"' + now.toDateString().slice(4) + '"';
+	const compileTime = '"' + now.toTimeString().slice(0, 8) + '"';
+	code = code.replace(/("(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/)|\b(__DATE__|__TIME__)\b/g, (m, literal, macro) => {
+		return literal || (macro === '__DATE__' ? compileDate : compileTime);
+	});
+	code = code.replace(/("(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/)|\bF\s*\(((?:[^()"]|"(?:\\.|[^"\\])*")*)\)/g, (m, literal, inner) => {
+		return literal || inner;
+	});
 	//neopixel
 	if (/Adafruit_NeoPixel\.h/.test(code)) {
 		code = code.replace(/for \((R|G|B); (R|G|B)/g, 'for ((unsigned char)$1; $1')

@@ -242,6 +242,7 @@ const BlockExtensions = {
     syncFromProject() {
         const currentProject = this._getCurrentProject();
         let option;
+        let keepUrlExtensions = false;
         if (currentProject) {
             if (currentProject === this._project) return;
             this._project = currentProject;
@@ -250,24 +251,33 @@ const BlockExtensions = {
             this._project = null;
             const localProject = CodeManager.getSharedInstance().localStorageManager.getLocalProjectContent();
             option = localProject && localProject.options && localProject.options.extensions;
+            // Capytale: the project of the platform is loaded next (CapytaleManager._loadProject), the URL extensions
+            // are kept for it, otherwise they would be removed from the toolbox when it is loaded.
+            keepUrlExtensions = typeof IS_CAPYTALE_CONTEXT !== 'undefined';
         } else {
             return;
         }
-        this.load(this.fromOption({ ...option, ...this._takeUrlExtensions() }));
+        this.load(this.fromOption({ ...option, ...this._takeUrlExtensions(keepUrlExtensions) }));
     },
 
     /**
-     * Get once the extensions of the URL parameter ?extension=id1,id2 (links of the programming page, e.g. TPBot robot),
-     * added to the first project loaded.
+     * Get the extensions of the URL parameter ?extension=id1,id2 (links of the programming page, e.g. TPBot robot),
+     * added to the first project loaded. The parameter is read on the first call: the URL is rewritten when a project
+     * is loaded.
      * @private
+     * @param {boolean} [keep=false] - keep them for the next project loaded
      * @returns {Object} ids as { id: true }
      */
-    _takeUrlExtensions() {
-        // ?drone=Tello: old links of the programming page, the Tello blocks are in the "tello" extension now.
-        const drone = $_GET('drone');
-        const param = this._urlExtensionsTaken ? null : [$_GET('extension'), drone && drone.toLowerCase()].filter(Boolean).join(',');
-        this._urlExtensionsTaken = true;
-        return param ? Object.fromEntries(param.split(',').map(id => [id, true])) : {};
+    _takeUrlExtensions(keep = false) {
+        if (this._urlExtensions === undefined) {
+            // ?drone=Tello: old links of the programming page, the Tello blocks are in the "tello" extension now.
+            const drone = $_GET('drone');
+            const param = [$_GET('extension'), drone && drone.toLowerCase()].filter(Boolean).join(',');
+            this._urlExtensions = param ? Object.fromEntries(param.split(',').map(id => [id, true])) : {};
+        }
+        const extensions = this._urlExtensions;
+        if (!keep) this._urlExtensions = {};
+        return extensions;
     },
 
     /**

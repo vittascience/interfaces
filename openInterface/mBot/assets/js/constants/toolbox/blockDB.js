@@ -50,7 +50,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "robots_setmBotGo": this.Set.number("SPEED", 50),
             "robots_controlmBotMotor": this.Set.number("SPEED", 50),
             // actuators - servomotor
-            "robots_makeBlock_setServoAngle": this.Set.number("ANGLE", 90),
+            "robots_makeBlock_setServoAngle": this.Set.servoAngle(),
             // communication - serial connection
             "communication_serialWrite": '<mutation newlines="false"></mutation>' + this.Set.text("TEXT", '{hello}'),
             "communication_NumberSerialWrite": this.Set.number("NUMBER", 255),

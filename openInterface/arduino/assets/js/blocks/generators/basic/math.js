@@ -2,6 +2,13 @@
  * @fileoverview Math generators for Arduino.
  */
 
+// angles of the dials (math_angle, math_servo_angle): numbers
+Blockly.Arduino.math_angle = function (block) {
+    return [block.getFieldValue('ANGLE'), Blockly.Arduino.ORDER_ATOMIC];
+};
+
+Blockly.Arduino.math_servo_angle = Blockly.Arduino.math_angle;
+
 Blockly.Arduino.math_number = function (block) {
     let code = parseFloat(block.getFieldValue('NUM'));
     if (code == Infinity) {

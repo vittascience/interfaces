@@ -81,6 +81,7 @@ const IMG_MODULE_MP3_V4 = TOOLTIP_IMG_PATH + 'module-mp3-grove-v4.jpg';
 //communication-save-data
 const IMG_MODULE_OPENLOG = TOOLTIP_IMG_PATH + 'module-openlog-gestion-donnees-block-front.jpg';
 const IMG_MODULE_SD_SPIMODULE = TOOLTIP_IMG_PATH + 'module-micro-sd-block-front.jpg';
+const IMG_MODULE_ADAFRUIT_DATALOGGER = TOOLTIP_IMG_PATH + 'adafruit-datalogger-shield.jpg';
 //communication-bt-app
 const IMG_MODULE_FIZZIQ = TOOLTIP_IMG_PATH + 'fizziq-logo.png';
 //communication-wireless

@@ -263,5 +263,107 @@ const $builtinmodule = function (name) {
 
 	mbuild.quad_rgb_sensor = new quad_rgb_sensor();
 
+	// --- AI Camera 2.0 (mbuild.ai_camera): the sliders of the mbuild-aicamera module give what the camera sees ---
+	// ponytail: one target seen at a time (count, position, size, confidence and its type); the angles of the AprilTags are 0
+
+	const cam = (suffix) => Number(Simulator.getSliderValue('mbuild-aicamera', suffix)) || 0;
+	const MODES = { 1: 'Face', 2: 'Object', 3: 'Color', 4: 'Tag', 5: 'Gesture', 6: 'Track', 7: 'Posture', 8: 'OCR', 9: 'Speech', 11: 'Model' };
+	const EMOTIONS = ['Smile', 'Neutral', 'Shout', 'Frown', 'Annoyed', 'Disgust', 'Nervous'];
+	const GESTURES = ['One', 'Five', 'Fist', 'OK', 'Heart', 'Two', 'Three', 'Four', 'Six', 'ILY', 'Gun', 'Thumb'];
+	const POSTURES = ['Stand', 'Raise both hands', 'Heart', 'Da', 'Turn left', 'Turn right', 'Sit', 'Lie down', 'Raise left hand', 'Raise right hand', 'Lie sideways', 'Spread arms'];
+	const OBJECTS = ['Person', 'Bicycle', 'Car', 'Motorcycle', 'Airplane', 'Bus', 'Train', 'Truck', 'Boat', 'Traffic light', 'Fire hydrant', 'Stop sign',
+		'Parking meter', 'Bench', 'Bird', 'Cat', 'Dog', 'Horse', 'Sheep', 'Cow', 'Elephant', 'Bear', 'Zebra', 'Giraffe', 'Backpack', 'Umbrella', 'Handbag', 'Tie',
+		'Suitcase', 'Frisbee', 'Skis', 'Snowboard', 'Sports ball', 'Kite', 'Baseball bat', 'Baseball glove', 'Skateboard', 'Surfboard', 'Tennis racket', 'Bottle',
+		'Wine glass', 'Cup', 'Fork', 'Knife', 'Spoon', 'Bowl', 'Banana', 'Apple', 'Sandwich', 'Orange', 'Broccoli', 'Carrot', 'Hot dog', 'Pizza', 'Donut', 'Cake',
+		'Chair', 'Couch', 'Potted plant', 'Bed', 'Dining table', 'Toilet', 'Tv', 'Laptop', 'Mouse', 'Remote', 'Keyboard', 'Cell phone', 'Microwave', 'Oven',
+		'Toaster', 'Sink', 'Refrigerator', 'Book', 'Clock', 'Vase', 'Scissors', 'Teddy bear', 'Hair drier', 'Toothbrush'];
+	const camera = { mode: 1, light: 0, faces: [], objects: [], keywords: [] };
+	const showCamera = () => $('#mbuild-aicamera-state_value').html((MODES[camera.mode] || '-') + (camera.light ? ' + light' : ''));
+	const seen = () => cam('_n') > 0;
+	const type = () => Math.max(1, Math.round(cam('_type')));
+	const pick = (list) => list[(type() - 1) % list.length];
+	// x, y, width, height, confidence (attribute 1 to 5) of the target seen
+	const attribute = (a) => seen() ? [cam('_x'), cam('_y'), cam('_w'), cam('_h'), cam('_c')][a - 1] || 0 : 0;
+	const attributeIf = (match, a) => match ? attribute(a) : 0;
+	// key points of a hand or a body: around the center of the target
+	const keyPoint = (point, a) => seen() ? Math.round(a == 1 ? cam('_x') + (point % 5 - 2) * cam('_w') / 10 : cam('_y') + (Math.floor(point / 5) - 2) * cam('_h') / 10) : 0;
+
+	const methods = {
+		ai_camera_set_func_switch: [(mode) => { camera.mode = mode; showCamera(); }, ['mode']],
+		ai_camera_func_mode_get: [() => MODES[camera.mode] || ''],
+		ai_camera_set_fill_light: [(state) => { camera.light = state; showCamera(); }, ['state']],
+		ai_camera_face_learn: [(name) => { camera.faces.push(String(name)); }, ['name']],
+		ai_camera_face_name_set: [(name1, name2) => { camera.faces = camera.faces.map((f) => f == name1 ? String(name2) : f); }, ['name_1', 'name_2']],
+		ai_camera_face_delete_all: [() => { camera.faces = []; }],
+		ai_camera_face_delete_by_id: [(name) => { camera.faces = camera.faces.filter((f) => f != name); }, ['name']],
+		ai_camera_face_get_feature: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_face_get_emotion: [(feature, a) => !seen() ? '' : a == 2 ? (camera.faces[0] || 'Unknown') : pick(EMOTIONS), ['feature', 'attribute']],
+		ai_camera_face_get_feature_by_name: [(name, a) => attributeIf(camera.faces.includes(name), a), ['name', 'attribute']],
+		ai_camera_face_get_emotion_by_name: [(name) => seen() && camera.faces.includes(name) ? pick(EMOTIONS) : '', ['name', 'attribute']],
+		ai_camera_object_get_number: [() => Math.round(cam('_n'))],
+		ai_camera_object_name_set: [(name1, name2) => { camera.objects = camera.objects.filter((o) => o != name1).concat([String(name2)]); }, ['name_1', 'name_2']],
+		ai_camera_object_name_delete: [(name) => { camera.objects = camera.objects.filter((o) => o != name); }, ['name']],
+		ai_camera_object_get_feature: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_object_get_result: [() => seen() ? pick(OBJECTS) : '', ['feature']],
+		ai_camera_object_get_feature_by_name: [(name, a) => attributeIf(pick(OBJECTS) == name, a), ['name', 'attribute']],
+		ai_camera_color_number_get: [(color) => color == 0 || color == type() ? Math.round(cam('_n')) : 0, ['color']],
+		ai_camera_color_spatial_attribute_get: [(feature, a) => attributeIf(feature < 8 || feature - 7 == type(), a), ['feature', 'attribute']],
+		ai_camera_color_color_get: [() => seen() ? type() : 0, ['feature']],
+		ai_camera_tag_func_mode_set: [() => { }, ['mode']],
+		ai_camera_tag_actual_size_set: [(size) => { camera.tagSize = size; }, ['size']],
+		ai_camera_tag_spatial_attribute_get: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_tag_analysis_result_get: [() => seen() ? String(type()) : '', ['feature']],
+		ai_camera_tag_analysis_result_spatial_attribute_get: [(result, a) => attributeIf(String(type()) == String(result), a), ['result', 'attribute']],
+		ai_camera_tag_angle_offset_get: [() => 0, ['feature', 'axis']],
+		ai_camera_tag_analysis_result_angle_offset_get: [() => 0, ['result', 'axis']],
+		// distance from the apparent width of a tag of known size (focal length of about 600 pixels)
+		ai_camera_tag_distance_get: [() => seen() && cam('_w') > 0 ? Math.round((camera.tagSize || 10) * 600 / cam('_w')) : 0, ['feature']],
+		ai_camera_tag_analysis_result_distance_get: [(result) => seen() && String(type()) == String(result) && cam('_w') > 0 ? Math.round((camera.tagSize || 10) * 600 / cam('_w')) : 0, ['result']],
+		ai_camera_gesture_get_feature: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_gesture_get_gesture: [() => seen() ? pick(GESTURES) : '', ['feature']],
+		ai_camera_gesture_get_center_object_feature: [(gesture, a) => attributeIf(gesture == type(), a), ['type', 'attribute']],
+		ai_camera_gesture_get_center_gesture_key_point: [(feature, point, a) => keyPoint(point, a), ['feature', 'point', 'attribute']],
+		ai_camera_gesture_get_object_key_point_coordinate: [(gesture, point, a) => gesture == type() ? keyPoint(point, a) : 0, ['type', 'point', 'attribute']],
+		ai_camera_line_recognition_get_line: [() => seen()],
+		ai_camera_line_recognition_get_line_coordinate: [(point) => seen() ? [cam('_x'), 479, cam('_x'), 240, cam('_x') + cam('_offset'), 0][point - 1] || 0 : 0, ['point']],
+		ai_camera_line_recognition_get_offset: [() => seen() ? Math.round(cam('_offset')) : 0],
+		ai_camera_line_recognition_get_branch_number: [() => 0],
+		ai_camera_line_recognition_get_branch_angle: [() => 0, ['branch']],
+		ai_camera_pose_get_feature: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_pose_get_type: [() => seen() ? pick(POSTURES) : '', ['feature']],
+		ai_camera_pose_get_feature_by_name: [(posture, a) => attributeIf(posture == type(), a), ['type', 'attribute']],
+		ai_camera_pose_get_key_point_coordinate: [(feature, point, a) => keyPoint(point, a), ['feature', 'point', 'attribute']],
+		ai_camera_pose_get_key_point_coordinate_by_name: [(posture, point, a) => posture == type() ? keyPoint(point, a) : 0, ['type', 'point', 'attribute']],
+		ai_camera_text_get_text_coordinate: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_text_get_text: [() => seen() ? 'TEXT' + type() : '', ['feature']],
+		ai_camera_text_get_text_coordinate_by_result: [(result, a) => attributeIf('TEXT' + type() == result, a), ['result', 'attribute']],
+		// speech: the type slider gives the number of the recorded keyword heard
+		ai_camera_speech_recognition_get_result: [() => seen() ? (camera.keywords[type() - 1] || '') : ''],
+		ai_camera_speech_recognition_get_keyword: [() => seen() && type() <= camera.keywords.length],
+		ai_camera_speech_recognition_set_keyword: [(keyword) => { camera.keywords.push(String(keyword)); }, ['keyword']],
+		ai_camera_speech_recognition_get_keyword_number: [() => camera.keywords.length],
+		ai_camera_speech_recognition_get_keyword_by_id: [(id) => camera.keywords[id - 1] || '', ['id']],
+		ai_camera_speech_recognition_get_keyword_id: [(keyword) => camera.keywords.indexOf(String(keyword)) + 1, ['keyword']],
+		ai_camera_image_load_model_by_id: [(id) => { camera.mode = 11; showCamera(); }, ['id']],
+		ai_camera_image_detection_get_feature: [(feature, a) => attribute(a), ['feature', 'attribute']],
+		ai_camera_image_detection_get_type: [() => seen() ? 'Class' + type() : '', ['feature']],
+		ai_camera_image_detection_get_feature_by_type: [(name, a) => attributeIf('Class' + type() == name, a), ['type', 'attribute']],
+		ai_camera_image_classification_get_result: [() => seen() ? 'Class' + type() : ''],
+		ai_camera_image_classification_get_confidence: [() => seen() ? cam('_c') : 0]
+	};
+	const ai_camera = Sk.misceval.buildClass(mbuild, function ($gbl, $loc) {
+		for (const [name, [fn, argNames = []]] of Object.entries(methods)) {
+			// the last argument of every function is the index of the camera on the mBuild chain (1)
+			const method = function (self, ...args) {
+				const result = fn(...args.map((arg) => Sk.ffi.remapToJs(arg)));
+				return result === undefined ? Sk.builtin.none.none$ : Sk.ffi.remapToPy(result);
+			};
+			method.co_varnames = ['self', ...argNames, 'index'];
+			method.$defaults = [new Sk.builtin.int_(1)];
+			$loc[name] = new Sk.builtin.func(method);
+		}
+	}, "ai_camera", []);
+	mbuild.ai_camera = new ai_camera();
+
 	return mbuild;
 };

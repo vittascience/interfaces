@@ -3,6 +3,9 @@ const LIBRARIES_H = {
     "Wire.h": {
         load: function (rt) { }
     },
+    "SPI.h": {
+        load: function (rt) { }
+    },
     // Arduino UNO Q bridge: Bridge.begin() and the Monitor console (which behaves like Serial in the simulator)
     "Arduino_RouterBridge.h": {
         load: function (rt) {
@@ -3339,6 +3342,92 @@ const LIBRARIES_H = {
                 else if (mode.v === 1) handlers.restored = entry;
                 else if (mode.v === 2) handlers.change = entry;
             }, "global", "irBarrier_attachCallback", [rt.unsignedcharTypeLiteral, rt.unsignedcharTypeLiteral, rt.functionType(rt.voidTypeLiteral, [])], rt.voidTypeLiteral);
+        }
+    },
+    "Adafruit_I2CDevice.h": {
+        load: function (rt) { }
+    },
+    "SD.h": {
+        init: function (rt, className, defineGlobal) {
+            const B = rt.boolTypeLiteral, UC = rt.unsignedcharTypeLiteral, UI = rt.unsignedintTypeLiteral, V = rt.voidTypeLiteral;
+            rt.defVar("FILE_READ", UC, rt.val(UC, 0));
+            rt.defVar("FILE_WRITE", UC, rt.val(UC, 1));
+            rt.data = rt.data || {};
+            rt.data.sdCsPin = "10";
+
+            const findSdModule = () => typeof Simulator !== "undefined" && Array.isArray(Simulator.pinList)
+                ? ["adafruitDatalog_", "sdSpi_", "openlog_"]
+                    .map((prefix) => Simulator.pinList.find((m) => m.id === prefix + rt.data.sdCsPin))
+                    .find(Boolean) || null
+                : null;
+
+            const animateSdVisual = () => {
+                const modComp = findSdModule();
+                const modDef = modComp && typeof Simulator !== "undefined" && Simulator.getModuleByKey(modComp.id.split("_")[0]);
+                if (modDef) Simulator.setAnimator(modDef, modComp.id);
+            };
+
+            const File_t = rt.newClass("File", [{ type: B, name: "_isOpen", initialize(rt) { return rt.val(B, false); } }]);
+            const makeFile = (open) => ({ t: File_t, v: { members: { _isOpen: rt.val(B, !!open) } }, left: false });
+            rt.regFunc(() => makeFile(false), "global", "File", [], File_t);
+            rt.regFunc((rt, _this) => rt.val(B, !!_this.v.members._isOpen.v), File_t, "o(bool)", [], B);
+            rt.regFunc((rt, _this) => rt.val(B, !_this.v.members._isOpen.v), File_t, "o(!)", [], B);
+            ["print", "println", "write"].forEach((m) => rt.regFunc(() => { animateSdVisual(); return rt.val(UI, 1); }, File_t, m, ['?'], UI));
+            rt.regFunc(() => { }, File_t, "flush", [], V);
+            rt.regFunc((rt, _this) => { _this.v.members._isOpen.v = false; }, File_t, "close", [], V);
+
+            const SD_t = rt.newClass(className, []);
+            rt.regFunc((rt, _this, csPin) => {
+                if (csPin && typeof Simulator !== "undefined" && Simulator.getPinString) {
+                    rt.data.sdCsPin = Simulator.getPinString(csPin.v);
+                    const modComp = findSdModule();
+                    if (modComp && typeof $ !== "undefined") $("#" + modComp.id).find(".subtitle-module").html("SPI - " + Simulator.getPinString(csPin.v, true));
+                }
+                return rt.val(B, true);
+            }, SD_t, "begin", ['?'], B);
+            rt.regFunc(() => makeFile(true), SD_t, "open", ['?'], File_t);
+            if (defineGlobal) rt.defVar("SD", SD_t, { t: SD_t, v: { members: {} }, left: false });
+        },
+        load: function (rt) {
+            this.init(rt, "SDClass", true);
+        }
+    },
+    "SdFat.h": {
+        load: function (rt) {
+            LIBRARIES_H["SD.h"].init(rt, "SdFat", false);
+        }
+    },
+    "RTClib.h": {
+        load: function (rt) {
+            const B = rt.boolTypeLiteral, UC = rt.unsignedcharTypeLiteral, UI = rt.unsignedintTypeLiteral, V = rt.voidTypeLiteral;
+            const DateTime_t = rt.newClass("DateTime", [
+                { type: UI, name: "_y", initialize(rt) { return rt.val(UI, 2000); } },
+                { type: UC, name: "_m", initialize(rt) { return rt.val(UC, 1); } },
+                { type: UC, name: "_d", initialize(rt) { return rt.val(UC, 1); } },
+                { type: UC, name: "_hh", initialize(rt) { return rt.val(UC, 0); } },
+                { type: UC, name: "_mm", initialize(rt) { return rt.val(UC, 0); } },
+                { type: UC, name: "_ss", initialize(rt) { return rt.val(UC, 0); } }
+            ]);
+            const makeNow = () => {
+                const d = new Date();
+                return {
+                    t: DateTime_t,
+                    v: { members: { _y: rt.val(UI, d.getFullYear()), _m: rt.val(UC, d.getMonth() + 1), _d: rt.val(UC, d.getDate()), _hh: rt.val(UC, d.getHours()), _mm: rt.val(UC, d.getMinutes()), _ss: rt.val(UC, d.getSeconds()) } },
+                    left: false
+                };
+            };
+            rt.regFunc(makeNow, "global", "DateTime", ['?'], DateTime_t);
+            [["year", "_y", UI], ["month", "_m", UC], ["day", "_d", UC], ["hour", "_hh", UC], ["minute", "_mm", UC], ["second", "_ss", UC]]
+                .forEach(([fn, mem, t]) => rt.regFunc((rt, _this) => _this.v.members[mem], DateTime_t, fn, [], t));
+
+            ["RTC_PCF8523", "RTC_DS1307"].forEach((name) => {
+                const Rtc_t = rt.newClass(name, []);
+                [["begin", B, true], ["initialized", B, true], ["lostPower", B, false], ["isrunning", B, true]]
+                    .forEach(([fn, t, v]) => rt.regFunc(() => rt.val(t, v), Rtc_t, fn, ['?'], t));
+                rt.regFunc(() => { }, Rtc_t, "start", [], V);
+                rt.regFunc(() => { }, Rtc_t, "adjust", [DateTime_t], V);
+                rt.regFunc(makeNow, Rtc_t, "now", [], DateTime_t);
+            });
         }
     }
 

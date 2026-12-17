@@ -884,6 +884,33 @@ const BLOCK_EXTENSIONS_CATALOG = (() => {
                     'robots_setBitBotRainbow'
                 ] }
             ], '4tronix_logo.webp'),
+        legacy('yahboombitbot', 'Yahboom Bit:bot', 'yahboombitbot.webp', ['robotics'], 'robots_category', 'yahboombitbot_subcategory', [
+                { label: '%{BKY_SUBCATEGORY_DETECTION}', blocks: [
+                    'robots_getYahboomBitBotUltrasonicRanger',
+                    'robots_readYahboomBitBotPatrol'
+                ] },
+                { label: '%{BKY_SUBCATEGORY_MOVING}', blocks: [
+                    'robots_setYahboomBitBotGo',
+                    'robots_setYahboomBitBotTurn',
+                    'robots_setYahboomBitBotWheels',
+                    'robots_controlYahboomBitBotMotors',
+                    'robots_setYahboomBitBotStop'
+                ] },
+                { label: '%{BKY_SUBCATEGORY_SERVOMOTORS}', blocks: [
+                    'robots_setYahboomBitBotServoAngle'
+                ] },
+                { label: '%{BKY_SUBCATEGORY_SOUND}', blocks: [
+                    'robots_setYahboomBitBotBuzzer',
+                    'robots_playYahboomBitBotMusic'
+                ] },
+                { label: '%{BKY_SUBCATEGORY_RGB_LED}', blocks: [
+                    'robots_controlYahboomBitBotHeadlightsPalette',
+                    'robots_controlYahboomBitBotHeadlights',
+                    'robots_setYahboomBitBotNeopixelPalette',
+                    'robots_setYahboomBitBotNeopixel',
+                    'robots_setYahboomBitBotRainbow'
+                ] }
+            ], 'yahboom_logo.webp'),
         legacy('gamepad', 'Gamepad', 'gamepad.webp', ['robotics'], 'robots_category', 'gamepad_subcategory', [
                 { label: 'BitPlayer', blocks: [
                     'robots_onBitPlayerButtonEvent',

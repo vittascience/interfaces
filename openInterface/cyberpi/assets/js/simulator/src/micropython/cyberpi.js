@@ -732,10 +732,16 @@ const $builtinmodule = function (name) {
 			}
 			return playAndWait(frequency, t * 1000);
 		}, ['frequency', 't'], [null]],
-		play_music: [(note, beat) => playAndWait(440 * Math.pow(2, (note - 69) / 12), beatToMs(beat)), ['note', 'beat']],
+		// piano sound of the note field (field_note.js), as the piano sample of the CyberPi, else a square wave
+		play_music: [(note, beat) => {
+			if (!window.FieldNote) return playAndWait(440 * Math.pow(2, (note - 69) / 12), beatToMs(beat));
+			window.FieldNote.play(note, getAudioContext(), audio.volume / 100, beatToMs(beat) / 1000);
+			return Simulator.sleep_ms(beatToMs(beat));
+		}, ['note', 'beat']],
 		play_drum: [(type, beat) => {
-			// Short low or high hit, then wait for the whole beat
-			startTone(type == 'bass-drum' ? 60 : 200, Math.min(80, beatToMs(beat)), 'triangle');
+			// sound of the drum list of the block (field_drum_dropdown.js), else a short low or high hit, then wait for the whole beat
+			if (window.FieldDrumDropdown?.DRUMS[type]) window.FieldDrumDropdown.play(type, getAudioContext(), audio.volume / 100);
+			else startTone(type == 'bass-drum' ? 60 : 200, Math.min(80, beatToMs(beat)), 'triangle');
 			return Simulator.sleep_ms(beatToMs(beat));
 		}, ['type', 'beat']],
 		record: [() => { }],
@@ -806,6 +812,7 @@ const $builtinmodule = function (name) {
 			return [ctx ? ctx.measureText(sprite.text).width : sprite.text.length * 8, SPRITE_FONT];
 		}
 		if (sprite.kind == 'qr') return [sprite.qr.length * 2, sprite.qr.length * 2];
+		if (sprite.kind == 'pixel') return [sprite.width, sprite.height];
 		return [SCREEN_SIZE, SCREEN_SIZE];
 	};
 
@@ -858,6 +865,13 @@ const $builtinmodule = function (name) {
 					ctx.textBaseline = 'top';
 					ctx.fillStyle = rgb(sprite.color || [255, 255, 255]);
 					ctx.fillText(sprite.text, 0, 0);
+				} else if (sprite.kind == 'pixel') {
+					// 0: transparent pixel, set_color() colours the other pixels
+					sprite.pixels.forEach((pixel, i) => {
+						if (!pixel || i >= sprite.width * sprite.height) return;
+						ctx.fillStyle = sprite.color ? rgb(sprite.color) : '#' + pixel.toString(16).padStart(6, '0');
+						ctx.fillRect(i % sprite.width, Math.floor(i / sprite.width), 1, 1);
+					});
 				} else {
 					ctx.fillStyle = '#ffffff';
 					ctx.fillRect(-2, -2, w + 4, h + 4);
@@ -896,6 +910,9 @@ const $builtinmodule = function (name) {
 		method('draw_QR', (sp, text) => { sp.kind = 'qr'; sp.qr = qrModules(text); }, ['content']);
 		$loc.draw_qrcode = $loc.draw_QR;
 		method('draw_sketch', (sp) => { sp.kind = 'sketch'; sp.strokes = pen.strokes.slice(); });
+		method('draw_pixel', (sp, pixels, width, height) => {
+			sp.kind = 'pixel'; sp.pixels = Array.from(pixels, Number); sp.width = width; sp.height = height;
+		}, ['pixel', 'x_size', 'y_size'], [16, 16]);
 		method('move_x', (sp, step) => { sp.x += step; }, ['step']);
 		method('move_y', (sp, step) => { sp.y += step; }, ['step']);
 		method('move_to', (sp, x, y) => { sp.x = x; sp.y = y; }, ['x', 'y']);

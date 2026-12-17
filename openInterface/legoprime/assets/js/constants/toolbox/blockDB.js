@@ -17,10 +17,10 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // actuators
             "actuators_startMotorContinuous": this.Set.number("SPEED", 360),
             "actuators_startMotorForTime": this.Set.number("SPEED", 360) + this.Set.number("TIME", 1),
-            "actuators_moveMotorToPosition": this.Set.number("ANGLE", 90) + this.Set.number("SPEED", 360),
-            "actuators_moveMotorByDegrees": this.Set.number("ANGLE", 360) + this.Set.number("SPEED", 360),
+            "actuators_moveMotorToPosition": this.Set.angle() + this.Set.number("SPEED", 360),
+            "actuators_moveMotorByDegrees": this.Set.angle("ANGLE", 360) + this.Set.number("SPEED", 360),
             "actuators_pairMove": this.Set.number("STEERING", 0) + this.Set.number("SPEED", 360),
-            "actuators_pairMoveDegrees": this.Set.number("ANGLE", 360) + this.Set.number("STEERING", 0) + this.Set.number("SPEED", 360),
+            "actuators_pairMoveDegrees": this.Set.angle("ANGLE", 360) + this.Set.number("STEERING", 0) + this.Set.number("SPEED", 360),
             "actuators_beep": this.Set.number("FREQ", 440) + this.Set.number("TIME", 500) + this.Set.number("VOLUME", 100),
             "actuators_setVolume": this.Set.number("VOLUME", 100),
             // io - time

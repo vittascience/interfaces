@@ -18,8 +18,8 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // actuators
             "actuators_move_forward_distance": this.Set.number("DISTANCE", 100),
             "actuators_move_backward_distance": this.Set.number("DISTANCE", 100),
-            "actuators_turnLeft": this.Set.number("ANGLE", 90),
-            "actuators_turnRight": this.Set.number("ANGLE", 90),
+            "actuators_turnLeft": this.Set.angle(),
+            "actuators_turnRight": this.Set.angle(),
             "actuators_play_sound": this.Set.number("ID", 1),
 
             /** Python default blocks */

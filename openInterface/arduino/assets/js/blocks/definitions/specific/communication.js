@@ -272,6 +272,45 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
     ]
   },
 
+  // ADAFRUIT DATALOGGER WRITE DATA CSV JSON
+  {
+    "type": "communication_adafruitDatalogger_writeData",
+    "message0": "%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_WRITEDATA_TITLE}",
+    "args0": [{
+      "type": "field_grid_dropdown",
+      "name": "RTC_CHIP",
+      "options": [
+        ["%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_RTC_PCF8523}", "PCF8523"],
+        ["%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_RTC_DS1307}", "DS1307"]
+      ]
+    }],
+    "message1": "%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_WRITEDATA_PIN_FILE}",
+    "args1": [{
+      "type": "field_grid_dropdown",
+      "name": "CS",
+      "options": Blockly.Constants.Pins.digital[Blockly.Constants.getSelectedBoard()]
+    }, {
+      "type": "field_input",
+      "name": "FILENAME",
+      "text": "DATA.CSV"
+    }],
+    "message2": "%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_WRITEDATA_DATA}",
+    "args2": [{
+      "type": "input_value",
+      "name": "DATA",
+      "check": ["String"]
+    }],
+    "previousStatement": null,
+    "nextStatement": null,
+    "style": "communication_blocks",
+    "tooltip": "%{BKY_COMMUNICATION_ADAFRUIT_DATALOGGER_WRITEDATA_TOOLTIP}",
+    "extensions": [
+      "block_init_helpurl",
+      "pins_management_global",
+      "communication_adafruitDatalogger_conflict_warning"
+    ]
+  },
+
   // GROVE SERIAL BLUETOOTH _ SET AT COMMAND
   {
     "type": "communication_groveSerialBluetooth_setATCommand",
@@ -1734,3 +1773,65 @@ Blockly.Constants.Communication.COMMUNICATION_GROVE_SERIAL_BT_SET_AT_COMMAND_MUT
 
 Blockly.Extensions.registerMutator('communication_groveSerialBluetooth_setATCommand_mutator',
     Blockly.Constants.Communication.COMMUNICATION_GROVE_SERIAL_BT_SET_AT_COMMAND_MUTATOR_MIXIN);
+
+/**
+ * Validates FAT 8.3 filenames expected by Arduino SD.h (optional subfolders + 8.3 leaf).
+ * @param {string} raw
+ * @return {boolean}
+ */
+Blockly.Constants.Communication.isValidSd83Filename_ = function (raw) {
+    const cleaned = String(raw || '').trim().replace(/^"(.*)"$/, '$1').trim();
+    if (!cleaned) {
+        return true;
+    }
+    const segments = cleaned.replace(/^\/+/, '').split('/');
+    if (segments.length === 0 || segments.some(function (seg) { return !seg; })) {
+        return false;
+    }
+    return segments.every(function (seg, idx) {
+        if (idx < segments.length - 1) {
+            return /^[A-Za-z0-9_~$-]{1,8}$/.test(seg);
+        }
+        return /^[A-Za-z0-9_~$-]{1,8}(\.[A-Za-z0-9_~$-]{1,3})?$/.test(seg);
+    });
+};
+
+/**
+ * Checks SD.h vs SdFat.h conflict and 8.3 filename validity on Adafruit Datalogger write block.
+ * @mixin
+ * @package
+ */
+Blockly.Constants.Communication.ADAFRUIT_DATALOGGER_CONFLICT_MIXIN = {
+    onchange: function () {
+        if (!this.workspace || this.isInFlyout || typeof this.workspace.getAllBlocks !== 'function') {
+            return;
+        }
+        const wrapMsg = function (msg) {
+            return Blockly.utils?.string?.wrap ? Blockly.utils.string.wrap(msg, 60) : msg;
+        };
+        const blocks = this.workspace.getAllBlocks(false);
+        const hasSdFatBlock = blocks.some(function (block) {
+            const enabled = typeof block.isEnabled === 'function' ? block.isEnabled() : !block.disabled;
+            return block.type === 'communication_SDWriteDataSPI' && enabled;
+        });
+        this.setWarningText(
+            hasSdFatBlock
+                ? wrapMsg(Blockly.Msg['COMMUNICATION_ADAFRUIT_DATALOGGER_SD_CONFLICT_WARNING']
+                    || 'Conflict between SD.h (Adafruit Datalogger) and SdFat.h (SD SPI module) in the same project.')
+                : null,
+            'sdLibraryConflict'
+        );
+
+        const valid83 = Blockly.Constants.Communication.isValidSd83Filename_(this.getFieldValue('FILENAME'));
+        this.setWarningText(
+            !valid83
+                ? wrapMsg(Blockly.Msg['COMMUNICATION_ADAFRUIT_DATALOGGER_FILENAME_83_WARNING']
+                    || 'Invalid 8.3 filename: max 8 chars + . + 3 chars extension, no spaces (e.g. DATA.CSV).')
+                : null,
+            'invalidFilename83'
+        );
+    }
+};
+
+Blockly.Extensions.registerMixin('communication_adafruitDatalogger_conflict_warning',
+    Blockly.Constants.Communication.ADAFRUIT_DATALOGGER_CONFLICT_MIXIN);

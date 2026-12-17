@@ -389,6 +389,17 @@ let stdModals = {};
                         <output for="blocklySoundVolume" id="blocklySoundVolumeValue" class="ms-2"></output>
                     </div>
                 </div>
+                ${['arduino', 'mBot'].includes(INTERFACE_NAME) ? `<div class="ide-modal-section mt-3">
+                    <h5>${jsonPath('modals.standard.settings.content.localCompilation.title')}</h5>
+                    <p class="mb-1" id="localCompilationNotice">${jsonPath('modals.standard.settings.content.localCompilation.notice')}</p>
+                    <div class="modal-settings-auto-scroll mb-2">
+                        <label class="switch">
+                            <input type="checkbox" id="localCompilationCheckBox" aria-labelledby="localCompilationText" aria-describedby="localCompilationNotice">
+                            <span class="slider round"></span>
+                        </label>
+                        <span id="localCompilationText" style="margin-left: 10px; vertical-align: top;">${jsonPath('modals.standard.settings.content.localCompilation.text')}</span>
+                    </div>
+                </div>` : ''}
                 ${typeof specific_toolboxToggler !== 'undefined' ? specific_toolboxToggler() : ''}
                 ${typeof specific_boardSelector !== 'undefined' ? specific_boardSelector() : ''}`,
             footer: ``
@@ -850,46 +861,6 @@ let stdModals = {};
             <button type="button" id="modal-microbit-bluetooth-pairing-confirm" class="btn btn-green me-5 ms-4" style="flex:1;" data-i18n="modals.standard.codeOnly.confirm" onclick="confirmMicrobitBluetoothPairing()">
                 Confirm
             </button>`
-        },
-        'modal-local-compilation': {
-            selector: '',
-            header: {
-                icon: 'fas fa-link',
-                title: 'modals.standard.local-compilation.title'
-            },
-            content: `<div>
-                        <p>
-                            ${jsonPath('modals.standard.local-compilation.description.one')}
-                        </p>
-                        <p>
-                            ${jsonPath('modals.standard.local-compilation.description.two')}
-                        </p>
-                    <div id="local-compilation-download-area" class="local-compilation-download-area">
-                        <div>${jsonPath('modals.standard.local-compilation.downloadLabel')}</div>
-                        <div id="compilation-progress-bar-wrapper" class="compilation-progress-bar-wrapper">
-                            <div id="compilation-progress-bar" class="compilation-progress-bar"></div>
-                            <div id="compilation-download-label" class="compilation-progress-label">0%</div>
-                        </div>
-                    </div>
-                    <div id="local-compilation-loading-area" class="local-compilation-loading-area"></div>
-                    <div class="local-compilation-compilation-area">
-                        <div id="local-compilation-info" class="local-compilation-info">
-                            <div>${jsonPath('modals.standard.local-compilation.compilationStepsLabel')}</div>
-                            <div id="compilation-steps-progress-bar-wrapper" class="compilation-progress-bar-wrapper">
-                                <div id="compilation-steps-progress-bar" class="compilation-progress-bar"></div>
-                                <div id="compilation-steps-name" class="compilation-progress-label"></div>
-                            </div>
-                        </div>
-                        <div id="local-compilation-compilation-done" class="local-compilation-compilation-done">${jsonPath('modals.standard.local-compilation.compilationDone')}</div>
-                    </div>`,
-            footer: `<div class="d-flex justify-content-center w-100 gap-3">
-                        <button type="button" id="modal-local-compilation-back" onclick="pseudoModal.closeLatestModal() "class="btn v-btn-basic">
-                            ${jsonPath('modals.standard.local-compilation.buttons.back')}
-                        </button>
-                        <button disabled id="local-compilation-upload-btn" class="btn v-btn" onclick="sendAddBlock()">
-                            ${jsonPath('modals.standard.local-compilation.buttons.upload')}
-                        </button>
-                    </div>`
         },
         'modal-turtle-auto-corrector-validation': {
             header: {

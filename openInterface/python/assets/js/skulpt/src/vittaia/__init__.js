@@ -1033,16 +1033,8 @@ const sendMessagePromise = function (self, message) {
 const sendMessageWithJWT = (self, message) => {
     const currentConnection = getSelfConnection()
     return new Promise(async (resolve, reject) => {
-        const data = new URLSearchParams();
-        data.append('link', 'aiTextToken');
-        const token = await (
-            await fetch('/routing/Routing.php?controller=project&action=get_signed_link', {
-                method: 'POST',
-                body: data,
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                }
-            })
+        const { token } = await (
+            await fetch('/routing/Routing.php?controller=ai_token&action=get', { method: 'POST' })
         ).json();
         const instruction = {
             "role": "system",

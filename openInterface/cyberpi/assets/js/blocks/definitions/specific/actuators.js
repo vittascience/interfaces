@@ -116,12 +116,30 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
         "tooltip": "%{BKY_ACTUATORS_AUDIO_PLAY_NOTE_TOOLTIP}",
     },
 
+    // CYBERPI AUDIO - NOTE (piano, shadow of the "play note" block)
+    {
+        "type": "actuators_audio_note",
+        "message0": "%1",
+        "args0": [{
+            "type": "field_note",
+            "name": "NOTE",
+            "value": 60,
+            "min": 0,
+            "max": 132,
+            "precision": 1
+        }],
+        "output": "Number",
+        "extensions": [
+            "block_init_color"
+        ]
+    },
+
     // CYBERPI AUDIO - PLAY DRUM
     {
         "type": "actuators_audio_play_drum",
         "message0": "%{BKY_ACTUATORS_AUDIO_PLAY_DRUM_TITLE}",
         "args0": [{
-            "type": "field_grid_dropdown",
+            "type": "field_drum_dropdown",
             "name": "SONG",
             "options": [
                 ["%{BKY_ACTUATORS_AUDIO_DRUM_SNARE}", "snare"],
@@ -130,7 +148,7 @@ Blockly.defineBlocksWithJsonArray([ // BEGIN JSON EXTRACT
                 ["%{BKY_ACTUATORS_AUDIO_DRUM_CRASH_SYMBAL}", "crash-cymbal"],
                 ["%{BKY_ACTUATORS_AUDIO_DRUM_OPEN_HI_HAT}", "open-hi-hat"],
                 ["%{BKY_ACTUATORS_AUDIO_DRUM_CLOSED_HI_HAT}", "closed-hi-hat"],
-                ["%{BKY_ACTUATORS_AUDIO_DRUM_TAMOURINE}", "tamourine"],
+                ["%{BKY_ACTUATORS_AUDIO_DRUM_TAMOURINE}", "tambourine"],
                 ["%{BKY_ACTUATORS_AUDIO_DRUM_HAND_CLAP}", "hand-clap"],
                 ["%{BKY_ACTUATORS_AUDIO_DRUM_CLAVES}", "claves"]
             ]

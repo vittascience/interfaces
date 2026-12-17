@@ -29,7 +29,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "screen_M5TextBox_setPosition": this.Set.text("ID", '0') + this.Set.number("X", 225) + this.Set.number("Y", 98),
             "screen_M5TextBox_setFont": this.Set.text("ID", '0'),
             "screen_M5TextBox_setText": this.Set.text("ID", '0') + this.Set.text("TEXT", "{m5text}"),
-            "screen_M5TextBox_setRotate": this.Set.text("ID", '0') + this.Set.number("ANGLE", 90),
+            "screen_M5TextBox_setRotate": this.Set.text("ID", '0') + this.Set.angle(),
             "screen_M5TextBox_controlDisplay": this.Set.text("ID", '0') + this.Set.state(),
             // screen - draw rectangle
             "screen_M5Rect_define": this.Set.text("ID", '0') + this.Set.number("X", 90) + this.Set.number("Y", 130),
@@ -193,7 +193,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             "sensors_getGroveHighTemperature": this.Set.field("A1", "p36"),
             "sensors_SCD30_forcedCalibration": this.Set.number("DEFAULT", 420),
             // actuators - motors
-            "actuators_setServoAngle": this.Set.number("ANGLE", 90),
+            "actuators_setServoAngle": this.Set.servoAngle(),
             "actuators_continuousServo_setSpeed": this.Set.number("SPEED", 100),
             "actuators_setMotorPower": this.Set.number("POWER", PWM_MAX_DUTY),
             "actuators_setVibrationMotorState": this.Set.state(),

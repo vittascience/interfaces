@@ -62,6 +62,12 @@ utils.prototypeBlocks['cyberpi.audio.play_tone'] = function (type, identifier, v
     return blockDef;
 };
 
+// shadows of the toolbox (see utils.literalShadowTypes): piano of the note, strip of the 5 LEDs (ex: 'r o y g b')
+utils.literalShadowTypes.actuators_audio_note = { field: 'NOTE', accept: utils.integerIn(0, 132) };
+utils.literalShadowTypes.cyberpi_led_colors = {
+    field: 'COLORS', accept: (literal) => literal.match(/^(['"])([roygcbpwk](?: [roygcbpwk]){4})\1$/)?.[2] ?? null
+};
+
 // CyberPi Audio Play Note (mapped to play_music)
 utils.prototypeBlocks['cyberpi.audio.play_music'] = function (type, identifier, values, mutations, statementsNode, statement) {
     const defaultNote = { type: 'integer', text: '60' };
@@ -98,7 +104,7 @@ utils.prototypeBlocks['cyberpi.audio.play_drum'] = function (type, identifier, v
     
     // Validate drum against available options
     const validDrums = ['snare', 'bass-drum', 'side-stick', 'crash-cymbal', 'open-hi-hat', 
-                       'closed-hi-hat', 'tamourine', 'hand-clap', 'claves'];
+                       'closed-hi-hat', 'tambourine', 'hand-clap', 'claves'];
     if (!validDrums.includes(drumArg)) {
         drumArg = defaultDrum;
     }

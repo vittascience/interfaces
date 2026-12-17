@@ -925,11 +925,18 @@ function dislikeGenerativeAsset(id) {
         });
     })
 }
+function reportGenerativeAsset(id, reason) {
+    return fetch('/routing/Routing.php?controller=cloud&action=report_generative_asset', {
+        method: 'POST',
+        body: new URLSearchParams({ id: id, reason: reason })
+    }).then((response) => response.text());
+}
+
 function deleteGenerativeAssetByCreator(id) {
     return new Promise((resolve, reject) => {
         $.ajax({
             type: "POST",
-            url: "/routing/Routing.php?controller=cloud&action=set_private_generative_asset",
+            url: "/routing/Routing.php?controller=cloud&action=delete_generative_asset",
             data: {
                 id: id
             },

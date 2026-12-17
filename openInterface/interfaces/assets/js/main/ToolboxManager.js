@@ -1373,6 +1373,14 @@ class ToolboxManager {
                     return this.valueInput(name, '<' + (isBlock ? 'block' : 'shadow') + ' type="math_number">' + this.field("NUM", value) + '</' + (isBlock ? 'block' : 'shadow') + '>');
                 }
             },
+            // angle with a dial (0 to 359)
+            angle: function (name = "ANGLE", value = 90) {
+                return this.valueInput(name, '<shadow type="math_angle">' + this.field("ANGLE", value) + '</shadow>');
+            },
+            // angle of a servo with a half dial (0 to 180)
+            servoAngle: function (name = "ANGLE", value = 90) {
+                return this.valueInput(name, '<shadow type="math_servo_angle">' + this.field("ANGLE", value) + '</shadow>');
+            },
             variable: function (name, varName = 'variable') {
                 return this.valueInput(name, '<block type="variables_get">' + this.field("VAR", varName) + '</block>');
             },

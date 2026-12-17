@@ -36,7 +36,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             'sensors_line_set_sensitivity': this.Set.number("SENSITIVITY", 15000),
             // actuators - motors
             "robot_setSpeed": this.Set.number("SPEED", 50),
-            "robot_rotate_degrees": this.Set.number("ANGLE", 90),
+            "robot_rotate_degrees": this.Set.angle(),
             "robot_move_one_step": this.Set.number("STEP", 1),
             "robot_set_square_size": this.Set.number("SIZE", 20),
             "robot_waiting": this.Set.number("TIME", 1),
@@ -51,7 +51,7 @@ const TOOLBOXES_BLOCKS_CONTENT = {
             // backpack - sensors
             "backpack_sensor_bme280_set_sea_level_pressure": this.Set.number("PRESSURE", 1013.25),
             // backpack - actuators
-            "backpack_actuators_servo_motor_angle": this.Set.number("ANGLE", 90),
+            "backpack_actuators_servo_motor_angle": this.Set.servoAngle(),
             "backpack_actuators_servo_motor_speed": this.Set.number("SPEED", 100),
             "backpack_actuators_grove_buzzer": this.Set.number("FREQUENCY", 440) + this.Set.number("VOLUME", 50),
             // network - wifi
