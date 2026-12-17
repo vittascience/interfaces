@@ -20,11 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build manifest
+      - name: Build the manifest of each released app
         run: |
-          python3 .github/scripts/build-manifest.py
-          mkdir -p _site
-          mv manifest _site/manifest
+          npm install --prefix "$RUNNER_TEMP/check" --no-save playwright-core@1.55.1
+          bash .github/scripts/build-site.sh _site "$RUNNER_TEMP/check"
 
       - uses: actions/configure-pages@v5
 

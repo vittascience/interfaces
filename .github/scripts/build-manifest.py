@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Generate manifest/ describing every openInterface/<slug>/ folder at HEAD.
+"""Describe every openInterface/<slug>/ folder of a commit.
 
-manifest/index.json  -> {"commit": <sha>, "interfaces": {<slug>: <tree sha>}}
-manifest/<slug>.json -> [{"path": <relative path>, "size": <bytes>}, ...]
+    build-manifest.py <commit> <output directory>
+
+index.json  -> {"commit": <sha>, "interfaces": {<slug>: <tree sha>}}
+<slug>.json -> [{"path": <relative path>, "size": <bytes>}, ...]
 
 Read by the vitta-mobile app through raw.githubusercontent.com.
 Uses only the Git object database (no file reads), Python 3 stdlib only.
 """
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = "openInterface"
-OUT = ROOT / "manifest"
 
 
 def git(*args):
@@ -35,7 +37,8 @@ def write_json(path, text):
 
 
 def main():
-    commit = git("rev-parse", "HEAD").decode().strip()
+    commit = git("rev-parse", f"{sys.argv[1]}^{{commit}}").decode().strip()
+    out = Path(sys.argv[2])
 
     interfaces = {}
     for _, kind, sha, _, path in ls_tree(commit, f"{SRC}/"):
@@ -51,18 +54,14 @@ def main():
         if rel:
             files[slug].append({"path": rel, "size": int(size)})
 
-    OUT.mkdir(exist_ok=True)
-    write_json(OUT / "index.json",
+    out.mkdir(parents=True, exist_ok=True)
+    write_json(out / "index.json",
                json.dumps({"commit": commit, "interfaces": dict(sorted(interfaces.items()))},
                           indent=2, ensure_ascii=False) + "\n")
     for slug, entries in files.items():
         entries.sort(key=lambda e: e["path"])
         lines = ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries)
-        write_json(OUT / f"{slug}.json", f"[\n{lines}\n]\n" if entries else "[]\n")
-
-    for stale in OUT.glob("*.json"):
-        if stale.name != "index.json" and stale.stem not in interfaces:
-            stale.unlink()
+        write_json(out / f"{slug}.json", f"[\n{lines}\n]\n" if entries else "[]\n")
 
 
 if __name__ == "__main__":
